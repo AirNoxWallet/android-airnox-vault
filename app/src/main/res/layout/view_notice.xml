@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NoticeView's parts: the tone's picture above, when it has one, and under it the words after their mark, when they
+     have one. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:background="@drawable/bg_notice"
+    tools:backgroundTint="@color/anx_wash_notice_warning"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <ImageView
+        android:id="@+id/notice_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/space_m"
+        android:importantForAccessibility="no"
+        android:visibility="gone"
+        tools:src="@drawable/ic_exclamation_circle"
+        tools:tint="?attr/anxColorWarning"
+        tools:visibility="visible" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/notice_mark"
+            android:layout_width="@dimen/icon_size"
+            android:layout_height="@dimen/icon_size"
+            android:layout_marginEnd="@dimen/space_l"
+            android:importantForAccessibility="no"
+            android:visibility="gone"
+            tools:src="@drawable/ic_exclamation_circle"
+            tools:tint="?attr/anxColorWarning" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/notice_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AirNox.BodyS"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="@string/components_foreign_symbol" />
+    </LinearLayout>
+</merge>

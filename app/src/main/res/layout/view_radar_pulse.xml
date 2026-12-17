@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RadarPulseView's parts: the ring the pulse grows from and the pairing picture at its centre. Decorative:
+     the screen's title and status line say what is happening. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:minHeight="@dimen/radar_size"
+    tools:minWidth="@dimen/radar_size"
+    tools:parentTag="android.widget.FrameLayout">
+
+    <View
+        android:id="@+id/radar_ring"
+        android:layout_width="@dimen/radar_core"
+        android:layout_height="@dimen/radar_core"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_radar_ring"
+        android:backgroundTint="?attr/anxColorAccent"
+        android:importantForAccessibility="no" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/radar_icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_satellite"
+        app:tint="?attr/anxColorAccent" />
+</merge>

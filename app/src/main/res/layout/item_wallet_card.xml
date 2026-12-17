@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One wallet's card on the Wallets list. Under it, revealed by a swipe toward the end edge, Rename and Delete;
+     the long-press menu (res/menu/wallet_card.xml) and the card's accessibility actions reach the same two. A
+     locked wallet's card says so, and offers Unlock. -->
+<app.airnox.vault.ui.components.SwipeRevealLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_wallet_card"
+    app:revealEdge="end">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/reveal_rename"
+            style="@style/Widget.AirNox.Button.Reveal"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/wallets_rename" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/reveal_delete"
+            style="@style/Widget.AirNox.Button.Reveal.Danger"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="@string/wallets_delete" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/anxColorSurface"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:longClickable="true"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/row_padding_h"
+        android:paddingVertical="@dimen/space_xl">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- The key is decorative, the name says which wallet this is; the lock is a state, so it is read. -->
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/key_mark"
+                android:layout_width="@dimen/icon_size"
+                android:layout_height="@dimen/icon_size"
+                android:importantForAccessibility="no"
+                app:srcCompat="@drawable/ic_key"
+                app:tint="?attr/anxColorAccent" />
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/lock_mark"
+                android:layout_width="@dimen/icon_size"
+                android:layout_height="@dimen/icon_size"
+                android:contentDescription="@string/wallets_locked_mark"
+                android:visibility="gone"
+                app:srcCompat="@drawable/ic_lock"
+                app:tint="?attr/anxColorWarning" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_l"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.AirNox.TitleS"
+                    android:textColor="?attr/anxColorTextPrimary"
+                    tools:text="Main" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/identity"
+                    style="@style/Widget.AirNox.TextView.Mono"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.AirNox.Micro"
+                    android:textColor="?attr/anxColorTextSecondary"
+                    tools:text="@string/wallets_row_identity" />
+            </LinearLayout>
+
+            <app.airnox.vault.ui.components.TintBadgeView
+                android:id="@+id/cold_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_s"
+                android:text="@string/address_badge_cold"
+                android:visibility="gone"
+                app:badgeTint="?attr/anxColorWarning"
+                tools:visibility="visible" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAccessibility="no"
+                android:text="@string/glyph_chevron_right"
+                android:textAppearance="@style/TextAppearance.AirNox.Title"
+                android:textColor="?attr/anxColorTextTertiary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/locked"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_s"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/row_locked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/wallets_row_locked"
+                android:textAppearance="@style/TextAppearance.AirNox.Label"
+                android:textColor="?attr/anxColorWarning" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/row_asked_locked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/wallets_row_asked_locked"
+                android:textAppearance="@style/TextAppearance.AirNox.Label"
+                android:textColor="?attr/anxColorWarning"
+                android:visibility="gone" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/unlock"
+                style="@style/Widget.AirNox.Button.LowEmphasis"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/wallets_unlock" />
+        </LinearLayout>
+    </LinearLayout>
+</app.airnox.vault.ui.components.SwipeRevealLayout>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An import: the seed modes the phone offers, when there is more than one, then the phrase and its passphrase, or a hex
+     seed. Every field here is a secret input. Import turns on for what the core can read. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/onboarding_import_title_screen"
+    app:footerCaption="@string/onboarding_import_local_only"
+    app:largeTitle="true"
+    app:showBack="true"
+    app:stepIndex="1"
+    app:stepTotal="2">
+
+    <LinearLayout
+        android:id="@+id/seed_modes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/gap_list"
+        android:orientation="vertical"
+        android:showDividers="middle">
+
+        <app.airnox.vault.ui.onboarding.SeedModeRowView
+            android:id="@+id/mode_bip39"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:subtitle="@string/onboarding_seed_mode_bip39_detail"
+            android:title="@string/onboarding_seed_mode_bip39" />
+
+        <app.airnox.vault.ui.onboarding.SeedModeRowView
+            android:id="@+id/mode_ton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:subtitle="@string/onboarding_seed_mode_ton_detail"
+            android:title="@string/onboarding_seed_mode_ton"
+            android:visibility="gone" />
+
+        <app.airnox.vault.ui.onboarding.SeedModeRowView
+            android:id="@+id/mode_raw"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:subtitle="@string/onboarding_seed_mode_raw_detail"
+            android:title="@string/onboarding_seed_mode_raw" />
+    </LinearLayout>
+
+    <app.airnox.vault.ui.onboarding.MnemonicFieldView
+        android:id="@+id/phrase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/onboarding_recovery_phrase"
+        android:minLines="3" />
+
+    <app.airnox.vault.ui.components.PasswordFieldView
+        android:id="@+id/passphrase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/onboarding_passphrase"
+        app:secretInput="true" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/hex_seed_box"
+        style="@style/Widget.AirNox.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/onboarding_hex_seed"
+        android:visibility="gone">
+
+        <app.airnox.vault.ui.components.SecretEditText
+            android:id="@+id/hex_seed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top|start"
+            android:inputType="textMultiLine"
+            android:minLines="3"
+            android:textAppearance="@style/TextAppearance.AirNox.Body"
+            android:textColor="?attr/anxColorTextPrimary" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/import_phrase"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:enabled="false"
+        android:text="@string/onboarding_import"
+        app:layout_slot="footer" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

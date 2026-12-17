@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings (SettingsFragment): one card per section under its caption. A few short choices are a segmented track,
+     one chip per choice; a longer set is a row that opens a ChoiceSheet. The theme and the language wait while a link
+     is open, their caption saying why. -->
+<app.airnox.vault.ui.shell.WorkspaceScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/settings_title"
+    app:showBack="true">
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/settings_appearance" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/appearance_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <app.airnox.vault.ui.components.SettingRowView
+                android:id="@+id/theme_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:subtitle="@string/settings_theme_hint"
+                android:title="@string/settings_theme" />
+
+            <LinearLayout
+                android:id="@+id/theme_track"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_track"
+                android:divider="@drawable/gap_xs"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_xs"
+                android:showDividers="middle">
+
+                <app.airnox.vault.ui.components.SelectableChipView
+                    android:id="@+id/theme_light"
+                    style="@style/Widget.AirNox.SelectableChip.InTrack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_theme_light" />
+
+                <app.airnox.vault.ui.components.SelectableChipView
+                    android:id="@+id/theme_dark"
+                    style="@style/Widget.AirNox.SelectableChip.InTrack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_theme_dark" />
+
+                <app.airnox.vault.ui.components.SelectableChipView
+                    android:id="@+id/theme_auto"
+                    style="@style/Widget.AirNox.SelectableChip.InTrack"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_theme_auto"
+                    tools:selected="true" />
+            </LinearLayout>
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/theme_linked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_m"
+                android:text="@string/settings_linked_hint"
+                android:textAppearance="@style/TextAppearance.AirNox.BodyS"
+                android:textColor="?attr/anxColorTextSecondary"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/settings_language_section" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <app.airnox.vault.ui.components.SettingRowView
+                android:id="@+id/language"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:focusable="true"
+                android:title="@string/settings_language"
+                app:opensList="true"
+                tools:text="@string/settings_language_system" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/language_linked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/settings_linked_hint"
+                android:textAppearance="@style/TextAppearance.AirNox.BodyS"
+                android:textColor="?attr/anxColorTextSecondary"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/settings_security" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/divider_hairline"
+            android:orientation="vertical"
+            android:showDividers="middle">
+
+            <app.airnox.vault.ui.components.SettingRowView
+                android:id="@+id/autolock"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:focusable="true"
+                android:subtitle="@string/settings_autolock_hint"
+                android:title="@string/settings_autolock"
+                app:opensList="true"
+                tools:text="@string/settings_autolock_1_min" />
+
+            <app.airnox.vault.ui.components.SettingRowView
+                android:id="@+id/journal_size"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:focusable="true"
+                android:subtitle="@string/settings_journal_size_hint"
+                android:title="@string/settings_journal_size"
+                app:opensList="true"
+                tools:text="1024 entries" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- What opening a wallet asks for, in one line; the how and the sealing are the topic's. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Widget.AirNox.TextView.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/settings_unlock_caption" />
+
+        <include
+            android:id="@+id/unlock_help"
+            layout="@layout/view_help_button" />
+    </LinearLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/settings_scanning" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/divider_hairline"
+            android:orientation="vertical"
+            android:showDividers="middle">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/space_l">
+
+                <!-- The backing's row and its help: why a dimmer backing scans better is the topic's. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <app.airnox.vault.ui.components.SettingRowView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:subtitle="@string/settings_qr_backing_hint"
+                        android:title="@string/settings_qr_backing" />
+
+                    <include
+                        android:id="@+id/qr_backing_help"
+                        layout="@layout/view_help_button" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/qr_backing_track"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_track"
+                    android:divider="@drawable/gap_xs"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_xs"
+                    android:showDividers="middle">
+
+                    <app.airnox.vault.ui.components.SelectableChipView
+                        android:id="@+id/qr_backing_white"
+                        style="@style/Widget.AirNox.SelectableChip.InTrack"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_qr_backing_normal"
+                        tools:selected="true" />
+
+                    <app.airnox.vault.ui.components.SelectableChipView
+                        android:id="@+id/qr_backing_soft"
+                        style="@style/Widget.AirNox.SelectableChip.InTrack"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_qr_backing_soft" />
+
+                    <app.airnox.vault.ui.components.SelectableChipView
+                        android:id="@+id/qr_backing_dim"
+                        style="@style/Widget.AirNox.SelectableChip.InTrack"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/settings_qr_backing_dim" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="@dimen/space_xs">
+
+                <app.airnox.vault.ui.components.SettingRowView
+                    android:id="@+id/qr_frame_time"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:title="@string/settings_qr_frame_time"
+                    app:mono="true"
+                    tools:text="300 ms" />
+
+                <!-- The range and the step are the setting's (QrFrameTime): the fragment sets them and the two ends'
+                     readouts; these are the preview's. -->
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/qr_frame_slider"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="@string/settings_qr_frame_time"
+                    app:labelBehavior="gone"
+                    tools:stepSize="50"
+                    tools:value="300"
+                    tools:valueFrom="100"
+                    tools:valueTo="2000" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/qr_frame_min"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textAlignment="viewStart"
+                        android:textAppearance="@style/TextAppearance.AirNox.Micro.Figures"
+                        android:textColor="?attr/anxColorTextTertiary"
+                        tools:text="100 ms" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/qr_frame_max"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAlignment="viewEnd"
+                        android:textAppearance="@style/TextAppearance.AirNox.Micro.Figures"
+                        android:textColor="?attr/anxColorTextTertiary"
+                        tools:text="2000 ms" />
+                </LinearLayout>
+
+                <!-- When to change it, in one line; what a frame is and the desktop's own setting are the topic's. -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/settings_qr_frame_time_hint"
+                        android:textAppearance="@style/TextAppearance.AirNox.BodyS"
+                        android:textColor="?attr/anxColorTextSecondary" />
+
+                    <include
+                        android:id="@+id/qr_frame_time_help"
+                        layout="@layout/view_help_button" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</app.airnox.vault.ui.shell.WorkspaceScaffoldLayout>

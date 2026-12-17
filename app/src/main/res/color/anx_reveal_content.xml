@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A revealed row action's word: onAccent, and the tertiary text while the action is not offered. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/anxColorTextTertiary" android:state_enabled="false" />
+    <item android:color="?attr/anxColorOnAccent" />
+</selector>

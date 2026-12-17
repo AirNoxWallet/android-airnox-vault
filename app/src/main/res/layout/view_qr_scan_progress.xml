@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- QrScanProgressView's parts: the bar and the message's frames once its total is known, the camera's own
+     count, and the notice that the camera reads symbols that are not ours. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/scan_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/space_xs"
+        android:visibility="gone"
+        tools:progress="40"
+        tools:visibility="visible" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/scan_frames"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/components_frames_waiting"
+        android:title="@string/components_frames"
+        app:mono="true" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/scan_codes_read"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/components_codes_read"
+        app:mono="true"
+        tools:text="@tools:sample/us_zipcodes" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/scan_foreign"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_m"
+        android:text="@string/components_foreign_symbol"
+        android:visibility="gone"
+        app:noticeTone="warning"
+        tools:visibility="visible" />
+</merge>

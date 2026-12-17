@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A navigation drawer entry's word and icon (NavDrawerView): the accent on the screen shown, else primary. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/anxColorAccent" android:state_selected="true" />
+    <item android:color="?attr/anxColorTextPrimary" />
+</selector>

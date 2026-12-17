@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One address: its network and coordinate, the label editor, the address whole beside its picture (a tap copies
+     it), its QR symbol when asked for, its path, public key, wallet contract and URN, the switch that hides it from
+     the desktop, and the local verify. -->
+<app.airnox.vault.ui.shell.WorkspaceScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/address_detail_title"
+    app:showBack="true">
+
+    <!-- Its description names what a tap will DO, so a screen reader hears the action, not "QR" in two states. -->
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/qr_toggle"
+        android:layout_width="@dimen/min_touch"
+        android:layout_height="@dimen/min_touch"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/address_show_qr"
+        app:srcCompat="@drawable/ic_qr"
+        app:layout_slot="actions"
+        app:tint="@color/anx_qr_toggle" />
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/part_address_header" />
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/address_label_caption" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.AirNox.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/address_label_field">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/label_field"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionDone"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <!-- Saves the label, or clears it when the field is empty: a small text action under the field, at its end. -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/save_label"
+        style="@style/Widget.AirNox.Button.LowEmphasis"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end"
+        android:text="@string/address_label_save" />
+
+    <app.airnox.vault.ui.components.AddressBlockView
+        android:id="@+id/address"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/ThemeOverlay.AirNox.AddressLarge"
+        app:copyOnTap="true"
+        tools:text="0xC33174D1c2a3B4e5F60718293a4b5C6d7E8f9012" />
+
+    <LinearLayout
+        android:id="@+id/qr_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/gap_content"
+        android:orientation="vertical"
+        android:showDividers="middle"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <app.airnox.vault.ui.components.BrandedQrView
+            android:id="@+id/qr"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/components_qr_code" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/hide_qr"
+            style="@style/Widget.AirNox.Button.LowEmphasis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/address_hide_qr" />
+    </LinearLayout>
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/path"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_path"
+        app:mono="true"
+        tools:text="m/44'/60'/0'/0/0" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/public_key"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_public_key"
+        android:visibility="gone"
+        app:mono="true" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/contract"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_wallet_contract"
+        android:visibility="gone" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/urn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_urn"
+        app:mono="true"
+        tools:text="urn:mhda:nt:evm:ci:1" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/cold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/address_cold_detail"
+        android:visibility="gone"
+        app:noticeTone="warning" />
+
+
+
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/address_visibility_caption" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/hidden"
+        style="?attr/anxToggleRowStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/address_hidden" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/verify_on_device"
+        style="@style/Widget.AirNox.Button.LowEmphasis"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="@string/address_verify_on_device" />
+</app.airnox.vault.ui.shell.WorkspaceScaffoldLayout>

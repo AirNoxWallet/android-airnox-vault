@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What every unlock asks for. It states facts and offers no switch: there is no choice to make. Continue ends the
+     security steps for good, which the line over it says. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/onboarding_unlock_title"
+    app:footerCaption="@string/onboarding_unlock_final"
+    app:largeTitle="true"
+    app:lead="@string/onboarding_unlock_lead"
+    app:showBack="true"
+    app:stepIndex="2"
+    app:stepTotal="2">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.AirNox.Card.Rows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/divider_hairline"
+            android:orientation="vertical"
+            android:showDividers="middle">
+
+            <app.airnox.vault.ui.onboarding.ChoiceRowView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:icon="@drawable/ic_key"
+                android:subtitle="@string/onboarding_unlock_row_password_body"
+                android:title="@string/onboarding_unlock_row_password" />
+
+            <app.airnox.vault.ui.onboarding.ChoiceRowView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:icon="@drawable/ic_fingerprint"
+                android:subtitle="@string/onboarding_unlock_row_device_body"
+                android:title="@string/onboarding_unlock_row_device" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/reenrol"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_unlock_reenrol"
+        app:leadingIcon="@drawable/ic_exclamation_circle"
+        app:noticeTone="warning" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/next"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_continue"
+        app:layout_slot="footer" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

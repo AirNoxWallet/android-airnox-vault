@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The wash behind a warning notice (NoticeTone.Warning). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="@dimen/wash_notice" android:color="?attr/anxColorWarning" />
+</selector>

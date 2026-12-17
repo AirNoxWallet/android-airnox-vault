@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The master key's row on a wallet's chains (screen_address_chains): the alternate surface in the card radius. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/anxColorSurfaceAlt" />
+    <corners android:radius="@dimen/radius_card" />
+</shape>

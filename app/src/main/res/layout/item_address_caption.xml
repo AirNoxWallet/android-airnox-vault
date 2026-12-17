@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A branch's caption in the address tree: what its rows enumerate (the branch and its path for the BIP families,
+     accounts for SLIP-10). A heading for a screen reader. -->
+<com.google.android.material.textview.MaterialTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.AirNox.TextView.Caption"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/content_gap"
+    android:accessibilityHeading="true"
+    tools:text="@string/address_branch_caption" />

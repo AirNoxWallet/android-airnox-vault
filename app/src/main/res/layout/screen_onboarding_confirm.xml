@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The backup check: one word from each third of the phrase, its field named after its place. No count under a field:
+     one word each. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/onboarding_confirm_title"
+    app:footerCaption="@string/onboarding_confirm_rule"
+    app:largeTitle="true"
+    app:showBack="true"
+    app:stepIndex="3"
+    app:stepTotal="4"
+    tools:lead="@string/onboarding_confirm_hint">
+
+    <app.airnox.vault.ui.onboarding.MnemonicFieldView
+        android:id="@+id/word_1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        app:showCounter="false"
+        tools:hint="@string/onboarding_recovery_phrase" />
+
+    <app.airnox.vault.ui.onboarding.MnemonicFieldView
+        android:id="@+id/word_2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        app:showCounter="false"
+        tools:hint="@string/onboarding_recovery_phrase" />
+
+    <app.airnox.vault.ui.onboarding.MnemonicFieldView
+        android:id="@+id/word_3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:singleLine="true"
+        app:showCounter="false"
+        tools:hint="@string/onboarding_recovery_phrase" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/confirm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:enabled="false"
+        android:text="@string/onboarding_confirm"
+        app:layout_slot="footer" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

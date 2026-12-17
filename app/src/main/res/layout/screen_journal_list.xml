@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The journal's list: the Important / All choice, the Wallet and Kind fields that open the filter sheet, then the
+     entries newest first, one card a day. A workspace screen reached from the menu, so it has a back control and no
+     lit tab of its own. -->
+<app.airnox.vault.ui.shell.WorkspaceScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/journal_title"
+    app:showBack="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_track"
+        android:divider="@drawable/gap_xs"
+        android:orientation="horizontal"
+        android:padding="@dimen/space_xs"
+        android:showDividers="middle">
+
+        <app.airnox.vault.ui.components.SelectableChipView
+            android:id="@+id/filter_important"
+            style="@style/Widget.AirNox.SelectableChip.InTrack"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/journal_filter_important"
+            tools:selected="true" />
+
+        <app.airnox.vault.ui.components.SelectableChipView
+            android:id="@+id/filter_everything"
+            style="@style/Widget.AirNox.SelectableChip.InTrack"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/journal_filter_everything" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/gap_list"
+        android:orientation="horizontal"
+        android:showDividers="middle">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/filter_wallet"
+            style="@style/Widget.AirNox.DropdownField"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            tools:text="@string/journal_filter_wallet" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/filter_kind"
+            style="@style/Widget.AirNox.DropdownField"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            tools:selected="true"
+            tools:text="@string/journal_filter_kind" />
+    </LinearLayout>
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/unreadable_some"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/journal_unreadable_some"
+        android:visibility="gone"
+        app:noticeTone="warning" />
+
+    <!-- The days, each its header and its card of entries, appended a page at a time. -->
+    <LinearLayout
+        android:id="@+id/rows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <!-- One empty state per reason, each with its own words; the fragment shows the one that holds. -->
+    <app.airnox.vault.ui.components.EmptyStateView
+        android:id="@+id/empty_nothing"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/journal_empty_text"
+        android:title="@string/journal_empty_title"
+        android:visibility="gone" />
+
+    <app.airnox.vault.ui.components.EmptyStateView
+        android:id="@+id/empty_important"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/journal_empty_important"
+        android:visibility="gone" />
+
+    <app.airnox.vault.ui.components.EmptyStateView
+        android:id="@+id/empty_filtered"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/journal_empty_filtered"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/show_all"
+        style="@style/Widget.AirNox.Button.LowEmphasis"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="@string/journal_show_all"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/clear_filters"
+        style="@style/Widget.AirNox.Button.LowEmphasis"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="@string/journal_clear_filters"
+        android:visibility="gone" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/unreadable_all"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/journal_unreadable_all"
+        android:visibility="gone"
+        app:noticeTone="danger" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/unreadable_locked"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/journal_unreadable_locked"
+        android:visibility="gone"
+        app:noticeTone="warning" />
+
+    <!-- The list's own progress row while a page is read; never a blocking spinner. -->
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:contentDescription="@string/journal_reading"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorColor="?attr/anxColorAccent"
+        app:indicatorSize="@dimen/progress_inline"
+        app:trackThickness="@dimen/progress_stroke" />
+</app.airnox.vault.ui.shell.WorkspaceScaffoldLayout>

@@ -1,0 +1,983 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">AirNox Vault</string>
+
+    <!-- ui/components -->
+    <string name="components_back">返回</string>
+    <string name="components_help">帮助</string>
+    <string name="components_help_about">关于此项</string>
+    <string name="components_help_about_topic">关于<xliff:g id="topic" example="二维码底色">%1$s</xliff:g></string>
+    <string name="components_close">关闭</string>
+    <string name="components_open_menu">打开菜单</string>
+    <string name="components_select">选择<xliff:g id="label" example="蓝牙">%1$s</xliff:g></string>
+    <string name="components_show">显示</string>
+    <string name="components_copy_address">复制地址</string>
+    <string name="components_address_foreign_characters">警告：此地址包含正常地址不应出现的字符，已按编码显示</string>
+    <string name="components_hash_picture">地址图形，<xliff:g id="tag" example="K7Q-M2X">%1$s</xliff:g></string>
+    <string name="components_step_chip"><xliff:g id="step" example="2">%1$d</xliff:g> / <xliff:g id="steps" example="5">%2$d</xliff:g></string>
+    <string name="components_frames">帧</string>
+    <plurals name="components_frames_progress">
+        <item quantity="other"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (剩余 <xliff:g id="left" example="28">%3$d</xliff:g> 帧，<xliff:g id="percent" example="30">%4$d</xliff:g>%%)</item>
+    </plurals>
+    <string name="components_frames_waiting">正在等待第一帧…</string>
+    <string name="components_codes_read">已读取二维码</string>
+    <string name="components_foreign_symbol">此二维码并非来自 AirNox。请将相机对准 AirNox Wallet 窗口。</string>
+    <string name="components_qr_backing_hint">如果电脑无法识别，请调暗二维码底色：</string>
+    <string name="components_qr_code">二维码</string>
+    <string name="components_obscured_touch">有其他应用遮挡了 AirNox Vault。请关闭该应用后再继续。</string>
+
+    <!-- ui/camera -->
+    <string name="camera_rationale">扫描电脑上的二维码需要使用相机。本应用不会录制或保存任何画面。</string>
+    <string name="camera_refused">相机权限已关闭，无法扫描二维码。请在系统设置中允许访问相机。</string>
+    <string name="camera_allow">允许使用相机</string>
+    <string name="camera_could_not_start">无法启动相机：<xliff:g id="reason" example="相机正被占用">%1$s</xliff:g></string>
+    <string name="camera_no_back_camera">此手机没有可用的后置摄像头（<xliff:g id="reason" example="无后置镜头">%1$s</xliff:g>）。</string>
+
+    <!-- ui/lock -->
+    <string name="lock_title">已锁定</string>
+    <string name="lock_unlock">解锁</string>
+    <string name="lock_unlocking">正在解锁…</string>
+    <string name="lock_password">密码</string>
+    <string name="lock_wrong_password">密码错误，请核对后重试。</string>
+    <string name="lock_vault_unavailable">无法在此手机上打开钱包。请关闭应用并重新打开以重试。</string>
+    <string name="lock_vault_old_format">当前版本无法打开由旧版本封装的钱包。请清除应用存储数据，然后通过助记词逐一恢复钱包。</string>
+    <string name="lock_vault_key_lost">此手机可能已丢失钱包密钥。请重启手机；若问题依旧，请清除应用存储数据并通过助记词恢复各个钱包。</string>
+    <string name="lock_clear_storage">清除存储数据会删除此手机上的所有钱包、配对记录和标签。路径：设置 > 应用 > AirNox Vault > 存储。</string>
+    <string name="lock_auth_error">生物识别当前不可用：可能已被暂时锁定或尚未设置。请解锁手机或设置生物识别后重试。</string>
+    <string name="lock_out_of_memory">可用内存不足，无法验证密码。请关闭其他应用后重试，本次尝试不计入错误次数。</string>
+    <string name="lock_vault_damaged">无法打开此钱包封装的种子：数据已损坏或在其他设备上封装。请使用助记词恢复。</string>
+    <plurals name="lock_wait_seconds">
+        <item quantity="other">密码错误次数过多，请在 <xliff:g id="seconds" example="30">%1$d</xliff:g> 秒后重试。</item>
+    </plurals>
+    <plurals name="lock_wait_minutes">
+        <item quantity="other">密码错误次数过多，请在 <xliff:g id="minutes" example="4">%1$d</xliff:g> 分钟后重试。</item>
+    </plurals>
+    <string name="lock_required_title">请设置屏幕锁定</string>
+    <string name="lock_required_open_settings">打开设置</string>
+    <string name="lock_required_caption">必需</string>
+    <string name="lock_required_body">请在系统设置中设置屏幕锁定（PIN 码、图案或密码），然后返回此处。</string>
+    <string name="help_lock_required_title">为何需要屏幕锁定</string>
+    <string name="help_lock_required_body">AirNox Vault 使用此手机上的硬件密钥来封装钱包种子。Android 仅允许该密钥在已启用屏幕锁定且手机处于解锁状态时使用。\n\n若未设置屏幕锁定，就无法安全保存种子，因此应用会在此等待。请在系统设置中设置 PIN 码、图案或密码后返回，应用会自动重新检测。</string>
+
+    <!-- ui/shell -->
+    <string name="shell_tab_wallets">钱包</string>
+    <string name="shell_tab_scan">扫描</string>
+    <string name="shell_tab_devices">设备</string>
+    <string name="shell_device_status">设备状态</string>
+    <string name="shell_status_idle">空闲</string>
+    <string name="shell_status_findable">可被发现</string>
+    <string name="shell_status_connected">已连接</string>
+    <string name="shell_status_syncing">同步中</string>
+    <string name="shell_status_pairing">配对中</string>
+    <string name="shell_status_bluetooth_off">蓝牙已关闭</string>
+    <string name="shell_locked_not_sent">“<xliff:g id="wallet" example="主钱包">%1$s</xliff:g>”处于锁定状态，上次同步未能发送其地址。请在“钱包”标签页中解锁并重新同步。</string>
+    <string name="nav_lock">锁定</string>
+    <string name="nav_drawer_title">菜单</string>
+
+    <!-- ui/about -->
+    <string name="about_title">关于</string>
+    <string name="about_version">版本 <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
+    <string name="about_body">永不联网的离线物理隔离签名器。</string>
+
+    <!-- ui/settings -->
+    <string name="settings_title">设置</string>
+    <string name="settings_appearance">外观</string>
+    <string name="settings_theme">主题</string>
+    <string name="settings_theme_hint">“自动”将跟随手机系统主题</string>
+    <string name="settings_linked_hint">连接电脑期间不可更改。</string>
+    <string name="settings_language_section">语言</string>
+    <string name="settings_language">应用语言</string>
+    <string name="settings_language_system">跟随系统</string>
+    <string name="settings_security">安全</string>
+    <string name="settings_autolock">自动锁定</string>
+    <string name="settings_autolock_hint">离开应用后触发</string>
+    <string name="settings_journal_size">操作记录容量</string>
+    <string name="settings_journal_size_hint">存满后将优先覆盖最早的记录</string>
+    <plurals name="settings_journal_size_value">
+        <item quantity="other"><xliff:g id="count" example="1024">%1$d</xliff:g> 条记录</item>
+    </plurals>
+    <string name="settings_journal_shrink_title">移除较早记录？</string>
+    <plurals name="settings_journal_shrink_body">
+        <item quantity="other">将立即移除最早的 <xliff:g id="count" example="1024">%1$d</xliff:g> 条记录。此操作无法撤销。</item>
+    </plurals>
+    <plurals name="settings_journal_shrink_unknown">
+        <item quantity="other">除最新的 <xliff:g id="count" example="1024">%1$d</xliff:g> 条外，其余较早记录将被移除。此操作无法撤销。</item>
+    </plurals>
+    <string name="settings_journal_shrink_confirm">移除记录</string>
+    <string name="settings_journal_shrink_cancel">取消</string>
+    <string name="settings_unlock_caption">打开钱包还需通过本机身份验证，此项无法关闭。</string>
+    <string name="help_unlock_title">钱包保护机制</string>
+    <string name="help_unlock_body">打开钱包需要先输入应用密码，再通过此手机的身份验证：生物识别，或在 Android 11 及更高版本中使用屏幕锁定。该验证与硬件密钥绑定，无法关闭。\n\n种子由应用密码加密封装，并由该硬件密钥进一步保护，永不离开此手机。</string>
+    <string name="settings_scanning">扫描</string>
+    <string name="settings_qr_backing">二维码底色</string>
+    <string name="settings_qr_backing_hint">二维码难以扫描时可调整</string>
+    <string name="help_qr_backing_title">二维码底色</string>
+    <string name="help_qr_backing_body">二维码底色指手机向电脑摄像头展示二维码时，二维码后方的浅色背景方块。\n\n摄像头靠近高亮屏幕时会以白色为基准曝光，导致白光溢出覆盖深色模块，从而无法识别。\n\n如果电脑无法扫描二维码，请选择“柔和”或“暗淡”。调暗底色通常比调亮更有效。</string>
+    <string name="settings_qr_frame_time">帧间隔</string>
+    <string name="settings_qr_frame_time_hint">若电脑经常漏帧，请适当调长。</string>
+    <string name="help_qr_frame_time_title">帧间隔</string>
+    <string name="help_qr_frame_time_body">帧间隔指动态二维码每一帧在屏幕上停留的时间。\n\n如果电脑持续漏帧，请调长帧间隔；较短的帧间隔可更快完成传输。\n\n电脑端也有针对其屏幕的独立设置。</string>
+    <string name="settings_qr_frame_time_value"><xliff:g id="millis" example="250">%1$d</xliff:g> ms</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_theme_auto">自动</string>
+    <string name="settings_autolock_immediately">立即</string>
+    <string name="settings_autolock_1_min">1 分钟后</string>
+    <string name="settings_autolock_5_min">5 分钟后</string>
+    <string name="settings_autolock_manual">仅手动</string>
+    <string name="settings_qr_backing_normal">标准</string>
+    <string name="settings_qr_backing_soft">柔和</string>
+    <string name="settings_qr_backing_dim">暗淡</string>
+
+    <!-- ui/wallets -->
+    <string name="wallets_title">钱包</string>
+    <string name="wallets_add">添加钱包</string>
+    <string name="wallets_hint">种子永不离开此手机；已配对电脑仅能看到钱包名称和地址。</string>
+    <string name="wallets_rename">重命名</string>
+    <string name="wallets_info">钱包信息</string>
+    <string name="wallets_lock">锁定此钱包</string>
+    <string name="wallets_mark_cold">标记为冷钱包</string>
+    <string name="wallets_mark_hot">标记为热钱包</string>
+    <string name="wallets_open">打开<xliff:g id="wallet" example="主钱包">%1$s</xliff:g></string>
+    <string name="wallets_actions_for"><xliff:g id="wallet" example="主钱包">%1$s</xliff:g>的操作</string>
+    <string name="wallets_row_identity">密钥指纹 <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · <xliff:g id="seed_kind" example="BIP-39">%2$s</xliff:g></string>
+    <string name="wallets_locked_mark">已锁定</string>
+    <string name="wallets_row_locked">已在此手机上锁定。在解锁前，电脑无法获取其任何地址。</string>
+    <string name="wallets_row_asked_locked">上次同步请求了此钱包的地址，但当时处于锁定状态。请解锁后重新同步。</string>
+    <string name="wallets_unlock">解锁</string>
+    <string name="wallets_unlocking">正在解锁…</string>
+    <string name="wallets_rename_title">重命名钱包</string>
+    <string name="wallets_rename_field">钱包名称</string>
+    <string name="wallets_rename_hint">最多 24 个字符；已配对电脑也会看到此名称。</string>
+    <string name="wallet_name_taken">已有其他钱包使用此名称。</string>
+    <string name="wallets_cancel">取消</string>
+    <string name="wallets_delete_title">删除“<xliff:g id="wallet" example="主钱包">%1$s</xliff:g>”？</string>
+    <string name="wallets_delete_body">此操作会从此手机中移除其种子。若没有助记词，资产将永久丢失。</string>
+    <string name="help_wallet_delete_title">删除钱包</string>
+    <string name="help_wallet_delete_body">删除操作会从此手机移除该钱包的种子。只有通过助记词才能恢复；若丢失助记词，资产将无法找回。\n\n电脑上该钱包的仅观察副本将停止工作。\n\n手机会保留已删除记录，以便已配对电脑在下次同步时获知该钱包已被移除。</string>
+    <string name="wallets_delete">删除</string>
+    <string name="wallets_delete_waiting">删除（<xliff:g id="seconds" example="5">%1$d</xliff:g>）</string>
+    <string name="wallets_keep">保留钱包</string>
+    <string name="wallets_identity">身份信息</string>
+    <string name="wallets_wallet_id">钱包 ID (wi)</string>
+    <string name="wallets_fingerprint">密钥指纹</string>
+    <string name="wallets_seed_mode">种子类型</string>
+    <string name="wallets_device_meta">设备元数据</string>
+    <string name="wallets_meta_value">纪元 <xliff:g id="epoch" example="3">%1$s</xliff:g> · 数据包 <xliff:g id="bundle" example="7">%2$s</xliff:g></string>
+    <string name="wallets_meta_value_unsynced">纪元 <xliff:g id="epoch" example="0">%1$s</xliff:g> · 数据包 <xliff:g id="bundle" example="0">%2$s</xliff:g>（尚未同步）</string>
+    <string name="wallets_shared_with">已共享给</string>
+    <string name="wallets_sharing_loading">正在读取已配对电脑…</string>
+    <string name="wallets_sharing_unavailable">无法读取可查看此钱包的电脑列表：<xliff:g id="reason" example="操作记录已损坏">%1$s</xliff:g></string>
+    <string name="wallets_sharing_unreadable">无法读取已配对电脑</string>
+    <string name="wallets_sharing_none">尚未与任何电脑共享。请在“设备”标签页中授权电脑。</string>
+    <string name="wallets_desktop">电脑</string>
+    <string name="wallets_unnamed_desktop">未命名电脑</string>
+    <string name="wallets_manage">管理</string>
+    <string name="wallets_delete_wallet">删除钱包</string>
+    <string name="wallets_last_wallet">这是您唯一的钱包，手机中至少需保留一个钱包。</string>
+    <string name="wallets_delete_refused_grants">未能删除<xliff:g id="wallet" example="主钱包">%1$s</xliff:g>：无法更新共享权限，未移除任何数据。</string>
+    <string name="wallets_delete_failed_files">未能删除<xliff:g id="wallet" example="主钱包">%1$s</xliff:g>：共享权限已撤销，但其文件仍留在此手机上。请重试。</string>
+
+    <!-- ui/address -->
+    <string name="address_branch_external">收款</string>
+    <string name="address_branch_change">找零</string>
+    <string name="address_coordinate_index">#<xliff:g id="index" example="3">%1$s</xliff:g></string>
+    <string name="address_coordinate_account">账户 <xliff:g id="account" example="3">%1$s</xliff:g></string>
+    <string name="address_add_receiving">+ 收款地址</string>
+    <string name="address_add_account">+ 账户</string>
+    <string name="address_show_hidden">显示隐藏的地址</string>
+    <string name="address_not_derivable"><xliff:g id="chain" example="TON">%1$s</xliff:g> 地址取决于此处未知的钱包合约版本，为避免显示错误地址，暂不展示。</string>
+    <string name="address_branch_caption"><xliff:g id="branch" example="收款">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'/0">%2$s</xliff:g></string>
+    <string name="address_accounts_caption">账户 · 每个账户对应一个地址</string>
+    <string name="address_all_hidden_addresses">此处所有地址均已隐藏。开启“显示隐藏的地址”即可查看。</string>
+    <string name="address_all_hidden_accounts">此处所有账户均已隐藏。开启“显示隐藏的地址”即可查看。</string>
+    <string name="address_pages_footer">地址在此手机上派生并与电脑共享。本机不保存余额信息。</string>
+    <string name="address_master_key_title">主密钥</string>
+    <string name="address_wallet">钱包</string>
+    <string name="address_fingerprint">密钥指纹</string>
+    <string name="address_wallet_id">钱包 ID (wi)</string>
+    <string name="address_master_key_hint">密钥指纹和钱包 ID 用于标识此钱包；此页面无法进行签名。</string>
+    <string name="help_master_key_title">主密钥</string>
+    <string name="help_master_key_body">主密钥指纹和钱包 ID 用于唯一标识此钱包。\n\n此手机会自行派生每个地址，并逐一共享给已配对电脑。本机从不导出会暴露整棵地址树的账户密钥，更不会导出种子。\n\n此页面上的任何信息都无法用于签名。</string>
+    <string name="address_chain_caption_pending"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="key" example="nt:ethereum:ci:mainnet">%2$s</xliff:g></string>
+    <string name="address_chain_caption_accounts"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'">%2$s</xliff:g>（账户）</string>
+    <string name="address_chain_caption_account_level"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'">%2$s</xliff:g></string>
+    <string name="address_no_account_key">不会为 <xliff:g id="chain" example="Solana">%1$s</xliff:g> 导出账户密钥，其地址在此派生并逐一共享。</string>
+    <string name="address_not_batched">此手机不支持批量派生 <xliff:g id="chain" example="Sui">%1$s</xliff:g> 地址，因此暂不显示。</string>
+    <string name="address_verify_title">核对地址</string>
+    <string name="address_verify_hint">请与电脑上的地址核对；一致即证明电脑显示的是您的真实地址。</string>
+    <string name="address_branch_row">分支</string>
+    <string name="address_index_row">地址索引</string>
+    <string name="address_account_row">账户</string>
+    <string name="address_path">派生路径</string>
+    <string name="address_address">地址</string>
+    <string name="address_public_key">公钥</string>
+    <string name="address_wallet_contract">钱包合约</string>
+    <string name="address_label_row">标签</string>
+    <string name="address_cold_verify">冷钱包标记：此标记保存在本手机上，任意一次签名都会将其移除。</string>
+    <string name="address_urn">URN</string>
+    <string name="address_detail_title">地址</string>
+    <string name="address_detail_branch_index"><xliff:g id="branch" example="收款">%1$s</xliff:g> · <xliff:g id="index" example="#3">%2$s</xliff:g></string>
+    <string name="address_cold_detail">冷钱包标记：此标记保存在本手机上，在电脑确认或执行任意签名都会将其移除。</string>
+    <string name="address_label_caption">标签</string>
+    <string name="address_label_field">标签（在此设备上编辑）</string>
+    <string name="address_label_clear">清除标签</string>
+    <string name="address_label_save">保存标签</string>
+    <string name="address_visibility_caption">电脑端可见性</string>
+    <string name="address_hidden">已隐藏</string>
+    <string name="address_verify_on_device">在设备上核对</string>
+    <string name="address_show_qr">显示二维码</string>
+    <string name="address_hide_qr">隐藏二维码</string>
+    <string name="address_open_master_key">打开主密钥</string>
+    <string name="address_master_key_row">主密钥 · <xliff:g id="wallet" example="主钱包">%1$s</xliff:g></string>
+    <string name="address_master_key_identity">密钥指纹 <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · wi:<xliff:g id="wallet_id" example="9f86d081">%2$s</xliff:g></string>
+    <string name="address_badge_cold">冷</string>
+    <string name="address_badge_web3">WEB3</string>
+    <string name="address_badge_hidden">隐藏</string>
+    <string name="address_open_row">打开 <xliff:g id="coordinate" example="#3">%1$s</xliff:g></string>
+    <string name="address_chains_locked">此钱包的种子尚未加载。请先解锁以查看和派生地址。</string>
+    <string name="address_chains_unlock">解锁此钱包</string>
+    <string name="address_chains_unlocking">正在解锁…</string>
+    <string name="address_chains_open">打开 <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="address_chains_counting">正在统计…</string>
+    <string name="address_chains_uncounted">无法统计</string>
+    <plurals name="address_chains_count">
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> 个地址</item>
+    </plurals>
+    <string name="address_chains_pending">此手机暂无法派生</string>
+    <string name="address_home_addresses">地址</string>
+    <string name="address_home_findable">可被电脑发现</string>
+    <string name="address_home_settings">设置</string>
+    <string name="address_declined_not_derivable">无法在此派生 <xliff:g id="chain" example="TON">%1$s</xliff:g>：该地址所需的参数未包含在本次请求中。</string>
+    <string name="address_declined_no_change"><xliff:g id="chain" example="Solana">%1$s</xliff:g> 没有找零分支：其派生路径的每一级均为强化派生。</string>
+    <string name="address_declined_no_account"><xliff:g id="chain" example="TON">%1$s</xliff:g> 自身按账户编号，不存在第二级账户。</string>
+    <string name="address_declined_other">此手机拒绝为 <xliff:g id="chain" example="Sui">%1$s</xliff:g> 使用该地址坐标。</string>
+
+    <!-- the BiometricPrompt: drawn by the system, but the words are ours -->
+    <string name="biometric_unlock_title">解锁钱包</string>
+    <string name="biometric_unlock_subtitle">请验证身份以打开保险库</string>
+    <string name="biometric_seal_title">保护钱包</string>
+    <string name="biometric_seal_subtitle">请验证身份以保护此钱包</string>
+    <string name="biometric_cancel">取消</string>
+
+    <!-- ui/scan -->
+    <string name="scan_title">扫描电脑</string>
+    <string name="scan_aim">请将相机对准电脑屏幕上的二维码。</string>
+    <string name="scan_known_desktop">此二维码来自已配对电脑“<xliff:g id="desktop" example="办公电脑">%1$s</xliff:g>”。请将下方回复二维码对准电脑摄像头；电脑读取后继续同步。</string>
+    <string name="scan_unknown_desktop">此电脑尚未与本手机配对。请将下方回复二维码对准电脑摄像头；电脑读取后继续配对。</string>
+    <string name="scan_continue_to_sync">继续同步</string>
+    <string name="scan_continue_to_pairing">继续配对</string>
+    <string name="scan_again">重新扫描</string>
+    <string name="scan_ble_known">此二维码来自“<xliff:g id="desktop" example="办公电脑">%1$s</xliff:g>”。正在通过蓝牙连接…</string>
+    <string name="scan_ble_unknown">此电脑支持蓝牙配对。正在继续…</string>
+    <string name="scan_nfc_known">此二维码来自已配对电脑“<xliff:g id="desktop" example="书房电脑">%1$s</xliff:g>”。正在通过 NFC 重新配对…</string>
+    <string name="scan_nfc_unknown">此电脑支持 NFC 配对。正在继续…</string>
+    <string name="scan_not_the_connection_code">这不是电脑的连接二维码。请在电脑的“设备”页面找到它；若已对准，请稳住手机。</string>
+    <string name="scan_past_the_connection_code">电脑已越过连接二维码这一步。请在电脑上取消，然后重新开始。</string>
+    <string name="scan_no_usable_link">此二维码未提供本手机可用的连接方式。请在电脑上选择其他连接方式。</string>
+    <string name="scan_identity_not_ready">本手机的 AirGap 身份尚未就绪。请锁定并重新解锁应用后重试。</string>
+    <string name="scan_ble_absent">此二维码仅支持蓝牙，但本手机没有蓝牙功能。请在电脑上选择二维码连接。</string>
+    <string name="scan_ble_off">此二维码仅支持蓝牙，而本手机蓝牙已关闭。请开启蓝牙以继续。</string>
+    <string name="scan_ble_no_advertiser">此二维码仅支持蓝牙，但本手机蓝牙不支持广播以被发现。请在电脑上选择二维码连接。</string>
+    <string name="scan_nfc_absent">此二维码仅支持 NFC，但本手机没有 NFC 功能。请在电脑上选择其他连接方式。</string>
+    <string name="scan_nfc_off">此二维码仅支持 NFC，而本手机 NFC 已关闭。请开启 NFC 以继续。</string>
+    <string name="scan_open_nfc_settings">打开 NFC 设置</string>
+    <string name="scan_could_not_read_desktops">无法读取已配对电脑列表。请返回重试。</string>
+    <string name="scan_could_not_build_answer">无法生成回复二维码。请重新扫描电脑上的二维码。</string>
+    <string name="session_card_identity_not_ready">本手机的 AirGap 身份尚未就绪。请锁定并重新解锁应用后重试。</string>
+    <string name="session_card_ble_only">此二维码仅支持蓝牙。请在电脑的“设备”页面发起蓝牙同步。</string>
+
+    <!-- ui/pairing -->
+    <string name="pairing_devices_title">设备</string>
+    <string name="pairing_lock_ended">锁定中断了配对。请从电脑端重新发起。</string>
+    <string name="pairing_peers_loading">正在读取已配对电脑…</string>
+    <string name="pairing_peers_unavailable">无法读取已配对电脑（<xliff:g id="reason" example="存储不可用">%1$s</xliff:g>）。可能仍有已配对设备：请解锁应用后重试。</string>
+    <string name="pairing_no_peers_title">尚未配对任何电脑</string>
+    <string name="pairing_no_peers_body">要配对 AirNox Wallet 电脑端应用，请打开“扫描”并扫描电脑屏幕上的二维码。</string>
+    <string name="pairing_desktop_connected">当前已连接一台电脑。请等待其结束，或在此结束该会话后再修改共享设置。</string>
+    <string name="pairing_end_the_link">结束会话</string>
+    <string name="pairing_this_device">本手机</string>
+    <string name="pairing_identity">身份标识 <xliff:g id="identity" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_identity_hint">已配对电脑会以这串字符开头的 ID 列出本手机。</string>
+    <string name="pairing_identity_unavailable">AirGap 身份不可用：此手机需要安全硬件密钥库（StrongBox 或 TEE）。</string>
+    <string name="pairing_discoverable_title">通过蓝牙配对</string>
+    <string name="pairing_cancel">取消</string>
+    <string name="pairing_ble_refused">本手机当前不可被发现。请取消并重试。</string>
+    <string name="pairing_ble_preparing">正在准备 AirGap 身份…</string>
+    <string name="pairing_ble_failed">配对失败。请取消并重试。</string>
+    <string name="pairing_ble_connected">电脑已连接。正在完成安全握手…</string>
+    <string name="pairing_nfc_title">通过 NFC 配对</string>
+    <string name="pairing_nfc_repair_hint">本手机已与“<xliff:g id="desktop" example="书房电脑">%1$s</xliff:g>”配对。新配对完成后将替换原配对，您需要重新选择共享的钱包。</string>
+    <string name="pairing_nfc_hint">请将手机轻放于电脑的 NFC 读卡器上并保持不动，直至配对完成。</string>
+    <string name="pairing_nfc_paired_hint">配对成功。如需同步，请在电脑上选择“同步”并再次将手机放于读卡器上。</string>
+    <string name="pairing_ble_advertising">正在等待 AirNox Wallet。请在电脑上打开并连接本手机。</string>
+    <string name="pairing_ble_starting">正在启动蓝牙…</string>
+    <string name="pairing_ble_peripheral_hint">本手机会通过蓝牙广播信号，由电脑主动连接。</string>
+    <string name="pairing_ble_stopped_away">离开应用后配对已中止。请重新扫描电脑上的二维码以配对。</string>
+    <string name="pairing_ble_stopped_timeout">长时间未有电脑连接，本手机已停止可被发现状态。请重新扫描电脑上的二维码。</string>
+    <string name="pairing_qr_stopped_timeout">电脑停止响应，配对已中止。请扫描电脑上的二维码重试。</string>
+    <string name="pairing_nfc_stopped_timeout">长时间未检测到读卡器响应，配对已中止。请从电脑端重新发起。</string>
+    <string name="pairing_qr_title">二维码配对</string>
+    <string name="pairing_qr_flip_to_scan">扫描对方回复</string>
+    <string name="pairing_qr_restart">请取消，然后重新扫描电脑上的二维码开始。</string>
+    <string name="pairing_qr_step1">第 1 步：将相机对准电脑上的动态二维码，确保完整入镜。</string>
+    <string name="pairing_qr_step3">第 3 步：将相机对准电脑的回复二维码。读取完成后，此处会显示核对码。</string>
+    <string name="pairing_qr_step2">第 2 步：在电脑上点击“我的设备已显示二维码 — 下一步”，并将本屏幕对准电脑摄像头。待电脑显示回复二维码后，再点击“扫描对方回复”。</string>
+    <string name="pairing_failed_mitm">可能有人正在拦截连接：电脑回复未通过校验，未保存任何信息。请立即停止，检查周围是否有人窥视屏幕。</string>
+    <string name="pairing_failed_malformed">电脑发送了本手机无法识别的消息，未保存任何信息。</string>
+    <string name="pairing_failed_card">响应的并非您所扫描二维码对应的电脑，未保存任何信息。</string>
+    <string name="pairing_failed_other">配对未能完成，未保存任何信息。</string>
+    <string name="pairing_qr_unavailable">本手机无法打开二维码配对。请返回并重新扫描电脑上的二维码。</string>
+    <string name="pairing_sas_title">比对核对码</string>
+    <string name="pairing_sas_match">一致，确认配对</string>
+    <string name="pairing_sas_mismatch">不一致</string>
+    <string name="pairing_sas_hint">两块屏幕上的核对码必须完全一致。若不一致，可能有人正在拦截连接：请拒绝并重试。</string>
+    <string name="pairing_sas_name_field">此电脑的名称</string>
+    <string name="pairing_grant_title">共享钱包</string>
+    <string name="pairing_grant_share_nothing">暂不共享</string>
+    <string name="pairing_grant_share_and_sync">共享并同步</string>
+    <string name="pairing_grant_paired_sees_nothing">“<xliff:g id="desktop" example="办公电脑">%1$s</xliff:g>”已完成配对，目前尚不能查看您的任何钱包。</string>
+    <string name="pairing_grant_hint">选择允许它查看的钱包。它仅获取钱包名称、地址及地址标签，绝不获取种子。</string>
+    <string name="help_wallet_sharing_title">电脑端可见内容</string>
+    <string name="help_wallet_sharing_body">已配对电脑只能看到您共享给它的钱包：包括钱包名称、种子类型、地址，以及您在本机为各地址设置的标记（标签、颜色、隐藏、冷钱包、WEB3）。种子与密钥永不离开本手机。\n\n电脑发起的每一次签名请求仍需在此经您批准。共享权限的变更会在电脑下次连接时生效：本手机绝不会主动联系电脑。</string>
+    <string name="pairing_grant_no_wallets_title">本手机上暂无钱包</string>
+    <string name="pairing_grant_no_wallets_body">请先创建或导入钱包，然后在“设备”列表中将其共享。</string>
+    <string name="pairing_grant_wallets_caption">钱包</string>
+    <string name="pairing_done_title">电脑已配对</string>
+    <string name="pairing_done">完成</string>
+    <string name="pairing_done_recorded">“<xliff:g id="desktop" example="办公电脑">%1$s</xliff:g>”已配对并保存至本手机。</string>
+    <string name="pairing_done_no_access">它目前还不能查看任何钱包。请在“设备”列表中选择允许它查看的钱包。</string>
+    <string name="pairing_forget_question">确定取消与“<xliff:g id="desktop" example="办公电脑">%1$s</xliff:g>”的配对？它将失去所有访问权限，之后需重新配对。</string>
+    <string name="pairing_forget_confirm">取消配对此电脑</string>
+    <string name="pairing_forget_keep">保留</string>
+    <string name="pairing_unpair">取消配对此电脑</string>
+    <string name="pairing_peer_delete">取消配对</string>
+    <string name="pairing_peer_delete_named">取消与“<xliff:g id="desktop" example="办公电脑">%1$s</xliff:g>”的配对</string>
+    <string name="pairing_replace_caption">之前已配对</string>
+    <string name="pairing_replace_hint">点按被这台电脑替换的旧电脑以取消配对。</string>
+    <string name="pairing_replace_keep_all">全部保留</string>
+    <string name="pairing_replace_unpaired">已取消与“<xliff:g id="desktop" example="办公电脑">%1$s</xliff:g>”的配对，它无法再查看您的钱包。</string>
+    <string name="pairing_fingerprint">密钥指纹 <xliff:g id="fingerprint" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_shared_wallets">已共享钱包</string>
+    <string name="pairing_shared_wallets_hint">已勾选的钱包将与此电脑共享。</string>
+    <plurals name="pairing_unknown_grants">
+        <item quantity="other">有 <xliff:g id="count" example="2">%1$d</xliff:g> 项共享授权指向本手机上不存在的钱包。若日后恢复这些钱包，授权仍将生效；取消配对可将其清除。</item>
+    </plurals>
+    <string name="pairing_grant_will_share">下次连接时，将与<xliff:g id="desktop" example="办公电脑">%2$s</xliff:g>共享<xliff:g id="wallet" example="主钱包">%1$s</xliff:g>。</string>
+    <string name="pairing_grant_will_remove">下次连接时，将从<xliff:g id="desktop" example="办公电脑">%2$s</xliff:g>移除<xliff:g id="wallet" example="主钱包">%1$s</xliff:g>。</string>
+    <string name="pairing_pro_caption">PRO</string>
+    <string name="pairing_pro_toggle">允许验证 Pro 密钥</string>
+    <string name="pairing_could_not_save">无法保存：<xliff:g id="reason" example="存储不可用">%1$s</xliff:g></string>
+    <string name="pairing_pro_hint">允许此电脑验证您的 Pro 权益。请仅对信任的电脑开启。</string>
+    <string name="pairing_bluetooth_rationale">蓝牙用于让电脑连接到本手机。本应用从不扫描其他设备，也绝不读取您的位置信息。</string>
+    <string name="pairing_bluetooth_refused">蓝牙权限已关闭，电脑无法连接。请在系统设置中允许“附近设备”权限。</string>
+    <string name="pairing_bluetooth_allow">允许使用蓝牙</string>
+    <string name="bluetooth_enable">开启蓝牙</string>
+    <string name="pairing_identity_unreadable">已配对，但本手机无法读回电脑身份信息。请在“设备”列表中共享钱包。</string>
+    <string name="pairing_rejection_not_relayed">拒绝结果未能送达电脑，请在电脑端也取消本次配对。</string>
+    <string name="pairing_desktop_already_removed">该电脑已被移除。</string>
+    <string name="pairing_could_not_open">无法打开配对会话</string>
+    <string name="pairing_link_open_no_roster_edit">当前存在已打开的电脑连接。请先结束或取消连接，再修改电脑的访问权限。</string>
+    <string name="pairing_no_sas_readable">本手机无法读取核对码。请取消并重新配对。</string>
+    <string name="pairing_step_failed">本手机未能完成该步骤。请取消并重新配对。</string>
+    <string name="pairing_step_dropped">本手机未能执行该步骤。请返回并重新开始配对。</string>
+    <string name="pairing_outcome_paired">已配对。</string>
+    <string name="pairing_outcome_rejected">配对已拒绝：核对码不一致。</string>
+    <string name="pairing_outcome_mitm">配对已中止：可能有人正在拦截连接，未保存任何信息。请勿在此重试，请在电脑前改用二维码配对。</string>
+    <string name="pairing_outcome_malformed">配对失败：电脑发送了本手机无法识别的消息。</string>
+    <string name="pairing_outcome_card">配对已停止：响应的电脑并非您所扫描二维码对应的电脑。</string>
+    <string name="pairing_outcome_nothing_to_confirm">没有可确认的内容。</string>
+    <string name="pairing_outcome_not_completed">配对未能完成。请重新扫描电脑上的二维码以配对。</string>
+    <string name="session_could_not_open_session">无法打开会话</string>
+    <string name="session_step_dropped">本手机未能执行该步骤。请返回并重新开始同步。</string>
+    <string name="pairing_no_link_slot">当前版本缺少连接通道，无法开启配对。</string>
+    <string name="pairing_nothing_to_confirm">当前没有待确认的握手请求。请重新扫描电脑上的二维码。</string>
+    <string name="pairing_app_locked">应用已锁定，请先解锁再进行配对。</string>
+    <string name="pairing_confirm_not_answered">本手机未能及时响应。请取消并重新配对。</string>
+    <string name="pairing_confirm_still_saving">本手机仍在保存配对信息。请先查看“设备”列表再决定是否重新配对。</string>
+    <string name="pairing_retry_save">重试保存</string>
+    <string name="pairing_retry_saved_desktop_left">已保存，但电脑提前断开了连接。请在“设备”中检查此电脑。</string>
+    <string name="pairing_no_card_window">本手机尚未扫描待回复的电脑二维码。请返回，选择“扫描电脑”并扫描电脑屏幕上的二维码。</string>
+    <string name="pairing_failed_with">本手机上该步骤执行失败（<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>）。</string>
+    <string name="pairing_no_wallet_access">无钱包访问权限</string>
+    <plurals name="pairing_wallet_count">
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> 个钱包</item>
+    </plurals>
+    <string name="pairing_peer_summary"><xliff:g id="transport" example="蓝牙">%1$s</xliff:g> · <xliff:g id="access" example="3 个钱包">%2$s</xliff:g></string>
+    <string name="pairing_peer_summary_pro"><xliff:g id="transport" example="蓝牙">%1$s</xliff:g> · <xliff:g id="access" example="3 个钱包">%2$s</xliff:g> · Pro</string>
+    <string name="pairing_no_session_yet">尚无会话记录</string>
+    <string name="pairing_unreadable_clock">上次连接：时间无法读取</string>
+    <string name="pairing_last_seen">上次连接 <xliff:g id="time" example="2026-10-16 10:31">%1$s</xliff:g></string>
+    <plurals name="pairing_not_seen_for_days">
+        <item quantity="other">超过 <xliff:g id="days" example="30">%1$d</xliff:g> 天未连接</item>
+    </plurals>
+    <string name="pairing_transport_ble">蓝牙</string>
+    <string name="pairing_transport_ble_detail">本手机广播信号，由电脑主动连接</string>
+    <string name="pairing_transport_qr">二维码</string>
+    <string name="pairing_transport_qr_detail">在两块屏幕间互相展示并扫描动态二维码</string>
+    <string name="pairing_transport_loopback">进程内</string>
+    <string name="pairing_transport_loopback_detail">测试连接 — 并非真实电脑</string>
+    <string name="pairing_transport_nfc">NFC</string>
+    <string name="pairing_transport_nfc_detail">将手机放于电脑的 NFC 读卡器上</string>
+
+    <!-- ui/session: the two responder screens -->
+    <string name="session_ble_card_routed_title">通过蓝牙同步</string>
+    <string name="session_ble_card_routed_hint">电脑会通过蓝牙重新连接以读取钱包地址。每一次签名仍需在此经您批准。</string>
+    <string name="session_ble_card_routed_waiting">正在等待 AirNox Wallet。它将通过蓝牙重新连接以完成引导设置。</string>
+    <string name="session_ble_card_free_title">可被电脑发现</string>
+    <string name="session_ble_card_free_hint">应用保持打开时，已配对电脑可以发现本手机。每一次签名仍需在此经您批准。</string>
+    <string name="session_ble_card_free_waiting">正在等待电脑连接。任意已配对电脑均可通过蓝牙重新连接。</string>
+    <string name="help_findable_title">电脑如何发现本手机</string>
+    <string name="help_findable_body">此处无需扫描任何内容，也不必停留在此页面。只要应用处于打开状态，已与本手机配对的电脑即可发现它；关闭应用后即停止可被发现状态。\n\n本手机广播的名称每隔几分钟会自动更换，因此不会被追踪。每一次签名请求仍需在此经您批准。</string>
+
+    <!-- ui/session: the live status line -->
+    <string name="session_status_desktop_connected">电脑已连接，正在处理请求…</string>
+    <string name="session_status_bluetooth_off">本手机蓝牙已关闭。开启后电脑即可重新连接。</string>
+    <string name="session_status_starting">正在启动蓝牙…</string>
+
+    <!-- ui/session: how a session ended, and the two exits -->
+    <string name="session_end_closed">电脑已关闭会话。</string>
+    <string name="session_end_sync_finished">电脑已完成同步并关闭了会话。</string>
+    <string name="session_end_unpaired">电脑已取消与本手机的配对，无法再向本手机发起任何请求。</string>
+    <string name="session_end_unexpected">会话意外中断。没有未完成的操作，请重新发起。</string>
+    <string name="session_end_bluetooth_off_here">本手机蓝牙已关闭，会话已停止。没有未完成的操作，请开启蓝牙以重新连接。</string>
+    <string name="session_end_signed_then_lost">连接在本手机完成签名后断开。再次签名前请先检查电脑，它可能已收到签名。</string>
+    <string name="session_end_desktop_unreachable">与电脑失去连接：可能超出范围，或电脑端蓝牙及应用已停止。没有未完成的操作，待恢复后请重新开始。</string>
+    <string name="session_stall_ended">电脑停止响应，手机已结束会话。请从电脑端重新发起。</string>
+    <string name="session_stall_sync_not_started">电脑未发起同步。请在本应用保持打开的状态下，在电脑端点击“同步”。</string>
+    <string name="session_lock_ended_qr_session">锁定中断了二维码会话。请从电脑端重新发起。</string>
+    <string name="session_stall_card_unanswered">长时间未有电脑连接。请重新扫描电脑上的二维码。</string>
+    <string name="session_stall_idle_ended">电脑长时间未发起新请求，手机已结束会话。请从电脑端重新发起。</string>
+    <string name="session_end_sign_another">继续签名</string>
+    <string name="session_end_wait_for_another">等待下一笔</string>
+    <string name="session_end_finished">完成</string>
+    <string name="session_end_advertise_again">还有其他交易？点击“等待下一笔”，本手机将重新变为可被发现状态，电脑会自动重连。</string>
+
+    <!-- ui/session: a card-routed session's notifications: why they are asked for, and what their absence costs. -->
+    <string name="session_notifications_rationale">当应用在后台运行时，若电脑发起签名请求，AirNox Vault 会通过通知提醒您。</string>
+    <string name="session_notifications_off">通知已关闭：后台收到的请求将在一分钟后自动拒绝。请在系统设置中允许通知。</string>
+
+    <!-- ui/notify: the system notifications a held request and a desktop link raise. They never carry a transaction's
+         detail: the review happens in the app. -->
+    <string name="notify_channel_requests">签名请求</string>
+    <string name="notify_channel_requests_description">AirNox Vault 在后台运行时，电脑请求您作出响应。</string>
+    <string name="notify_channel_link">电脑连接</string>
+    <string name="notify_channel_link_description">AirNox Vault 在后台运行时继续通过蓝牙为电脑提供服务。</string>
+    <string name="notify_request_sign_title">签名请求</string>
+    <string name="notify_request_verify_title">地址核对</string>
+    <string name="notify_request_body">打开 AirNox Vault 审核，以免超时被拒</string>
+    <string name="notify_request_public_body">有一台电脑正在等待回复</string>
+    <string name="notify_declined_sign_title">签名请求已拒绝</string>
+    <string name="notify_declined_verify_title">地址核对已取消</string>
+    <string name="notify_declined_body">未及时响应</string>
+    <string name="notify_locked_title">请求已拒绝：应用已锁定</string>
+    <string name="notify_locked_body">已达到自动锁定时间，应用已锁定并通知电脑。请先解锁应用，再从电脑端重新发送请求。</string>
+    <string name="notify_declined_public_body">一项电脑请求未得到及时响应</string>
+    <string name="notify_locked_public_body">AirNox Vault 已锁定</string>
+    <string name="notify_link_title">已连接至电脑</string>
+    <string name="notify_link_body">AirNox Vault 正在后台持续提供服务</string>
+    <string name="notify_link_waiting_title">正在等待电脑</string>
+    <string name="notify_link_waiting_body">当前未连接电脑。打开 AirNox Vault 可继续等待或停止。</string>
+
+    <!-- ui/session: the held-question countdown -->
+    <string name="session_auto_declines">自动拒绝</string>
+    <string name="session_auto_cancels">自动取消</string>
+    <string name="session_deadline_line"><xliff:g id="minutes" example="0">%2$d</xliff:g>:<xliff:g id="seconds" example="20">%3$02d</xliff:g> 后<xliff:g id="consequence" example="自动拒绝">%1$s</xliff:g></string>
+    <string name="session_answer_sent">回复已发送至电脑。</string>
+
+    <!-- ui/session: the signing confirm -->
+    <string name="session_confirm_transaction_for">确认交易（<xliff:g id="wallet" example="主钱包">%1$s</xliff:g>）</string>
+    <string name="session_sign_message_for">签名消息（<xliff:g id="wallet" example="主钱包">%1$s</xliff:g>）</string>
+    <string name="session_accept">批准</string>
+    <string name="session_decline">拒绝</string>
+    <string name="session_acknowledge">我已阅读上述警告，仍要对此进行签名。</string>
+    <string name="session_cannot_show_title">无法展示此请求</string>
+    <string name="session_will_not_sign">本设备不会为无法完整展示的内容签名：<xliff:g id="reason" example="本设备未知的网络">%1$s</xliff:g>。</string>
+    <string name="session_decline_it_here">请在此拒绝。若问题反复出现，请更新电脑端与本应用。</string>
+    <string name="session_wallet">钱包</string>
+    <string name="session_show_bytes">显示字节</string>
+    <string name="session_hide_bytes">隐藏字节</string>
+    <string name="session_show_digest">显示摘要</string>
+    <string name="session_hide_digest">隐藏摘要</string>
+    <string name="session_verified_caption">本设备已核验</string>
+    <string name="session_item_caption">第 <xliff:g id="item" example="2">%1$d</xliff:g> / <xliff:g id="items" example="3">%2$d</xliff:g> 项</string>
+    <string name="session_network">网络</string>
+    <string name="session_testnet_mark">测试网：该网络上的代币没有实际价值。</string>
+    <string name="session_wallet_contract">钱包合约</string>
+    <string name="session_from">发送方</string>
+    <string name="session_filter_refused">本设备拒绝为此签名。<xliff:g id="rule" example="已拦截无限额代币授权。">%1$s</xliff:g></string>
+    <string name="session_path">路径</string>
+    <string name="session_path_value"><xliff:g id="path" example="m/44'/60'/0'/0/0">%1$s</xliff:g> (<xliff:g id="scheme" example="bip32">%2$s</xliff:g>)</string>
+    <string name="session_digest">摘要</string>
+    <string name="session_digest_profile">摘要规范</string>
+    <string name="session_item_header"><xliff:g id="operation" example="转账">%1$s</xliff:g> · <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_item_header_spoken"><xliff:g id="operation" example="转账">%1$s</xliff:g>，<xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_message_caption">消息（<xliff:g id="kind" example="personal_sign">%1$s</xliff:g>）</string>
+    <string name="session_message_unknown_domain">未知域</string>
+    <plurals name="session_message_bytes_caption">
+        <item quantity="other">消息字节 · <xliff:g id="bytes" example="110">%1$d</xliff:g> 字节</item>
+    </plurals>
+    <string name="session_message_not_text">此消息不是可读文本，因此仅显示其原始字节。仅在确认其来源时再签名。</string>
+    <string name="help_signing_title">此页面显示的内容</string>
+    <string name="help_signing_body">此处所有内容均由本设备直接从待签名字节解析得出，绝不采信电脑端自行提供的描述。\n\n未收录在本设备已知可信代币精简列表中的代币会如实标注，这本身不构成警告。对于字节中未体现的信息（例如账户持有的代币种类），本设备会明确告知而非猜测，并避免显示可能误导交易含义的收款方或金额。\n\n出现必读警告时，“批准”按钮会保持禁用，直到您勾选下方确认框。永不过期的签名在其 nonce 账户状态推进前始终有效，数日后仍可被广播。</string>
+    <string name="help_request_unreadable_title">无法展示请求时</string>
+    <string name="help_request_unreadable_body">本设备仅签名或确认能够为您完整展示的内容。对于无法解析或各部分不一致的请求，绝不提供“批准”选项。\n\n停止操作会立即通知电脑，避免电脑一直等待不会发出的回复。\n\n若反复出现此情况，很可能是电脑端与本应用版本不匹配，请同时更新两端。</string>
+    <string name="session_no_meta_transaction">以上所有信息均由本设备直接从待签名字节解析得出。</string>
+    <string name="session_no_meta_message">本设备无法获知电脑为何发起此请求。仅在确认是您本人在电脑端发起时才批准。</string>
+    <string name="session_cannot_read_title">无法解析此请求</string>
+    <string name="session_tell_and_stop">通知电脑并停止</string>
+    <string name="session_cannot_read_body">电脑请求本设备签名一项无法解析的内容：<xliff:g id="reason" example="当前应用版本不知如何展示的请求类型">%1$s</xliff:g>。</string>
+    <string name="session_fault_unreadable_request">当前应用版本不知如何展示的请求类型</string>
+    <string name="session_cannot_read_nothing_signed">未执行任何签名。停止后将通知电脑，使其不再等待。</string>
+    <string name="session_undisplayable_ragged">请求的各部分无法对应，本设备无法确定每个签名具体涵盖哪些内容</string>
+    <plurals name="session_undisplayable_oversized">
+        <item quantity="other">该消息共有 <xliff:g id="bytes" example="5000">%1$d</xliff:g> 字节，超出本屏幕可完整展示的上限 — 绝不能为未完整展示的字节签名</item>
+    </plurals>
+
+    <!-- ui/session: what happened to a decision -->
+    <string name="session_decision_role">操作结果</string>
+    <string name="session_decision_about_line"><xliff:g id="network" example="Ethereum">%2$s</xliff:g> 上的 <xliff:g id="line" example="向 0x8b2E5f…41aF 转账 0.12 ETH">%1$s</xliff:g></string>
+    <string name="session_decision_about_tx"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 上的一笔交易</string>
+    <string name="session_decision_about_msg"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 上的一条消息</string>
+    <string name="session_decision_signed">已签名并发送至电脑。交易是否已广播至网络请在电脑端查看。</string>
+    <string name="session_decision_signed_message">已签名并发送至电脑。</string>
+    <string name="session_decision_signed_here">已在此设备上签名。</string>
+    <string name="session_decision_sent">已发送。电脑已广播此交易 — <xliff:g id="hash" example="0x5c50…e1f2">%1$s</xliff:g></string>
+    <string name="session_decision_rejected">已拒绝。未执行签名，且已通知电脑。</string>
+    <string name="session_decision_rejected_here">已拒绝。未执行签名。</string>
+    <string name="session_decision_withdrawn">电脑已撤回此请求。未执行签名。</string>
+    <string name="session_decision_timed_out">未及时响应。未执行签名，且已通知电脑。</string>
+    <string name="session_decision_timed_out_here">未及时响应。未执行签名。</string>
+    <string name="session_decision_sign_failed">本设备无法签名（钱包已锁定或不存在）。已通知电脑，未执行签名。</string>
+    <string name="session_decision_sign_failed_here">本设备无法签名（钱包已锁定或不存在）。未执行签名。</string>
+    <string name="session_decision_late">已超时 — 请求已失效，电脑未收到回复。未执行签名。</string>
+    <string name="session_decision_session_gone">回复发送前与电脑的连接已断开。未执行签名。</string>
+    <string name="session_decision_device_fault">无法执行您的决定，且无法确定电脑端是否收到信息。本机未执行签名，请从电脑端重新发起。</string>
+    <!-- journal: an approval the action journal could not record is not signed; each says why and what to do -->
+    <string name="journal_refused_storage">未签名：操作记录无法记录此次签名。请清理部分手机存储空间后重试。</string>
+    <string name="journal_refused_locked">未签名：操作记录无法记录此次签名。请解锁手机后重试。</string>
+    <string name="journal_refused_fault">未签名：操作记录无法记录此次签名。请重试；若问题反复出现，请重启应用。</string>
+    <!-- journal: the journal screen, its list, its filters and an entry's page -->
+    <string name="journal_menu">操作记录</string>
+    <string name="journal_title">操作记录</string>
+    <string name="journal_entry_title">记录详情</string>
+    <string name="journal_filter_important">重要</string>
+    <string name="journal_filter_everything">全部</string>
+    <string name="journal_filter_all">全部</string>
+    <string name="journal_filter_deleted_wallets">已删除的钱包</string>
+    <string name="journal_filter_wallet">钱包：<xliff:g id="wallet" example="全部">%1$s</xliff:g></string>
+    <string name="journal_filter_kind">类型：<xliff:g id="kind" example="全部">%1$s</xliff:g></string>
+    <string name="journal_kind_signatures">签名</string>
+    <string name="journal_kind_requests">请求</string>
+    <string name="journal_kind_addresses">地址</string>
+    <string name="journal_kind_devices">设备</string>
+    <string name="journal_kind_wallets">钱包</string>
+    <string name="journal_kind_security">安全</string>
+    <string name="journal_filter_title">筛选操作记录</string>
+    <string name="journal_filter_kind_caption">类型</string>
+    <string name="journal_filter_wallet_caption">钱包</string>
+    <string name="journal_filter_done">完成</string>
+    <string name="journal_kind_all_hint">所有已记录的操作</string>
+    <string name="journal_kind_signatures_hint">已签名、签名失败、已广播</string>
+    <string name="journal_kind_requests_hint">已拒绝、已超时、已撤回、未响应</string>
+    <string name="journal_kind_addresses_hint">在本手机上核对过的地址</string>
+    <string name="journal_kind_devices_hint">配对、取消配对、共享钱包</string>
+    <string name="journal_kind_wallets_hint">创建、导入、重命名、标记、删除</string>
+    <string name="journal_kind_security_hint">密码锁定、应用密码、助记词、重置、未记录的操作</string>
+    <string name="journal_day_today">今天</string>
+    <string name="journal_day_yesterday">昨天</string>
+    <string name="journal_reading">正在读取操作记录</string>
+    <string name="journal_copy">复制</string>
+    <string name="journal_tx_signed">已在 <xliff:g id="network" example="Ethereum">%1$s</xliff:g> 上签名</string>
+    <string name="journal_msg_signed">已在 <xliff:g id="network" example="Ethereum">%1$s</xliff:g> 上签名消息</string>
+    <string name="journal_tx_approved_no_result">已在 <xliff:g id="network" example="Ethereum">%1$s</xliff:g> 上批准；结果未记录</string>
+    <string name="journal_tx_sign_failed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 签名失败</string>
+    <string name="journal_tx_late"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 批准过晚</string>
+    <string name="journal_tx_device_fault">本设备无法在 <xliff:g id="network" example="Ethereum">%1$s</xliff:g> 上签名</string>
+    <string name="journal_tx_declined">已拒绝 <xliff:g id="network" example="Solana">%1$s</xliff:g> 请求</string>
+    <string name="journal_tx_declined_by_rule">因系统规则已拒绝 <xliff:g id="network" example="Ethereum">%1$s</xliff:g> 请求</string>
+    <string name="journal_tx_timed_out"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 请求已超时</string>
+    <string name="journal_tx_expired_unopened"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 请求未打开即过期</string>
+    <string name="journal_tx_withdrawn">电脑已撤回 <xliff:g id="network" example="Ethereum">%1$s</xliff:g> 请求</string>
+    <string name="journal_tx_link_closed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 回复前连接已断开</string>
+    <string name="journal_tx_abandoned"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 请求未获响应</string>
+    <string name="journal_tx_app_locked">因应用锁定中止了 <xliff:g id="network" example="Ethereum">%1$s</xliff:g> 请求</string>
+    <string name="journal_tx_journal_refused">未在 <xliff:g id="network" example="Ethereum">%1$s</xliff:g> 上签名：操作记录无法保存</string>
+    <string name="journal_broadcast_reported">已广播（据电脑报告）</string>
+    <string name="journal_paired">已配对 <xliff:g id="desktop" example="办公电脑">%1$s</xliff:g></string>
+    <string name="journal_pair_refused">您拒绝了一次配对</string>
+    <string name="journal_pair_refused_by_phone">本手机拒绝了一次配对</string>
+    <string name="journal_unpaired">已取消与 <xliff:g id="desktop" example="办公电脑">%1$s</xliff:g> 的配对</string>
+    <string name="journal_unpaired_by_desktop"><xliff:g id="desktop" example="办公电脑">%1$s</xliff:g> 已取消与本手机的配对</string>
+    <string name="journal_shared">已将 <xliff:g id="wallet" example="主钱包">%1$s</xliff:g> 共享给 <xliff:g id="desktop" example="办公电脑">%2$s</xliff:g></string>
+    <string name="journal_withdrawn">已从 <xliff:g id="desktop" example="办公电脑">%2$s</xliff:g> 撤回 <xliff:g id="wallet" example="主钱包">%1$s</xliff:g> 的共享</string>
+    <string name="journal_withdrawn_by_desktop"><xliff:g id="desktop" example="办公电脑">%2$s</xliff:g> 已停止使用 <xliff:g id="wallet" example="主钱包">%1$s</xliff:g></string>
+    <string name="journal_wallet_created">已创建钱包：<xliff:g id="wallet" example="主钱包">%1$s</xliff:g></string>
+    <string name="journal_wallet_imported">已导入钱包：<xliff:g id="wallet" example="主钱包">%1$s</xliff:g></string>
+    <string name="journal_wallet_deleted">已删除钱包：<xliff:g id="wallet" example="旧钱包">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_cold">已标记为冷钱包：<xliff:g id="wallet" example="储蓄钱包">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_hot">已标记为热钱包：<xliff:g id="wallet" example="日常钱包">%1$s</xliff:g></string>
+    <string name="journal_wallet_renamed">已将 <xliff:g id="old" example="主钱包">%1$s</xliff:g> 重命名为 <xliff:g id="new" example="储蓄钱包">%2$s</xliff:g></string>
+    <string name="journal_address_verified">已确认 <xliff:g id="network" example="Ethereum">%1$s</xliff:g> 地址</string>
+    <string name="journal_address_not_confirmed">未确认 <xliff:g id="network" example="Ethereum">%1$s</xliff:g> 地址</string>
+    <plurals name="journal_lockout">
+        <item quantity="other"><xliff:g id="failures" example="5">%1$d</xliff:g> 次密码错误：已锁定 <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="journal_storage_reset">
+        <item quantity="other">一次更新重置了存储空间并移除了 <xliff:g id="count" example="2">%1$d</xliff:g> 个钱包</item>
+    </plurals>
+    <plurals name="journal_gap">
+        <item quantity="other">有 <xliff:g id="count" example="3">%1$d</xliff:g> 项操作未能记录</item>
+    </plurals>
+    <string name="journal_gap_key_lost">较早记录已丢失：无法打开操作记录的密钥</string>
+    <string name="journal_unknown">当前版本无法识别的操作</string>
+    <string name="journal_wallet_deleted_mark"><xliff:g id="wallet" example="旧钱包">%1$s</xliff:g>（钱包已删除）</string>
+    <string name="journal_line_pair"><xliff:g id="first" example="主钱包">%1$s</xliff:g> · <xliff:g id="second" example="办公电脑">%2$s</xliff:g></string>
+    <string name="journal_over_ble">通过蓝牙</string>
+    <string name="journal_over_qr">通过二维码</string>
+    <string name="journal_over_nfc">通过 NFC</string>
+    <string name="journal_line_amount"><xliff:g id="amount" example="0.25">%1$s</xliff:g> 至 <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_token"><xliff:g id="amount" example="0.25">%1$s</xliff:g>（代币）至 <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_to">至 <xliff:g id="to" example="0x71C765…B5f6d8">%1$s</xliff:g></string>
+    <string name="journal_empty_title">暂无操作记录</string>
+    <string name="journal_empty_text">您的签名、配对和钱包变更记录都会加密保存在本手机上并显示在此处。</string>
+    <string name="journal_empty_important">暂无重要操作记录</string>
+    <string name="journal_show_all">显示全部</string>
+    <string name="journal_empty_filtered">没有符合筛选条件的记录</string>
+    <string name="journal_clear_filters">清除筛选</string>
+    <string name="journal_unreadable_some">部分较早记录无法读取。</string>
+    <string name="journal_unreadable_all">无法读取操作记录，但新操作仍会继续记录。</string>
+    <string name="journal_unreadable_locked">当前无法打开操作记录。请解锁手机后重试。</string>
+    <string name="journal_end_user">您已拒绝</string>
+    <string name="journal_end_user_cancelled">您已取消</string>
+    <string name="journal_end_window">确认时限已过</string>
+    <string name="journal_end_withdrawn">电脑已撤回</string>
+    <string name="journal_end_link">连接已关闭</string>
+    <string name="journal_end_lock">应用锁定时已中止</string>
+    <string name="journal_end_abandoned">离开页面时未作回复</string>
+    <string name="journal_end_rule">因系统规则被拒：<xliff:g id="rule" example="已拦截无限额代币授权">%1$s</xliff:g></string>
+    <string name="journal_entry_heading">#<xliff:g id="number" example="148">%1$s</xliff:g>\u0020\u0020<xliff:g id="date" example="Oct 16, 2026">%2$s</xliff:g> <xliff:g id="time" example="10:31">%3$s</xliff:g></string>
+    <string name="journal_field_desktop">电脑：<xliff:g id="value" example="office-pc">%1$s</xliff:g></string>
+    <string name="journal_field_recorded_as">记录时名称：<xliff:g id="value" example="AirNox Wallet">%1$s</xliff:g></string>
+    <string name="journal_field_transport">连接方式：<xliff:g id="value" example="通过蓝牙">%1$s</xliff:g></string>
+    <string name="journal_field_outcome">结束原因：<xliff:g id="value" example="您已拒绝">%1$s</xliff:g></string>
+    <string name="journal_field_network">网络：<xliff:g id="value" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_field_address">地址：<xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_path">路径：<xliff:g id="value" example="m/44'/60'/0'/0/0">%1$s</xliff:g></string>
+    <string name="journal_field_contract_version">钱包合约：<xliff:g id="value" example="v4r2">%1$s</xliff:g></string>
+    <string name="journal_field_message_kind">消息类型：<xliff:g id="value" example="personal_sign">%1$s</xliff:g></string>
+    <string name="journal_field_message_bytes">消息大小（字节）：<xliff:g id="value" example="64">%1$s</xliff:g></string>
+    <string name="journal_field_message_sha256">消息 SHA-256：<xliff:g id="value" example="9f86d081">%1$s</xliff:g></string>
+    <string name="journal_field_message">消息：<xliff:g id="value" example="Sign in to example">%1$s</xliff:g></string>
+    <string name="journal_field_old_name">原名称：<xliff:g id="value" example="主钱包">%1$s</xliff:g></string>
+    <string name="journal_field_new_name">新名称：<xliff:g id="value" example="储蓄钱包">%1$s</xliff:g></string>
+    <string name="journal_field_seed">种子：<xliff:g id="value" example="bip39">%1$s</xliff:g></string>
+    <string name="journal_field_failures">密码错误次数：<xliff:g id="value" example="5">%1$s</xliff:g></string>
+    <string name="journal_field_wait">锁定时长：<xliff:g id="value" example="1:00">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_found">检测到的存储格式：<xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_written">写入的存储格式：<xliff:g id="value" example="4">%1$s</xliff:g></string>
+    <string name="journal_field_count">数量：<xliff:g id="value" example="12">%1$s</xliff:g></string>
+    <string name="journal_field_to">收款方：<xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_amount">金额：<xliff:g id="value" example="0.25 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_contract">合约：<xliff:g id="value" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="journal_field_fee">手续费上限：<xliff:g id="value" example="0.000021 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_from">发送方：<xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_wallet">钱包：<xliff:g id="value" example="保险库">%1$s</xliff:g></string>
+    <string name="journal_field_digest">摘要：<xliff:g id="value" example="dd">%1$s</xliff:g></string>
+    <string name="journal_field_findings">检测结果：<xliff:g id="value" example="无">%1$s</xliff:g></string>
+    <string name="journal_field_items_total">请求包含项数：<xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_broadcast">广播状态：<xliff:g id="value" example="已广播（据电脑报告）">%1$s</xliff:g></string>
+    <string name="journal_field_tx_hash">交易哈希：<xliff:g id="value" example="0x5c50">%1$s</xliff:g></string>
+    <string name="journal_field_fingerprint">密钥指纹：<xliff:g id="value" example="ab12cd34">%1$s</xliff:g></string>
+
+    <!-- ui/session: the address verification -->
+    <string name="session_verify_title">核对地址</string>
+    <string name="session_verify_cancel">取消</string>
+    <string name="session_verify_acknowledge">我已核对</string>
+    <string name="session_verify_hint">请逐字将此地址与电脑上的地址核对。如有差异，切勿使用电脑上的地址。</string>
+    <string name="session_verify_caption">由本设备派生</string>
+    <string name="session_verify_address_role">派生的地址</string>
+    <string name="session_verify_urn">URN</string>
+    <string name="help_verify_address_title">核对地址</string>
+    <string name="help_verify_address_body">请将电脑上的地址与下方由本设备自行派生的地址逐字比对，图形也应完全一致。如有差异，说明电脑可能已被入侵，切勿使用电脑显示的地址。\n\n点击确认仅告知电脑您已查看，并不代表地址一致。点击取消会告知电脑您未完成核对，电脑可重新发起请求。</string>
+    <string name="session_verify_what_it_tells">“<xliff:g id="button" example="我已核对">%1$s</xliff:g>”仅告知电脑您已查看，并不表明两者一致。点击“取消”可让电脑重新发起。</string>
+    <string name="session_verify_cannot_show_title">无法展示此地址</string>
+    <string name="session_verify_cannot_show_body">电脑请求本设备展示一个无法解析的地址：<xliff:g id="reason" example="当前应用版本不知如何展示的地址请求">%1$s</xliff:g>。</string>
+    <string name="session_fault_unreadable_verify">当前应用版本不知如何展示的地址请求</string>
+    <string name="session_verify_cannot_show_stop">停止操作会通知电脑，使其不再等待。若问题反复出现，请更新电脑端与本应用。</string>
+    <string name="session_verify_outcome_role">核对结果</string>
+    <string name="session_verify_outcome_acknowledged">地址正在传回电脑。请根据您的核对结果操作：一致即表明电脑显示的是您真实的收款地址。</string>
+    <string name="session_verify_outcome_late">已超时 — 请求已失效，电脑未收到回复。</string>
+    <string name="session_verify_outcome_session_gone">回复发送前与电脑的连接已断开。</string>
+    <string name="session_verify_outcome_device_fault">本设备无法执行该步骤，且无法确定电脑是否收到信息。请从电脑端重新发起。</string>
+
+    <!-- ui/session: the QR and BLE responder flows -->
+    <string name="session_opening">正在打开会话…</string>
+    <string name="session_choose_desktop">选择要同步的电脑</string>
+    <string name="session_scan_desktop_code">扫描电脑二维码</string>
+    <string name="session_qr_title">与电脑同步</string>
+    <string name="session_sign_another_hint">还有其他交易？本手机可直接返回相机扫描。</string>
+    <string name="session_pick_one_desktop">本手机已配对多台电脑，请选择当前要同步的一台。</string>
+    <string name="session_paired_desktops_caption">已配对电脑</string>
+    <string name="session_waiting_for_answer">正在等待您的回复…</string>
+    <string name="session_hold_up_to_camera">请将此屏幕对准电脑摄像头，直至电脑进入下一步。</string>
+    <string name="session_card_answered_next">扫描下一个二维码</string>
+    <string name="session_reply_shown_again">电脑未返回新内容，因此继续显示同一回复。请保持对准直至电脑进入下一步。</string>
+    <string name="session_card_answered">扫描电脑二维码</string>
+    <string name="session_cancel">取消</string>
+    <string name="session_card_answer_hint">电脑正在确认本手机的身份。请将下方回复二维码对准电脑摄像头，待电脑显示二维码后再扫描。</string>
+    <string name="session_after_pairing_press_sync">配对已完成。请在电脑上点击“同步”，然后用本手机相机对准电脑显示的二维码。</string>
+    <string name="session_point_the_camera">将相机对准电脑二维码。当本屏幕显示回复二维码时，请点击下方的按钮。</string>
+    <string name="session_scan_back_to_the_code">若电脑正显示摄像头画面，请在电脑上选择“返回二维码”。</string>
+    <string name="session_replies_sent">已发送回复</string>
+    <string name="session_done">完成</string>
+    <string name="session_reading_desktops">正在读取已配对电脑…</string>
+    <string name="session_could_not_read_desktops">无法读取已配对电脑列表。请返回重试。</string>
+    <string name="session_could_not_open">无法打开会话。请返回重试。</string>
+    <string name="session_nfc_keep_on_reader">请保持本手机放在电脑的 NFC 读卡器上：您作出决定后，回复会立即发送至电脑。</string>
+    <string name="session_answer_not_sent">您的回复已记录在本手机上，但未能发送至电脑。数据未丢失 — 重新连接后电脑可再次发起。</string>
+    <string name="session_rearming">本手机即将重新变为可被发现状态。请停留在此页面等待电脑连接。</string>
+    <string name="session_no_card_to_answer">本手机尚未扫描待回复的电脑二维码，无法进入可被发现状态。请返回并扫描电脑屏幕上的二维码。</string>
+    <string name="session_identity_not_ready">本手机的 AirGap 身份尚未就绪，暂无法进入可被发现状态。请重新打开应用。</string>
+    <string name="session_desktop_not_answering">电脑未响应。如果电脑列表中已没有本手机，请重新配对。</string>
+    <string name="session_pair_again">重新配对</string>
+    <string name="session_keep_waiting">继续等待</string>
+    <string name="session_pair_again_hint">请将下方回复对准电脑摄像头；电脑读取后继续配对。在您确认核对码一致前，原配对将保持有效。</string>
+    <string name="session_stop_waiting">停止等待</string>
+    <string name="session_link_lost_not_back">电脑断开了连接且未重连。停止等待可使本手机重新对所有已配对电脑保持可被发现状态。</string>
+
+    <!-- ui/session: the confirm screen's action card: the risk, what the request does, and its standard -->
+    <string name="signing_action_caption">操作</string>
+    <string name="signing_risk_low">低风险</string>
+    <string name="signing_risk_medium">中风险</string>
+    <string name="signing_risk_unknown">未知风险</string>
+    <string name="signing_risk_high">高风险</string>
+    <string name="signing_action_message">消息签名</string>
+    <string name="signing_action_transfer">转账</string>
+    <string name="signing_action_token_transfer">代币转账</string>
+    <string name="signing_action_asset_transfer">资产转移</string>
+    <string name="signing_action_approval">代币授权</string>
+    <string name="signing_action_revocation">撤销授权</string>
+    <string name="signing_action_swap">兑换</string>
+    <string name="signing_action_deployment">部署合约</string>
+    <string name="signing_action_text">文本消息</string>
+    <string name="signing_action_several">多项操作</string>
+    <string name="signing_action_unknown">未知操作</string>
+
+    <!-- ui/session: what the device DERIVED about a transaction, in the user's words -->
+    <string name="signing_derived_caption">从待签名内容直接解析</string>
+    <string name="signing_transaction_caption">与待签名内容绑定的交易</string>
+    <string name="signing_op_native_transfer">转账</string>
+    <string name="signing_op_contract_creation">部署合约</string>
+    <string name="signing_op_token_transfer">代币转账</string>
+    <string name="signing_op_asset_transfer">资产转移</string>
+    <string name="signing_op_allowance">代币授权</string>
+    <string name="signing_op_swap">兑换</string>
+    <string name="signing_op_unknown">本设备无法识别的操作</string>
+    <string name="signing_op_message">消息</string>
+    <string name="signing_row_message">消息</string>
+    <string name="signing_row_memo">备注</string>
+    <string name="signing_row_memo_hex">备注字节（十六进制）</string>
+    <string name="signing_row_amount">金额</string>
+    <string name="signing_row_spender">被授权方</string>
+    <string name="signing_row_to">收款方</string>
+    <string name="signing_row_to_token_account">收款方（代币账户）</string>
+    <string name="signing_row_token_mint">代币铸造地址</string>
+    <string name="signing_row_package">合约包</string>
+    <string name="signing_row_contract">合约</string>
+    <string name="signing_row_also_sends">同时发送</string>
+    <string name="signing_row_gas_limit">Gas 上限</string>
+    <string name="signing_row_gas_budget">Gas 预算</string>
+    <string name="signing_row_fee_limit">手续费限额</string>
+    <string name="signing_row_fee_cap">网络手续费上限</string>
+    <string name="signing_row_nonce">Nonce</string>
+    <string name="signing_row_leaving">转出金额</string>
+    <string name="signing_row_back_to_you">找零退回</string>
+    <string name="signing_row_fee">手续费</string>
+    <string name="signing_unnameable_payee">本设备无法识别的收款方</string>
+    <string name="signing_amount_wei"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000000000000">%2$s</xliff:g> wei)</string>
+    <string name="signing_amount_lamports"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> lamports)</string>
+    <string name="signing_amount_mist"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> MIST)</string>
+    <string name="signing_amount_native_all">此地址全部余额（扣除网络手续费）</string>
+    <string name="signing_amount_sun"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> SUN)</string>
+    <string name="signing_amount_nanotons"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> nanotons)</string>
+    <string name="signing_amount_sat"><xliff:g id="amount" example="0.005">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> sat)</string>
+    <string name="signing_amount_token_scaled"><xliff:g id="amount" example="10">%1$s</xliff:g>（<xliff:g id="raw" example="10000000">%2$s</xliff:g> 最小单位）</string>
+    <string name="signing_amount_token_unscaled"><xliff:g id="raw" example="250000">%1$s</xliff:g> 最小单位（本设备未知的代币）</string>
+    <string name="amount_named"><xliff:g id="amount" example="12.5">%1$s</xliff:g> <xliff:g id="name" example="USDC">%2$s</xliff:g></string>
+    <string name="amount_approx">≈<xliff:g id="amount" example="0.0000210001 ETH">%1$s</xliff:g></string>
+    <string name="amount_raw_wei"><xliff:g id="raw" example="120000000000000000">%1$s</xliff:g> wei</string>
+    <string name="amount_raw_lamports"><xliff:g id="raw" example="120000000">%1$s</xliff:g> lamports</string>
+    <string name="amount_raw_mist"><xliff:g id="raw" example="120000000">%1$s</xliff:g> MIST</string>
+    <string name="amount_raw_sun"><xliff:g id="raw" example="120000">%1$s</xliff:g> SUN</string>
+    <string name="amount_raw_nanotons"><xliff:g id="raw" example="120000000">%1$s</xliff:g> nanotons</string>
+    <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
+    <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> 最小单位</string>
+    <string name="signing_item_unreadable_described_above">此签名涵盖其中一项输入。整笔交易的详情见上方。</string>
+    <string name="signing_item_unreadable">本设备暂无法解析 <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> 交易。仅在确认是您本人在电脑端发起时才批准。</string>
+    <string name="signing_tx_checked">收款方、金额与手续费均直接读取自该交易，且每一份签名都精确对应此交易。</string>
+    <string name="signing_finding_known_good_contract">此合约位于本设备的已知可信代币列表中：<xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>。</string>
+    <string name="signing_finding_known_good_coin_type">此代币类型位于本设备的已知可信代币列表中：<xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>。</string>
+    <string name="signing_finding_unverified_contract">合约 <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 不在本设备的已知代币精简列表中。这本身不构成警告。</string>
+    <string name="signing_finding_unverified_coin_type">代币类型 <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> 不在本设备的已知代币精简列表中。这本身不构成警告。</string>
+    <string name="signing_finding_allowance">此操作不会立即转移代币，而是授予 <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 持续代您转出代币的权限，直至您主动撤销。</string>
+    <string name="signing_finding_allowance_revoked">此操作不会转移代币，而是将 <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 的代币授权额度归零，使其不再能代您转出代币。</string>
+    <string name="signing_finding_allowance_zero">此操作不会转移代币。它将 <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 的额度设为 0，本设备无法判断这是否会终止其授权。</string>
+    <string name="signing_finding_unlimited_allowance">此代币授权不设上限：<xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 可在任意时间转走您当前及今后持有的全部此类代币。</string>
+    <string name="signing_finding_allowance_additive">此金额会累加到 <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 已有的代币授权额度（如有）上，不会取代原有额度；金额为 0 也不会撤销授权。</string>
+    <string name="signing_finding_implausible_gas">此交易声称是普通转账，但 Gas 预算高达 <xliff:g id="gas" example="250000">%1$s</xliff:g>，远超转账所需。它实际执行了未标明的其他操作。</string>
+    <string name="signing_finding_unrecognised_call">本设备无法识别 <xliff:g id="call" example="0xa9059cbb">%1$s</xliff:g>。仅能展示待签名的原始数据，无法说明其具体作用。</string>
+    <string name="signing_finding_unnamed_token_sui">本设备无法判断转移的是何种资产：在此网络上，对象的类型不包含在待签名数据中。</string>
+    <string name="signing_finding_unnamed_token_ton">本设备无法判断转移的是何种代币：Jetton 钱包对应的代币记录在链上，而非此消息中。</string>
+    <string name="signing_finding_unnamed_token">本设备无法判断转移的是何种代币：代币账户对应的代币记录在链上，而非待签名字节中。</string>
+    <string name="signing_finding_unresolved_account_sui">第 <xliff:g id="step" example="2">%1$s</xliff:g> 步未显示地址：它发送至先前步骤的输出结果，仅在链上运行时才确定。</string>
+    <string name="signing_finding_unresolved_account">指令 <xliff:g id="instruction" example="2">%1$s</xliff:g> 使用的某个账户未显示地址：该地址来自链上地址查找表。</string>
+    <plurals name="signing_finding_multiple_transfers">
+        <item quantity="other">此交易在 <xliff:g id="count" example="3">%1$s</xliff:g> 处分别转移资产，因此不显示单一金额或收款方。</item>
+    </plurals>
+    <string name="signing_finding_transaction_not_supplied">电脑仅发送了待签名部分，未提供完整交易。仅在确认是您本人在电脑端发起时才批准。</string>
+    <string name="signing_finding_transaction_not_bound">电脑发送的交易与请求您签名的内容不一致。除非您完全清楚差异原因，否则请拒绝。</string>
+    <string name="signing_finding_text_may_call">此操作会将上述文本发送至目标账户。若该账户运行代码，该文本即成为对其的调用 — 本设备无法判断属于哪种情况。</string>
+    <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 是系统地址：发送到此地址的资产将会丢失、滞留或被转移。</string>
+    <string name="signing_finding_signature_never_expires">此签名永不过期：在 nonce 账户 <xliff:g id="nonce_account" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> 状态推进前，任何持有该签名的人都可随时广播。</string>
+    <string name="signing_finding_signature_never_expires_unresolved">此签名永不过期：在其 nonce 账户状态推进前，任何持有该签名的人都可随时广播。</string>
+    <string name="signing_finding_control_handed_over">此操作会将某账户的控制权移交给 <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>。此刻不会转出资金，但此后 <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> 可任意转移该账户中的资产。</string>
+    <string name="signing_finding_control_handed_over_none">此操作会变更某账户的控制权限：移除其中的一项控制权。此刻不会转出资金。</string>
+    <string name="signing_finding_account_closed_to_other">此操作会关闭一个代币账户，并将其余额转至 <xliff:g id="recipient" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>，而不是您用于签名的账户。</string>
+    <string name="signing_finding_account_closed_to_other_unresolved">此操作会关闭一个代币账户，并将其余额转至来自链上查找表的地址（并非本次交易的签名方）。</string>
+
+    <!-- device/ — the refusals every link surface shares. -->
+    <string name="link_locked">请先解锁应用再同步。</string>
+    <string name="link_not_paired">请先配对一台电脑，再进行同步。</string>
+    <string name="link_busy">另一个连接正在使用中 — 请先关闭它再重试。</string>
+    <string name="link_busy_pairing">本手机正在进行配对。请先完成或取消该配对。</string>
+    <string name="link_busy_with">本手机仍在处理与 <xliff:g id="desktop" example="办公电脑">%1$s</xliff:g> 的连接。请稍候，或关闭该连接后重试。</string>
+    <string name="link_busy_with_unnamed">本手机仍在处理与另一台电脑的连接。请稍候，或关闭该连接后重试。</string>
+    <string name="link_not_this_desktop">本手机尚未与该电脑配对。请先配对，或选择一台已配对的电脑。</string>
+
+    <!-- ui/onboarding -->
+    <string name="onboarding_welcome_title">AirNox Vault</string>
+    <string name="onboarding_get_started">开始使用</string>
+    <string name="onboarding_welcome_lead">AirNox Wallet 的离线签名器：本应用永不联网。</string>
+    <string name="onboarding_role_seeds_title">种子仅留存于本手机</string>
+    <string name="onboarding_role_seeds_body">在此生成并封装保存，电脑永远无法接触。</string>
+    <string name="onboarding_role_desktop_title">电脑端构建交易</string>
+    <string name="onboarding_role_desktop_body">电脑上的 AirNox Wallet 负责准备交易数据。</string>
+    <string name="onboarding_role_sign_title">由本手机签名</string>
+    <string name="onboarding_role_sign_body">您在此核对详情后，通过二维码、蓝牙或 NFC 完成签名。</string>
+    <string name="onboarding_password_title">设置应用密码</string>
+    <string name="onboarding_continue">继续</string>
+    <string name="onboarding_password_hint">用于加密本手机上的钱包；无人能为您找回或重置。</string>
+    <string name="onboarding_password">密码</string>
+    <string name="onboarding_password_confirm">确认密码</string>
+    <string name="onboarding_password_advisory">您可以继续，但设置更强的密码会更安全。</string>
+    <string name="onboarding_password_refused_plain">密码强度过低。请增加长度或混合更多字符类型。</string>
+    <string name="onboarding_password_refused">密码强度过低，请先满足上方要求。</string>
+    <string name="help_app_password_title">应用密码</string>
+    <string name="help_app_password_body">应用密码用于加密本手机上的钱包，并由硬件密钥进一步封装保护。本应用没有服务器，因此无人能找回或重置该密码。\n\n强密码至少需包含 12 个字符且涵盖两种字符类型（小写字母、大写字母、数字、符号），或 8 个字符涵盖三种类型；20 个字符及以上的密码短语不限字符组合。请避免连续出现三个相同字符。</string>
+    <string name="onboarding_password_mismatch">两次输入的密码不一致。</string>
+    <string name="onboarding_strength_role">密码强度</string>
+    <string name="onboarding_strength_weak">弱</string>
+    <string name="onboarding_strength_fair">一般</string>
+    <string name="onboarding_strength_good">良好</string>
+    <string name="onboarding_strength_strong">强</string>
+    <plurals name="onboarding_policy_min_length">
+        <item quantity="other">至少使用 <xliff:g id="length" example="12">%1$d</xliff:g> 个字符。</item>
+    </plurals>
+    <string name="onboarding_policy_classes">至少混合以下 <xliff:g id="classes" example="3">%1$d</xliff:g> 种字符：小写字母、大写字母、数字、符号。</string>
+    <plurals name="onboarding_policy_identical_run">
+        <item quantity="other">避免连续出现 <xliff:g id="run" example="4">%1$d</xliff:g> 个及以上相同字符。</item>
+    </plurals>
+    <string name="onboarding_unlock_title">设备解锁</string>
+    <string name="onboarding_unlock_lead">每次解锁都需要通过以下两项验证，且无法关闭。</string>
+    <string name="onboarding_unlock_row_password">应用密码</string>
+    <string name="onboarding_unlock_row_password_body">您刚刚设置的密码</string>
+    <string name="onboarding_unlock_row_device">指纹或屏幕锁定</string>
+    <string name="onboarding_unlock_row_device_body">在 Android 11 及更高版本中，屏幕锁定同样有效。</string>
+    <string name="onboarding_unlock_final">点击“继续”后，应用密码将无法更改。</string>
+    <string name="onboarding_unlock_reenrol">日后新录入的指纹配合应用密码也可解锁保险库，请妥善保管屏幕锁定密码。</string>
+    <string name="help_device_unlock_title">生物识别</string>
+    <string name="help_device_unlock_body">解锁时需先输入应用密码，再通过本机身份验证：生物识别，或在 Android 11 及更高版本中使用屏幕锁定。一次验证会短暂开启硬件密钥，从而同时解锁所有未标记为冷钱包的钱包。\n\n本手机上录入的任何指纹（包括日后新增的指纹）配合应用密码均可打开保险库，经系统认定为安全的人脸识别亦同。请勿允许他人录入指纹或人脸，并妥善保管屏幕锁定与应用密码。\n\n若手机丢失，只有助记词可以恢复您的钱包。</string>
+    <string name="onboarding_add_wallet_title">添加钱包</string>
+    <string name="onboarding_add_wallet_lead">添加您的第一个钱包；日后可在“钱包”标签页添加更多。</string>
+    <string name="onboarding_add_wallet_local">无论哪种方式，助记词都永不离开本手机。</string>
+    <string name="onboarding_create_title">创建新钱包</string>
+    <string name="onboarding_create_subtitle">在本手机上生成一组新的助记词。</string>
+    <string name="onboarding_import_title">导入已有钱包</string>
+    <string name="onboarding_import_subtitle">通过已有的助记词恢复钱包。</string>
+    <string name="onboarding_length_title">助记词长度</string>
+    <string name="onboarding_length_hint">均为标准 BIP-39 助记词；创建后无法更改长度。</string>
+    <plurals name="onboarding_length_words">
+        <item quantity="other"><xliff:g id="words" example="24">%1$d</xliff:g> 个词</item>
+    </plurals>
+    <string name="onboarding_length_entropy"><xliff:g id="bits" example="256">%1$d</xliff:g> 位熵</string>
+    <string name="onboarding_entropy_refused">本手机的随机源未通过自检，未生成助记词。请重试；若持续失败，请勿在此手机上存放钱包。</string>
+    <string name="onboarding_generate_failed">无法生成助记词（<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>）。未创建任何数据，请重试。</string>
+    <string name="onboarding_phrase_title">您的助记词</string>
+    <string name="onboarding_phrase_written">我已抄写保存</string>
+    <string name="onboarding_phrase_regenerate">重新生成</string>
+    <string name="onboarding_try_again">重试</string>
+    <string name="onboarding_checking_entropy">正在检测本手机随机源…</string>
+    <string name="onboarding_generating">正在生成助记词…</string>
+    <string name="onboarding_phrase_warning">请按顺序抄写这些单词并离线妥善保管，切勿向任何人泄露。一旦丢失，无人能够找回。</string>
+    <string name="onboarding_confirm_title">确认助记词</string>
+    <string name="onboarding_confirm">确认</string>
+    <string name="onboarding_confirm_hint">请从抄写的助记词中依次输入以下位置的单词：第 <xliff:g id="first" example="2">%1$d</xliff:g> 个、第 <xliff:g id="second" example="5">%2$d</xliff:g> 个、第 <xliff:g id="third" example="9">%3$d</xliff:g> 个。</string>
+    <string name="onboarding_confirm_rule">三个单词全部正确后，“确认”按钮才会启用。</string>
+    <string name="onboarding_word_n">第 <xliff:g id="position" example="7">%1$d</xliff:g> 个单词</string>
+    <string name="onboarding_import_title_screen">导入钱包</string>
+    <string name="onboarding_import">导入</string>
+    <string name="onboarding_hex_seed">十六进制种子</string>
+    <string name="onboarding_recovery_phrase">助记词</string>
+    <string name="onboarding_passphrase">附加密码短语（可选）</string>
+    <string name="onboarding_import_local_only">仅在本手机上输入，电脑永远不会接触您的助记词。</string>
+    <string name="onboarding_name_title">命名钱包</string>
+    <string name="onboarding_finish">完成</string>
+    <string name="onboarding_wallet_name">钱包名称</string>
+    <string name="onboarding_name_hint">最多 24 个字符；已配对电脑也会看到此名称。</string>
+    <string name="onboarding_cold_wallet">冷钱包</string>
+    <string name="onboarding_cold_wallet_hint">保持锁定状态，直到您手动解锁。</string>
+    <string name="onboarding_default_wallet_name">钱包 <xliff:g id="ordinal" example="2">%1$d</xliff:g></string>
+    <string name="onboarding_done_title">钱包已就绪</string>
+    <string name="onboarding_pair_desktop">配对电脑</string>
+    <string name="onboarding_later">稍后配对</string>
+    <string name="onboarding_done_sealed">“<xliff:g id="name" example="主钱包">%1$s</xliff:g>”已就绪。其种子已用您的应用密码封装，仅留存于本手机。</string>
+    <string name="onboarding_done_next">下一步：在“设备”标签页配对电脑端应用，并选择允许它查看哪些钱包。</string>
+    <string name="onboarding_sealing_title">正在保护钱包</string>
+    <string name="onboarding_sealing_body">正在使用您的应用密码加密种子。种子永不离开本手机。</string>
+    <string name="onboarding_exists_title">钱包已存在</string>
+    <string name="onboarding_ok">好</string>
+    <string name="onboarding_exists_body">该助记词对应的钱包已存在于本手机中，未作任何更改。</string>
+    <string name="onboarding_seal_failed_title">无法保护钱包</string>
+    <string name="onboarding_seal_failed_body">无法通过硬件保护此钱包。请确认已设置屏幕锁定（旧机型还需启用生物识别），然后重试。</string>
+    <string name="onboarding_seal_failed_memory">可用内存不足，无法加密钱包。请关闭其他应用后重试，未保存任何数据。</string>
+    <string name="onboarding_use_word">使用 <xliff:g id="word" example="abandon">%1$s</xliff:g></string>
+    <plurals name="onboarding_word_count">
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> 个词</item>
+    </plurals>
+    <plurals name="onboarding_word_count_unknown">
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> 个词 · <xliff:g id="unknown" example="2">%3$d</xliff:g> 个不在词库中</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length">
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> 个词</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length_unknown">
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> 个词 · <xliff:g id="unknown" example="2">%2$d</xliff:g> 个不在词库中</item>
+    </plurals>
+    <string name="onboarding_seed_mode_bip39">BIP-39</string>
+    <string name="onboarding_seed_mode_bip39_detail">标准助记词 — BTC、EVM、TRON、Solana、Sui</string>
+    <string name="onboarding_seed_mode_ton">TON 助记词</string>
+    <string name="onboarding_seed_mode_ton_detail">TON 24 词助记词</string>
+    <string name="onboarding_seed_mode_raw">原始 HD 种子</string>
+    <string name="onboarding_seed_mode_raw_detail">高级 — 导入原始十六进制种子</string>
+
+    <!-- transport: what the Bluetooth peripheral tells the person; the stack's own words go to the log -->
+    <string name="ble_peripheral_unavailable">本手机的蓝牙无法使其对电脑处于可被发现状态。请改用二维码连接。</string>
+    <string name="ble_could_not_start">本手机无法启动蓝牙。请关闭再重新开启蓝牙后重试。</string>
+    <string name="ble_advertise_failed">本手机无法通过蓝牙进入可被发现状态。请关闭再重新开启蓝牙后重试。</string>
+    <string name="ble_could_not_send">本手机无法通过蓝牙向电脑发送数据。请靠近电脑后重试。</string>
+    <string name="ble_link_failed">与电脑的蓝牙连接失败并已断开。请从电脑端重新发起。</string>
+
+    <!-- transport: the NFC service, as Android's NFC settings list it -->
+    <string name="nfc_service_description">AirNox Vault：通过 NFC 连接电脑</string>
+</resources>

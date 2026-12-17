@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FieldRowView's parts: the rail of a desktop-claimed value, when it is one, then the label over the value and the
+     secondary line under it, when there is one. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:orientation="horizontal"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <View
+        android:id="@+id/field_rail"
+        android:layout_width="@dimen/field_rail_width"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="@dimen/space_ml"
+        android:background="@drawable/bg_rail"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/field_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.Label"
+            android:textColor="?attr/anxColorTextSecondary"
+            tools:text="@string/components_qr_code" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/field_value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xxs"
+            android:textAppearance="@style/TextAppearance.AirNox.Body"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="m/44'/60'/0'/0/0" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/field_secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.BodyS.Figures"
+            android:textColor="?attr/anxColorTextSecondary"
+            android:visibility="gone" />
+    </LinearLayout>
+</merge>

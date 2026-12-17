@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SeedModeRowView's parts: the radio dot, and the mode's name over what it is. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:gravity="center_vertical"
+    tools:orientation="horizontal"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <View
+        android:layout_width="@dimen/radio_ring"
+        android:layout_height="@dimen/radio_ring"
+        android:layout_marginEnd="@dimen/space_ml"
+        android:background="@drawable/radio_dot" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/seed_mode_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/TextAppearance.AirNox.TitleS"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="@string/onboarding_seed_mode_bip39" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/seed_mode_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/TextAppearance.AirNox.Label"
+            android:textColor="?attr/anxColorTextSecondary"
+            tools:text="@string/onboarding_seed_mode_bip39_detail" />
+    </LinearLayout>
+</merge>

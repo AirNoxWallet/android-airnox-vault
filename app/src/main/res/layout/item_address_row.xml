@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One address in the address tree: its coordinate, its label with the label's colour, its tags, and the address cut
+     in the middle. A hidden address is still listed, its content dimmed (the row's own alpha is the list animator's).
+     The whole row opens the address's detail. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/content_gap"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="@dimen/space_s">
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/gap_s"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:showDividers="middle">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/coordinate"
+                style="@style/Widget.AirNox.TextView.Mono"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.AirNox.Micro.Figures"
+                android:textColor="?attr/anxColorTextTertiary"
+                tools:text="@string/address_coordinate_index" />
+
+            <LinearLayout
+                android:id="@+id/label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <View
+                    android:id="@+id/label_dot"
+                    android:layout_width="@dimen/label_dot"
+                    android:layout_height="@dimen/label_dot"
+                    android:layout_marginEnd="@dimen/space_xs"
+                    android:background="@drawable/bg_label_dot"
+                    android:backgroundTint="?attr/anxColorAccent"
+                    android:importantForAccessibility="no"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/label_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:textAppearance="@style/TextAppearance.AirNox.Micro"
+                    android:textColor="?attr/anxColorTextSecondary"
+                    tools:text="savings" />
+            </LinearLayout>
+
+            <app.airnox.vault.ui.components.TintBadgeView
+                android:id="@+id/cold_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/address_badge_cold"
+                android:visibility="gone"
+                app:badgeTint="?attr/anxColorWarning" />
+
+            <app.airnox.vault.ui.components.TintBadgeView
+                android:id="@+id/web3_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/address_badge_web3"
+                android:visibility="gone"
+                app:badgeTint="?attr/anxColorAccent" />
+
+            <app.airnox.vault.ui.components.TintBadgeView
+                android:id="@+id/hidden_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/address_badge_hidden"
+                android:visibility="gone"
+                app:badgeTint="?attr/anxColorTextTertiary" />
+        </LinearLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/address"
+            style="@style/Widget.AirNox.TextView.Mono"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="0xC33174…9012" />
+    </LinearLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/chevron"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_m"
+        android:importantForAccessibility="no"
+        android:text="@string/glyph_chevron_right"
+        android:textAppearance="@style/TextAppearance.AirNox.Title"
+        android:textColor="?attr/anxColorTextTertiary" />
+</LinearLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The workspace's three tabs, in WorkspaceTab's order; WorkspaceScaffoldLayout maps each id to its tab. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/tab_wallets"
+        android:icon="@drawable/ic_wallet"
+        android:title="@string/shell_tab_wallets" />
+    <item
+        android:id="@+id/tab_scan"
+        android:icon="@drawable/ic_tab_scan"
+        android:title="@string/shell_tab_scan" />
+    <item
+        android:id="@+id/tab_devices"
+        android:icon="@drawable/ic_desktop"
+        android:title="@string/shell_tab_devices" />
+</menu>

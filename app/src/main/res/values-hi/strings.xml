@@ -1,0 +1,1003 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">AirNox Vault</string>
+
+    <!-- ui/components -->
+    <string name="components_back">वापस</string>
+    <string name="components_help">सहायता</string>
+    <string name="components_help_about">इसके बारे में</string>
+    <string name="components_help_about_topic"><xliff:g id="topic" example="Code backing">%1$s</xliff:g> के बारे में</string>
+    <string name="components_close">बंद करें</string>
+    <string name="components_open_menu">मेनू खोलें</string>
+    <string name="components_select"><xliff:g id="label" example="Bluetooth">%1$s</xliff:g> चुनें</string>
+    <string name="components_show">दिखाएँ</string>
+    <string name="components_copy_address">पता कॉपी करें</string>
+    <string name="components_address_foreign_characters">चेतावनी: इस पते में ऐसे अक्षर हैं जो किसी मान्य पते में नहीं होते, जिन्हें कोड के रूप में दिखाया गया है</string>
+    <string name="components_hash_picture">पते का चित्र, <xliff:g id="tag" example="K7Q-M2X">%1$s</xliff:g></string>
+    <string name="components_step_chip"><xliff:g id="step" example="2">%1$d</xliff:g> / <xliff:g id="steps" example="5">%2$d</xliff:g></string>
+    <string name="components_frames">फ़्रेम</string>
+    <plurals name="components_frames_progress">
+        <item quantity="one"><xliff:g id="read" example="39">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (<xliff:g id="left" example="1">%3$d</xliff:g> शेष, <xliff:g id="percent" example="97">%4$d</xliff:g>%%)</item>
+        <item quantity="other"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (<xliff:g id="left" example="28">%3$d</xliff:g> शेष, <xliff:g id="percent" example="30">%4$d</xliff:g>%%)</item>
+    </plurals>
+    <string name="components_frames_waiting">पहले फ़्रेम की प्रतीक्षा हो रही है…</string>
+    <string name="components_codes_read">पढ़े गए कोड</string>
+    <string name="components_foreign_symbol">यह QR कोड AirNox का नहीं है। कैमरा AirNox Wallet की विंडो की ओर रखें।</string>
+    <string name="components_qr_backing_hint">यदि कंप्यूटर इसे नहीं पढ़ पा रहा है, तो पृष्ठभूमि की चमक कम करें:</string>
+    <string name="components_qr_code">QR कोड</string>
+    <string name="components_obscured_touch">कोई अन्य ऐप AirNox Vault के ऊपर दिख रहा है। आगे बढ़ने के लिए उसे बंद करें।</string>
+
+    <!-- ui/camera -->
+    <string name="camera_rationale">कंप्यूटर के कोड स्कैन करने के लिए कैमरे की आवश्यकता है। कुछ भी रिकॉर्ड या सहेजा नहीं जाता।</string>
+    <string name="camera_refused">कैमरा बंद है, इसलिए कोड स्कैन नहीं किए जा सकते। सिस्टम सेटिंग्स में इसकी अनुमति दें।</string>
+    <string name="camera_allow">कैमरे की अनुमति दें</string>
+    <string name="camera_could_not_start">कैमरा शुरू नहीं हो सका: <xliff:g id="reason" example="Camera in use">%1$s</xliff:g></string>
+    <string name="camera_no_back_camera">इस फ़ोन में उपयोग करने योग्य पिछला कैमरा नहीं है (<xliff:g id="reason" example="no back-facing lens">%1$s</xliff:g>)।</string>
+
+    <!-- ui/lock -->
+    <string name="lock_title">लॉक है</string>
+    <string name="lock_unlock">अनलॉक करें</string>
+    <string name="lock_unlocking">अनलॉक हो रहा है…</string>
+    <string name="lock_password">पासवर्ड</string>
+    <string name="lock_wrong_password">गलत पासवर्ड। कृपया जाँच करें और फिर से कोशिश करें।</string>
+    <string name="lock_vault_unavailable">इस फ़ोन पर आपके वॉलेट नहीं खोले जा सके। फिर से कोशिश करने के लिए ऐप बंद करें और दोबारा खोलें।</string>
+    <string name="lock_vault_old_format">यह संस्करण पुराने संस्करण द्वारा सुरक्षित किए गए वॉलेट नहीं खोल सकता। ऐप स्टोरेज साफ़ करें, फिर प्रत्येक वॉलेट को उसके रिकवरी वाक्यांश से पुनर्स्थापित करें।</string>
+    <string name="lock_vault_key_lost">हो सकता है इस फ़ोन से आपके वॉलेट की कुंजी खो गई हो। फ़ोन को पुनः प्रारंभ करें; यदि यह फिर होता है, तो ऐप स्टोरेज साफ़ करें और प्रत्येक वॉलेट को उसके रिकवरी वाक्यांश से पुनर्स्थापित करें।</string>
+    <string name="lock_clear_storage">स्टोरेज साफ़ करने से यहाँ के सभी वॉलेट, पेयरिंग और लेबल मिट जाते हैं। इसे सेटिंग्स > ऐप्स > AirNox Vault > स्टोरेज में खोजें।</string>
+    <string name="lock_auth_error">बायोमेट्रिक अनलॉक अभी उपलब्ध नहीं है: यह लॉक आउट हो सकता है या सेट नहीं किया गया हो सकता है। अपना फ़ोन अनलॉक करें या बायोमेट्रिक सेट करें, फिर से कोशिश करें।</string>
+    <string name="lock_out_of_memory">आपका पासवर्ड जाँचने के लिए पर्याप्त खाली मेमोरी नहीं है। अन्य ऐप बंद करें और फिर से कोशिश करें। इस प्रयास की गिनती नहीं की गई।</string>
+    <string name="lock_vault_damaged">इस वॉलेट का सुरक्षित सीड खोला नहीं जा सकता: यह क्षतिग्रस्त है या कहीं और सुरक्षित किया गया था। इसे रिकवरी वाक्यांश से पुनर्स्थापित करें।</string>
+    <plurals name="lock_wait_seconds">
+        <item quantity="one">बहुत अधिक गलत पासवर्ड। <xliff:g id="seconds" example="1">%1$d</xliff:g> सेकंड बाद फिर से कोशिश करें।</item>
+        <item quantity="other">बहुत अधिक गलत पासवर्ड। <xliff:g id="seconds" example="30">%1$d</xliff:g> सेकंड बाद फिर से कोशिश करें।</item>
+    </plurals>
+    <plurals name="lock_wait_minutes">
+        <item quantity="one">बहुत अधिक गलत पासवर्ड। <xliff:g id="minutes" example="1">%1$d</xliff:g> मिनट बाद फिर से कोशिश करें।</item>
+        <item quantity="other">बहुत अधिक गलत पासवर्ड। <xliff:g id="minutes" example="4">%1$d</xliff:g> मिनट बाद फिर से कोशिश करें।</item>
+    </plurals>
+    <string name="lock_required_title">स्क्रीन लॉक सेट करें</string>
+    <string name="lock_required_open_settings">सेटिंग्स खोलें</string>
+    <string name="lock_required_caption">आवश्यक</string>
+    <string name="lock_required_body">सिस्टम सेटिंग्स में स्क्रीन लॉक (PIN, पैटर्न या पासवर्ड) सेट करें, फिर यहाँ वापस आएँ।</string>
+    <string name="help_lock_required_title">स्क्रीन लॉक क्यों आवश्यक है</string>
+    <string name="help_lock_required_body">AirNox Vault आपके वॉलेट के सीड को इस फ़ोन की एक हार्डवेयर कुंजी से सुरक्षित करता है। Android उस कुंजी को केवल स्क्रीन लॉक वाले फ़ोन पर, और तभी काम करने देता है जब फ़ोन अनलॉक हो।\n\nस्क्रीन लॉक के बिना सीड को सुरक्षित रखने की कोई सुरक्षित जगह नहीं होती, इसलिए ऐप यहीं रुक जाता है। सिस्टम सेटिंग्स में PIN, पैटर्न या पासवर्ड सेट करें और वापस आएँ: ऐप अपने-आप दोबारा जाँच कर लेगा।</string>
+
+    <!-- ui/shell -->
+    <string name="shell_tab_wallets">वॉलेट</string>
+    <string name="shell_tab_scan">स्कैन</string>
+    <string name="shell_tab_devices">डिवाइस</string>
+    <string name="shell_device_status">डिवाइस स्थिति</string>
+    <string name="shell_status_idle">निष्क्रिय</string>
+    <string name="shell_status_findable">खोजने योग्य</string>
+    <string name="shell_status_connected">कनेक्टेड</string>
+    <string name="shell_status_syncing">सिंक हो रहा है</string>
+    <string name="shell_status_pairing">पेयरिंग हो रही है</string>
+    <string name="shell_status_bluetooth_off">ब्लूटूथ बंद</string>
+    <string name="shell_locked_not_sent">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” लॉक है, इसलिए पिछला सिंक इसके पते नहीं भेज सका। इसे ‘वॉलेट’ टैब पर अनलॉक करें और फिर से सिंक करें।</string>
+    <string name="nav_lock">लॉक करें</string>
+    <string name="nav_drawer_title">मेनू</string>
+
+    <!-- ui/about -->
+    <string name="about_title">ऐप के बारे में</string>
+    <string name="about_version">संस्करण <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
+    <string name="about_body">एक ऑफ़लाइन, एयर-गैप्ड साइनर जो कभी नेटवर्क से नहीं जुड़ता।</string>
+
+    <!-- ui/settings -->
+    <string name="settings_title">सेटिंग्स</string>
+    <string name="settings_appearance">रूप-रंग</string>
+    <string name="settings_theme">थीम</string>
+    <string name="settings_theme_hint">ऑटो आपके फ़ोन की थीम के अनुसार चलता है</string>
+    <string name="settings_linked_hint">जब कोई कंप्यूटर कनेक्टेड हो तो अनुपलब्ध।</string>
+    <string name="settings_language_section">भाषा</string>
+    <string name="settings_language">ऐप की भाषा</string>
+    <string name="settings_language_system">सिस्टम डिफ़ॉल्ट</string>
+    <string name="settings_security">सुरक्षा</string>
+    <string name="settings_autolock">ऑटो-लॉक</string>
+    <string name="settings_autolock_hint">ऐप छोड़ने के बाद</string>
+    <string name="settings_journal_size">लॉग आकार</string>
+    <string name="settings_journal_size_hint">भर जाने पर सबसे पुरानी प्रविष्टियाँ पहले हटती हैं</string>
+    <plurals name="settings_journal_size_value">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> प्रविष्टि</item>
+        <item quantity="other"><xliff:g id="count" example="1024">%1$d</xliff:g> प्रविष्टियाँ</item>
+    </plurals>
+    <string name="settings_journal_shrink_title">पुरानी प्रविष्टियाँ हटाएँ?</string>
+    <plurals name="settings_journal_shrink_body">
+        <item quantity="one">सबसे पुरानी <xliff:g id="count" example="1024">%1$d</xliff:g> प्रविष्टि अभी हटा दी जाएगी। इसे वापस नहीं किया जा सकता।</item>
+        <item quantity="other">सबसे पुरानी <xliff:g id="count" example="1024">%1$d</xliff:g> प्रविष्टियाँ अभी हटा दी जाएँगी। इसे वापस नहीं किया जा सकता।</item>
+    </plurals>
+    <plurals name="settings_journal_shrink_unknown">
+        <item quantity="one">सबसे नई <xliff:g id="count" example="1024">%1$d</xliff:g> प्रविष्टि से पुरानी सभी प्रविष्टियाँ हटा दी जाएँगी। इसे वापस नहीं किया जा सकता।</item>
+        <item quantity="other">सबसे नई <xliff:g id="count" example="1024">%1$d</xliff:g> प्रविष्टियों से पुरानी सभी प्रविष्टियाँ हटा दी जाएँगी। इसे वापस नहीं किया जा सकता।</item>
+    </plurals>
+    <string name="settings_journal_shrink_confirm">प्रविष्टियाँ हटाएँ</string>
+    <string name="settings_journal_shrink_cancel">रद्द करें</string>
+    <string name="settings_unlock_caption">वॉलेट खोलने पर इस फ़ोन की अपनी जाँच भी माँगी जाती है, जिसे बंद नहीं किया जा सकता।</string>
+    <string name="help_unlock_title">आपके वॉलेट कैसे सुरक्षित रहते हैं</string>
+    <string name="help_unlock_body">वॉलेट खोलने के लिए आपका ऐप पासवर्ड और फिर इस फ़ोन की अपनी जाँच चाहिए: आपका बायोमेट्रिक, या Android 11 और नए संस्करणों पर इसके बजाय आपका स्क्रीन लॉक। यह जाँच हार्डवेयर कुंजी से जुड़ी है, इसलिए इसे बंद नहीं किया जा सकता।\n\nआपके सीड आपके ऐप पासवर्ड से सुरक्षित किए जाते हैं और उसी हार्डवेयर कुंजी से लॉक रहते हैं। वे कभी इस फ़ोन से बाहर नहीं जाते।</string>
+    <string name="settings_scanning">स्कैनिंग</string>
+    <string name="settings_qr_backing">कोड पृष्ठभूमि</string>
+    <string name="settings_qr_backing_hint">यदि कोड स्कैन न हों</string>
+    <string name="help_qr_backing_title">कोड पृष्ठभूमि</string>
+    <string name="help_qr_backing_body">कोड पृष्ठभूमि वह हल्का चौकोर भाग है जो इस फ़ोन पर कंप्यूटर के कैमरे के लिए दिखाए जाने वाले हर कोड के पीछे होता है।\n\nचमकदार स्क्रीन के पास कैमरा अपना एक्सपोज़र सफ़ेद रंग के अनुसार सेट कर लेता है। इससे सफ़ेद चमक काले चौकोरों पर फैल जाती है और कोड स्कैन होना बंद हो जाता है।\n\nयदि कंप्यूटर किसी कोड को नहीं पढ़ पा रहा है, तो ‘हल्का’ या ‘मंद’ चुनें। अधिक चमक की तुलना में मंद पृष्ठभूमि अधिकतर मदद करती है।</string>
+    <string name="settings_qr_frame_time">फ़्रेम समय</string>
+    <string name="settings_qr_frame_time_hint">यदि कंप्यूटर फ़्रेम छोड़ रहा है तो इसे बढ़ाएँ।</string>
+    <string name="help_qr_frame_time_title">फ़्रेम समय</string>
+    <string name="help_qr_frame_time_body">फ़्रेम समय वह अवधि है जितनी देर एनिमेटेड कोड का प्रत्येक फ़्रेम इस स्क्रीन पर रहता है।\n\nयदि कंप्यूटर बार-बार फ़्रेम छोड़ रहा है, तो समय बढ़ाएँ। कम समय से ट्रांसफ़र जल्दी पूरा होता है।\n\nकंप्यूटर की अपनी स्क्रीन के लिए अलग सेटिंग होती है।</string>
+    <string name="settings_qr_frame_time_value"><xliff:g id="millis" example="250">%1$d</xliff:g> ms</string>
+    <string name="settings_theme_light">लाइट</string>
+    <string name="settings_theme_dark">डार्क</string>
+    <string name="settings_theme_auto">ऑटो</string>
+    <string name="settings_autolock_immediately">तुरंत</string>
+    <string name="settings_autolock_1_min">1 मिनट बाद</string>
+    <string name="settings_autolock_5_min">5 मिनट बाद</string>
+    <string name="settings_autolock_manual">केवल मैनुअल</string>
+    <string name="settings_qr_backing_normal">सामान्य</string>
+    <string name="settings_qr_backing_soft">हल्का</string>
+    <string name="settings_qr_backing_dim">मंद</string>
+
+    <!-- ui/wallets -->
+    <string name="wallets_title">वॉलेट</string>
+    <string name="wallets_add">वॉलेट जोड़ें</string>
+    <string name="wallets_hint">सीड कभी इस फ़ोन से बाहर नहीं जाते; पेयर किया गया कंप्यूटर केवल वॉलेट के नाम और पते देखता है।</string>
+    <string name="wallets_rename">नाम बदलें</string>
+    <string name="wallets_info">वॉलेट जानकारी</string>
+    <string name="wallets_lock">यह वॉलेट लॉक करें</string>
+    <string name="wallets_mark_cold">कोल्ड के रूप में चिह्नित करें</string>
+    <string name="wallets_mark_hot">हॉट के रूप में चिह्नित करें</string>
+    <string name="wallets_open"><xliff:g id="wallet" example="Main">%1$s</xliff:g> खोलें</string>
+    <string name="wallets_actions_for"><xliff:g id="wallet" example="Main">%1$s</xliff:g> के लिए क्रियाएँ</string>
+    <string name="wallets_row_identity">कुंजी फ़िंगरप्रिंट <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · <xliff:g id="seed_kind" example="BIP-39">%2$s</xliff:g></string>
+    <string name="wallets_locked_mark">लॉक है</string>
+    <string name="wallets_row_locked">इस फ़ोन पर लॉक है। जब तक आप इसे अनलॉक नहीं करते, कंप्यूटर को इसके कोई पते नहीं मिलते।</string>
+    <string name="wallets_row_asked_locked">पिछले सिंक ने इसके लॉक रहते हुए इसके पते माँगे थे। इसे अनलॉक करें और फिर से सिंक करें।</string>
+    <string name="wallets_unlock">अनलॉक करें</string>
+    <string name="wallets_unlocking">अनलॉक हो रहा है…</string>
+    <string name="wallets_rename_title">वॉलेट का नाम बदलें</string>
+    <string name="wallets_rename_field">वॉलेट का नाम</string>
+    <string name="wallets_rename_hint">अधिकतम 24 अक्षर; पेयर किए गए कंप्यूटर भी यह नाम देखते हैं।</string>
+    <string name="wallet_name_taken">इस नाम का एक अन्य वॉलेट पहले से मौजूद है।</string>
+    <string name="wallets_cancel">रद्द करें</string>
+    <string name="wallets_delete_title">‘<xliff:g id="wallet" example="Main">%1$s</xliff:g>’ को हटाएँ?</string>
+    <string name="wallets_delete_body">इससे इसका सीड इस फ़ोन से हट जाएगा। रिकवरी वाक्यांश के बिना धनराशि हमेशा के लिए खो जाएगी।</string>
+    <string name="help_wallet_delete_title">वॉलेट हटाना</string>
+    <string name="help_wallet_delete_body">हटाने से इस वॉलेट का सीड इस फ़ोन से निकल जाता है। इसे केवल इसका रिकवरी वाक्यांश ही वापस ला सकता है: वाक्यांश के बिना धनराशि खो जाती है।\n\nकंप्यूटर पर इस वॉलेट की केवल-देखने योग्य प्रति काम करना बंद कर देती है।\n\nफ़ोन इस बात का रिकॉर्ड रखता है कि वॉलेट हटा दिया गया था, ताकि पेयर किए गए कंप्यूटर को अगले सिंक में पता चल जाए।</string>
+    <string name="wallets_delete">हटाएँ</string>
+    <string name="wallets_delete_waiting">हटाएँ (<xliff:g id="seconds" example="5">%1$d</xliff:g>)</string>
+    <string name="wallets_keep">वॉलेट रखें</string>
+    <string name="wallets_identity">पहचान</string>
+    <string name="wallets_wallet_id">वॉलेट ID (wi)</string>
+    <string name="wallets_fingerprint">कुंजी फ़िंगरप्रिंट</string>
+    <string name="wallets_seed_mode">सीड मोड</string>
+    <string name="wallets_device_meta">डिवाइस मेटा</string>
+    <string name="wallets_meta_value">एपॉक <xliff:g id="epoch" example="3">%1$s</xliff:g> · बंडल <xliff:g id="bundle" example="7">%2$s</xliff:g></string>
+    <string name="wallets_meta_value_unsynced">एपॉक <xliff:g id="epoch" example="0">%1$s</xliff:g> · बंडल <xliff:g id="bundle" example="0">%2$s</xliff:g> (अभी सिंक नहीं हुआ)</string>
+    <string name="wallets_shared_with">इनके साथ साझा</string>
+    <string name="wallets_sharing_loading">पेयर किए गए कंप्यूटर पढ़े जा रहे हैं…</string>
+    <string name="wallets_sharing_unavailable">यह नहीं पढ़ा जा सका कि कौन-से कंप्यूटर यह वॉलेट देख सकते हैं: <xliff:g id="reason" example="the journal is damaged">%1$s</xliff:g></string>
+    <string name="wallets_sharing_unreadable">पेयर किए गए कंप्यूटर पढ़े नहीं जा सके</string>
+    <string name="wallets_sharing_none">किसी भी कंप्यूटर के साथ साझा नहीं किया गया। ‘डिवाइस’ टैब पर किसी कंप्यूटर को अनुमति दें।</string>
+    <string name="wallets_desktop">कंप्यूटर</string>
+    <string name="wallets_unnamed_desktop">बिना नाम वाला कंप्यूटर</string>
+    <string name="wallets_manage">प्रबंधन</string>
+    <string name="wallets_delete_wallet">वॉलेट हटाएँ</string>
+    <string name="wallets_last_wallet">यह आपका एकमात्र वॉलेट है, और फ़ोन में कम से कम एक वॉलेट रहना आवश्यक है।</string>
+    <string name="wallets_delete_refused_grants"><xliff:g id="wallet" example="Main">%1$s</xliff:g> को नहीं हटाया गया: इसकी साझाकरण सेटिंग अपडेट नहीं हो सकी। कुछ भी नहीं हटाया गया।</string>
+    <string name="wallets_delete_failed_files"><xliff:g id="wallet" example="Main">%1$s</xliff:g> को नहीं हटाया गया: इसका साझाकरण वापस ले लिया गया, लेकिन इसकी फ़ाइलें इस फ़ोन पर रह गईं। फिर से कोशिश करें।</string>
+
+    <!-- ui/address -->
+    <string name="address_branch_external">प्राप्ति</string>
+    <string name="address_branch_change">वापसी</string>
+    <string name="address_coordinate_index">#<xliff:g id="index" example="3">%1$s</xliff:g></string>
+    <string name="address_coordinate_account">खाता <xliff:g id="account" example="3">%1$s</xliff:g></string>
+    <string name="address_add_receiving">+ प्राप्ति पता</string>
+    <string name="address_add_account">+ खाता</string>
+    <string name="address_show_hidden">छिपे पते दिखाएँ</string>
+    <string name="address_not_derivable"><xliff:g id="chain" example="TON">%1$s</xliff:g> पते एक ऐसे वॉलेट कॉन्ट्रैक्ट संस्करण पर निर्भर करते हैं जो यहाँ ज्ञात नहीं है, इसलिए गलत पता दिखाने के बजाय कोई पता नहीं दिखाया गया है।</string>
+    <string name="address_branch_caption"><xliff:g id="branch" example="RECEIVING">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'/0">%2$s</xliff:g></string>
+    <string name="address_accounts_caption">खाते · प्रत्येक में एक पता</string>
+    <string name="address_all_hidden_addresses">यहाँ के सभी पते छिपे हुए हैं। उन्हें देखने के लिए ‘छिपे पते दिखाएँ’ चालू करें।</string>
+    <string name="address_all_hidden_accounts">यहाँ के सभी खाते छिपे हुए हैं। उन्हें देखने के लिए ‘छिपे पते दिखाएँ’ चालू करें।</string>
+    <string name="address_pages_footer">इस फ़ोन पर व्युत्पन्न और कंप्यूटर के साथ साझा। यहाँ कोई बैलेंस नहीं रखा जाता।</string>
+    <string name="address_master_key_title">मास्टर कुंजी</string>
+    <string name="address_wallet">वॉलेट</string>
+    <string name="address_fingerprint">कुंजी फ़िंगरप्रिंट</string>
+    <string name="address_wallet_id">वॉलेट ID (wi)</string>
+    <string name="address_master_key_hint">कुंजी फ़िंगरप्रिंट और वॉलेट ID इस वॉलेट की पहचान करते हैं; यहाँ से कोई हस्ताक्षर नहीं किया जा सकता।</string>
+    <string name="help_master_key_title">मास्टर कुंजी</string>
+    <string name="help_master_key_body">मास्टर कुंजी फ़िंगरप्रिंट और वॉलेट ID इस वॉलेट की पहचान करते हैं।\n\nयह फ़ोन हर पता स्वयं व्युत्पन्न करता है और पेयर किए गए कंप्यूटर के साथ एक-एक करके साझा करता है। यह कभी भी खाता कुंजी एक्सपोर्ट नहीं करता, जिससे आपका पूरा पता-वृक्ष उजागर हो सकता है, और न ही आपका सीड।\n\nइस स्क्रीन पर कुछ भी हस्ताक्षर नहीं कर सकता।</string>
+    <string name="address_chain_caption_pending"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="key" example="nt:ethereum:ci:mainnet">%2$s</xliff:g></string>
+    <string name="address_chain_caption_accounts"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'">%2$s</xliff:g> (खाते)</string>
+    <string name="address_chain_caption_account_level"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'">%2$s</xliff:g></string>
+    <string name="address_no_account_key"><xliff:g id="chain" example="Solana">%1$s</xliff:g> के लिए कोई खाता कुंजी एक्सपोर्ट नहीं की जाती। इसके पते यहीं व्युत्पन्न किए जाते हैं और एक-एक करके साझा किए जाते हैं।</string>
+    <string name="address_not_batched"><xliff:g id="chain" example="Sui">%1$s</xliff:g> पते इस फ़ोन पर बैच में व्युत्पन्न नहीं किए जाते, इसलिए कोई पता नहीं दिखाया गया है।</string>
+    <string name="address_verify_title">पता जाँचें</string>
+    <string name="address_verify_hint">कंप्यूटर से इसका मिलान करें; मिलान होने का अर्थ है कि कंप्यूटर आपका असली पता दिखा रहा है।</string>
+    <string name="address_branch_row">शाखा</string>
+    <string name="address_index_row">पता सूचकांक</string>
+    <string name="address_account_row">खाता</string>
+    <string name="address_path">व्युत्पत्ति पथ</string>
+    <string name="address_address">पता</string>
+    <string name="address_public_key">पब्लिक कुंजी</string>
+    <string name="address_wallet_contract">वॉलेट कॉन्ट्रैक्ट</string>
+    <string name="address_label_row">लेबल</string>
+    <string name="address_cold_verify">कोल्ड-टैग्ड: यह टैग इसी फ़ोन पर रहता है। कोई भी हस्ताक्षर इसे हटा देता है।</string>
+    <string name="address_urn">URN</string>
+    <string name="address_detail_title">पता</string>
+    <string name="address_detail_branch_index"><xliff:g id="branch" example="Receiving">%1$s</xliff:g> · <xliff:g id="index" example="#3">%2$s</xliff:g></string>
+    <string name="address_cold_detail">कोल्ड-टैग्ड: यह टैग इसी फ़ोन पर रहता है। कंप्यूटर की पुष्टि या कोई भी हस्ताक्षर इसे हटा देता है।</string>
+    <string name="address_label_caption">लेबल</string>
+    <string name="address_label_field">लेबल (इस डिवाइस पर संपादित)</string>
+    <string name="address_label_clear">लेबल साफ़ करें</string>
+    <string name="address_label_save">लेबल सहेजें</string>
+    <string name="address_visibility_caption">कंप्यूटर पर दृश्यता</string>
+    <string name="address_hidden">छिपा हुआ</string>
+    <string name="address_verify_on_device">डिवाइस पर जाँचें</string>
+    <string name="address_show_qr">QR दिखाएँ</string>
+    <string name="address_hide_qr">QR छिपाएँ</string>
+    <string name="address_open_master_key">मास्टर कुंजी खोलें</string>
+    <string name="address_master_key_row">मास्टर कुंजी · <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="address_master_key_identity">कुंजी फ़िंगरप्रिंट <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · wi:<xliff:g id="wallet_id" example="9f86d081">%2$s</xliff:g></string>
+    <string name="address_badge_cold">कोल्ड</string>
+    <string name="address_badge_web3">WEB3</string>
+    <string name="address_badge_hidden">छिपा</string>
+    <string name="address_open_row"><xliff:g id="coordinate" example="#3">%1$s</xliff:g> खोलें</string>
+    <string name="address_chains_locked">इस वॉलेट का सीड लोड नहीं है। इसके पते देखने और व्युत्पन्न करने के लिए इसे अनलॉक करें।</string>
+    <string name="address_chains_unlock">यह वॉलेट अनलॉक करें</string>
+    <string name="address_chains_unlocking">अनलॉक हो रहा है…</string>
+    <string name="address_chains_open"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> खोलें</string>
+    <string name="address_chains_counting">गिनती हो रही है…</string>
+    <string name="address_chains_uncounted">गिनती नहीं हो सकी</string>
+    <plurals name="address_chains_count">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> पता</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> पते</item>
+    </plurals>
+    <string name="address_chains_pending">अभी इस फ़ोन पर व्युत्पन्न नहीं किया जा सकता</string>
+    <string name="address_home_addresses">पते</string>
+    <string name="address_home_findable">कंप्यूटर के लिए खोजने योग्य</string>
+    <string name="address_home_settings">सेटिंग्स</string>
+    <string name="address_declined_not_derivable"><xliff:g id="chain" example="TON">%1$s</xliff:g> यहाँ व्युत्पन्न नहीं किया जा सकता: इसके पते के लिए वे इनपुट चाहिए जो इस अनुरोध में नहीं हैं।</string>
+    <string name="address_declined_no_change"><xliff:g id="chain" example="Solana">%1$s</xliff:g> में वापसी शाखा नहीं होती: इसके पथ का हर स्तर हार्डन्ड होता है।</string>
+    <string name="address_declined_no_account"><xliff:g id="chain" example="TON">%1$s</xliff:g> स्वयं खातों की गिनती करता है, इसलिए इसमें दूसरा खाता स्तर नहीं होता।</string>
+    <string name="address_declined_other">यह फ़ोन <xliff:g id="chain" example="Sui">%1$s</xliff:g> के लिए उस निर्देशांक को अस्वीकार करता है।</string>
+
+    <!-- BiometricPrompt -->
+    <string name="biometric_unlock_title">वॉलेट अनलॉक करें</string>
+    <string name="biometric_unlock_subtitle">वॉल्ट खोलने के लिए अपनी पहचान की पुष्टि करें</string>
+    <string name="biometric_seal_title">अपना वॉलेट सुरक्षित करें</string>
+    <string name="biometric_seal_subtitle">इस वॉलेट की सुरक्षा के लिए अपनी पहचान की पुष्टि करें</string>
+    <string name="biometric_cancel">रद्द करें</string>
+
+    <!-- ui/scan -->
+    <string name="scan_title">कंप्यूटर स्कैन करें</string>
+    <string name="scan_aim">कंप्यूटर की स्क्रीन पर दिखने वाले कोड की ओर कैमरा रखें।</string>
+    <string name="scan_known_desktop">यह कोड “<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” से है, जो इस फ़ोन के साथ पेयर किया गया है। यह जवाब इसके कैमरे को दिखाएँ; पढ़े जाने के बाद सिंक के लिए आगे बढ़ें।</string>
+    <string name="scan_unknown_desktop">यह कंप्यूटर इस फ़ोन के साथ पेयर नहीं है। यह जवाब इसके कैमरे को दिखाएँ; पढ़े जाने के बाद पेयरिंग के लिए आगे बढ़ें।</string>
+    <string name="scan_continue_to_sync">सिंक के लिए आगे बढ़ें</string>
+    <string name="scan_continue_to_pairing">पेयरिंग के लिए आगे बढ़ें</string>
+    <string name="scan_again">फिर से स्कैन करें</string>
+    <string name="scan_ble_known">यह कोड “<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” से है। ब्लूटूथ के ज़रिए कनेक्ट हो रहा है…</string>
+    <string name="scan_ble_unknown">यह कंप्यूटर ब्लूटूथ के ज़रिए पेयर करता है। आगे बढ़ रहे हैं…</string>
+    <string name="scan_nfc_known">यह कोड “<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>” से है, जो इस फ़ोन के साथ पेयर किया गया है। NFC के ज़रिए फिर से पेयर हो रहा है…</string>
+    <string name="scan_nfc_unknown">यह कंप्यूटर NFC के ज़रिए पेयर करता है। आगे बढ़ रहे हैं…</string>
+    <string name="scan_not_the_connection_code">यह इस कंप्यूटर का कनेक्शन कोड नहीं है। इसे कंप्यूटर के ‘डिवाइस’ पृष्ठ पर खोजें; यदि आप उसी की ओर कैमरा रखे हैं, तो फ़ोन को स्थिर रखें।</string>
+    <string name="scan_past_the_connection_code">कंप्यूटर अपने कनेक्शन कोड से आगे बढ़ चुका है। वहाँ रद्द करें, फिर दोबारा शुरू करें।</string>
+    <string name="scan_no_usable_link">यह कोड ऐसा कोई लिंक नहीं देता जिसका उपयोग यह फ़ोन कर सके। कंप्यूटर पर कनेक्ट करने का कोई अन्य तरीका चुनें।</string>
+    <string name="scan_identity_not_ready">इस फ़ोन की AirGap पहचान तैयार नहीं है। ऐप को लॉक करके अनलॉक करें, फिर से कोशिश करें।</string>
+    <string name="scan_ble_absent">यह कोड केवल ब्लूटूथ देता है, और इस फ़ोन में ब्लूटूथ नहीं है। कंप्यूटर पर QR कोड लिंक चुनें।</string>
+    <string name="scan_ble_off">यह कोड केवल ब्लूटूथ देता है, और इस फ़ोन पर ब्लूटूथ बंद है। आगे बढ़ने के लिए इसे चालू करें।</string>
+    <string name="scan_ble_no_advertiser">यह कोड केवल ब्लूटूथ देता है, और इस फ़ोन का ब्लूटूथ इसे खोजने योग्य नहीं बना सकता। कंप्यूटर पर QR कोड लिंक चुनें।</string>
+    <string name="scan_nfc_absent">यह कोड केवल NFC देता है, और इस फ़ोन में NFC नहीं है। कंप्यूटर पर कनेक्ट करने का कोई अन्य तरीका चुनें।</string>
+    <string name="scan_nfc_off">यह कोड केवल NFC देता है, और इस फ़ोन पर NFC बंद है। आगे बढ़ने के लिए इसे चालू करें।</string>
+    <string name="scan_open_nfc_settings">NFC सेटिंग्स खोलें</string>
+    <string name="scan_could_not_read_desktops">पेयर किए गए कंप्यूटर पढ़े नहीं जा सके। वापस जाएँ और फिर से कोशिश करें।</string>
+    <string name="scan_could_not_build_answer">जवाब कोड नहीं बनाया जा सका। कंप्यूटर का कोड फिर से स्कैन करें।</string>
+    <string name="session_card_identity_not_ready">इस फ़ोन की AirGap पहचान तैयार नहीं है। ऐप को लॉक करके अनलॉक करें, फिर से कोशिश करें।</string>
+    <string name="session_card_ble_only">यह कोड केवल ब्लूटूथ देता है। कंप्यूटर के ‘डिवाइस’ पृष्ठ से ब्लूटूथ के ज़रिए सिंक शुरू करें।</string>
+
+    <!-- ui/pairing -->
+    <string name="pairing_devices_title">डिवाइस</string>
+    <string name="pairing_lock_ended">लॉक ने पेयरिंग समाप्त कर दी। कंप्यूटर से इसे दोबारा शुरू करें।</string>
+    <string name="pairing_peers_loading">पेयर किए गए कंप्यूटर पढ़े जा रहे हैं…</string>
+    <string name="pairing_peers_unavailable">पेयर किए गए कंप्यूटर पढ़े नहीं जा सके (<xliff:g id="reason" example="storage unavailable">%1$s</xliff:g>)। हो सकता है कुछ अब भी पेयर हों: ऐप अनलॉक करें और फिर से कोशिश करें।</string>
+    <string name="pairing_no_peers_title">अभी कोई कंप्यूटर पेयर नहीं है</string>
+    <string name="pairing_no_peers_body">AirNox Wallet कंप्यूटर ऐप को पेयर करने के लिए, ‘स्कैन’ खोलें और उसकी स्क्रीन पर दिखने वाला कोड पढ़ें।</string>
+    <string name="pairing_desktop_connected">अभी एक कंप्यूटर कनेक्टेड है। साझाकरण उसके समाप्त होने तक प्रतीक्षा करेगा, या उसका सत्र यहीं समाप्त करें।</string>
+    <string name="pairing_end_the_link">सत्र समाप्त करें</string>
+    <string name="pairing_this_device">यह फ़ोन</string>
+    <string name="pairing_identity">पहचान <xliff:g id="identity" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_identity_hint">पेयर किया गया कंप्यूटर इस फ़ोन को एक ऐसी ID के अंतर्गत दिखाता है जो इन्हीं अक्षरों से शुरू होती है।</string>
+    <string name="pairing_identity_unavailable">AirGap पहचान उपलब्ध नहीं है: इस फ़ोन को एक सुरक्षित हार्डवेयर कीस्टोर (StrongBox या TEE) की आवश्यकता है।</string>
+    <string name="pairing_discoverable_title">ब्लूटूथ से पेयर करें</string>
+    <string name="pairing_cancel">रद्द करें</string>
+    <string name="pairing_ble_refused">यह फ़ोन अभी खोजने योग्य नहीं है। रद्द करें और फिर से कोशिश करें।</string>
+    <string name="pairing_ble_preparing">AirGap पहचान तैयार हो रही है…</string>
+    <string name="pairing_ble_failed">पेयरिंग विफल रही। रद्द करें और फिर से कोशिश करें।</string>
+    <string name="pairing_ble_connected">कंप्यूटर कनेक्ट हो गया। सुरक्षित हैंडशेक पूरा हो रहा है…</string>
+    <string name="pairing_nfc_title">NFC से पेयर करें</string>
+    <string name="pairing_nfc_repair_hint">यह फ़ोन पहले से “<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>” के साथ पेयर है। पूरी होने पर नई पेयरिंग इसकी जगह ले लेगी, और आपको उसके वॉलेट फिर से चुनने होंगे।</string>
+    <string name="pairing_nfc_hint">इस फ़ोन को कंप्यूटर के NFC रीडर पर रखें और पेयरिंग पूरी होने तक वहीं रखे रहें।</string>
+    <string name="pairing_nfc_paired_hint">पेयर हो गया। सिंक करने के लिए कंप्यूटर पर ‘सिंक’ चुनें और इस फ़ोन को फिर से उसके रीडर पर रखें।</string>
+    <string name="pairing_ble_advertising">AirNox Wallet की प्रतीक्षा हो रही है। इसे कंप्यूटर पर खोलें और इस फ़ोन से कनेक्ट करें।</string>
+    <string name="pairing_ble_starting">ब्लूटूथ शुरू हो रहा है…</string>
+    <string name="pairing_ble_peripheral_hint">यह फ़ोन ब्लूटूथ पर स्वयं को खोजने योग्य बनाता है, और कंप्यूटर इससे कनेक्ट करता है।</string>
+    <string name="pairing_ble_stopped_away">ऐप छोड़ने पर पेयरिंग रुक गई। पेयर करने के लिए कंप्यूटर का कोड फिर से स्कैन करें।</string>
+    <string name="pairing_ble_stopped_timeout">समय पर कोई कंप्यूटर कनेक्ट नहीं हुआ, इसलिए यह फ़ोन अब खोजने योग्य नहीं रहा। कंप्यूटर का कोड फिर से स्कैन करें।</string>
+    <string name="pairing_qr_stopped_timeout">कंप्यूटर ने जवाब देना बंद कर दिया, इसलिए पेयरिंग रुक गई। फिर से कोशिश करने के लिए कंप्यूटर का कोड स्कैन करें।</string>
+    <string name="pairing_nfc_stopped_timeout">समय पर किसी रीडर ने जवाब नहीं दिया, इसलिए पेयरिंग रुक गई। इसे कंप्यूटर से फिर शुरू करें।</string>
+    <string name="pairing_qr_title">QR पेयरिंग</string>
+    <string name="pairing_qr_flip_to_scan">जवाब स्कैन करें</string>
+    <string name="pairing_qr_restart">रद्द करें, फिर कंप्यूटर के कोड से दोबारा शुरू करें।</string>
+    <string name="pairing_qr_step1">चरण 1: कैमरा कंप्यूटर के एनिमेटेड कोड की ओर रखें और पूरा कोड फ़्रेम में रखें।</string>
+    <string name="pairing_qr_step3">चरण 3: कैमरा कंप्यूटर के जवाब की ओर रखें। पढ़े जाने के बाद मिलान कोड यहाँ दिखाई देगा।</string>
+    <string name="pairing_qr_step2">चरण 2: कंप्यूटर पर ‘My device shows its code — next’ दबाएँ और उसे यह स्क्रीन दिखाएँ। जब वह अपना जवाब दिखाए, तभी ‘जवाब स्कैन करें’ पर टैप करें।</string>
+    <string name="pairing_failed_mitm">कोई इस लिंक में हस्तक्षेप कर सकता है: कंप्यूटर का जवाब जाँच में विफल रहा। कुछ भी सहेजा नहीं गया। रुकें और जाँचें कि स्क्रीन के पास कोई अन्य व्यक्ति तो नहीं है।</string>
+    <string name="pairing_failed_malformed">कंप्यूटर ने ऐसा संदेश भेजा जिसे यह फ़ोन पढ़ नहीं सका। कुछ भी सहेजा नहीं गया।</string>
+    <string name="pairing_failed_card">यह वह कंप्यूटर नहीं है जिसका कोड आपने स्कैन किया था। कुछ भी सहेजा नहीं गया।</string>
+    <string name="pairing_failed_other">पेयरिंग पूरी नहीं हुई। कुछ भी सहेजा नहीं गया।</string>
+    <string name="pairing_qr_unavailable">इस फ़ोन पर QR पेयरिंग नहीं खुल सकी। वापस जाएँ और कंप्यूटर का कोड फिर से स्कैन करें।</string>
+    <string name="pairing_sas_title">कोड का मिलान करें</string>
+    <string name="pairing_sas_match">ये मेल खाते हैं — पुष्टि करें</string>
+    <string name="pairing_sas_mismatch">ये मेल नहीं खाते</string>
+    <string name="pairing_sas_hint">दोनों स्क्रीन पर कोड एक समान होना चाहिए। यदि यह अलग है, तो कोई इस लिंक में हस्तक्षेप कर सकता है: अस्वीकार करें और फिर से कोशिश करें।</string>
+    <string name="pairing_sas_name_field">इस कंप्यूटर के लिए नाम</string>
+    <string name="pairing_grant_title">वॉलेट साझा करें</string>
+    <string name="pairing_grant_share_nothing">अभी कुछ साझा न करें</string>
+    <string name="pairing_grant_share_and_sync">साझा करें और सिंक करें</string>
+    <string name="pairing_grant_paired_sees_nothing">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ पेयर हो गया है और अभी आपका कोई वॉलेट नहीं देख सकता।</string>
+    <string name="pairing_grant_hint">चुनें कि यह किन वॉलेट को देख सकता है। इसे उनके नाम, पते और पतों के लेबल मिलते हैं, कभी सीड नहीं।</string>
+    <string name="help_wallet_sharing_title">कंप्यूटर क्या देखता है</string>
+    <string name="help_wallet_sharing_body">पेयर किया गया कंप्यूटर केवल वे वॉलेट देखता है जिन्हें आप उसके साथ साझा करते हैं: उनके नाम, सीड के प्रकार और पते, साथ ही प्रत्येक पते पर यहाँ की गई सेटिंग्स (लेबल, रंग, छिपा हुआ, कोल्ड, web3)। सीड और कुंजियाँ कभी इस फ़ोन से बाहर नहीं जातीं।\n\nउसके द्वारा माँगा गया हर हस्ताक्षर फिर भी आपकी स्वीकृति के लिए यहीं रुकता है। वह क्या देख सकता है इसमें किया गया बदलाव अगली बार कनेक्ट होने पर लागू होता है: यह फ़ोन कभी अपने-आप किसी कंप्यूटर से संपर्क नहीं करता।</string>
+    <string name="pairing_grant_no_wallets_title">इस फ़ोन पर कोई वॉलेट नहीं है</string>
+    <string name="pairing_grant_no_wallets_body">एक वॉलेट बनाएँ या इम्पोर्ट करें, फिर उसे ‘डिवाइस’ सूची से साझा करें।</string>
+    <string name="pairing_grant_wallets_caption">वॉलेट</string>
+    <string name="pairing_done_title">कंप्यूटर पेयर हो गया</string>
+    <string name="pairing_done">पूर्ण</string>
+    <string name="pairing_done_recorded">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ पेयर होकर इस फ़ोन पर सहेजा गया है।</string>
+    <string name="pairing_done_no_access">यह अभी कोई वॉलेट नहीं देख सकता। ‘डिवाइस’ सूची में चुनें कि यह किन वॉलेट को देख सकता है।</string>
+    <string name="pairing_forget_question">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ की पेयरिंग हटाएँ? इसकी सारी पहुँच समाप्त हो जाएगी और इसे फिर से पेयर करना होगा।</string>
+    <string name="pairing_forget_confirm">इस कंप्यूटर की पेयरिंग हटाएँ</string>
+    <string name="pairing_forget_keep">इसे रखें</string>
+    <string name="pairing_unpair">इस कंप्यूटर की पेयरिंग हटाएँ</string>
+    <string name="pairing_peer_delete">पेयरिंग हटाएँ</string>
+    <string name="pairing_peer_delete_named">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ की पेयरिंग हटाएँ</string>
+    <string name="pairing_replace_caption">पहले पेयर किए गए</string>
+    <string name="pairing_replace_hint">पेयरिंग हटाने के लिए उस कंप्यूटर पर टैप करें जिसकी जगह यह ले रहा है।</string>
+    <string name="pairing_replace_keep_all">सभी रखें</string>
+    <string name="pairing_replace_unpaired">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ की पेयरिंग हटा दी गई है, अब वह आपके वॉलेट नहीं देख सकता।</string>
+    <string name="pairing_fingerprint">कुंजी फ़िंगरप्रिंट <xliff:g id="fingerprint" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_shared_wallets">साझा किए गए वॉलेट</string>
+    <string name="pairing_shared_wallets_hint">टिक किए गए वॉलेट इस कंप्यूटर के साथ साझा हैं।</string>
+    <plurals name="pairing_unknown_grants">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> पहुँच अनुमति ऐसे वॉलेट के लिए है जो इस फ़ोन पर नहीं है। यदि वह वॉलेट वापस आता है तो यह लागू रहेगी; इसे साफ़ करने के लिए पेयरिंग हटाएँ।</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> पहुँच अनुमतियाँ ऐसे वॉलेट के लिए हैं जो इस फ़ोन पर नहीं हैं। यदि वे वॉलेट वापस आते हैं तो ये लागू रहेंगी; इन्हें साफ़ करने के लिए पेयरिंग हटाएँ।</item>
+    </plurals>
+    <string name="pairing_grant_will_share">अगली बार कनेक्ट होने पर <xliff:g id="wallet" example="Main">%1$s</xliff:g> को <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g> के साथ साझा किया जाएगा।</string>
+    <string name="pairing_grant_will_remove">अगली बार कनेक्ट होने पर <xliff:g id="wallet" example="Main">%1$s</xliff:g> को <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g> से हटा दिया जाएगा।</string>
+    <string name="pairing_pro_caption">PRO</string>
+    <string name="pairing_pro_toggle">Pro कुंजी सत्यापन की अनुमति दें</string>
+    <string name="pairing_could_not_save">सहेजा नहीं जा सका: <xliff:g id="reason" example="storage unavailable">%1$s</xliff:g></string>
+    <string name="pairing_pro_hint">यह कंप्यूटर को आपकी Pro पात्रता जाँचने देता है। केवल उसी कंप्यूटर के लिए चालू करें जिस पर आपको भरोसा है।</string>
+    <string name="pairing_bluetooth_rationale">ब्लूटूथ आपके कंप्यूटर को इस फ़ोन से कनेक्ट करने देता है। यह ऐप कभी अन्य डिवाइस स्कैन नहीं करता और न ही आपका स्थान पढ़ता है।</string>
+    <string name="pairing_bluetooth_refused">ब्लूटूथ अनुमति बंद है, इसलिए कंप्यूटर कनेक्ट नहीं हो सकता। सिस्टम सेटिंग्स में ‘आस-पास के डिवाइस’ की अनुमति दें।</string>
+    <string name="pairing_bluetooth_allow">ब्लूटूथ की अनुमति दें</string>
+    <string name="bluetooth_enable">ब्लूटूथ चालू करें</string>
+    <string name="pairing_identity_unreadable">पेयर हो गया, लेकिन यह फ़ोन कंप्यूटर की पहचान वापस नहीं पढ़ सका। ‘डिवाइस’ सूची से वॉलेट साझा करें।</string>
+    <string name="pairing_rejection_not_relayed">अस्वीकृति कंप्यूटर तक नहीं पहुँच सकी। वहाँ भी पेयरिंग रद्द कर दें।</string>
+    <string name="pairing_desktop_already_removed">वह कंप्यूटर पहले ही हटाया जा चुका है।</string>
+    <string name="pairing_could_not_open">पेयरिंग सत्र नहीं खोला जा सका</string>
+    <string name="pairing_link_open_no_roster_edit">किसी कंप्यूटर के साथ लिंक खुला है। कोई कंप्यूटर क्या देख सकता है, यह बदलने से पहले उसे पूरा करें या रद्द करें।</string>
+    <string name="pairing_no_sas_readable">यह फ़ोन मिलान कोड नहीं पढ़ सका। रद्द करें और फिर से पेयर करें।</string>
+    <string name="pairing_step_failed">यह फ़ोन यह चरण पूरा नहीं कर सका। रद्द करें और फिर से पेयर करें।</string>
+    <string name="pairing_step_dropped">यह फ़ोन यह चरण पूरा नहीं कर सका। वापस जाएँ और पेयरिंग फिर से शुरू करें।</string>
+    <string name="pairing_outcome_paired">पेयर हो गया।</string>
+    <string name="pairing_outcome_rejected">पेयरिंग अस्वीकृत: कोड मेल नहीं खाए।</string>
+    <string name="pairing_outcome_mitm">पेयरिंग रद्द की गई: कोई इस लिंक में हस्तक्षेप कर सकता है। कुछ भी सहेजा नहीं गया। यहाँ दोबारा कोशिश न करें; कंप्यूटर के सामने QR कोड से पेयर करें।</string>
+    <string name="pairing_outcome_malformed">पेयरिंग विफल: कंप्यूटर ने ऐसा संदेश भेजा जिसे यह फ़ोन पढ़ नहीं सका।</string>
+    <string name="pairing_outcome_card">पेयरिंग रुक गई: जवाब देने वाला कंप्यूटर वह नहीं है जिसका कोड आपने स्कैन किया था।</string>
+    <string name="pairing_outcome_nothing_to_confirm">पुष्टि करने के लिए कुछ नहीं है।</string>
+    <string name="pairing_outcome_not_completed">पेयरिंग पूरी नहीं हुई। पेयर करने के लिए कंप्यूटर का कोड फिर से स्कैन करें।</string>
+    <string name="session_could_not_open_session">सत्र नहीं खोला जा सका</string>
+    <string name="session_step_dropped">यह फ़ोन यह चरण पूरा नहीं कर सका। वापस जाएँ और सिंक फिर से शुरू करें।</string>
+    <string name="pairing_no_link_slot">इस बिल्ड में लिंक स्लॉट नहीं है, इसलिए कोई पेयरिंग नहीं खोली जा सकती।</string>
+    <string name="pairing_nothing_to_confirm">पुष्टि करने के लिए अब कोई हैंडशेक नहीं है। कंप्यूटर का कोड फिर से स्कैन करें।</string>
+    <string name="pairing_app_locked">ऐप लॉक है। पेयर करने के लिए इसे अनलॉक करें।</string>
+    <string name="pairing_confirm_not_answered">इस फ़ोन ने समय पर जवाब नहीं दिया। रद्द करें और फिर से पेयर करें।</string>
+    <string name="pairing_confirm_still_saving">यह फ़ोन अभी पेयरिंग सहेज रहा है। दोबारा पेयर करने से पहले ‘डिवाइस’ देखें।</string>
+    <string name="pairing_retry_save">फिर से सहेजने की कोशिश करें</string>
+    <string name="pairing_retry_saved_desktop_left">सहेजा गया, लेकिन कंप्यूटर पहले ही अलग हो गया। ‘डिवाइस’ में इस कंप्यूटर को देखें।</string>
+    <string name="pairing_no_card_window">इस फ़ोन के पास जवाब देने के लिए कोई कंप्यूटर कोड नहीं है। वापस जाएँ, ‘कंप्यूटर स्कैन करें’ चुनें और कंप्यूटर की स्क्रीन पर दिखने वाला कोड स्कैन करें।</string>
+    <string name="pairing_failed_with">यह चरण इस फ़ोन पर विफल रहा (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>)।</string>
+    <string name="pairing_no_wallet_access">कोई वॉलेट पहुँच नहीं</string>
+    <plurals name="pairing_wallet_count">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> वॉलेट</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> वॉलेट</item>
+    </plurals>
+    <string name="pairing_peer_summary"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g></string>
+    <string name="pairing_peer_summary_pro"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g> · Pro</string>
+    <string name="pairing_no_session_yet">अभी कोई सत्र नहीं</string>
+    <string name="pairing_unreadable_clock">अंतिम बार देखा गया: घड़ी पढ़ी नहीं जा सकी</string>
+    <string name="pairing_last_seen">अंतिम बार देखा गया <xliff:g id="time" example="2026-10-16 10:31">%1$s</xliff:g></string>
+    <plurals name="pairing_not_seen_for_days">
+        <item quantity="one"><xliff:g id="days" example="30">%1$d</xliff:g> दिन से अधिक समय से कोई संपर्क नहीं</item>
+        <item quantity="other"><xliff:g id="days" example="30">%1$d</xliff:g> दिन से अधिक समय से कोई संपर्क नहीं</item>
+    </plurals>
+    <string name="pairing_transport_ble">ब्लूटूथ</string>
+    <string name="pairing_transport_ble_detail">यह फ़ोन खोजने योग्य बनता है; कंप्यूटर इससे कनेक्ट करता है</string>
+    <string name="pairing_transport_qr">QR कोड</string>
+    <string name="pairing_transport_qr_detail">स्क्रीन के बीच एनिमेटेड कोड दिखाएँ और स्कैन करें</string>
+    <string name="pairing_transport_loopback">इन-प्रोसेस</string>
+    <string name="pairing_transport_loopback_detail">परीक्षण लिंक — वास्तविक कंप्यूटर नहीं</string>
+    <string name="pairing_transport_nfc">NFC</string>
+    <string name="pairing_transport_nfc_detail">फ़ोन को कंप्यूटर के NFC रीडर पर रखें</string>
+
+    <!-- ui/session: the two responder screens -->
+    <string name="session_ble_card_routed_title">ब्लूटूथ से सिंक करें</string>
+    <string name="session_ble_card_routed_hint">आपके वॉलेट के पते पढ़ने के लिए कंप्यूटर ब्लूटूथ से फिर जुड़ता है। हर हस्ताक्षर आपकी स्वीकृति के लिए यहीं रुकता है।</string>
+    <string name="session_ble_card_routed_waiting">AirNox Wallet की प्रतीक्षा हो रही है। सेटअप पूरा करने के लिए यह ब्लूटूथ से फिर जुड़ता है।</string>
+    <string name="session_ble_card_free_title">कंप्यूटर के लिए खोजने योग्य</string>
+    <string name="session_ble_card_free_hint">ऐप खुला रहने पर पेयर किए गए कंप्यूटर इस फ़ोन को खोज सकते हैं। हर हस्ताक्षर आपकी स्वीकृति के लिए यहीं रुकता है।</string>
+    <string name="session_ble_card_free_waiting">कंप्यूटर की प्रतीक्षा हो रही है। आपका कोई भी पेयर किया गया कंप्यूटर ब्लूटूथ से फिर जुड़ सकता है।</string>
+    <string name="help_findable_title">कंप्यूटर इस फ़ोन को कैसे खोजते हैं</string>
+    <string name="help_findable_body">यहाँ आपको कुछ भी स्कैन नहीं करना है, और इस स्क्रीन पर बने रहने की भी ज़रूरत नहीं है। जब तक ऐप खुला है, इस फ़ोन के साथ पेयर किए गए कंप्यूटर इसे खोज सकते हैं। ऐप बंद करते ही यह खोजने योग्य नहीं रहता।\n\nयह ऐसे नाम से स्वयं को प्रसारित करता है जो हर कुछ मिनट में बदलता रहता है, ताकि कोई इसे ट्रैक न कर सके। हर हस्ताक्षर आपकी स्वीकृति के लिए यहीं रुकता है।</string>
+
+    <!-- ui/session: the live status line -->
+    <string name="session_status_desktop_connected">कंप्यूटर कनेक्टेड है। इसके अनुरोध पूरे किए जा रहे हैं…</string>
+    <string name="session_status_bluetooth_off">इस फ़ोन पर ब्लूटूथ बंद है। इसे चालू करें ताकि कंप्यूटर फिर से कनेक्ट हो सके।</string>
+    <string name="session_status_starting">ब्लूटूथ शुरू हो रहा है…</string>
+
+    <!-- ui/session: how a session ended, and the two exits -->
+    <string name="session_end_closed">कंप्यूटर ने सत्र बंद कर दिया।</string>
+    <string name="session_end_sync_finished">कंप्यूटर ने अपना सिंक पूरा करके सत्र बंद कर दिया।</string>
+    <string name="session_end_unpaired">कंप्यूटर ने इस फ़ोन से पेयरिंग हटा दी है और अब यह कुछ नहीं माँग सकता।</string>
+    <string name="session_end_unexpected">सत्र अप्रत्याशित रूप से समाप्त हो गया। कुछ भी अधूरा नहीं छूटा; इसे फिर से शुरू करें।</string>
+    <string name="session_end_bluetooth_off_here">इस फ़ोन पर ब्लूटूथ बंद कर दिया गया था, इसलिए सत्र रुक गया। कुछ भी अधूरा नहीं छूटा; फिर से कनेक्ट करने के लिए ब्लूटूथ चालू करें।</string>
+    <string name="session_end_signed_then_lost">इस फ़ोन द्वारा हस्ताक्षर करने के बाद लिंक टूट गया। दोबारा हस्ताक्षर करने से पहले कंप्यूटर पर जाँच लें: हो सकता है हस्ताक्षर उसे मिल चुका हो।</string>
+    <string name="session_end_desktop_unreachable">कंप्यूटर से संपर्क टूट गया: वह सीमा से बाहर हो सकता है, या उसका ब्लूटूथ या ऐप बंद हो गया हो। कुछ भी अधूरा नहीं छूटा; वापस आने पर फिर से शुरू करें।</string>
+    <string name="session_stall_ended">कंप्यूटर ने जवाब देना बंद कर दिया, इसलिए फ़ोन ने सत्र समाप्त कर दिया। कंप्यूटर से फिर से शुरू करें।</string>
+    <string name="session_stall_sync_not_started">कंप्यूटर ने सिंक शुरू नहीं किया। इस ऐप के खुले रहते हुए कंप्यूटर पर ‘सिंक’ दबाएँ।</string>
+    <string name="session_lock_ended_qr_session">लॉक ने QR सत्र समाप्त कर दिया। कंप्यूटर से इसे दोबारा शुरू करें।</string>
+    <string name="session_stall_card_unanswered">समय पर कोई कंप्यूटर कनेक्ट नहीं हुआ। कंप्यूटर का कोड फिर से स्कैन करें।</string>
+    <string name="session_stall_idle_ended">कंप्यूटर ने कुछ भी माँगना बंद कर दिया, इसलिए फ़ोन ने सत्र समाप्त कर दिया। कंप्यूटर से फिर से शुरू करें।</string>
+    <string name="session_end_sign_another">एक और हस्ताक्षर करें</string>
+    <string name="session_end_wait_for_another">अगले की प्रतीक्षा करें</string>
+    <string name="session_end_finished">समाप्त</string>
+    <string name="session_end_advertise_again">एक और लेन-देन करना है? ‘अगले की प्रतीक्षा करें’ पर टैप करें: यह फ़ोन फिर से खोजने योग्य हो जाएगा और कंप्यूटर अपने-आप फिर जुड़ जाएगा।</string>
+
+    <!-- ui/session: notifications -->
+    <string name="session_notifications_rationale">जब ऐप बैकग्राउंड में हो और कोई कंप्यूटर हस्ताक्षर माँगे, तब AirNox Vault आपको सूचित करता है।</string>
+    <string name="session_notifications_off">सूचनाएँ बंद हैं: बैकग्राउंड में आने वाला अनुरोध एक मिनट बाद अस्वीकार कर दिया जाता है। सिस्टम सेटिंग्स में इनकी अनुमति दें।</string>
+
+    <!-- ui/notify -->
+    <string name="notify_channel_requests">हस्ताक्षर अनुरोध</string>
+    <string name="notify_channel_requests_description">जब AirNox Vault बैकग्राउंड में होता है तब कंप्यूटर जवाब माँगता है।</string>
+    <string name="notify_channel_link">कंप्यूटर लिंक</string>
+    <string name="notify_channel_link_description">बैकग्राउंड में रहते हुए भी AirNox Vault ब्लूटूथ पर कंप्यूटर की सेवा जारी रखता है।</string>
+    <string name="notify_request_sign_title">हस्ताक्षर अनुरोध</string>
+    <string name="notify_request_verify_title">पता जाँच</string>
+    <string name="notify_request_body">अस्वीकार होने से पहले समीक्षा करने के लिए AirNox Vault खोलें</string>
+    <string name="notify_request_public_body">एक कंप्यूटर जवाब की प्रतीक्षा कर रहा है</string>
+    <string name="notify_declined_sign_title">हस्ताक्षर अनुरोध अस्वीकृत</string>
+    <string name="notify_declined_verify_title">पता जाँच रद्द</string>
+    <string name="notify_declined_body">समय पर जवाब नहीं दिया गया</string>
+    <string name="notify_locked_title">अनुरोध अस्वीकृत: ऐप लॉक है</string>
+    <string name="notify_locked_body">ऑटो-लॉक का समय पूरा हो गया, इसलिए ऐप लॉक हो गया और कंप्यूटर को सूचित कर दिया गया। इसे अनलॉक करें, फिर कंप्यूटर से अनुरोध दोबारा भेजें।</string>
+    <string name="notify_declined_public_body">कंप्यूटर के अनुरोध का समय पर जवाब नहीं दिया गया</string>
+    <string name="notify_locked_public_body">AirNox Vault लॉक हो गया</string>
+    <string name="notify_link_title">कंप्यूटर से जुड़ा है</string>
+    <string name="notify_link_body">बैकग्राउंड में रहते हुए AirNox Vault इसकी सेवा जारी रखता है</string>
+    <string name="notify_link_waiting_title">कंप्यूटर की प्रतीक्षा हो रही है</string>
+    <string name="notify_link_waiting_body">अभी कोई कंप्यूटर जुड़ा नहीं है। प्रतीक्षा जारी रखने या रोकने के लिए AirNox Vault खोलें।</string>
+
+    <!-- ui/session: the held-question countdown -->
+    <string name="session_auto_declines">अपने-आप अस्वीकार</string>
+    <string name="session_auto_cancels">अपने-आप रद्द</string>
+    <string name="session_deadline_line"><xliff:g id="minutes" example="0">%2$d</xliff:g>:<xliff:g id="seconds" example="20">%3$02d</xliff:g> में <xliff:g id="consequence" example="Auto-declines">%1$s</xliff:g></string>
+    <string name="session_answer_sent">जवाब कंप्यूटर को भेज दिया गया।</string>
+
+    <!-- ui/session: the signing confirm -->
+    <string name="session_confirm_transaction_for">लेन-देन की पुष्टि करें (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_sign_message_for">संदेश पर हस्ताक्षर करें (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_accept">स्वीकार करें</string>
+    <string name="session_decline">अस्वीकार करें</string>
+    <string name="session_acknowledge">मैंने ऊपर दी गई चेतावनियाँ पढ़ ली हैं और मैं फिर भी इस पर हस्ताक्षर करना चाहता हूँ।</string>
+    <string name="session_cannot_show_title">यह अनुरोध नहीं दिखाया जा सकता</string>
+    <string name="session_will_not_sign">यह डिवाइस उस चीज़ पर हस्ताक्षर नहीं करेगा जिसे वह आपको दिखा नहीं सकता: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>।</string>
+    <string name="session_decline_it_here">इसे यहीं अस्वीकार करें। यदि यह बार-बार होता है, तो कंप्यूटर और इस ऐप दोनों को अपडेट करें।</string>
+    <string name="session_wallet">वॉलेट</string>
+    <string name="session_show_bytes">बाइट्स दिखाएँ</string>
+    <string name="session_hide_bytes">बाइट्स छिपाएँ</string>
+    <string name="session_show_digest">डाइजेस्ट दिखाएँ</string>
+    <string name="session_hide_digest">डाइजेस्ट छिपाएँ</string>
+    <string name="session_verified_caption">इस डिवाइस पर सत्यापित</string>
+    <string name="session_item_caption">आइटम <xliff:g id="item" example="2">%1$d</xliff:g> / <xliff:g id="items" example="3">%2$d</xliff:g></string>
+    <string name="session_network">नेटवर्क</string>
+    <string name="session_testnet_mark">Testnet: एक परीक्षण नेटवर्क, जिसके कॉइन का कोई मूल्य नहीं होता।</string>
+    <string name="session_wallet_contract">वॉलेट कॉन्ट्रैक्ट</string>
+    <string name="session_from">प्रेषक</string>
+    <string name="session_filter_refused">यह डिवाइस इस पर हस्ताक्षर नहीं करेगा। <xliff:g id="rule" example="Unlimited approvals are blocked.">%1$s</xliff:g></string>
+    <string name="session_path">व्युत्पत्ति पथ</string>
+    <string name="session_path_value"><xliff:g id="path" example="m/44'/60'/0'/0/0">%1$s</xliff:g> (<xliff:g id="scheme" example="bip32">%2$s</xliff:g>)</string>
+    <string name="session_digest">डाइजेस्ट</string>
+    <string name="session_digest_profile">डाइजेस्ट प्रोफ़ाइल</string>
+    <string name="session_item_header"><xliff:g id="operation" example="Send">%1$s</xliff:g> · <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_item_header_spoken"><xliff:g id="operation" example="Send">%1$s</xliff:g>, <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_message_caption">संदेश (<xliff:g id="kind" example="personal_sign">%1$s</xliff:g>)</string>
+    <string name="session_message_unknown_domain">अज्ञात डोमेन</string>
+    <plurals name="session_message_bytes_caption">
+        <item quantity="one">संदेश बाइट्स · <xliff:g id="bytes" example="1">%1$d</xliff:g> बाइट</item>
+        <item quantity="other">संदेश बाइट्स · <xliff:g id="bytes" example="110">%1$d</xliff:g> बाइट्स</item>
+    </plurals>
+    <string name="session_message_not_text">यह संदेश पढ़ने योग्य टेक्स्ट नहीं है, इसलिए केवल इसके बाइट्स दिखाए गए हैं। तभी हस्ताक्षर करें जब आप जानते हों कि इसे किसने बनाया है।</string>
+    <string name="help_signing_title">यह स्क्रीन क्या दिखाती है</string>
+    <string name="help_signing_body">यहाँ दिखाई गई हर जानकारी इस डिवाइस ने स्वयं उन बाइट्स से निकाली है जिन पर यह हस्ताक्षर करेगा: यह कभी भी अनुरोध का कंप्यूटर द्वारा भेजा गया विवरण नहीं दिखाता।\n\nजो टोकन इस डिवाइस की ज्ञात-विश्वसनीय टोकन सूची में नहीं है, उसे वैसा ही दिखाया जाता है, और केवल इतना होना कोई चेतावनी नहीं है। जहाँ बाइट्स में कोई जानकारी न हो—जैसे किसी खाते में कौन-सा टोकन है—वहाँ डिवाइस अनुमान लगाने के बजाय साफ़ बताता है, और ऐसा प्राप्तकर्ता या राशि नहीं दिखाता जो गलत लेन-देन दर्शाए।\n\nजिसे पढ़ना ज़रूरी हो, ऐसी चेतावनी के नीचे बॉक्स पर टिक करने तक ‘स्वीकार करें’ बंद रहता है। जो हस्ताक्षर कभी समाप्त नहीं होता, वह तब तक मान्य रहता है जब तक उसका नॉन्स खाता आगे न बढ़ जाए, इसलिए इसे कई दिन बाद भी भेजा जा सकता है।</string>
+    <string name="help_request_unreadable_title">जब कोई अनुरोध नहीं दिखाया जा सकता</string>
+    <string name="help_request_unreadable_body">यह डिवाइस केवल उसी पर हस्ताक्षर या पुष्टि करता है जिसे वह आपको पूरी तरह दिखा सके। जिस अनुरोध को यह पढ़ नहीं सकता या जिसके हिस्से मेल नहीं खाते, उस पर ‘स्वीकार करें’ का विकल्प बिल्कुल नहीं मिलता।\n\nरोकने पर कंप्यूटर को तुरंत पता चल जाता है, ताकि वह ऐसे जवाब की प्रतीक्षा न करे जो नहीं आएगा।\n\nयदि यह बार-बार होता है, तो संभवतः कंप्यूटर और इस ऐप के संस्करण मेल नहीं खा रहे हैं: दोनों को अपडेट करें।</string>
+    <string name="session_no_meta_transaction">ऊपर दी गई हर जानकारी इस डिवाइस ने स्वयं उन बाइट्स से निकाली है जिन पर यह हस्ताक्षर करेगा।</string>
+    <string name="session_no_meta_message">यह डिवाइस यह नहीं दिखा सकता कि कंप्यूटर ने यह क्यों माँगा। तभी स्वीकृत करें जब आपने इसे कंप्यूटर पर शुरू किया हो।</string>
+    <string name="session_cannot_read_title">यह अनुरोध पढ़ा नहीं जा सकता</string>
+    <string name="session_tell_and_stop">कंप्यूटर को बताएँ और रोकें</string>
+    <string name="session_cannot_read_body">कंप्यूटर इस डिवाइस से किसी ऐसी चीज़ पर हस्ताक्षर करने को कह रहा है जिसे यह पढ़ नहीं सकता: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>।</string>
+    <string name="session_fault_unreadable_request">ऐसा अनुरोध जिसे ऐप का यह संस्करण दिखाना नहीं जानता</string>
+    <string name="session_cannot_read_nothing_signed">कुछ भी हस्ताक्षरित नहीं हुआ। रोकने से कंप्यूटर को सूचना मिल जाती है ताकि वह प्रतीक्षा न करे।</string>
+    <string name="session_undisplayable_ragged">अनुरोध के हिस्से आपस में मेल नहीं खाते, इसलिए यह डिवाइस यह नहीं बता सकता कि प्रत्येक हस्ताक्षर किस पर लागू होगा</string>
+    <plurals name="session_undisplayable_oversized">
+        <item quantity="one">संदेश <xliff:g id="bytes" example="5001">%1$d</xliff:g> बाइट का है, जो इस स्क्रीन की पूरी प्रदर्शन सीमा से अधिक है — और उन बाइट्स पर हस्ताक्षर नहीं किया जाना चाहिए जो आपको दिखाए नहीं गए</item>
+        <item quantity="other">संदेश <xliff:g id="bytes" example="5000">%1$d</xliff:g> बाइट्स का है, जो इस स्क्रीन की पूरी प्रदर्शन सीमा से अधिक है — और उन बाइट्स पर हस्ताक्षर नहीं किया जाना चाहिए जो आपको दिखाए नहीं गए</item>
+    </plurals>
+
+    <!-- ui/session: what happened to a decision -->
+    <string name="session_decision_role">निर्णय</string>
+    <string name="session_decision_about_line"><xliff:g id="network" example="Ethereum">%2$s</xliff:g> पर <xliff:g id="line" example="0.12 ETH to 0x8b2E5f…41aF">%1$s</xliff:g></string>
+    <string name="session_decision_about_tx"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर एक लेन-देन</string>
+    <string name="session_decision_about_msg"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर एक संदेश</string>
+    <string name="session_decision_signed">हस्ताक्षरित करके कंप्यूटर को भेज दिया गया। यह नेटवर्क तक पहुँचा या नहीं, यह कंप्यूटर पर दिखेगा।</string>
+    <string name="session_decision_signed_message">हस्ताक्षरित करके कंप्यूटर को भेज दिया गया।</string>
+    <string name="session_decision_signed_here">इस डिवाइस पर हस्ताक्षरित किया गया।</string>
+    <string name="session_decision_sent">भेजा गया। कंप्यूटर ने यह लेन-देन प्रसारित किया — <xliff:g id="hash" example="0x5c50…e1f2">%1$s</xliff:g></string>
+    <string name="session_decision_rejected">अस्वीकृत। कुछ भी हस्ताक्षरित नहीं हुआ, और कंप्यूटर को बता दिया गया है।</string>
+    <string name="session_decision_rejected_here">अस्वीकृत। कुछ भी हस्ताक्षरित नहीं हुआ।</string>
+    <string name="session_decision_withdrawn">कंप्यूटर ने यह अनुरोध वापस ले लिया। कुछ भी हस्ताक्षरित नहीं हुआ।</string>
+    <string name="session_decision_timed_out">समय पर जवाब नहीं दिया गया। कुछ भी हस्ताक्षरित नहीं हुआ, और कंप्यूटर को बता दिया गया है।</string>
+    <string name="session_decision_timed_out_here">समय पर जवाब नहीं दिया गया। कुछ भी हस्ताक्षरित नहीं हुआ।</string>
+    <string name="session_decision_sign_failed">यह डिवाइस हस्ताक्षर नहीं कर सका (वॉलेट लॉक है या मौजूद नहीं है)। कंप्यूटर को बता दिया गया; कुछ भी हस्ताक्षरित नहीं हुआ।</string>
+    <string name="session_decision_sign_failed_here">यह डिवाइस हस्ताक्षर नहीं कर सका (वॉलेट लॉक है या मौजूद नहीं है)। कुछ भी हस्ताक्षरित नहीं हुआ।</string>
+    <string name="session_decision_late">बहुत देर हो गई — अनुरोध पहले ही समाप्त हो चुका था, इसलिए कंप्यूटर को कोई जवाब नहीं मिला। कुछ भी हस्ताक्षरित नहीं हुआ।</string>
+    <string name="session_decision_session_gone">आपका जवाब भेजे जाने से पहले कंप्यूटर से लिंक टूट गया। कुछ भी हस्ताक्षरित नहीं हुआ।</string>
+    <string name="session_decision_device_fault">आपका निर्णय पूरा नहीं हो सका, और यह ज्ञात नहीं है कि कंप्यूटर को क्या मिला। यहाँ कुछ भी हस्ताक्षरित नहीं हुआ; कंप्यूटर से फिर से शुरू करें।</string>
+
+    <!-- journal -->
+    <string name="journal_refused_storage">हस्ताक्षरित नहीं हुआ: लॉग इस हस्ताक्षर को रिकॉर्ड नहीं कर सका। इस फ़ोन पर थोड़ा स्टोरेज खाली करें और फिर से कोशिश करें।</string>
+    <string name="journal_refused_locked">हस्ताक्षरित नहीं हुआ: लॉग इस हस्ताक्षर को रिकॉर्ड नहीं कर सका। फ़ोन अनलॉक करें और फिर से कोशिश करें।</string>
+    <string name="journal_refused_fault">हस्ताक्षरित नहीं हुआ: लॉग इस हस्ताक्षर को रिकॉर्ड नहीं कर सका। फिर से कोशिश करें; यदि यह दोहराए, तो ऐप पुनः प्रारंभ करें।</string>
+    <string name="journal_menu">लॉग</string>
+    <string name="journal_title">लॉग</string>
+    <string name="journal_entry_title">लॉग प्रविष्टि</string>
+    <string name="journal_filter_important">महत्वपूर्ण</string>
+    <string name="journal_filter_everything">सभी</string>
+    <string name="journal_filter_all">सभी</string>
+    <string name="journal_filter_deleted_wallets">हटाए गए वॉलेट</string>
+    <string name="journal_filter_wallet">वॉलेट: <xliff:g id="wallet" example="All">%1$s</xliff:g></string>
+    <string name="journal_filter_kind">प्रकार: <xliff:g id="kind" example="All">%1$s</xliff:g></string>
+    <string name="journal_kind_signatures">हस्ताक्षर</string>
+    <string name="journal_kind_requests">अनुरोध</string>
+    <string name="journal_kind_addresses">पते</string>
+    <string name="journal_kind_devices">डिवाइस</string>
+    <string name="journal_kind_wallets">वॉलेट</string>
+    <string name="journal_kind_security">सुरक्षा</string>
+    <string name="journal_filter_title">लॉग फ़िल्टर करें</string>
+    <string name="journal_filter_kind_caption">प्रकार</string>
+    <string name="journal_filter_wallet_caption">वॉलेट</string>
+    <string name="journal_filter_done">पूर्ण</string>
+    <string name="journal_kind_all_hint">हर रिकॉर्ड की गई क्रिया</string>
+    <string name="journal_kind_signatures_hint">हस्ताक्षरित, हस्ताक्षर विफल, प्रसारित</string>
+    <string name="journal_kind_requests_hint">अस्वीकृत, समय समाप्त, वापस लिए गए, अनुत्तरित</string>
+    <string name="journal_kind_addresses_hint">इस फ़ोन पर जाँचे गए पते</string>
+    <string name="journal_kind_devices_hint">पेयरिंग, पेयरिंग हटाना, वॉलेट साझा करना</string>
+    <string name="journal_kind_wallets_hint">निर्मित, इम्पोर्टेड, नाम बदले, चिह्नित, हटाए गए</string>
+    <string name="journal_kind_security_hint">लॉकआउट, ऐप पासवर्ड, रिकवरी वाक्यांश, रीसेट, रिकॉर्ड न हो सकी क्रियाएँ</string>
+    <string name="journal_day_today">आज</string>
+    <string name="journal_day_yesterday">कल</string>
+    <string name="journal_reading">लॉग पढ़ा जा रहा है</string>
+    <string name="journal_copy">कॉपी करें</string>
+    <string name="journal_tx_signed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर हस्ताक्षरित</string>
+    <string name="journal_msg_signed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर संदेश पर हस्ताक्षर किए गए</string>
+    <string name="journal_tx_approved_no_result"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर स्वीकृत; परिणाम रिकॉर्ड नहीं हुआ</string>
+    <string name="journal_tx_sign_failed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर हस्ताक्षर विफल</string>
+    <string name="journal_tx_late"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर बहुत देर से स्वीकृत</string>
+    <string name="journal_tx_device_fault">यह डिवाइस <xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर हस्ताक्षर नहीं कर सका</string>
+    <string name="journal_tx_declined"><xliff:g id="network" example="Solana">%1$s</xliff:g> पर अस्वीकृत</string>
+    <string name="journal_tx_declined_by_rule"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर सिस्टम नियम के तहत अस्वीकृत</string>
+    <string name="journal_tx_timed_out"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर समय समाप्त</string>
+    <string name="journal_tx_expired_unopened"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर बिना खोले समाप्त</string>
+    <string name="journal_tx_withdrawn"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर कंप्यूटर द्वारा वापस लिया गया</string>
+    <string name="journal_tx_link_closed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर जवाब से पहले लिंक बंद हो गया</string>
+    <string name="journal_tx_abandoned"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर अनुत्तरित छोड़ा गया</string>
+    <string name="journal_tx_app_locked"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर ऐप लॉक होने से समाप्त</string>
+    <string name="journal_tx_journal_refused"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर हस्ताक्षरित नहीं हुआ: लॉग इसे रिकॉर्ड नहीं कर सका</string>
+    <string name="journal_broadcast_reported">प्रसारित, जैसा कंप्यूटर ने बताया</string>
+    <string name="journal_paired"><xliff:g id="desktop" example="Office desktop">%1$s</xliff:g> पेयर किया गया</string>
+    <string name="journal_pair_refused">आपने पेयरिंग अस्वीकार की</string>
+    <string name="journal_pair_refused_by_phone">इस फ़ोन ने पेयरिंग अस्वीकार की</string>
+    <string name="journal_unpaired"><xliff:g id="desktop" example="Office desktop">%1$s</xliff:g> की पेयरिंग हटाई गई</string>
+    <string name="journal_unpaired_by_desktop"><xliff:g id="desktop" example="Office desktop">%1$s</xliff:g> ने इस फ़ोन की पेयरिंग हटाई</string>
+    <string name="journal_shared"><xliff:g id="wallet" example="Main">%1$s</xliff:g> को <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g> के साथ साझा किया</string>
+    <string name="journal_withdrawn"><xliff:g id="wallet" example="Main">%1$s</xliff:g> को <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g> से वापस लिया</string>
+    <string name="journal_withdrawn_by_desktop"><xliff:g id="desktop" example="Office desktop">%2$s</xliff:g> ने <xliff:g id="wallet" example="Main">%1$s</xliff:g> का उपयोग बंद किया</string>
+    <string name="journal_wallet_created">वॉलेट बनाया गया: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_imported">वॉलेट इम्पोर्ट किया गया: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_deleted">वॉलेट हटाया गया: <xliff:g id="wallet" example="Old">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_cold">कोल्ड चिह्नित: <xliff:g id="wallet" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_hot">हॉट चिह्नित: <xliff:g id="wallet" example="Daily">%1$s</xliff:g></string>
+    <string name="journal_wallet_renamed"><xliff:g id="old" example="Main">%1$s</xliff:g> का नाम बदलकर <xliff:g id="new" example="Savings">%2$s</xliff:g> किया गया</string>
+    <string name="journal_address_verified"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर पता पुष्ट किया गया</string>
+    <string name="journal_address_not_confirmed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> पर पता पुष्ट नहीं हुआ</string>
+    <plurals name="journal_lockout">
+        <item quantity="one"><xliff:g id="failures" example="1">%1$d</xliff:g> गलत पासवर्ड: <xliff:g id="wait" example="5:00">%2$s</xliff:g> के लिए लॉक</item>
+        <item quantity="other"><xliff:g id="failures" example="5">%1$d</xliff:g> गलत पासवर्ड: <xliff:g id="wait" example="5:00">%2$s</xliff:g> के लिए लॉक</item>
+    </plurals>
+    <plurals name="journal_storage_reset">
+        <item quantity="one">एक अपडेट ने स्टोरेज रीसेट किया और <xliff:g id="count" example="1">%1$d</xliff:g> वॉलेट हटाया</item>
+        <item quantity="other">एक अपडेट ने स्टोरेज रीसेट किया और <xliff:g id="count" example="2">%1$d</xliff:g> वॉलेट हटाए</item>
+    </plurals>
+    <plurals name="journal_gap">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> क्रिया रिकॉर्ड नहीं हो सकी</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> क्रियाएँ रिकॉर्ड नहीं हो सकीं</item>
+    </plurals>
+    <string name="journal_gap_key_lost">पुरानी प्रविष्टियाँ खो गईं: लॉग की कुंजी खोली नहीं जा सकी</string>
+    <string name="journal_unknown">ऐसी क्रिया जिसका वर्णन यह संस्करण नहीं कर सकता</string>
+    <string name="journal_wallet_deleted_mark"><xliff:g id="wallet" example="Old">%1$s</xliff:g> (वॉलेट हटाया गया)</string>
+    <string name="journal_line_pair"><xliff:g id="first" example="Main">%1$s</xliff:g> · <xliff:g id="second" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_over_ble">ब्लूटूथ के ज़रिए</string>
+    <string name="journal_over_qr">QR कोड के ज़रिए</string>
+    <string name="journal_over_nfc">NFC के ज़रिए</string>
+    <string name="journal_line_amount"><xliff:g id="amount" example="0.25">%1$s</xliff:g>, <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g> को</string>
+    <string name="journal_line_token"><xliff:g id="amount" example="0.25">%1$s</xliff:g> (टोकन), <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g> को</string>
+    <string name="journal_line_to"><xliff:g id="to" example="0x71C765…B5f6d8">%1$s</xliff:g> को</string>
+    <string name="journal_empty_title">अभी कोई क्रिया नहीं</string>
+    <string name="journal_empty_text">आपके हस्ताक्षर, पेयरिंग और वॉलेट परिवर्तन इस फ़ोन पर एन्क्रिप्टेड रूप में यहाँ दिखते हैं।</string>
+    <string name="journal_empty_important">अभी कोई महत्वपूर्ण क्रिया नहीं</string>
+    <string name="journal_show_all">सभी दिखाएँ</string>
+    <string name="journal_empty_filtered">इन फ़िल्टर से कुछ मेल नहीं खाता</string>
+    <string name="journal_clear_filters">फ़िल्टर साफ़ करें</string>
+    <string name="journal_unreadable_some">कुछ पुरानी प्रविष्टियाँ पढ़ी नहीं जा सकीं।</string>
+    <string name="journal_unreadable_all">लॉग पढ़ा नहीं जा सका। नई क्रियाएँ अब भी रिकॉर्ड हो रही हैं।</string>
+    <string name="journal_unreadable_locked">लॉग अभी नहीं खोला जा सकता। फ़ोन अनलॉक करें और फिर से कोशिश करें।</string>
+    <string name="journal_end_user">आपने अस्वीकार किया</string>
+    <string name="journal_end_user_cancelled">आपने रद्द किया</string>
+    <string name="journal_end_window">पुष्टि का समय समाप्त हो गया</string>
+    <string name="journal_end_withdrawn">कंप्यूटर ने इसे वापस लिया</string>
+    <string name="journal_end_link">लिंक बंद हो गया</string>
+    <string name="journal_end_lock">ऐप लॉक होने पर समाप्त</string>
+    <string name="journal_end_abandoned">स्क्रीन बिना जवाब के छोड़ दी गई</string>
+    <string name="journal_end_rule">सिस्टम नियम के तहत अस्वीकृत: <xliff:g id="rule" example="Unlimited approvals are blocked">%1$s</xliff:g></string>
+    <string name="journal_entry_heading">#<xliff:g id="number" example="148">%1$s</xliff:g>\u0020\u0020<xliff:g id="date" example="Oct 16, 2026">%2$s</xliff:g>, <xliff:g id="time" example="10:31">%3$s</xliff:g></string>
+    <string name="journal_field_desktop">कंप्यूटर: <xliff:g id="value" example="office-pc">%1$s</xliff:g></string>
+    <string name="journal_field_recorded_as">इस नाम से रिकॉर्ड: <xliff:g id="value" example="AirNox Wallet">%1$s</xliff:g></string>
+    <string name="journal_field_transport">माध्यम: <xliff:g id="value" example="over Bluetooth">%1$s</xliff:g></string>
+    <string name="journal_field_outcome">परिणाम: <xliff:g id="value" example="You declined">%1$s</xliff:g></string>
+    <string name="journal_field_network">नेटवर्क: <xliff:g id="value" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_field_address">पता: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_path">व्युत्पत्ति पथ: <xliff:g id="value" example="m/44\'/60\'/0\'/0/0">%1$s</xliff:g></string>
+    <string name="journal_field_contract_version">वॉलेट कॉन्ट्रैक्ट: <xliff:g id="value" example="v4r2">%1$s</xliff:g></string>
+    <string name="journal_field_message_kind">संदेश का प्रकार: <xliff:g id="value" example="personal_sign">%1$s</xliff:g></string>
+    <string name="journal_field_message_bytes">संदेश आकार, बाइट्स: <xliff:g id="value" example="64">%1$s</xliff:g></string>
+    <string name="journal_field_message_sha256">संदेश SHA-256: <xliff:g id="value" example="9f86d081">%1$s</xliff:g></string>
+    <string name="journal_field_message">संदेश: <xliff:g id="value" example="Sign in to example">%1$s</xliff:g></string>
+    <string name="journal_field_old_name">पुराना नाम: <xliff:g id="value" example="Main">%1$s</xliff:g></string>
+    <string name="journal_field_new_name">नया नाम: <xliff:g id="value" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_field_seed">सीड: <xliff:g id="value" example="bip39">%1$s</xliff:g></string>
+    <string name="journal_field_failures">गलत पासवर्ड: <xliff:g id="value" example="5">%1$s</xliff:g></string>
+    <string name="journal_field_wait">लॉक अवधि: <xliff:g id="value" example="1:00">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_found">पाया गया स्टोरेज फ़ॉर्मेट: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_written">लिखा गया स्टोरेज फ़ॉर्मेट: <xliff:g id="value" example="4">%1$s</xliff:g></string>
+    <string name="journal_field_count">संख्या: <xliff:g id="value" example="12">%1$s</xliff:g></string>
+    <string name="journal_field_to">प्राप्तकर्ता: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_amount">राशि: <xliff:g id="value" example="0.25 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_contract">कॉन्ट्रैक्ट: <xliff:g id="value" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="journal_field_fee">शुल्क सीमा: <xliff:g id="value" example="0.000021 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_from">प्रेषक: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_wallet">वॉलेट: <xliff:g id="value" example="Vault">%1$s</xliff:g></string>
+    <string name="journal_field_digest">डाइजेस्ट: <xliff:g id="value" example="dd">%1$s</xliff:g></string>
+    <string name="journal_field_findings">जाँच निष्कर्ष: <xliff:g id="value" example="none">%1$s</xliff:g></string>
+    <string name="journal_field_items_total">अनुरोध में आइटम: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_broadcast">प्रसारण: <xliff:g id="value" example="Broadcast, as the desktop reports">%1$s</xliff:g></string>
+    <string name="journal_field_tx_hash">लेन-देन हैश: <xliff:g id="value" example="0x5c50">%1$s</xliff:g></string>
+    <string name="journal_field_fingerprint">कुंजी फ़िंगरप्रिंट: <xliff:g id="value" example="ab12cd34">%1$s</xliff:g></string>
+
+    <!-- ui/session: the address verification -->
+    <string name="session_verify_title">पता जाँचें</string>
+    <string name="session_verify_cancel">रद्द करें</string>
+    <string name="session_verify_acknowledge">मैंने मिलान कर लिया है</string>
+    <string name="session_verify_hint">इस पते का कंप्यूटर के पते से अक्षर-दर-अक्षर मिलान करें। यदि वे अलग हैं, तो कंप्यूटर के पते का उपयोग न करें।</string>
+    <string name="session_verify_caption">इस डिवाइस पर व्युत्पन्न</string>
+    <string name="session_verify_address_role">व्युत्पन्न पता</string>
+    <string name="session_verify_urn">URN</string>
+    <string name="help_verify_address_title">पता जाँचना</string>
+    <string name="help_verify_address_body">कंप्यूटर के पते का नीचे दिए गए पते से अक्षर-दर-अक्षर मिलान करें, जिसे इस डिवाइस ने स्वयं व्युत्पन्न किया है; चित्र भी मेल खाने चाहिए। यदि वे अलग हैं, तो कंप्यूटर से छेड़छाड़ हो सकती है: उसके पते का उपयोग न करें।\n\nपुष्टि करने से कंप्यूटर को केवल यह पता चलता है कि आपने देख लिया है, यह नहीं कि वे मेल खाए या नहीं। रद्द करने से उसे पता चलता है कि आपने मिलान नहीं किया, और वह फिर से पूछ सकता है।</string>
+    <string name="session_verify_what_it_tells">“<xliff:g id="button" example="I have compared it">%1$s</xliff:g>” कंप्यूटर को केवल यह बताता है कि आपने देख लिया है, यह नहीं कि वे मेल खाए या नहीं। ‘रद्द करें’ से वह फिर से पूछ सकता है।</string>
+    <string name="session_verify_cannot_show_title">यह पता नहीं दिखाया जा सकता</string>
+    <string name="session_verify_cannot_show_body">कंप्यूटर इस डिवाइस से ऐसा पता दिखाने को कह रहा है जिसे यह पढ़ नहीं सकता: <xliff:g id="reason" example="an address request this version of the app does not know how to show">%1$s</xliff:g>।</string>
+    <string name="session_fault_unreadable_verify">ऐसा पता अनुरोध जिसे ऐप का यह संस्करण दिखाना नहीं जानता</string>
+    <string name="session_verify_cannot_show_stop">रोकने से कंप्यूटर को सूचना मिल जाती है ताकि वह प्रतीक्षा न करे। यदि यह बार-बार होता है, तो कंप्यूटर और इस ऐप दोनों को अपडेट करें।</string>
+    <string name="session_verify_outcome_role">जाँच परिणाम</string>
+    <string name="session_verify_outcome_acknowledged">पता कंप्यूटर को वापस भेजा जा रहा है। आपने जो देखा उसी के अनुसार कार्य करें: मिलान होने का अर्थ है कि कंप्यूटर आपका वास्तविक प्राप्ति पता दिखा रहा है।</string>
+    <string name="session_verify_outcome_late">बहुत देर हो गई — अनुरोध पहले ही समाप्त हो चुका था, इसलिए कंप्यूटर को कोई जवाब नहीं मिला।</string>
+    <string name="session_verify_outcome_session_gone">आपका जवाब भेजे जाने से पहले कंप्यूटर से लिंक टूट गया।</string>
+    <string name="session_verify_outcome_device_fault">यह डिवाइस यह चरण पूरा नहीं कर सका, और यह नहीं बता सकता कि कंप्यूटर को क्या मिला। कंप्यूटर से फिर से पूछें।</string>
+
+    <!-- ui/session: the QR and BLE responder flows -->
+    <string name="session_opening">सत्र खुल रहा है…</string>
+    <string name="session_choose_desktop">सिंक करने के लिए कंप्यूटर चुनें</string>
+    <string name="session_scan_desktop_code">कंप्यूटर का कोड स्कैन करें</string>
+    <string name="session_qr_title">कंप्यूटर के साथ सिंक करें</string>
+    <string name="session_sign_another_hint">एक और लेन-देन करना है? यह फ़ोन सीधे कैमरे पर वापस जा सकता है।</string>
+    <string name="session_pick_one_desktop">इस फ़ोन के साथ एक से अधिक कंप्यूटर पेयर हैं। वह चुनें जिसे आप सिंक कर रहे हैं।</string>
+    <string name="session_paired_desktops_caption">पेयर किए गए कंप्यूटर</string>
+    <string name="session_waiting_for_answer">आपके जवाब की प्रतीक्षा हो रही है…</string>
+    <string name="session_hold_up_to_camera">जब तक कंप्यूटर आगे न बढ़ जाए, इस स्क्रीन को उसके कैमरे के सामने रखें।</string>
+    <string name="session_card_answered_next">अगला कोड स्कैन करें</string>
+    <string name="session_reply_shown_again">कंप्यूटर से कुछ वापस नहीं आया, इसलिए यह वही जवाब है। कंप्यूटर के आगे बढ़ने तक इसे सामने रखें।</string>
+    <string name="session_card_answered">उसका कोड स्कैन करें</string>
+    <string name="session_cancel">रद्द करें</string>
+    <string name="session_card_answer_hint">कंप्यूटर पूछ रहा है कि यह कौन-सा फ़ोन है। यह जवाब उसके कैमरे को दिखाएँ, और जब वह कोड दिखाए तो उसे स्कैन करें।</string>
+    <string name="session_after_pairing_press_sync">पेयरिंग पूरी हो गई। कंप्यूटर पर ‘सिंक’ दबाएँ, फिर इस फ़ोन का कैमरा उसके कोड की ओर रखें।</string>
+    <string name="session_point_the_camera">कैमरा कंप्यूटर के कोड की ओर रखें। जब यह स्क्रीन जवाब दिखाए, तो उसके नीचे वाले बटन पर टैप करें।</string>
+    <string name="session_scan_back_to_the_code">अगर कंप्यूटर अपना कैमरा दिखा रहा है, तो वहाँ ‘कोड पर वापस जाएँ’ चुनें।</string>
+    <string name="session_replies_sent">जवाब भेजे गए</string>
+    <string name="session_done">पूर्ण</string>
+    <string name="session_reading_desktops">पेयर किए गए कंप्यूटर पढ़े जा रहे हैं…</string>
+    <string name="session_could_not_read_desktops">पेयर किए गए कंप्यूटर पढ़े नहीं जा सके। वापस जाएँ और फिर से कोशिश करें।</string>
+    <string name="session_could_not_open">सत्र नहीं खोला जा सका। वापस जाएँ और फिर से कोशिश करें।</string>
+    <string name="session_nfc_keep_on_reader">इस फ़ोन को कंप्यूटर के रीडर पर रखे रहें: जैसे ही आप जवाब देंगे, वह कंप्यूटर को भेज दिया जाएगा।</string>
+    <string name="session_answer_not_sent">आपका जवाब इस फ़ोन पर रिकॉर्ड हो गया, लेकिन कंप्यूटर को नहीं भेजा जा सका। कुछ भी खोया नहीं है — फिर से कनेक्ट करें और कंप्यूटर दोबारा पूछ सकता है।</string>
+    <string name="session_rearming">यह फ़ोन एक क्षण में फिर से खोजने योग्य हो जाएगा। कंप्यूटर की प्रतीक्षा के लिए यह स्क्रीन खुली रखें।</string>
+    <string name="session_no_card_to_answer">इस फ़ोन के पास जवाब देने के लिए कोई कंप्यूटर कोड नहीं है, इसलिए यह खोजने योग्य नहीं बन सकता। वापस जाएँ और कंप्यूटर की स्क्रीन पर दिखने वाला कोड स्कैन करें।</string>
+    <string name="session_identity_not_ready">इस फ़ोन की AirGap पहचान तैयार नहीं है, इसलिए यह अभी खोजने योग्य नहीं बन सकता। ऐप को दोबारा खोलें।</string>
+    <string name="session_desktop_not_answering">कंप्यूटर ने जवाब नहीं दिया है। यदि वह अब इस फ़ोन को सूची में नहीं दिखाता, तो उसके साथ फिर से पेयर करें।</string>
+    <string name="session_pair_again">फिर से पेयर करें</string>
+    <string name="session_keep_waiting">प्रतीक्षा जारी रखें</string>
+    <string name="session_pair_again_hint">यह जवाब कंप्यूटर के कैमरे को दिखाएँ; पढ़े जाने के बाद पेयरिंग के लिए आगे बढ़ें। पुरानी पेयरिंग तब तक बनी रहेगी जब तक आप कोड के मिलान की पुष्टि नहीं करते।</string>
+    <string name="session_stop_waiting">प्रतीक्षा रोकें</string>
+    <string name="session_link_lost_not_back">कंप्यूटर से लिंक टूट गया और वह वापस नहीं आया। इस फ़ोन को सभी पेयर किए गए कंप्यूटर के लिए फिर से खोजने योग्य बनाने के लिए ‘प्रतीक्षा रोकें’ चुनें।</string>
+
+    <!-- ui/session: the confirm screen's action card -->
+    <string name="signing_action_caption">क्रिया</string>
+    <string name="signing_risk_low">कम</string>
+    <string name="signing_risk_medium">मध्यम</string>
+    <string name="signing_risk_unknown">अज्ञात</string>
+    <string name="signing_risk_high">उच्च</string>
+    <string name="signing_action_message">संदेश हस्ताक्षर</string>
+    <string name="signing_action_transfer">स्थानांतरण</string>
+    <string name="signing_action_token_transfer">टोकन स्थानांतरण</string>
+    <string name="signing_action_asset_transfer">एसेट स्थानांतरण</string>
+    <string name="signing_action_approval">टोकन खर्च अनुमति</string>
+    <string name="signing_action_revocation">खर्च अनुमति निरस्त करें</string>
+    <string name="signing_action_swap">स्वैप</string>
+    <string name="signing_action_deployment">कॉन्ट्रैक्ट परिनियोजन</string>
+    <string name="signing_action_text">टेक्स्ट संदेश</string>
+    <string name="signing_action_several">अनेक क्रियाएँ</string>
+    <string name="signing_action_unknown">अज्ञात क्रिया</string>
+
+    <!-- ui/session: what the device DERIVED about a transaction -->
+    <string name="signing_derived_caption">हस्ताक्षर किए जाने वाले डेटा से पढ़ा गया</string>
+    <string name="signing_transaction_caption">यह लेन-देन, हस्ताक्षर किए जाने वाले डेटा से जुड़ा है</string>
+    <string name="signing_op_native_transfer">भेजें</string>
+    <string name="signing_op_contract_creation">कॉन्ट्रैक्ट परिनियोजित करें</string>
+    <string name="signing_op_token_transfer">टोकन स्थानांतरण</string>
+    <string name="signing_op_asset_transfer">एसेट स्थानांतरण</string>
+    <string name="signing_op_allowance">टोकन खर्च अनुमति</string>
+    <string name="signing_op_swap">स्वैप</string>
+    <string name="signing_op_unknown">ऐसी क्रिया जिसे यह डिवाइस नहीं पहचानता</string>
+    <string name="signing_op_message">संदेश</string>
+    <string name="signing_row_message">संदेश</string>
+    <string name="signing_row_memo">मेमो</string>
+    <string name="signing_row_memo_hex">मेमो बाइट्स (हेक्स)</string>
+    <string name="signing_row_amount">राशि</string>
+    <string name="signing_row_spender">अधिकृत पता</string>
+    <string name="signing_row_to">प्राप्तकर्ता</string>
+    <string name="signing_row_to_token_account">प्राप्तकर्ता (टोकन खाता)</string>
+    <string name="signing_row_token_mint">टोकन मिंट</string>
+    <string name="signing_row_package">पैकेज</string>
+    <string name="signing_row_contract">कॉन्ट्रैक्ट</string>
+    <string name="signing_row_also_sends">साथ ही भेजता है</string>
+    <string name="signing_row_gas_limit">गैस सीमा</string>
+    <string name="signing_row_gas_budget">गैस बजट</string>
+    <string name="signing_row_fee_limit">शुल्क सीमा</string>
+    <string name="signing_row_fee_cap">नेटवर्क शुल्क, अधिकतम</string>
+    <string name="signing_row_nonce">नॉन्स</string>
+    <string name="signing_row_leaving">आपके वॉलेट से जा रही राशि</string>
+    <string name="signing_row_back_to_you">आपके पास वापस</string>
+    <string name="signing_row_fee">शुल्क</string>
+    <string name="signing_unnameable_payee">ऐसा प्राप्तकर्ता जिसका नाम यह डिवाइस नहीं बता सकता</string>
+    <string name="signing_amount_wei"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000000000000">%2$s</xliff:g> wei)</string>
+    <string name="signing_amount_lamports"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> lamports)</string>
+    <string name="signing_amount_mist"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> MIST)</string>
+    <string name="signing_amount_native_all">इस पते की पूरी राशि, नेटवर्क शुल्क घटाकर</string>
+    <string name="signing_amount_sun"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> SUN)</string>
+    <string name="signing_amount_nanotons"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> nanotons)</string>
+    <string name="signing_amount_sat"><xliff:g id="amount" example="0.005">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> sat)</string>
+    <string name="signing_amount_token_scaled"><xliff:g id="amount" example="10">%1$s</xliff:g> (<xliff:g id="raw" example="10000000">%2$s</xliff:g> सबसे छोटी इकाइयाँ)</string>
+    <string name="signing_amount_token_unscaled"><xliff:g id="raw" example="250000">%1$s</xliff:g> सबसे छोटी इकाइयाँ (ऐसा टोकन जिसे यह डिवाइस नहीं जानता)</string>
+    <string name="amount_named"><xliff:g id="amount" example="12.5">%1$s</xliff:g> <xliff:g id="name" example="USDC">%2$s</xliff:g></string>
+    <string name="amount_approx">≈<xliff:g id="amount" example="0.0000210001 ETH">%1$s</xliff:g></string>
+    <string name="amount_raw_wei"><xliff:g id="raw" example="120000000000000000">%1$s</xliff:g> wei</string>
+    <string name="amount_raw_lamports"><xliff:g id="raw" example="120000000">%1$s</xliff:g> lamports</string>
+    <string name="amount_raw_mist"><xliff:g id="raw" example="120000000">%1$s</xliff:g> MIST</string>
+    <string name="amount_raw_sun"><xliff:g id="raw" example="120000">%1$s</xliff:g> SUN</string>
+    <string name="amount_raw_nanotons"><xliff:g id="raw" example="120000000">%1$s</xliff:g> nanotons</string>
+    <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
+    <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> सबसे छोटी इकाइयाँ</string>
+    <string name="signing_item_unreadable_described_above">यह हस्ताक्षर एक इनपुट को कवर करता है। पूरा लेन-देन क्या करता है, यह ऊपर दिखाया गया है।</string>
+    <string name="signing_item_unreadable">यह डिवाइस अभी <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> लेन-देन नहीं पढ़ सकता। तभी स्वीकृत करें जब आपने इसे कंप्यूटर पर शुरू किया हो।</string>
+    <string name="signing_tx_checked">प्राप्तकर्ता, राशियाँ और शुल्क लेन-देन से पढ़े गए हैं, और प्रत्येक हस्ताक्षर ठीक उसी को कवर करता है।</string>
+    <string name="signing_finding_known_good_contract">यह कॉन्ट्रैक्ट इस डिवाइस के ज्ञात-विश्वसनीय टोकनों की सूची में है: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>।</string>
+    <string name="signing_finding_known_good_coin_type">यह कॉइन प्रकार इस डिवाइस के ज्ञात-विश्वसनीय टोकनों की सूची में है: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>।</string>
+    <string name="signing_finding_unverified_contract">कॉन्ट्रैक्ट <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> इस डिवाइस के ज्ञात टोकनों की संक्षिप्त सूची में नहीं है। केवल इतना होना कोई चेतावनी नहीं है।</string>
+    <string name="signing_finding_unverified_coin_type">कॉइन प्रकार <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> इस डिवाइस के ज्ञात टोकनों की संक्षिप्त सूची में नहीं है। केवल इतना होना कोई चेतावनी नहीं है।</string>
+    <string name="signing_finding_allowance">यह टोकन स्थानांतरित नहीं करता। यह <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> को आपकी ओर से टोकन खर्च करने की स्थायी खर्च अनुमति देता है, जो आपके निरस्त करने तक लागू रहती है।</string>
+    <string name="signing_finding_allowance_revoked">यह टोकन स्थानांतरित नहीं करता। यह <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> की खर्च अनुमति को शून्य कर देता है, ताकि वह आपकी ओर से टोकन न निकाल सके।</string>
+    <string name="signing_finding_allowance_zero">यह टोकन स्थानांतरित नहीं करता। यह <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> के लिए शून्य राशि दर्शाता है, और यह डिवाइस यह नहीं बता सकता कि इससे उसकी खर्च अनुमति समाप्त होती है या नहीं।</string>
+    <string name="signing_finding_unlimited_allowance">खर्च अनुमति असीमित है: <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> आपके पास मौजूद और भविष्य में आने वाले इस प्रकार के सभी टोकन कभी भी स्थानांतरित कर सकता है।</string>
+    <string name="signing_finding_allowance_additive">यह राशि <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> की मौजूदा खर्च अनुमति (यदि कोई हो) में जुड़ती है। यह उसकी जगह नहीं लेती, और शून्य राशि उसे निरस्त नहीं करती।</string>
+    <string name="signing_finding_implausible_gas">यह स्वयं को स्थानांतरण बताता है लेकिन <xliff:g id="gas" example="250000">%1$s</xliff:g> गैस का बजट रखता है — जो सामान्य स्थानांतरण के खर्च से कहीं अधिक है। यह ऐसा कुछ कर रहा है जिसका नाम कॉल में नहीं है।</string>
+    <string name="signing_finding_unrecognised_call">यह डिवाइस <xliff:g id="call" example="0xa9059cbb">%1$s</xliff:g> को नहीं पहचानता। यह आपको बता सकता है कि किस पर हस्ताक्षर होगा, लेकिन यह नहीं कि वह क्या करता है।</string>
+    <string name="signing_finding_unnamed_token_sui">यह डिवाइस नहीं बता सकता कि यह क्या स्थानांतरित कर रहा है: इस चेन पर ऑब्जेक्ट का प्रकार हस्ताक्षर किए जाने वाले डेटा में नहीं होता।</string>
+    <string name="signing_finding_unnamed_token_ton">यह डिवाइस नहीं बता सकता कि यह कौन-सा टोकन स्थानांतरित कर रहा है: आपके जेटन वॉलेट का टोकन चेन पर है, संदेश में नहीं।</string>
+    <string name="signing_finding_unnamed_token">यह डिवाइस नहीं बता सकता कि यह कौन-सा टोकन स्थानांतरित कर रहा है: टोकन खातों का टोकन चेन पर है, बाइट्स में नहीं।</string>
+    <string name="signing_finding_unresolved_account_sui">चरण <xliff:g id="step" example="2">%1$s</xliff:g> के लिए कोई पता नहीं दिखाया गया है: यह पिछले चरण के आउटपुट को भेजता है, जो केवल निष्पादन के समय ज्ञात होता है।</string>
+    <string name="signing_finding_unresolved_account">निर्देश <xliff:g id="instruction" example="2">%1$s</xliff:g> द्वारा उपयोग किए जाने वाले खाते का कोई पता नहीं दिखाया गया है: यह चेन पर मौजूद लुकअप टेबल से आता है।</string>
+    <plurals name="signing_finding_multiple_transfers">
+        <item quantity="one">यह <xliff:g id="count" example="21">%1$s</xliff:g> अलग स्थान पर राशि स्थानांतरित करता है, इसलिए कोई एकल राशि या प्राप्तकर्ता नहीं दिखाया गया है।</item>
+        <item quantity="other">यह <xliff:g id="count" example="3">%1$s</xliff:g> अलग स्थानों पर राशि स्थानांतरित करता है, इसलिए कोई एकल राशि या प्राप्तकर्ता नहीं दिखाया गया है।</item>
+    </plurals>
+    <string name="signing_finding_transaction_not_supplied">कंप्यूटर ने केवल हस्ताक्षर करने वाले भाग भेजे, पूरा लेन-देन नहीं। तभी स्वीकृत करें जब आपने इसे कंप्यूटर पर शुरू किया हो।</string>
+    <string name="signing_finding_transaction_not_bound">भेजा गया लेन-देन वह नहीं है जिस पर आपसे हस्ताक्षर करने को कहा जा रहा है। जब तक आप ठीक-ठीक कारण न जानते हों, अस्वीकार करें।</string>
+    <string name="signing_finding_text_may_call">यह ऊपर दिया गया टेक्स्ट खाते को भेजता है। यदि वह खाता कोड चलाता है, तो यह टेक्स्ट उसके लिए एक कॉल बन जाता है — यह डिवाइस जाँच नहीं सकता कि वह क्या है।</string>
+    <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> एक सिस्टम पता है: वहाँ भेजी गई राशि खो जाती है, फँस जाती है या अन्यत्र चली जाती है।</string>
+    <string name="signing_finding_signature_never_expires">यह हस्ताक्षर कभी समाप्त नहीं होता: जब तक नॉन्स खाता <xliff:g id="nonce_account" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> आगे न बढ़ जाए, जिसके पास यह है वह इसे कभी भी भेज सकता है।</string>
+    <string name="signing_finding_signature_never_expires_unresolved">यह हस्ताक्षर कभी समाप्त नहीं होता: जब तक इसका नॉन्स खाता आगे न बढ़ जाए, जिसके पास यह है वह इसे कभी भी भेज सकता है।</string>
+    <string name="signing_finding_control_handed_over">यह एक खाते का नियंत्रण <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> को सौंपता है। अभी कुछ बाहर नहीं जा रहा, लेकिन इसके बाद <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> उस खाते की सारी राशि स्थानांतरित कर सकता है।</string>
+    <string name="signing_finding_control_handed_over_none">यह खाते के नियंत्रणकर्ता को बदलता है: उस पर से एक अधिकार हटाया जा रहा है। अभी कुछ बाहर नहीं जा रहा।</string>
+    <string name="signing_finding_account_closed_to_other">यह एक टोकन खाता बंद करता है और उसका बैलेंस <xliff:g id="recipient" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> को भेजता है, न कि उस खाते को जिससे आप हस्ताक्षर करते हैं।</string>
+    <string name="signing_finding_account_closed_to_other_unresolved">यह एक टोकन खाता बंद करता है और उसका बैलेंस लुकअप टेबल के एक खाते को भेजता है, जो यहाँ हस्ताक्षरकर्ता नहीं है।</string>
+
+    <!-- device/ -->
+    <string name="link_locked">सिंक करने के लिए ऐप अनलॉक करें।</string>
+    <string name="link_not_paired">पहले किसी कंप्यूटर को पेयर करें, फिर सिंक करें।</string>
+    <string name="link_busy">एक अन्य लिंक व्यस्त है — उसे बंद करें और फिर से कोशिश करें।</string>
+    <string name="link_busy_pairing">यह फ़ोन अभी पेयरिंग की प्रक्रिया में है। पहले उस पेयरिंग को पूरा करें या रद्द करें।</string>
+    <string name="link_busy_with">यह फ़ोन अभी <xliff:g id="desktop" example="Office desktop">%1$s</xliff:g> के साथ कार्य पूरा कर रहा है। एक क्षण रुकें या उस लिंक को बंद करें, और फिर से कोशिश करें।</string>
+    <string name="link_busy_with_unnamed">यह फ़ोन अभी किसी अन्य कंप्यूटर के साथ कार्य पूरा कर रहा है। एक क्षण रुकें या उस लिंक को बंद करें, और फिर से कोशिश करें।</string>
+    <string name="link_not_this_desktop">यह फ़ोन उस कंप्यूटर के साथ पेयर नहीं है। पहले उसे पेयर करें, या अपने किसी ज्ञात कंप्यूटर को चुनें।</string>
+
+    <!-- ui/onboarding -->
+    <string name="onboarding_welcome_title">AirNox Vault</string>
+    <string name="onboarding_get_started">शुरू करें</string>
+    <string name="onboarding_welcome_lead">AirNox Wallet के लिए एक ऑफ़लाइन साइनर: यह ऐप कभी ऑनलाइन नहीं जाता।</string>
+    <string name="onboarding_role_seeds_title">सीड इसी फ़ोन पर रहते हैं</string>
+    <string name="onboarding_role_seeds_body">यहीं बनाए और रखे जाते हैं; कंप्यूटर उन्हें कभी नहीं देखता।</string>
+    <string name="onboarding_role_desktop_title">कंप्यूटर तैयारी करता है</string>
+    <string name="onboarding_role_desktop_body">आपके कंप्यूटर पर AirNox Wallet लेन-देन तैयार करता है।</string>
+    <string name="onboarding_role_sign_title">यह फ़ोन हस्ताक्षर करता है</string>
+    <string name="onboarding_role_sign_body">QR, ब्लूटूथ या NFC के ज़रिए, आपके द्वारा यहाँ विवरण जाँचने के बाद।</string>
+    <string name="onboarding_password_title">ऐप पासवर्ड सेट करें</string>
+    <string name="onboarding_continue">जारी रखें</string>
+    <string name="onboarding_password_hint">यह इस फ़ोन पर आपके वॉलेट को एन्क्रिप्ट करता है; कोई भी इसे पुनर्प्राप्त या रीसेट नहीं कर सकता।</string>
+    <string name="onboarding_password">पासवर्ड</string>
+    <string name="onboarding_password_confirm">पासवर्ड की पुष्टि करें</string>
+    <string name="onboarding_password_advisory">आप आगे बढ़ सकते हैं, लेकिन अधिक मज़बूत पासवर्ड अधिक सुरक्षित होता है।</string>
+    <string name="onboarding_password_refused_plain">यह पासवर्ड बहुत कमज़ोर है। इसे लंबा करें या अधिक प्रकार के अक्षर मिलाएँ।</string>
+    <string name="onboarding_password_refused">यह पासवर्ड बहुत कमज़ोर है। ऊपर दिए गए बिंदुओं से शुरू करें।</string>
+    <string name="help_app_password_title">आपका ऐप पासवर्ड</string>
+    <string name="help_app_password_body">आपका ऐप पासवर्ड इस फ़ोन पर आपके वॉलेट को एन्क्रिप्ट करता है, और एक हार्डवेयर कुंजी परिणाम को सुरक्षित रखती है। कोई सर्वर नहीं है, इसलिए कोई भी इसे पुनर्प्राप्त या रीसेट नहीं कर सकता।\n\nएक मज़बूत पासवर्ड में दो प्रकार के (छोटे अक्षर, बड़े अक्षर, अंक, प्रतीक) कम से कम 12 अक्षर, या तीन प्रकार के 8 अक्षर होते हैं; 20 या अधिक अक्षरों के पासफ़्रेज़ में मिश्रण आवश्यक नहीं है। एक ही अक्षर को लगातार तीन बार दोहराने से बचें।</string>
+    <string name="onboarding_password_mismatch">पासवर्ड मेल नहीं खाते।</string>
+    <string name="onboarding_strength_role">पासवर्ड की मज़बूती</string>
+    <string name="onboarding_strength_weak">कमज़ोर</string>
+    <string name="onboarding_strength_fair">सामान्य</string>
+    <string name="onboarding_strength_good">अच्छा</string>
+    <string name="onboarding_strength_strong">मज़बूत</string>
+    <plurals name="onboarding_policy_min_length">
+        <item quantity="one">कम से कम <xliff:g id="length" example="1">%1$d</xliff:g> अक्षर का उपयोग करें।</item>
+        <item quantity="other">कम से कम <xliff:g id="length" example="12">%1$d</xliff:g> अक्षरों का उपयोग करें।</item>
+    </plurals>
+    <string name="onboarding_policy_classes">इनमें से कम से कम <xliff:g id="classes" example="3">%1$d</xliff:g> प्रकार मिलाएँ: छोटे अक्षर, बड़े अक्षर, अंक, प्रतीक।</string>
+    <plurals name="onboarding_policy_identical_run">
+        <item quantity="one">एक ही अक्षर को लगातार <xliff:g id="run" example="1">%1$d</xliff:g> या अधिक बार दोहराने से बचें।</item>
+        <item quantity="other">एक ही अक्षर को लगातार <xliff:g id="run" example="4">%1$d</xliff:g> या अधिक बार दोहराने से बचें।</item>
+    </plurals>
+    <string name="onboarding_unlock_title">डिवाइस अनलॉक</string>
+    <string name="onboarding_unlock_lead">हर बार अनलॉक करने पर दोनों माँगे जाते हैं, और इसे बंद नहीं किया जा सकता।</string>
+    <string name="onboarding_unlock_row_password">ऐप पासवर्ड</string>
+    <string name="onboarding_unlock_row_password_body">जो आपने अभी सेट किया</string>
+    <string name="onboarding_unlock_row_device">फ़िंगरप्रिंट या स्क्रीन लॉक</string>
+    <string name="onboarding_unlock_row_device_body">Android 11 और उसके बाद के संस्करणों पर स्क्रीन लॉक मान्य है।</string>
+    <string name="onboarding_unlock_final">‘जारी रखें’ के बाद पासवर्ड बदला नहीं जा सकता।</string>
+    <string name="onboarding_unlock_reenrol">बाद में जोड़ा गया कोई भी फ़िंगरप्रिंट भी आपके पासवर्ड के साथ वॉल्ट खोल सकता है। अपना स्क्रीन लॉक गोपनीय रखें।</string>
+    <string name="help_device_unlock_title">बायोमेट्रिक अनलॉक</string>
+    <string name="help_device_unlock_body">अनलॉक करने के लिए आपका ऐप पासवर्ड और फिर इस फ़ोन की अपनी जाँच चाहिए: बायोमेट्रिक, या Android 11 और नए संस्करणों पर आपका स्क्रीन लॉक भी। एक जाँच हार्डवेयर कुंजी को थोड़ी देर के लिए खोलती है, जिससे एक अनलॉक में वे सभी वॉलेट खुल जाते हैं जो कोल्ड चिह्नित नहीं हैं।\n\nइस फ़ोन पर दर्ज कोई भी फ़िंगरप्रिंट—बाद में जोड़ा गया भी—आपके ऐप पासवर्ड के साथ वॉल्ट खोलता है, और वही फ़ेस अनलॉक पर लागू होता है जिसे फ़ोन सुरक्षित मानता है। किसी और को फ़िंगरप्रिंट या चेहरा न जोड़ने दें, और अपना स्क्रीन लॉक तथा ऐप पासवर्ड गोपनीय रखें।\n\nयदि फ़ोन खो जाता है, तो केवल आपका रिकवरी वाक्यांश ही वॉलेट को पुनर्स्थापित कर सकता है।</string>
+    <string name="onboarding_add_wallet_title">वॉलेट जोड़ें</string>
+    <string name="onboarding_add_wallet_lead">आपका पहला वॉलेट; आप ‘वॉलेट’ टैब पर और वॉलेट जोड़ सकते हैं।</string>
+    <string name="onboarding_add_wallet_local">दोनों ही स्थिति में, रिकवरी वाक्यांश कभी इस फ़ोन से बाहर नहीं जाता।</string>
+    <string name="onboarding_create_title">नया वॉलेट बनाएँ</string>
+    <string name="onboarding_create_subtitle">इस फ़ोन पर एक नया रिकवरी वाक्यांश बनाएँ।</string>
+    <string name="onboarding_import_title">मौजूदा वॉलेट इम्पोर्ट करें</string>
+    <string name="onboarding_import_subtitle">अपने पास पहले से मौजूद रिकवरी वाक्यांश से पुनर्स्थापित करें।</string>
+    <string name="onboarding_length_title">वाक्यांश की लंबाई</string>
+    <string name="onboarding_length_hint">सभी मानक BIP-39 हैं; आप बाद में लंबाई नहीं बदल सकते।</string>
+    <plurals name="onboarding_length_words">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> शब्द</item>
+        <item quantity="other"><xliff:g id="words" example="24">%1$d</xliff:g> शब्द</item>
+    </plurals>
+    <string name="onboarding_length_entropy"><xliff:g id="bits" example="256">%1$d</xliff:g>-बिट एन्ट्रॉपी</string>
+    <string name="onboarding_entropy_refused">इस फ़ोन का रैंडम स्रोत स्व-परीक्षण में विफल रहा, इसलिए कोई वाक्यांश नहीं बनाया गया। फिर से कोशिश करें; यदि यह बार-बार विफल हो, तो यहाँ वॉलेट न रखें।</string>
+    <string name="onboarding_generate_failed">वाक्यांश बनाया नहीं जा सका (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>)। कुछ भी नहीं बनाया गया; फिर से कोशिश करें।</string>
+    <string name="onboarding_phrase_title">आपका रिकवरी वाक्यांश</string>
+    <string name="onboarding_phrase_written">मैंने इसे लिख लिया है</string>
+    <string name="onboarding_phrase_regenerate">फिर से बनाएँ</string>
+    <string name="onboarding_try_again">फिर से कोशिश करें</string>
+    <string name="onboarding_checking_entropy">इस फ़ोन का रैंडम स्रोत जाँचा जा रहा है…</string>
+    <string name="onboarding_generating">आपका वाक्यांश बनाया जा रहा है…</string>
+    <string name="onboarding_phrase_warning">शब्दों को क्रम से लिखें और ऑफ़लाइन सुरक्षित रखें। इन्हें कभी साझा न करें। यदि ये खो जाते हैं, तो कोई भी इन्हें वापस नहीं ला सकता।</string>
+    <string name="onboarding_confirm_title">अपने वाक्यांश की पुष्टि करें</string>
+    <string name="onboarding_confirm">पुष्टि करें</string>
+    <string name="onboarding_confirm_hint">अपने लिखे हुए वाक्यांश से ये शब्द दर्ज करें: #<xliff:g id="first" example="2">%1$d</xliff:g>, #<xliff:g id="second" example="5">%2$d</xliff:g>, #<xliff:g id="third" example="9">%3$d</xliff:g>।</string>
+    <string name="onboarding_confirm_rule">तीनों शब्द मेल खाने पर ‘पुष्टि करें’ चालू हो जाएगा।</string>
+    <string name="onboarding_word_n">शब्द #<xliff:g id="position" example="7">%1$d</xliff:g></string>
+    <string name="onboarding_import_title_screen">वॉलेट इम्पोर्ट करें</string>
+    <string name="onboarding_import">इम्पोर्ट करें</string>
+    <string name="onboarding_hex_seed">हेक्स सीड</string>
+    <string name="onboarding_recovery_phrase">रिकवरी वाक्यांश</string>
+    <string name="onboarding_passphrase">पासफ़्रेज़ (वैकल्पिक)</string>
+    <string name="onboarding_import_local_only">केवल इसी फ़ोन पर दर्ज किया जाता है। कंप्यूटर कभी आपका वाक्यांश नहीं देखता।</string>
+    <string name="onboarding_name_title">अपने वॉलेट को नाम दें</string>
+    <string name="onboarding_finish">पूर्ण करें</string>
+    <string name="onboarding_wallet_name">वॉलेट का नाम</string>
+    <string name="onboarding_name_hint">अधिकतम 24 अक्षर; पेयर किए गए कंप्यूटर भी यह नाम देखते हैं।</string>
+    <string name="onboarding_cold_wallet">कोल्ड वॉलेट</string>
+    <string name="onboarding_cold_wallet_hint">जब तक आप इसे स्वयं अनलॉक नहीं करते, यह लॉक रहता है।</string>
+    <string name="onboarding_default_wallet_name">वॉलेट <xliff:g id="ordinal" example="2">%1$d</xliff:g></string>
+    <string name="onboarding_done_title">वॉलेट तैयार है</string>
+    <string name="onboarding_pair_desktop">कंप्यूटर पेयर करें</string>
+    <string name="onboarding_later">बाद में पेयर करें</string>
+    <string name="onboarding_done_sealed">‘<xliff:g id="name" example="Main">%1$s</xliff:g>’ तैयार है। इसका सीड आपके पासवर्ड से सुरक्षित किया गया है और इसी फ़ोन पर रहता है।</string>
+    <string name="onboarding_done_next">अगला कदम: ‘डिवाइस’ टैब पर कंप्यूटर ऐप को पेयर करें और चुनें कि वह किन वॉलेट को देख सकता है।</string>
+    <string name="onboarding_sealing_title">आपका वॉलेट सुरक्षित किया जा रहा है</string>
+    <string name="onboarding_sealing_body">सीड को आपके ऐप पासवर्ड से एन्क्रिप्ट किया जा रहा है। यह कभी इस फ़ोन से बाहर नहीं जाता।</string>
+    <string name="onboarding_exists_title">वॉलेट पहले से जुड़ा है</string>
+    <string name="onboarding_ok">ठीक है</string>
+    <string name="onboarding_exists_body">यह रिकवरी वाक्यांश इस फ़ोन पर पहले से मौजूद एक वॉलेट से मेल खाता है। कुछ भी नहीं बदला गया।</string>
+    <string name="onboarding_seal_failed_title">वॉलेट सुरक्षित नहीं किया जा सका</string>
+    <string name="onboarding_seal_failed_body">वॉलेट को हार्डवेयर में सुरक्षित नहीं किया जा सका। सुनिश्चित करें कि स्क्रीन लॉक सेट है (पुराने फ़ोनों पर बायोमेट्रिक भी), फिर से कोशिश करें।</string>
+    <string name="onboarding_seal_failed_memory">आपका वॉलेट एन्क्रिप्ट करने के लिए पर्याप्त खाली मेमोरी नहीं है। अन्य ऐप बंद करें और फिर से कोशिश करें। कुछ भी सहेजा नहीं गया।</string>
+    <string name="onboarding_use_word"><xliff:g id="word" example="abandon">%1$s</xliff:g> चुनें</string>
+    <plurals name="onboarding_word_count">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> शब्द</item>
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> शब्द</item>
+    </plurals>
+    <plurals name="onboarding_word_count_unknown">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> शब्द · <xliff:g id="unknown" example="1">%3$d</xliff:g> शब्दसूची में नहीं</item>
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> शब्द · <xliff:g id="unknown" example="2">%3$d</xliff:g> शब्दसूची में नहीं</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> शब्द</item>
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> शब्द</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length_unknown">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> शब्द · <xliff:g id="unknown" example="1">%2$d</xliff:g> शब्दसूची में नहीं</item>
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> शब्द · <xliff:g id="unknown" example="2">%2$d</xliff:g> शब्दसूची में नहीं</item>
+    </plurals>
+    <string name="onboarding_seed_mode_bip39">BIP-39</string>
+    <string name="onboarding_seed_mode_bip39_detail">मानक मेमोनिक — BTC, EVM, TRON, Solana, Sui</string>
+    <string name="onboarding_seed_mode_ton">TON मेमोनिक</string>
+    <string name="onboarding_seed_mode_ton_detail">TON 24-शब्द मेमोनिक</string>
+    <string name="onboarding_seed_mode_raw">रॉ HD सीड</string>
+    <string name="onboarding_seed_mode_raw_detail">उन्नत — रॉ हेक्स सीड इम्पोर्ट करें</string>
+
+    <!-- transport -->
+    <string name="ble_peripheral_unavailable">इस फ़ोन का ब्लूटूथ इसे कंप्यूटर के लिए खोजने योग्य नहीं बना सकता। इसके बजाय QR कोड लिंक का उपयोग करें।</string>
+    <string name="ble_could_not_start">इस फ़ोन पर ब्लूटूथ शुरू नहीं हो सका। ब्लूटूथ बंद करके फिर चालू करें, और दोबारा कोशिश करें।</string>
+    <string name="ble_advertise_failed">यह फ़ोन ब्लूटूथ पर स्वयं को खोजने योग्य नहीं बना सका। ब्लूटूथ बंद करके फिर चालू करें, और दोबारा कोशिश करें।</string>
+    <string name="ble_could_not_send">यह फ़ोन ब्लूटूथ के ज़रिए कंप्यूटर को डेटा नहीं भेज सका। पास लाएँ और फिर से कोशिश करें।</string>
+    <string name="ble_link_failed">कंप्यूटर के साथ ब्लूटूथ लिंक विफल होकर टूट गया। कंप्यूटर से फिर से शुरू करें।</string>
+    <string name="nfc_service_description">AirNox Vault: NFC के ज़रिए कंप्यूटर लिंक</string>
+</resources>

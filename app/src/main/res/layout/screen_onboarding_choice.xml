@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The wallet choice: make a phrase here or import one. The lead is a first run's, back is adding a wallet's; a first
+     run has nothing behind this step, so it shows no back at all. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/onboarding_add_wallet_title"
+    app:largeTitle="true"
+    app:lead="@string/onboarding_add_wallet_lead">
+
+    <app.airnox.vault.ui.onboarding.ChoiceRowView
+        android:id="@+id/create"
+        style="@style/Widget.AirNox.ChoiceRow.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:icon="@drawable/ic_add"
+        android:subtitle="@string/onboarding_create_subtitle"
+        android:title="@string/onboarding_create_title"
+        app:leadsOn="true" />
+
+    <app.airnox.vault.ui.onboarding.ChoiceRowView
+        android:id="@+id/import_wallet"
+        style="@style/Widget.AirNox.ChoiceRow.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:icon="@drawable/ic_download"
+        android:subtitle="@string/onboarding_import_subtitle"
+        android:title="@string/onboarding_import_title"
+        app:leadsOn="true" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:drawablePadding="@dimen/space_m"
+        android:gravity="center_vertical"
+        android:text="@string/onboarding_add_wallet_local"
+        android:textAppearance="@style/TextAppearance.AirNox.BodyS"
+        android:textColor="?attr/anxColorTextSecondary"
+        app:drawableStartCompat="@drawable/ic_lock"
+        app:drawableTint="?attr/anxColorTextSecondary" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

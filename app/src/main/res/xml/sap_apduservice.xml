@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The product AID, F0 "AIRNOX" and its generation byte. requireDeviceUnlock: the operating system routes no SELECT
+     here on the lock screen, and the app checks the keyguard on every later command too. Category "other": routed by
+     the AID alone, with no default-service choice. -->
+<host-apdu-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/nfc_service_description"
+    android:requireDeviceUnlock="true">
+    <aid-group
+        android:category="other"
+        android:description="@string/nfc_service_description">
+        <aid-filter android:name="F04149524E4F5801" />
+    </aid-group>
+</host-apdu-service>

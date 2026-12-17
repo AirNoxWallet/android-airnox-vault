@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The gap between the password meter's lines, drawn as a LinearLayout divider. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@android:color/transparent" />
+    <size
+        android:width="@dimen/space_s"
+        android:height="@dimen/space_s" />
+</shape>

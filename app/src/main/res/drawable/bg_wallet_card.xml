@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A wallet card's outline (item_wallet_card): the surface in the card radius; the row clips to it, so the
+     actions under the card are rounded with it. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/anxColorSurface" />
+    <corners android:radius="@dimen/radius_card" />
+</shape>

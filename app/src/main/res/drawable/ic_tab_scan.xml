@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A viewfinder's four corners and a scan line on Line Awesome's 32-unit grid. The set has no scan icon: the corners
+     are those of its `expand-solid.svg`, shortened. Tinted by Compose's Icon, so the fill colour here is only a
+     placeholder. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/icon_size"
+    android:height="@dimen/icon_size"
+    android:viewportWidth="32"
+    android:viewportHeight="32">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M 4 4 L 4 11 L 6 11 L 6 6 L 11 6 L 11 4 Z M 21 4 L 21 6 L 26 6 L 26 11 L 28 11 L 28 4 Z M 4 21 L 4 28 L 11 28 L 11 26 L 6 26 L 6 21 Z M 26 21 L 26 26 L 21 26 L 21 28 L 28 28 L 28 21 Z M 4 15 L 28 15 L 28 17 L 4 17 Z" />
+</vector>

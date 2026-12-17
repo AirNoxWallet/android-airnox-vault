@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Opacities: how strongly a colour role is applied. Declared as float dimens, the only resource type Android
+         has for a fraction; read through ui/theme's Alpha, and by the colour state lists in res/color as
+         android:alpha. -->
+
+    <!-- A brand-coloured wash behind a chip or under a selected tab. -->
+    <item name="wash_accent" format="float" type="dimen">0.13</item>
+    <!-- The wash behind a toned notice card (info / warning / danger all use the same strength). -->
+    <item name="wash_notice" format="float" type="dimen">0.10</item>
+    <!-- Behind a status tag, which is small enough to need a stronger wash to read as a container. -->
+    <item name="wash_badge" format="float" type="dimen">0.16</item>
+    <!-- Behind a selected row in a choice list: the faintest wash, because the border carries it. -->
+    <item name="wash_selected" format="float" type="dimen">0.08</item>
+
+    <!-- The rail marking a device-attested value: present, but not competing with the value. -->
+    <item name="emphasis_rail" format="float" type="dimen">0.5</item>
+    <!-- A hidden address, still listed. Low enough to read as set aside, high enough to read at all. -->
+    <item name="emphasis_hidden" format="float" type="dimen">0.45</item>
+
+    <!-- The dim behind a dialog: the platform theme's value, where Theme.AirNox's Material3 parent would make it
+         0.32. -->
+    <item name="dialog_dim" format="float" type="dimen">0.6</item>
+    <!-- Material's own disabled opacities, which the Compose Material button applies by default: its container
+         and its label over onSurface. Read by the XML button styles' colour state lists, so a disabled
+         MaterialButton draws what a disabled Compose button draws. -->
+    <item name="disabled_container" format="float" type="dimen">0.12</item>
+    <item name="disabled_content" format="float" type="dimen">0.38</item>
+
+    <!-- The radar's ring as it leaves the core; it fades to nothing as it grows. -->
+    <item name="radar_ring_alpha_from" format="float" type="dimen">0.45</item>
+    <item name="radar_ring_alpha_to" format="float" type="dimen">0.0</item>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One entry in the journal's list, a row of its day's card: the kind's icon in a badge of its outcome's colour, the
+     title, the wallet and the desktop, a signature's amount and payee, and the time at the end. Activated, it is a
+     deleted wallet's: every line in the tertiary colour. A tap opens the entry's page. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:minHeight="@dimen/min_touch"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/row_padding_h"
+    android:paddingTop="@dimen/row_padding_v"
+    android:paddingEnd="@dimen/row_padding_h"
+    android:paddingBottom="@dimen/row_padding_v">
+
+    <app.airnox.vault.ui.journal.JournalBadgeView
+        android:id="@+id/badge"
+        android:layout_width="@dimen/network_badge_row"
+        android:layout_height="@dimen/network_badge_row"
+        android:background="@drawable/bg_tint_badge"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/space_xs"
+        android:src="@drawable/ic_key" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_ml"
+        android:layout_marginEnd="@dimen/space_s"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.Body"
+            android:textColor="@color/anx_journal_text_primary"
+            tools:text="@string/journal_tx_signed" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.BodyS"
+            android:textColor="@color/anx_journal_text_secondary"
+            tools:text="@string/journal_line_pair" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/amount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.BodyS.Figures"
+            android:textColor="@color/anx_journal_text_secondary"
+            tools:text="@string/journal_line_amount" />
+    </LinearLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.AirNox.Micro.Figures"
+        android:textColor="@color/anx_journal_text_secondary"
+        tools:text="14:02" />
+</LinearLayout>

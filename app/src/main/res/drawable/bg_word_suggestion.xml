@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A suggested word's pill, washed in the accent. The inset makes up the difference between the pill as drawn and the
+     touch target round it. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item>
+        <inset
+            android:insetTop="@dimen/space_xxs"
+            android:insetBottom="@dimen/space_xxs">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/anx_wash_accent" />
+                <corners android:radius="@dimen/pill" />
+            </shape>
+        </inset>
+    </item>
+    <item android:id="@android:id/mask">
+        <inset
+            android:insetTop="@dimen/space_xxs"
+            android:insetBottom="@dimen/space_xxs">
+            <shape android:shape="rectangle">
+                <solid android:color="?attr/anxColorTextPrimary" />
+                <corners android:radius="@dimen/pill" />
+            </shape>
+        </inset>
+    </item>
+</ripple>

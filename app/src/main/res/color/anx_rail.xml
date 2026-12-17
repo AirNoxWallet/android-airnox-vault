@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The rail beside a device-attested value (FieldRow). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="@dimen/emphasis_rail" android:color="?attr/anxColorTextTertiary" />
+</selector>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FieldRowView's parts when inline: the rail of a desktop-claimed value, when it is one, then the label and the value
+     on one line, the value wrapping under itself, and the secondary line under the value, when there is one. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:orientation="horizontal"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <View
+        android:id="@+id/field_rail"
+        android:layout_width="@dimen/field_rail_width"
+        android:layout_height="match_parent"
+        android:layout_marginEnd="@dimen/space_ml"
+        android:background="@drawable/bg_rail"
+        android:visibility="gone" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/field_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/space_xs"
+        android:textAppearance="@style/TextAppearance.AirNox.Body"
+        android:textColor="?attr/anxColorTextSecondary"
+        tools:text="Fee cap:" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:baselineAlignedChildIndex="0"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/field_value"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.Body"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="0.000021 ETH" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/field_secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.BodyS.Figures"
+            android:textColor="?attr/anxColorTextSecondary"
+            android:visibility="gone"
+            tools:text="21000000000000 wei"
+            tools:visibility="visible" />
+    </LinearLayout>
+</merge>

@@ -1,0 +1,1337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Every word the app shows, grouped by the package that renders it, so a reviewer and a translator see which screen
+     a sentence belongs to. Log lines, exception messages, chain keys, derivation paths and URN segments are not here;
+     the glyphs drawn as text below are marked untranslatable. -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">AirNox Vault</string>
+
+    <!-- glyphs: drawn as text, never translated -->
+    <string name="glyph_chevron_right" translatable="false">›</string>
+
+    <!-- ui/components -->
+    <string name="components_back">Back</string>
+    <!-- The help control's spoken name: Help on a screen's title row, About this beside a caption. -->
+    <string name="components_help">Help</string>
+    <string name="components_help_about">About this</string>
+    <!-- The spoken name of a help control beside a caption: %1$s is its topic's title. -->
+    <string name="components_help_about_topic">About <xliff:g id="topic" example="Code backing">%1$s</xliff:g></string>
+    <string name="components_close">Close</string>
+    <string name="components_open_menu">Open menu</string>
+    <!-- The spoken action of a selectable chip: %1$s is the chip's own label. -->
+    <string name="components_select">Select <xliff:g id="label" example="Bluetooth">%1$s</xliff:g></string>
+    <string name="components_show">Show</string>
+    <string name="components_copy_address">Copy address</string>
+    <!-- Read before an address that holds an invisible or non-ASCII character; the block shows each as a code. -->
+    <string name="components_address_foreign_characters">Warning: this address holds characters no address has, shown as codes</string>
+    <!-- A screen reader's words for an address's hh picture; %1$s is its tag, e.g. K7Q-M2X. Never drawn: the screen
+         shows the picture alone. -->
+    <string name="components_hash_picture">Address picture, <xliff:g id="tag" example="K7Q-M2X">%1$s</xliff:g></string>
+    <!-- A step chip: %1$d is the step being shown, %2$d how many steps there are. -->
+    <string name="components_step_chip"><xliff:g id="step" example="2">%1$d</xliff:g> / <xliff:g id="steps" example="5">%2$d</xliff:g></string>
+    <string name="components_frames">Frames</string>
+    <!-- An animated code's progress, its form chosen by %3$d: %1$d frames read, %2$d frames in all, %3$d still
+         to read, %4$d the percentage read. -->
+    <plurals name="components_frames_progress">
+        <item quantity="one"><xliff:g id="read" example="39">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (<xliff:g id="left" example="1">%3$d</xliff:g> left, <xliff:g id="percent" example="97">%4$d</xliff:g>%%)</item>
+        <item quantity="other"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (<xliff:g id="left" example="28">%3$d</xliff:g> left, <xliff:g id="percent" example="30">%4$d</xliff:g>%%)</item>
+    </plurals>
+    <string name="components_frames_waiting">Waiting for the first frame…</string>
+    <string name="components_codes_read">Codes read</string>
+    <string name="components_foreign_symbol">This QR code is not from AirNox. Point the camera at the AirNox Wallet window.</string>
+    <!-- QrBackingRow: the brightness row under every code this phone shows for the desktop's camera. -->
+    <string name="components_qr_backing_hint">If the desktop cannot read it, dim the backing:</string>
+    <!-- BrandedQrView on the address detail: a screen reader's word for a static code. -->
+    <string name="components_qr_code">QR code</string>
+    <!-- A toast when a control that signs, grants, forgets or confirms ignores a touch through another app's window. -->
+    <string name="components_obscured_touch">Another app is drawing over AirNox Vault. Close it to continue.</string>
+
+    <!-- ui/camera -->
+    <string name="camera_rationale">Scanning the desktop\'s codes needs the camera. Nothing is recorded or stored.</string>
+    <string name="camera_refused">The camera is off, so codes cannot be scanned. Allow it in system settings.</string>
+    <string name="camera_allow">Allow camera</string>
+    <!-- %1$s is the camera error the system reports. -->
+    <string name="camera_could_not_start">The camera could not be started: <xliff:g id="reason" example="Camera in use">%1$s</xliff:g></string>
+    <!-- %1$s is the camera error the system reports. -->
+    <string name="camera_no_back_camera">This phone has no usable back camera (<xliff:g id="reason" example="no back-facing lens">%1$s</xliff:g>).</string>
+
+    <!-- ui/lock -->
+    <string name="lock_title">Locked</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_unlocking">Unlocking…</string>
+    <string name="lock_password">Password</string>
+    <string name="lock_wrong_password">Wrong password. Check it and try again.</string>
+    <string name="lock_vault_unavailable">Your wallets could not be opened on this phone. Close the app and open it again to retry.</string>
+    <string name="lock_vault_old_format">This version cannot open wallets sealed by an older one. Clear app storage, then restore each wallet from its recovery phrase.</string>
+    <string name="lock_vault_key_lost">This phone may have lost the key to your wallets. Restart it; if this repeats, clear app storage and restore each wallet from its phrase.</string>
+    <string name="lock_clear_storage">Clearing storage erases every wallet, pairing and label here. Find it in Settings > Apps > AirNox Vault > Storage.</string>
+    <string name="lock_auth_error">Biometric unlock is not available now: it may be locked out or not set up. Unlock your phone or set up a biometric, then try again.</string>
+    <string name="lock_out_of_memory">Not enough free memory to check your password. Close other apps and try again. This attempt was not counted.</string>
+    <string name="lock_vault_damaged">This wallet\'s sealed seed cannot be opened: it is damaged or was sealed elsewhere. Restore it from the recovery phrase.</string>
+    <!-- Shown after too many wrong passwords; %1$d is the number of seconds until the next attempt. -->
+    <plurals name="lock_wait_seconds">
+        <item quantity="one">Too many wrong passwords. Try again in <xliff:g id="seconds" example="1">%1$d</xliff:g> second.</item>
+        <item quantity="other">Too many wrong passwords. Try again in <xliff:g id="seconds" example="30">%1$d</xliff:g> seconds.</item>
+    </plurals>
+    <!-- Shown after too many wrong passwords; %1$d is the number of minutes until the next attempt. -->
+    <plurals name="lock_wait_minutes">
+        <item quantity="one">Too many wrong passwords. Try again in <xliff:g id="minutes" example="1">%1$d</xliff:g> minute.</item>
+        <item quantity="other">Too many wrong passwords. Try again in <xliff:g id="minutes" example="4">%1$d</xliff:g> minutes.</item>
+    </plurals>
+    <string name="lock_required_title">Set a screen lock</string>
+    <string name="lock_required_open_settings">Open settings</string>
+    <string name="lock_required_caption">REQUIRED</string>
+    <string name="lock_required_body">Set a screen lock (PIN, pattern or password) in system settings, then come back here.</string>
+    <string name="help_lock_required_title">Why a screen lock</string>
+    <string name="help_lock_required_body">AirNox Vault seals your wallet seeds with a hardware key on this phone. Android lets that key work only on a phone with a screen lock, and only while the phone is unlocked.\n\nWithout a screen lock there is nowhere safe to keep a seed, so the app waits here. Set a PIN, pattern or password in system settings and come back: the app checks again by itself.</string>
+
+    <!-- ui/shell -->
+    <string name="shell_tab_wallets">Wallets</string>
+    <string name="shell_tab_scan">Scan</string>
+    <string name="shell_tab_devices">Devices</string>
+    <string name="shell_device_status">device status</string>
+    <string name="shell_status_idle">idle</string>
+    <string name="shell_status_findable">findable</string>
+    <string name="shell_status_connected">connected</string>
+    <string name="shell_status_syncing">syncing</string>
+    <string name="shell_status_pairing">pairing</string>
+    <string name="shell_status_bluetooth_off">Bluetooth off</string>
+    <!-- Above every workspace screen after a sync that asked for a wallet whose seed is not open. %1$s is the wallet's name. -->
+    <string name="shell_locked_not_sent">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” is locked, so the last sync could not send its addresses. Unlock it on the Wallets tab and sync again.</string>
+    <!-- The navigation drawer's last entry: locks the app now. -->
+    <string name="nav_lock">Lock</string>
+    <!-- The navigation drawer's name, announced by a screen reader when it opens. -->
+    <string name="nav_drawer_title">Menu</string>
+
+    <!-- ui/about -->
+    <!-- The About screen's title, and its entry in the navigation drawer. -->
+    <string name="about_title">About</string>
+    <!-- Under the app's name; %1$s is the app's version name. -->
+    <string name="about_version">Version <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
+    <string name="about_body">An offline, air-gapped signer that never touches the network.</string>
+
+    <!-- ui/settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_appearance">APPEARANCE</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_hint">Auto follows your phone\'s theme</string>
+    <!-- Under the theme and the language rows while a desktop is connected: a change rebuilds the screen. -->
+    <string name="settings_linked_hint">Unavailable while a desktop is connected.</string>
+    <string name="settings_language_section">LANGUAGE</string>
+    <string name="settings_language">App language</string>
+    <string name="settings_language_system">System default</string>
+    <string name="settings_security">SECURITY</string>
+    <string name="settings_autolock">Auto-lock</string>
+    <string name="settings_autolock_hint">After you leave the app</string>
+    <string name="settings_journal_size">Journal size</string>
+    <string name="settings_journal_size_hint">The oldest entries go first once it is full</string>
+    <!-- %1$d: how many entries the journal keeps -->
+    <plurals name="settings_journal_size_value">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> entry</item>
+        <item quantity="other"><xliff:g id="count" example="1024">%1$d</xliff:g> entries</item>
+    </plurals>
+    <string name="settings_journal_shrink_title">Remove old entries?</string>
+    <!-- %1$d: how many of the oldest entries the smaller size removes now -->
+    <plurals name="settings_journal_shrink_body">
+        <item quantity="one">The oldest entry is removed now. This can\'t be undone.</item>
+        <item quantity="other">The <xliff:g id="count" example="1024">%1$d</xliff:g> oldest entries are removed now. This can\'t be undone.</item>
+    </plurals>
+    <!-- %1$d: the smaller size; shown when the entries it removes cannot be counted -->
+    <plurals name="settings_journal_shrink_unknown">
+        <item quantity="one">Every entry but the newest is removed. This can\'t be undone.</item>
+        <item quantity="other">Entries older than the newest <xliff:g id="count" example="1024">%1$d</xliff:g> are removed. This can\'t be undone.</item>
+    </plurals>
+    <string name="settings_journal_shrink_confirm">Remove entries</string>
+    <string name="settings_journal_shrink_cancel">Cancel</string>
+    <!-- True on every Android version: the check is a biometric unlock, or from Android 11 the screen lock instead. -->
+    <string name="settings_unlock_caption">Opening a wallet also asks for a check on this phone, which can\'t be turned off.</string>
+    <string name="help_unlock_title">How your wallets are protected</string>
+    <string name="help_unlock_body">Opening a wallet takes your app password and then this phone\'s own check: your biometric unlock, or on Android 11 and newer your screen lock instead. That check is bound to a hardware key, so it can\'t be switched off.\n\nYour seeds are sealed with your app password and wrapped by that hardware key. They never leave this phone.</string>
+    <string name="settings_scanning">SCANNING</string>
+    <string name="settings_qr_backing">Code backing</string>
+    <string name="settings_qr_backing_hint">If codes won\'t scan</string>
+    <string name="help_qr_backing_title">Code backing</string>
+    <!-- Names the Soft and Dim chips (settings_qr_backing_soft, settings_qr_backing_dim): rename them together. -->
+    <string name="help_qr_backing_body">The backing is the light square behind each code this phone shows for the desktop\'s camera.\n\nA camera close to a bright screen sets its exposure for the white. The white then spills over the dark squares, and the code stops scanning.\n\nIf the desktop cannot read a code, choose Soft or Dim. A dimmer backing helps more often than a brighter one.</string>
+    <string name="settings_qr_frame_time">Frame time</string>
+    <string name="settings_qr_frame_time_hint">Longer if the desktop misses frames.</string>
+    <string name="help_qr_frame_time_title">Frame time</string>
+    <string name="help_qr_frame_time_body">The frame time is how long each frame of an animated code stays on this screen.\n\nIf the desktop keeps missing frames, make them longer. Shorter frames finish a transfer sooner.\n\nThe desktop has a setting of its own for its screen.</string>
+    <!-- The frame time's value beside its slider, and its least and greatest under it; %1$d is in milliseconds. -->
+    <string name="settings_qr_frame_time_value"><xliff:g id="millis" example="250">%1$d</xliff:g> ms</string>
+    <!-- the three pickers' options; the enums that carry them live outside ui/ but are drawn here -->
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_auto">Auto</string>
+    <string name="settings_autolock_immediately">Immediately</string>
+    <string name="settings_autolock_1_min">After 1 minute</string>
+    <string name="settings_autolock_5_min">After 5 minutes</string>
+    <string name="settings_autolock_manual">Manual only</string>
+    <string name="settings_qr_backing_normal">Normal</string>
+    <string name="settings_qr_backing_soft">Soft</string>
+    <string name="settings_qr_backing_dim">Dim</string>
+    <!-- Each language in the language list, named in itself: never translated. -->
+    <string name="language_name_en" translatable="false">English</string>
+    <string name="language_name_ru" translatable="false">Русский</string>
+    <string name="language_name_uk" translatable="false">Українська</string>
+    <string name="language_name_es" translatable="false">Español</string>
+    <string name="language_name_pt" translatable="false">Português (Brasil)</string>
+    <string name="language_name_pt_pt" translatable="false">Português (Portugal)</string>
+    <string name="language_name_fr" translatable="false">Français</string>
+    <string name="language_name_tr" translatable="false">Türkçe</string>
+    <string name="language_name_ar" translatable="false">العربية</string>
+    <string name="language_name_hi" translatable="false">हिन्दी</string>
+    <string name="language_name_vi" translatable="false">Tiếng Việt</string>
+    <string name="language_name_ko" translatable="false">한국어</string>
+    <string name="language_name_zh_cn" translatable="false">简体中文</string>
+
+    <!-- ui/wallets -->
+    <string name="wallets_title">Wallets</string>
+    <string name="wallets_add">Add wallet</string>
+    <string name="wallets_hint">Seeds never leave this phone; a paired desktop sees wallet names and addresses only.</string>
+    <string name="wallets_rename">Rename</string>
+    <string name="wallets_info">Wallet info</string>
+    <!-- A wallet card's menu: close its seed now, and keep it sealed at the app unlock (cold) or open it there (hot). -->
+    <string name="wallets_lock">Lock this wallet</string>
+    <string name="wallets_mark_cold">Mark as cold</string>
+    <string name="wallets_mark_hot">Mark as hot</string>
+    <!-- The spoken action of a wallet card: %1$s is the wallet's name. -->
+    <string name="wallets_open">Open <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <!-- The spoken long-press action of a wallet card: %1$s is the wallet's name. -->
+    <string name="wallets_actions_for">Actions for <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <!-- A wallet card's identity line: %1$s is the master key fingerprint, a protocol value, and %2$s the kind of its
+         seed. -->
+    <string name="wallets_row_identity">fp <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · <xliff:g id="seed_kind" example="BIP-39">%2$s</xliff:g></string>
+    <!-- A wallet card whose seed is not open on this phone: the lock mark's spoken name, its line and its button. -->
+    <string name="wallets_locked_mark">Locked</string>
+    <string name="wallets_row_locked">Locked on this phone. Desktops get none of its addresses until you unlock it.</string>
+    <string name="wallets_row_asked_locked">The last sync asked for its addresses while it was locked. Unlock it and sync again.</string>
+    <string name="wallets_unlock">Unlock</string>
+    <string name="wallets_unlocking">Unlocking…</string>
+    <string name="wallets_rename_title">Rename wallet</string>
+    <string name="wallets_rename_field">Wallet name</string>
+    <string name="wallets_rename_hint">Up to 24 characters; paired desktops see this name too.</string>
+    <!-- Under a wallet name field (the rename question, and the name step of a new wallet) when another wallet on
+         this phone already has the name. -->
+    <string name="wallet_name_taken">Another wallet already has this name.</string>
+    <string name="wallets_cancel">Cancel</string>
+    <!-- %1$s is the wallet's name. -->
+    <string name="wallets_delete_title">Delete ‘<xliff:g id="wallet" example="Main">%1$s</xliff:g>’?</string>
+    <string name="wallets_delete_body">This removes its seed from this phone. Without the recovery phrase the funds are lost.</string>
+    <string name="help_wallet_delete_title">Deleting a wallet</string>
+    <string name="help_wallet_delete_body">Deleting removes the wallet\'s seed from this phone. Only its recovery phrase can bring it back: without the phrase the funds are lost.\n\nA desktop\'s watch-only copy of this wallet stops working.\n\nThe phone keeps a record that the wallet was deleted, so a paired desktop learns it is gone at its next sync.</string>
+    <!-- The wait is IN the button's own label, so a screen reader announcing the button announces it. -->
+    <string name="wallets_delete">Delete</string>
+    <!-- %1$d is the seconds left before the button can be pressed. -->
+    <string name="wallets_delete_waiting">Delete (<xliff:g id="seconds" example="5">%1$d</xliff:g>)</string>
+    <string name="wallets_keep">Keep wallet</string>
+    <string name="wallets_identity">IDENTITY</string>
+    <string name="wallets_wallet_id">Wallet id (wi)</string>
+    <string name="wallets_fingerprint">Fingerprint</string>
+    <string name="wallets_seed_mode">Seed mode</string>
+    <string name="wallets_device_meta">Device meta</string>
+    <!-- Protocol values, placed by ProtocolText: %1$s is the wallet's canon epoch, %2$s its bundle version. -->
+    <string name="wallets_meta_value">epoch <xliff:g id="epoch" example="3">%1$s</xliff:g> · bundle <xliff:g id="bundle" example="7">%2$s</xliff:g></string>
+    <!-- The same for a wallet no desktop has synced yet: %1$s is the canon epoch, %2$s the bundle version. -->
+    <string name="wallets_meta_value_unsynced">epoch <xliff:g id="epoch" example="0">%1$s</xliff:g> · bundle <xliff:g id="bundle" example="0">%2$s</xliff:g> (not synced yet)</string>
+    <string name="wallets_shared_with">SHARED WITH</string>
+    <string name="wallets_sharing_loading">Reading the paired desktops…</string>
+    <!-- %1$s is why the paired desktops could not be read. -->
+    <string name="wallets_sharing_unavailable">Could not read which desktops may see this wallet: <xliff:g id="reason" example="the journal is damaged">%1$s</xliff:g></string>
+    <string name="wallets_sharing_unreadable">the paired desktops could not be read</string>
+    <string name="wallets_sharing_none">Not shared with any desktop. Allow a desktop on the Devices tab.</string>
+    <string name="wallets_desktop">Desktop</string>
+    <string name="wallets_unnamed_desktop">Unnamed desktop</string>
+    <string name="wallets_manage">MANAGE</string>
+    <string name="wallets_delete_wallet">Delete wallet</string>
+    <string name="wallets_last_wallet">This is your only wallet, and a phone must keep at least one.</string>
+    <!-- A delete refused before anything went: %1$s is the wallet's name. -->
+    <string name="wallets_delete_refused_grants"><xliff:g id="wallet" example="Main">%1$s</xliff:g> was not deleted: its sharing could not be updated. Nothing was removed.</string>
+    <!-- A delete whose sharing went but whose files stayed: %1$s is the wallet's name. -->
+    <string name="wallets_delete_failed_files"><xliff:g id="wallet" example="Main">%1$s</xliff:g> was not deleted: its sharing was withdrawn, but its files stayed on this phone. Try again.</string>
+
+    <!-- ui/address -->
+    <string name="address_branch_external">Receiving</string>
+    <string name="address_branch_change">Change</string>
+    <!-- What the leading number MEANS: an address index on the BIP families, an account on SLIP-10.
+         %1$s is that index, a protocol value placed by ProtocolText; the caption is placed as one isolated unit,
+         so a sign before the number stays before it in a right-to-left line. -->
+    <string name="address_coordinate_index">#<xliff:g id="index" example="3">%1$s</xliff:g></string>
+    <!-- %1$s is the account index, a protocol value placed by ProtocolText. -->
+    <string name="address_coordinate_account">account <xliff:g id="account" example="3">%1$s</xliff:g></string>
+    <string name="address_add_receiving">+ Receiving address</string>
+    <string name="address_add_account">+ Account</string>
+    <string name="address_show_hidden">Show hidden addresses</string>
+    <!-- %1$s is a network name. -->
+    <string name="address_not_derivable"><xliff:g id="chain" example="TON">%1$s</xliff:g> addresses depend on a wallet contract version not known here, so none are shown rather than a wrong one.</string>
+    <!-- A section caption: %1$s is the branch's name in capitals (Receiving, Change); %2$s the branch's whole
+         derivation path, a protocol value placed by ProtocolText. -->
+    <string name="address_branch_caption"><xliff:g id="branch" example="RECEIVING">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'/0">%2$s</xliff:g></string>
+    <string name="address_accounts_caption">ACCOUNTS · one address each</string>
+    <string name="address_all_hidden_addresses">All addresses here are hidden. Turn on ‘Show hidden addresses’ to see them.</string>
+    <string name="address_all_hidden_accounts">All accounts here are hidden. Turn on ‘Show hidden addresses’ to see them.</string>
+    <string name="address_pages_footer">Derived on this phone and shared with the desktop. No balances are kept here.</string>
+    <string name="address_master_key_title">Master key</string>
+    <string name="address_wallet">Wallet</string>
+    <string name="address_fingerprint">Fingerprint</string>
+    <string name="address_wallet_id">Wallet id (wi)</string>
+    <string name="address_master_key_hint">The fingerprint and wallet id identify this wallet; nothing here can sign.</string>
+    <string name="help_master_key_title">The master key</string>
+    <string name="help_master_key_body">The master key fingerprint and the wallet id identify this wallet.\n\nThis phone derives every address itself and shares them with a paired desktop one by one. It never exports an account key, which would reveal your whole address tree, and never your seed.\n\nNothing on this screen can sign.</string>
+    <!-- A network row's caption while it cannot derive yet: %1$s is the network's title, %2$s its chain key. -->
+    <string name="address_chain_caption_pending"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="key" example="nt:ethereum:ci:mainnet">%2$s</xliff:g></string>
+    <!-- %1$s is the network's title, %2$s the path prefix its accounts sit under, a protocol value. -->
+    <string name="address_chain_caption_accounts"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'">%2$s</xliff:g> (accounts)</string>
+    <!-- A chain's line on the master key: %1$s is the chain's name; %2$s its account's whole derivation path, a
+         protocol value placed by ProtocolText. -->
+    <string name="address_chain_caption_account_level"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'">%2$s</xliff:g></string>
+    <!-- %1$s is a network name. -->
+    <string name="address_no_account_key">No account key is exported for <xliff:g id="chain" example="Solana">%1$s</xliff:g>. Its addresses are derived here and shared one by one.</string>
+    <!-- %1$s is a network name. -->
+    <string name="address_not_batched"><xliff:g id="chain" example="Sui">%1$s</xliff:g> addresses are not derived in batches on this phone, so none are shown.</string>
+    <string name="address_verify_title">Verify address</string>
+    <string name="address_verify_hint">Compare it with the desktop; a match proves the desktop shows your real address.</string>
+    <string name="address_branch_row">Branch</string>
+    <string name="address_index_row">Address index</string>
+    <string name="address_account_row">Account</string>
+    <string name="address_path">Derivation path</string>
+    <string name="address_address">Address</string>
+    <string name="address_public_key">Public key</string>
+    <string name="address_wallet_contract">Wallet contract</string>
+    <string name="address_label_row">Label</string>
+    <string name="address_cold_verify">Cold-tagged: this phone holds the tag. Any signature removes it.</string>
+    <string name="address_urn">URN</string>
+    <string name="address_detail_title">Address</string>
+    <!-- %1$s is the branch's name (Receiving, Change); %2$s the address's index caption (address_coordinate_index),
+         placed as one isolated unit. -->
+    <string name="address_detail_branch_index"><xliff:g id="branch" example="Receiving">%1$s</xliff:g> · <xliff:g id="index" example="#3">%2$s</xliff:g></string>
+    <string name="address_cold_detail">Cold-tagged: this phone holds the tag. A desktop confirm or any signature removes it.</string>
+    <string name="address_label_caption">LABEL</string>
+    <string name="address_label_field">Label (edited on this device)</string>
+    <string name="address_label_clear">Clear label</string>
+    <string name="address_label_save">Save label</string>
+    <string name="address_visibility_caption">DESKTOP VISIBILITY</string>
+    <string name="address_hidden">Hidden</string>
+    <string name="address_verify_on_device">Verify on device</string>
+    <string name="address_show_qr">Show as QR</string>
+    <string name="address_hide_qr">Hide QR</string>
+    <string name="address_open_master_key">Open master key</string>
+    <!-- %1$s is the wallet's name. -->
+    <string name="address_master_key_row">Master key · <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <!-- %1$s is the master key fingerprint and %2$s the wallet id, both protocol values. -->
+    <string name="address_master_key_identity">fingerprint <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · wi:<xliff:g id="wallet_id" example="9f86d081">%2$s</xliff:g></string>
+    <string name="address_badge_cold">COLD</string>
+    <string name="address_badge_web3">WEB3</string>
+    <string name="address_badge_hidden">HIDDEN</string>
+    <!-- The spoken action of an address row: %1$s is its coordinate as the row shows it. -->
+    <string name="address_open_row">Open <xliff:g id="coordinate" example="#3">%1$s</xliff:g></string>
+    <string name="address_chains_locked">This wallet\'s seed is not loaded. Unlock it to see and derive its addresses.</string>
+    <string name="address_chains_unlock">Unlock this wallet</string>
+    <string name="address_chains_unlocking">Unlocking…</string>
+    <!-- The spoken action of a network row: %1$s is the network's title. -->
+    <string name="address_chains_open">Open <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="address_chains_counting">counting…</string>
+    <string name="address_chains_uncounted">could not be counted</string>
+    <!-- How many addresses a chain row has; %1$d is that count. -->
+    <plurals name="address_chains_count">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> address</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> addresses</item>
+    </plurals>
+    <string name="address_chains_pending">not derivable on this phone yet</string>
+    <string name="address_home_addresses">Addresses</string>
+    <string name="address_home_findable">Findable to desktops</string>
+    <string name="address_home_settings">Settings</string>
+    <!-- The device's answers when a coordinate is not a thing on that family. -->
+    <!-- %1$s is a network name. -->
+    <string name="address_declined_not_derivable"><xliff:g id="chain" example="TON">%1$s</xliff:g> is not derivable here: its address needs inputs this request does not carry.</string>
+    <!-- %1$s is a network name. -->
+    <string name="address_declined_no_change"><xliff:g id="chain" example="Solana">%1$s</xliff:g> has no change branch: every level of its path is hardened.</string>
+    <!-- %1$s is a network name. -->
+    <string name="address_declined_no_account"><xliff:g id="chain" example="TON">%1$s</xliff:g> counts accounts itself, so it has no second account level.</string>
+    <!-- %1$s is a network name. -->
+    <string name="address_declined_other">This phone declines that coordinate for <xliff:g id="chain" example="Sui">%1$s</xliff:g>.</string>
+
+    <!-- the BiometricPrompt: drawn by the system, but the words are ours -->
+    <string name="biometric_unlock_title">Unlock wallet</string>
+    <string name="biometric_unlock_subtitle">Confirm it\'s you to open the vault</string>
+    <string name="biometric_seal_title">Secure your wallet</string>
+    <string name="biometric_seal_subtitle">Confirm it\'s you to protect this wallet</string>
+    <string name="biometric_cancel">Cancel</string>
+
+    <!-- ui/scan -->
+    <string name="scan_title">Scan desktop</string>
+    <string name="scan_aim">Point the camera at the code on the desktop\'s screen.</string>
+    <!-- %1$s is the paired desktop's name. -->
+    <string name="scan_known_desktop">This code is from \"<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>\", paired with this phone. Show this answer to its camera; once it is read, continue to sync.</string>
+    <string name="scan_unknown_desktop">This desktop is not paired with this phone. Show this answer to its camera; once it is read, continue to pairing.</string>
+    <string name="scan_continue_to_sync">Continue to sync</string>
+    <string name="scan_continue_to_pairing">Continue to pairing</string>
+    <string name="scan_again">Scan again</string>
+    <!-- %1$s is the paired desktop's name. -->
+    <string name="scan_ble_known">This code is from \"<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>\". Connecting over Bluetooth…</string>
+    <string name="scan_ble_unknown">This desktop pairs over Bluetooth. Continuing…</string>
+    <!-- An NFC card from a desktop this phone is paired with; %1$s is the desktop's name on this phone. -->
+    <string name="scan_nfc_known">This code is from \"<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>\", paired with this phone. Pairing again over NFC…</string>
+    <string name="scan_nfc_unknown">This desktop pairs over NFC. Continuing…</string>
+    <!-- What the scan says went wrong: one sentence for every wrong read, claiming nothing about what was read, since
+         the causes cannot be told apart. It ends with "hold still" for a symbol misread past its error correction.
+         -->
+    <string name="scan_not_the_connection_code">That is not this desktop\'s connection code. Find it on the desktop\'s Devices page; if you are aimed at it, hold the phone steady.</string>
+    <!-- The camera read a desktop's pairing or session code where its connection code was expected. -->
+    <string name="scan_past_the_connection_code">The desktop is past its connection code. Cancel there, then start again.</string>
+    <string name="scan_no_usable_link">This code offers no link this phone can use. Choose another way to connect on the desktop.</string>
+    <string name="scan_identity_not_ready">This phone\'s AirGap identity is not ready. Lock and unlock the app, then try again.</string>
+    <!-- The radio refusals for a BLE-only card, each with its way forward. -->
+    <string name="scan_ble_absent">This code offers only Bluetooth, and this phone has no Bluetooth. Choose the QR code link on the desktop.</string>
+    <string name="scan_ble_off">This code offers only Bluetooth, and Bluetooth is off on this phone. Turn it on to continue.</string>
+    <string name="scan_ble_no_advertiser">This code offers only Bluetooth, and this phone\'s Bluetooth cannot make it findable. Choose the QR code link on the desktop.</string>
+    <!-- The NFC refusals for an NFC-only card, and the way to the system's NFC switch. -->
+    <string name="scan_nfc_absent">This code offers only NFC, and this phone has no NFC. Choose another way to connect on the desktop.</string>
+    <string name="scan_nfc_off">This code offers only NFC, and NFC is off on this phone. Turn it on to continue.</string>
+    <string name="scan_open_nfc_settings">Open NFC settings</string>
+    <string name="scan_could_not_read_desktops">Could not read the paired desktops. Go back and try again.</string>
+    <string name="scan_could_not_build_answer">Could not build the answer code. Scan the desktop\'s code again.</string>
+    <string name="session_card_identity_not_ready">This phone\'s AirGap identity is not ready. Lock and unlock the app, then try again.</string>
+    <string name="session_card_ble_only">This code offers only Bluetooth. Start the sync over Bluetooth from the desktop\'s Devices page.</string>
+
+    <!-- ui/pairing -->
+    <string name="pairing_devices_title">Devices</string>
+    <string name="pairing_lock_ended">The lock ended the pairing. Start it again from the desktop.</string>
+    <string name="pairing_peers_loading">Reading paired desktops…</string>
+    <!-- %1$s is why the list could not be read, in a few words. -->
+    <string name="pairing_peers_unavailable">Could not read the paired desktops (<xliff:g id="reason" example="storage unavailable">%1$s</xliff:g>). Some may still be paired: unlock the app and try again.</string>
+    <string name="pairing_no_peers_title">No desktops paired yet</string>
+    <string name="pairing_no_peers_body">To pair the AirNox Wallet desktop app, open Scan and read the code on its screen.</string>
+    <!-- Why sharing is refused while a desktop is on the link, and that it can be ended here. -->
+    <string name="pairing_desktop_connected">A desktop is connected now. Sharing waits until it finishes, or end its session here.</string>
+    <string name="pairing_end_the_link">End the session</string>
+    <string name="pairing_this_device">This phone</string>
+    <!-- %1$s is this phone's identity fingerprint shortened in the middle, a protocol value. -->
+    <string name="pairing_identity">identity <xliff:g id="identity" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_identity_hint">A paired desktop lists this phone under an id that starts with these characters.</string>
+    <string name="pairing_identity_unavailable">AirGap identity unavailable: this phone needs a secure hardware keystore (StrongBox or TEE).</string>
+    <string name="pairing_discoverable_title">Pair over Bluetooth</string>
+    <string name="pairing_cancel">Cancel</string>
+    <string name="pairing_ble_refused">This phone is not findable now. Cancel and try again.</string>
+    <string name="pairing_ble_preparing">Preparing the AirGap identity…</string>
+    <string name="pairing_ble_failed">Pairing failed. Cancel and try again.</string>
+    <string name="pairing_ble_connected">Desktop connected. Completing the secure handshake…</string>
+    <!-- The NFC pairing step: the desktop's code was scanned, the phone now goes on its reader. -->
+    <string name="pairing_nfc_title">Pair over NFC</string>
+    <!-- The NFC tap step for a desktop this phone is already paired with; %1$s is the desktop's name on this phone. -->
+    <string name="pairing_nfc_repair_hint">This phone is already paired with \"<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>\". The new pairing replaces it once it completes, and you choose its wallets again.</string>
+    <string name="pairing_nfc_hint">Lay this phone on the desktop\'s NFC reader and keep it there until pairing finishes.</string>
+    <string name="pairing_nfc_paired_hint">Paired. To sync, choose Sync on the desktop and lay this phone on its reader again.</string>
+    <string name="pairing_ble_advertising">Waiting for AirNox Wallet. Open it on the desktop and connect to this phone.</string>
+    <string name="pairing_ble_starting">Starting Bluetooth…</string>
+    <string name="pairing_ble_peripheral_hint">This phone advertises over Bluetooth, and the desktop connects to it.</string>
+    <!-- The advertise step stood down on its own: the person left the app, or no desktop connected in time. -->
+    <string name="pairing_ble_stopped_away">Pairing stopped when you left the app. Scan the desktop\'s code again to pair.</string>
+    <string name="pairing_ble_stopped_timeout">No desktop connected in time, so this phone stopped being findable. Scan the desktop\'s code again.</string>
+    <!-- The QR and NFC pairing steps stood down on their own: the desktop stopped driving them. -->
+    <string name="pairing_qr_stopped_timeout">The desktop stopped answering, so pairing stopped. Scan the desktop\'s code to try again.</string>
+    <string name="pairing_nfc_stopped_timeout">No reader answered in time, so pairing stopped. Start it again from the desktop.</string>
+    <string name="pairing_qr_title">QR pairing</string>
+    <string name="pairing_qr_flip_to_scan">Scan its reply</string>
+    <string name="pairing_qr_restart">Cancel, then start again from the desktop\'s code.</string>
+    <string name="pairing_qr_step1">Step 1: point the camera at the desktop\'s animated code and keep all of it in view.</string>
+    <string name="pairing_qr_step3">Step 3: point the camera at the desktop\'s reply. The check code appears here once it is read.</string>
+    <string name="pairing_qr_step2">Step 2: press ‘My device shows its code — next’ on the desktop and show it this screen. Tap Scan its reply only once it shows its reply.</string>
+    <!-- A detected MITM is named as such, never flattened into a generic failure. -->
+    <string name="pairing_failed_mitm">Someone may be intercepting the link: the desktop\'s reply failed its check. Nothing was saved. Stop; check nobody is near the screens.</string>
+    <string name="pairing_failed_malformed">The desktop sent a message this phone could not read. Nothing was saved.</string>
+    <string name="pairing_failed_card">This is not the desktop whose code you scanned. Nothing was saved.</string>
+    <string name="pairing_failed_other">The pairing did not complete. Nothing was saved.</string>
+    <string name="pairing_qr_unavailable">QR pairing could not open on this phone. Go back and scan the desktop\'s code again.</string>
+    <string name="pairing_sas_title">Compare the code</string>
+    <string name="pairing_sas_match">They match — confirm</string>
+    <string name="pairing_sas_mismatch">They don\'t match</string>
+    <string name="pairing_sas_hint">The code must be the same on both screens. If it differs, someone may be intercepting the link: reject and try again.</string>
+    <string name="pairing_sas_name_field">Name for this desktop</string>
+    <string name="pairing_default_peer_name" translatable="false">AirNox Wallet</string>
+    <string name="pairing_grant_title">Share wallets</string>
+    <string name="pairing_grant_share_nothing">Share nothing yet</string>
+    <string name="pairing_grant_share_and_sync">Share and sync</string>
+    <!-- %1$s is the desktop's name. -->
+    <string name="pairing_grant_paired_sees_nothing">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ is paired and cannot see any of your wallets yet.</string>
+    <string name="pairing_grant_hint">Choose the wallets it may see. It gets their names, addresses and address labels, never a seed.</string>
+    <string name="help_wallet_sharing_title">What a desktop sees</string>
+    <string name="help_wallet_sharing_body">A paired desktop sees only the wallets you share with it: their names, seed types and addresses, with what you set on each address here (label, colour, hidden, cold, web3). Seeds and keys never leave this phone.\n\nEvery signature it asks for still stops here for your approval. A change to what it may see takes effect when it next connects: this phone never contacts a desktop on its own.</string>
+    <string name="pairing_grant_no_wallets_title">No wallets on this phone</string>
+    <string name="pairing_grant_no_wallets_body">Create or import one, then share it from the Devices list.</string>
+    <string name="pairing_grant_wallets_caption">WALLETS</string>
+    <string name="pairing_done_title">Desktop paired</string>
+    <string name="pairing_done">Done</string>
+    <!-- %1$s is the desktop's name. -->
+    <string name="pairing_done_recorded">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ is paired and saved on this phone.</string>
+    <string name="pairing_done_no_access">It cannot see any wallet yet. Choose the wallets it may see in the Devices list.</string>
+    <!-- %1$s is the desktop's name. -->
+    <string name="pairing_forget_question">Unpair ‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’? It loses all access and must be paired again.</string>
+    <string name="pairing_forget_confirm">Unpair this desktop</string>
+    <string name="pairing_forget_keep">Keep it</string>
+    <string name="pairing_unpair">Unpair this desktop</string>
+    <!-- The control a swipe toward the end reveals on a row of the devices list; it asks pairing_forget_question first. -->
+    <string name="pairing_peer_delete">Unpair</string>
+    <!-- The accessibility name of the Unpair in view on a long-unseen row: %1$s is the desktop's name. -->
+    <string name="pairing_peer_delete_named">Unpair ‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’</string>
+    <!-- The grant step's question whether the desktop just paired replaces one paired before; a tapped row asks
+         pairing_forget_question first. -->
+    <string name="pairing_replace_caption">PAIRED BEFORE</string>
+    <string name="pairing_replace_hint">Tap a desktop this one replaces to unpair it.</string>
+    <string name="pairing_replace_keep_all">Keep all</string>
+    <!-- %1$s is the name of the desktop just unpaired as replaced. -->
+    <string name="pairing_replace_unpaired">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ is unpaired and can no longer see your wallets.</string>
+    <!-- %1$s is the desktop's identity fingerprint shortened in the middle, a protocol value. -->
+    <string name="pairing_fingerprint">fingerprint <xliff:g id="fingerprint" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_shared_wallets">SHARED WALLETS</string>
+    <string name="pairing_shared_wallets_hint">Ticked wallets are shared with this desktop.</string>
+    <!-- %1$d is how many of this desktop's grants name a wallet this phone does not hold. -->
+    <plurals name="pairing_unknown_grants">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> grant names a wallet not on this phone. It stays in effect if that wallet comes back; unpair to clear it.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> grants name wallets not on this phone. They stay in effect if those wallets come back; unpair to clear them.</item>
+    </plurals>
+    <!-- What a tick or an untick does, said once the write has landed: nothing moves until that desktop next connects
+         (the phone never contacts a desktop), and then the wallet arrives on it or leaves it. %1$s is the wallet's
+         name, %2$s the desktop's name. -->
+    <string name="pairing_grant_will_share"><xliff:g id="wallet" example="Main">%1$s</xliff:g> will be shared with <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g> the next time it connects.</string>
+    <!-- %1$s is the wallet's name, %2$s the desktop's name. -->
+    <string name="pairing_grant_will_remove"><xliff:g id="wallet" example="Main">%1$s</xliff:g> will be removed from <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g> the next time it connects.</string>
+    <string name="pairing_pro_caption">PRO</string>
+    <string name="pairing_pro_toggle">Allow Pro key validation</string>
+    <!-- %1$s is why the write failed, in a few words. -->
+    <string name="pairing_could_not_save">Could not save: <xliff:g id="reason" example="storage unavailable">%1$s</xliff:g></string>
+    <string name="pairing_pro_hint">Lets this desktop check your Pro entitlement. Turn on only for a desktop you trust.</string>
+    <string name="pairing_bluetooth_rationale">Bluetooth lets your desktop connect to this phone. The app never scans for other devices and never reads your location.</string>
+    <string name="pairing_bluetooth_refused">Bluetooth permission is off, so the desktop cannot connect. Allow Nearby devices in system settings.</string>
+    <string name="pairing_bluetooth_allow">Allow Bluetooth</string>
+    <!-- The Bluetooth-off gate (BluetoothOffGate.kt): on every screen that needs the radio — the scan reply to
+         a Bluetooth card, the Bluetooth pairing, both responder screens — while the radio is off. -->
+    <string name="bluetooth_enable">Enable Bluetooth</string>
+    <!-- What a pairing controller says went wrong. The desktop's own words, when it gave any, are shown as they
+         arrived; these are the app's. -->
+    <string name="pairing_identity_unreadable">Paired, but this phone could not read the desktop\'s identity back. Share wallets from the Devices list.</string>
+    <string name="pairing_rejection_not_relayed">The rejection could not reach the desktop. Cancel the pairing there too.</string>
+    <string name="pairing_desktop_already_removed">That desktop was already removed.</string>
+    <string name="pairing_could_not_open">could not open the pairing session</string>
+    <!-- A change to what a desktop may see, refused while a link to a desktop is still open. -->
+    <string name="pairing_link_open_no_roster_edit">A link to a desktop is open. Finish or cancel it before changing what a desktop may see.</string>
+    <string name="pairing_no_sas_readable">This phone could not read the check code. Cancel and pair again.</string>
+    <string name="pairing_step_failed">This phone could not complete that step. Cancel and pair again.</string>
+    <string name="pairing_step_dropped">This phone could not carry out that step. Go back and start the pairing again.</string>
+    <string name="pairing_outcome_paired">Paired.</string>
+    <string name="pairing_outcome_rejected">Pairing rejected: the codes differed.</string>
+    <string name="pairing_outcome_mitm">Pairing aborted: someone may be intercepting the link. Nothing was saved. Do not retry here; pair by QR code in front of the desktop.</string>
+    <string name="pairing_outcome_malformed">Pairing failed: the desktop sent a message this phone could not read.</string>
+    <string name="pairing_outcome_card">Pairing stopped: the desktop that answered is not the one whose code you scanned.</string>
+    <string name="pairing_outcome_nothing_to_confirm">Nothing to confirm.</string>
+    <string name="pairing_outcome_not_completed">The pairing did not complete. Scan the desktop\'s code again to pair.</string>
+    <string name="session_could_not_open_session">could not open the session</string>
+    <string name="session_step_dropped">This phone could not carry out that step. Go back and start the sync again.</string>
+    <string name="pairing_no_link_slot">This build has no link slot, so no pairing can be opened.</string>
+    <string name="pairing_nothing_to_confirm">There is no handshake to confirm any more. Scan the desktop\'s code again.</string>
+    <!-- A pairing refused because the app locked under it; the person unlocks and starts again. -->
+    <string name="pairing_app_locked">The app is locked. Unlock it to pair.</string>
+    <!-- The codes were confirmed, but this phone never began the confirm in time; nothing was recorded. -->
+    <string name="pairing_confirm_not_answered">This phone did not answer in time. Cancel and pair again.</string>
+    <!-- The confirm began, but saving the pairing outlasted the wait; it may still land, so the person looks first. -->
+    <string name="pairing_confirm_still_saving">This phone is still saving the pairing. Check Devices before pairing again.</string>
+    <string name="pairing_retry_save">Try saving again</string>
+    <!-- A saved pairing whose desktop left the link before the save landed: the desktop may not have finished. -->
+    <string name="pairing_retry_saved_desktop_left">Saved, but the desktop left first. Check this desktop under Devices.</string>
+    <string name="pairing_no_card_window">This phone has no desktop code to answer. Go back, choose Scan desktop and scan the code on the desktop\'s screen.</string>
+    <!-- A throw that named nothing. Its CLASS is all there is to say, and saying it beats a blank line: %1$s is the
+         class's name. -->
+    <string name="pairing_failed_with">This step failed on this phone (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>).</string>
+    <string name="pairing_qr_placeholder" translatable="false">QR</string>
+    <string name="pairing_no_wallet_access">no wallet access</string>
+    <!-- %1$d is how many wallets a paired desktop may see; never zero (pairing_no_wallet_access says that). -->
+    <plurals name="pairing_wallet_count">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> wallet</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> wallets</item>
+    </plurals>
+    <!-- A device row's second line: %1$s is how it connects (pairing_transport_*), %2$s what it may see
+         (pairing_wallet_count, or pairing_no_wallet_access). -->
+    <string name="pairing_peer_summary"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g></string>
+    <!-- The same for a desktop allowed Pro key validation: %1$s is how it connects, %2$s what it may see. -->
+    <string name="pairing_peer_summary_pro"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g> · Pro</string>
+    <string name="pairing_no_session_yet">no session yet</string>
+    <string name="pairing_unreadable_clock">last seen: unreadable clock</string>
+    <!-- %1$s is the date and time of the desktop's last connection, as yyyy-MM-dd HH:mm. -->
+    <string name="pairing_last_seen">last seen <xliff:g id="time" example="2026-10-16 10:31">%1$s</xliff:g></string>
+    <!-- A devices-list row long without contact: %1$d is the number of days (always the same constant). -->
+    <plurals name="pairing_not_seen_for_days">
+        <item quantity="one">not seen for over <xliff:g id="days" example="30">%1$d</xliff:g> day</item>
+        <item quantity="other">not seen for over <xliff:g id="days" example="30">%1$d</xliff:g> days</item>
+    </plurals>
+    <string name="pairing_transport_ble">Bluetooth</string>
+    <string name="pairing_transport_ble_detail">This phone advertises; the desktop connects to it</string>
+    <string name="pairing_transport_qr">QR code</string>
+    <string name="pairing_transport_qr_detail">Show and scan animated codes between the screens</string>
+    <string name="pairing_transport_loopback">In-process</string>
+    <string name="pairing_transport_loopback_detail">A test link — not a real desktop</string>
+    <string name="pairing_transport_nfc">NFC</string>
+    <string name="pairing_transport_nfc_detail">Lay the phone on the desktop\'s NFC reader</string>
+
+    <!-- ui/session: the two responder screens -->
+    <string name="session_ble_card_routed_title">Sync over Bluetooth</string>
+    <string name="session_ble_card_routed_hint">The desktop reconnects over Bluetooth to read your wallet addresses. Every signature stops here for your approval.</string>
+    <string name="session_ble_card_routed_waiting">Waiting for AirNox Wallet. It reconnects over Bluetooth to finish onboarding.</string>
+    <string name="session_ble_card_free_title">Findable to desktops</string>
+    <string name="session_ble_card_free_hint">Paired desktops can find this phone while the app is open. Every signature stops here for your approval.</string>
+    <string name="session_ble_card_free_waiting">Waiting for a desktop. Any one you have paired can reconnect over Bluetooth.</string>
+    <string name="help_findable_title">How desktops find this phone</string>
+    <string name="help_findable_body">You scan nothing here, and you do not have to stay on this screen. While the app is open, the desktops paired with this phone can find it. Close the app and it stops being findable.\n\nIt advertises under a name that changes every few minutes, so nothing can follow it. Every signature stops here for your approval.</string>
+
+    <!-- ui/session: the live status line -->
+    <string name="session_status_desktop_connected">Desktop connected. Serving its requests…</string>
+    <string name="session_status_bluetooth_off">Bluetooth is off on this phone. Turn it on and the desktop can reconnect.</string>
+    <string name="session_status_starting">Starting Bluetooth…</string>
+
+    <!-- ui/session: how a session ended, and the two exits -->
+    <string name="session_end_closed">The desktop closed the session.</string>
+    <string name="session_end_sync_finished">The desktop finished its sync and closed the session.</string>
+    <string name="session_end_unpaired">The desktop unpaired from this phone and can no longer ask it for anything.</string>
+    <string name="session_end_unexpected">The session ended unexpectedly. Nothing was left half-done; start it again.</string>
+    <string name="session_end_bluetooth_off_here">Bluetooth was turned off on this phone, so the session stopped. Nothing was left half-done; turn Bluetooth on to reconnect.</string>
+    <string name="session_end_signed_then_lost">The link ended after this phone signed. Check the desktop before you sign again: it may already have the signature.</string>
+    <string name="session_end_desktop_unreachable">Lost the desktop: it may be out of range, or its Bluetooth or app stopped. Nothing was left half-done; start again when it is back.</string>
+    <string name="session_stall_ended">The desktop stopped answering, so the phone ended the session. Start again from the desktop.</string>
+    <string name="session_stall_sync_not_started">The desktop did not start the sync. Press Sync on the desktop while this app is open.</string>
+    <string name="session_lock_ended_qr_session">The lock ended the QR session. Start it again from the desktop.</string>
+    <string name="session_stall_card_unanswered">No desktop connected in time. Scan the desktop\'s code again.</string>
+    <string name="session_stall_idle_ended">The desktop stopped asking for anything, so the phone ended the session. Start again from the desktop.</string>
+    <string name="session_end_sign_another">Sign another</string>
+    <string name="session_end_wait_for_another">Wait for another</string>
+    <string name="session_end_finished">Finished</string>
+    <string name="session_end_advertise_again">Another transaction? Tap Wait for another: this phone becomes findable again and the desktop reconnects on its own.</string>
+
+    <!-- ui/session: a card-routed session's notifications: why they are asked for, and what their absence costs. -->
+    <string name="session_notifications_rationale">AirNox Vault notifies you when a desktop asks for a signature while the app is in the background.</string>
+    <string name="session_notifications_off">Notifications are off: a request that arrives in the background is declined after a minute. Allow them in system settings.</string>
+
+    <!-- ui/notify: the system notifications a held request and a desktop link raise. They never carry a transaction's
+         detail: the review happens in the app. -->
+    <string name="notify_channel_requests">Signing requests</string>
+    <string name="notify_channel_requests_description">A desktop asks for an answer while AirNox Vault is in the background.</string>
+    <string name="notify_channel_link">Desktop link</string>
+    <string name="notify_channel_link_description">AirNox Vault keeps serving a desktop over Bluetooth while it is in the background.</string>
+    <string name="notify_request_sign_title">Signing request</string>
+    <string name="notify_request_verify_title">Address check</string>
+    <string name="notify_request_body">Open AirNox Vault to review it before it is declined</string>
+    <string name="notify_request_public_body">A desktop is waiting for an answer</string>
+    <string name="notify_declined_sign_title">Signing request declined</string>
+    <string name="notify_declined_verify_title">Address check cancelled</string>
+    <string name="notify_declined_body">Not answered in time</string>
+    <string name="notify_locked_title">Request refused: app locked</string>
+    <string name="notify_locked_body">The auto-lock time passed, so the app locked and the desktop was told. Unlock it, then send the request again from the desktop.</string>
+    <!-- The lock-screen lines of the two ended notices: what happened, nothing of the request. -->
+    <string name="notify_declined_public_body">A desktop request was not answered in time</string>
+    <string name="notify_locked_public_body">AirNox Vault locked</string>
+    <string name="notify_link_title">Linked to a desktop</string>
+    <string name="notify_link_body">AirNox Vault keeps serving it while in the background</string>
+    <!-- The same ongoing notice while no desktop is connected: before the first one, or after a link dropped. -->
+    <string name="notify_link_waiting_title">Waiting for the desktop</string>
+    <string name="notify_link_waiting_body">No desktop is linked now. Open AirNox Vault to keep waiting or stop.</string>
+
+    <!-- ui/session: the held-question countdown -->
+    <string name="session_auto_declines">Auto-declines</string>
+    <string name="session_auto_cancels">Auto-cancels</string>
+    <!-- e.g. "Auto-declines in 0:20". The consequence is named, never a generic "closes". %1$s is
+         session_auto_declines or session_auto_cancels, %2$d the minutes left, %3$02d the seconds. -->
+    <string name="session_deadline_line"><xliff:g id="consequence" example="Auto-declines">%1$s</xliff:g> in <xliff:g id="minutes" example="0">%2$d</xliff:g>:<xliff:g id="seconds" example="20">%3$02d</xliff:g></string>
+    <string name="session_answer_sent">Answer sent to the desktop.</string>
+
+    <!-- ui/session: the signing confirm -->
+    <!-- %1$s is the name this device keeps for the wallet that signs, else the wallet's id. -->
+    <string name="session_confirm_transaction_for">Confirm transaction (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <!-- %1$s is the name this device keeps for the wallet that signs, else the wallet's id. -->
+    <string name="session_sign_message_for">Sign message (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_accept">Accept</string>
+    <string name="session_decline">Decline</string>
+    <string name="session_acknowledge">I have read the warnings above and want to sign this anyway.</string>
+    <string name="session_cannot_show_title">Cannot show this request</string>
+    <!-- %1$s is why the request cannot be shown, in a few words. -->
+    <string name="session_will_not_sign">This device will not sign what it cannot show you: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
+    <string name="session_decline_it_here">Decline it here. If it keeps happening, update the desktop and this app.</string>
+    <string name="session_wallet">Wallet</string>
+    <string name="session_show_bytes">Show bytes</string>
+    <string name="session_hide_bytes">Hide bytes</string>
+    <string name="session_show_digest">Show digest</string>
+    <string name="session_hide_digest">Hide digest</string>
+    <string name="session_verified_caption">VERIFIED ON THIS DEVICE</string>
+    <!-- %1$d is the item's position in the request, %2$d how many items it has. -->
+    <string name="session_item_caption">ITEM <xliff:g id="item" example="2">%1$d</xliff:g> OF <xliff:g id="items" example="3">%2$d</xliff:g></string>
+    <string name="session_network">Network</string>
+    <!-- A test network's mark. -->
+    <string name="session_testnet_mark">Testnet: a test network, whose coins have no value.</string>
+    <!-- TON: the wallet contract a request signs for (its value the contract's name, V4R2), and the account the funds
+         leave, derived on this device under that contract. Shown only when the desktop names a contract. -->
+    <string name="session_wallet_contract">Wallet contract</string>
+    <string name="session_from">From</string>
+    <!-- The transaction filter's refusal: %1$s is the rule's own sentence, from the native library. -->
+    <string name="session_filter_refused">This device will not sign this. <xliff:g id="rule" example="Unlimited approvals are blocked.">%1$s</xliff:g></string>
+    <string name="session_path">Path</string>
+    <!-- %1$s is the derivation path, a protocol value, and %2$s its derivation scheme as the request names it. -->
+    <string name="session_path_value"><xliff:g id="path" example="m/44'/60'/0'/0/0">%1$s</xliff:g> (<xliff:g id="scheme" example="bip32">%2$s</xliff:g>)</string>
+    <string name="session_digest">Digest</string>
+    <string name="session_digest_profile">Digest profile</string>
+    <!-- An item's header: %1$s is the operation the device read (signing_op_*), %2$s the network's name. -->
+    <string name="session_item_header"><xliff:g id="operation" example="Send">%1$s</xliff:g> · <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <!-- What TalkBack reads for the header above: the same two words, %1$s the operation and %2$s the network's name,
+         a pause in place of the dot. -->
+    <string name="session_item_header_spoken"><xliff:g id="operation" example="Send">%1$s</xliff:g>, <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <!-- %1$s is the message's kind as the request names it, or session_message_unknown_domain. -->
+    <string name="session_message_caption">MESSAGE (<xliff:g id="kind" example="personal_sign">%1$s</xliff:g>)</string>
+    <string name="session_message_unknown_domain">unknown domain</string>
+    <!-- %1$d is how many bytes the message has, the bytes shown below in hex. -->
+    <plurals name="session_message_bytes_caption">
+        <item quantity="one">MESSAGE BYTES · <xliff:g id="bytes" example="1">%1$d</xliff:g> BYTE</item>
+        <item quantity="other">MESSAGE BYTES · <xliff:g id="bytes" example="110">%1$d</xliff:g> BYTES</item>
+    </plurals>
+    <string name="session_message_not_text">This message is not readable text, so only its bytes are shown. Sign it only if you know what produced it.</string>
+    <string name="help_signing_title">What this screen shows</string>
+    <string name="help_signing_body">Everything here was worked out on this device from the bytes it signs: it never shows the desktop\'s own description of the request.\n\nA token that is not on the device\'s short list of known-good tokens is shown as such, and that alone is not a warning. Where the bytes do not show something, such as the token an account holds, the device says so rather than guess, and it leaves out a payee or an amount that would describe the wrong transaction.\n\nA warning you must read keeps Accept off until you tick the box under it. A signature that never expires stays valid until its nonce account moves on, so it can be sent days later.</string>
+    <string name="help_request_unreadable_title">When a request cannot be shown</string>
+    <string name="help_request_unreadable_body">This device signs or confirms only what it can show you in full. A request it cannot read, or whose parts do not line up, gets no Accept at all.\n\nStopping tells the desktop at once, so it does not wait for an answer that will not come.\n\nIf this keeps happening, the desktop and this app are probably on versions that do not agree: update both.</string>
+    <string name="session_no_meta_transaction">Everything above was worked out on this device from the bytes it will sign.</string>
+    <string name="session_no_meta_message">This device cannot show why the desktop asked. Approve only if you started this on the desktop.</string>
+    <string name="session_cannot_read_title">Cannot read this request</string>
+    <string name="session_tell_and_stop">Tell the desktop and stop</string>
+    <!-- %1$s is session_fault_unreadable_request, or the platform's own words when it gave some. -->
+    <string name="session_cannot_read_body">The desktop is asking this device to sign something it cannot read: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <!-- Placed into session_cannot_read_body: what the request is, to a device that cannot read it. -->
+    <string name="session_fault_unreadable_request">a kind of request this version of the app does not know how to show</string>
+    <string name="session_cannot_read_nothing_signed">Nothing has been signed. Stopping tells the desktop, so it does not wait.</string>
+    <!-- Why this device refused to display a request at all. -->
+    <string name="session_undisplayable_ragged">the request\'s parts do not line up, so this device cannot say what each signature would cover</string>
+    <!-- %1$d is the message's size in bytes, always above what the screen shows. -->
+    <plurals name="session_undisplayable_oversized">
+        <item quantity="one">the message is <xliff:g id="bytes" example="5001">%1$d</xliff:g> byte, more than this screen will show in full — and a signature must not be given for bytes you were not shown</item>
+        <item quantity="other">the message is <xliff:g id="bytes" example="5000">%1$d</xliff:g> bytes, more than this screen will show in full — and a signature must not be given for bytes you were not shown</item>
+    </plurals>
+
+    <!-- ui/session: what happened to a decision -->
+    <string name="session_decision_role">decision</string>
+    <!-- What was decided, above the outcome: %1$s is the journal's line (journal_line_*, "0.12 ETH to 0x8b2E5f…41aF"),
+         %2$s the network's name; without a single amount and payee, the kind and the network alone. -->
+    <string name="session_decision_about_line"><xliff:g id="line" example="0.12 ETH to 0x8b2E5f…41aF">%1$s</xliff:g> on <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <!-- Without a single amount and payee, a transaction: %1$s is the network's name. -->
+    <string name="session_decision_about_tx">A transaction on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- A message: %1$s is the network's name. -->
+    <string name="session_decision_about_msg">A message on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="session_decision_signed">Signed and sent to the desktop. Whether it reached the network shows on the desktop.</string>
+    <string name="session_decision_signed_message">Signed and sent to the desktop.</string>
+    <string name="session_decision_signed_here">Signed on this device.</string>
+    <!-- %1$s is the transaction's hash as the desktop reported it, a protocol value. -->
+    <string name="session_decision_sent">Sent. The desktop broadcast this transaction — <xliff:g id="hash" example="0x5c50…e1f2">%1$s</xliff:g></string>
+    <string name="session_decision_rejected">Declined. Nothing was signed, and the desktop has been told.</string>
+    <string name="session_decision_rejected_here">Declined. Nothing was signed.</string>
+    <string name="session_decision_withdrawn">The desktop withdrew this request. Nothing was signed.</string>
+    <string name="session_decision_timed_out">Not answered in time. Nothing was signed, and the desktop has been told.</string>
+    <string name="session_decision_timed_out_here">Not answered in time. Nothing was signed.</string>
+    <string name="session_decision_sign_failed">This device could not sign (the wallet is locked or gone). The desktop was told; nothing was signed.</string>
+    <string name="session_decision_sign_failed_here">This device could not sign (the wallet is locked or gone). Nothing was signed.</string>
+    <string name="session_decision_late">Too late — the request was already gone, so the desktop received no answer. Nothing was signed.</string>
+    <string name="session_decision_session_gone">The link to the desktop dropped before your answer could be sent. Nothing was signed.</string>
+    <string name="session_decision_device_fault">Your decision could not be carried out, and what the desktop got is unknown. Nothing was signed here; start again on the desktop.</string>
+    <!-- journal: an approval the action journal could not record is not signed; each says why and what to do -->
+    <string name="journal_refused_storage">Not signed: the journal could not record this signature. Free some storage on this phone and try again.</string>
+    <string name="journal_refused_locked">Not signed: the journal could not record this signature. Unlock the phone and try again.</string>
+    <string name="journal_refused_fault">Not signed: the journal could not record this signature. Try again; if it repeats, restart the app.</string>
+    <!-- journal: the journal screen, its list, its filters and an entry's page -->
+    <string name="journal_menu">Journal</string>
+    <string name="journal_title">Journal</string>
+    <string name="journal_entry_title">Journal entry</string>
+    <string name="journal_filter_important">Important</string>
+    <string name="journal_filter_everything">All</string>
+    <string name="journal_filter_all">All</string>
+    <string name="journal_filter_deleted_wallets">Deleted wallets</string>
+    <!-- %1$s: the wallet chosen ("All", a wallet's name, or "Deleted wallets") -->
+    <string name="journal_filter_wallet">Wallet: <xliff:g id="wallet" example="All">%1$s</xliff:g></string>
+    <!-- %1$s: the kind chosen ("All" or one of the journal_kind_* words) -->
+    <string name="journal_filter_kind">Kind: <xliff:g id="kind" example="All">%1$s</xliff:g></string>
+    <string name="journal_kind_signatures">Signatures</string>
+    <string name="journal_kind_requests">Requests</string>
+    <string name="journal_kind_addresses">Addresses</string>
+    <string name="journal_kind_devices">Devices</string>
+    <string name="journal_kind_wallets">Wallets</string>
+    <string name="journal_kind_security">Security</string>
+    <!-- The filter sheet: its title, its two captions, its Done button, and the line under each Kind group's word -->
+    <string name="journal_filter_title">Filter the journal</string>
+    <string name="journal_filter_kind_caption">Kind</string>
+    <string name="journal_filter_wallet_caption">Wallet</string>
+    <string name="journal_filter_done">Done</string>
+    <string name="journal_kind_all_hint">Every recorded action</string>
+    <string name="journal_kind_signatures_hint">Signed, failed to sign, broadcast</string>
+    <string name="journal_kind_requests_hint">Declined, timed out, withdrawn, left unanswered</string>
+    <string name="journal_kind_addresses_hint">Addresses checked on this phone</string>
+    <string name="journal_kind_devices_hint">Pairing, unpairing, sharing a wallet</string>
+    <string name="journal_kind_wallets_hint">Created, imported, renamed, marked, deleted</string>
+    <string name="journal_kind_security_hint">Lockouts, app password, recovery phrase, resets, unrecorded actions</string>
+    <string name="journal_day_today">Today</string>
+    <string name="journal_day_yesterday">Yesterday</string>
+    <string name="journal_reading">Reading the journal</string>
+    <string name="journal_copy">Copy</string>
+    <!-- Titles of a signature's entry. %1$s: the network's title as the request named it -->
+    <string name="journal_tx_signed">Signed on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_msg_signed">Signed a message on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_approved_no_result">Approved on <xliff:g id="network" example="Ethereum">%1$s</xliff:g>; the result was not recorded</string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_sign_failed">Signing failed on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_late">Approved too late on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_device_fault">This device could not sign on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_declined">Declined on <xliff:g id="network" example="Solana">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_declined_by_rule">Declined under a system rule on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_timed_out">Timed out on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_expired_unopened">Expired unopened on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_withdrawn">Withdrawn by the desktop on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_link_closed">The link closed before an answer on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_abandoned">Left unanswered on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_app_locked">Ended by the app lock on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title as the request named it. -->
+    <string name="journal_tx_journal_refused">Not signed on <xliff:g id="network" example="Ethereum">%1$s</xliff:g>: the journal could not record it</string>
+    <string name="journal_broadcast_reported">Broadcast, as the desktop reports</string>
+    <!-- %1$s: the desktop's name -->
+    <string name="journal_paired">Paired <xliff:g id="desktop" example="Office desktop">%1$s</xliff:g></string>
+    <string name="journal_pair_refused">You refused a pairing</string>
+    <string name="journal_pair_refused_by_phone">This phone refused a pairing</string>
+    <!-- %1$s: the desktop's name -->
+    <string name="journal_unpaired">Forgot <xliff:g id="desktop" example="Office desktop">%1$s</xliff:g></string>
+    <!-- %1$s: the desktop's name -->
+    <string name="journal_unpaired_by_desktop"><xliff:g id="desktop" example="Office desktop">%1$s</xliff:g> unpaired this phone</string>
+    <!-- %1$s: the wallet's name; %2$s: the desktop's name -->
+    <string name="journal_shared">Shared <xliff:g id="wallet" example="Main">%1$s</xliff:g> with <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g></string>
+    <!-- %1$s: the wallet's name; %2$s: the desktop's name -->
+    <string name="journal_withdrawn">Withdrew <xliff:g id="wallet" example="Main">%1$s</xliff:g> from <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g></string>
+    <!-- %1$s: the wallet's name; %2$s: the desktop's name -->
+    <string name="journal_withdrawn_by_desktop"><xliff:g id="desktop" example="Office desktop">%2$s</xliff:g> stopped using <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <!-- %1$s: the wallet's name -->
+    <string name="journal_wallet_created">Wallet created: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <!-- %1$s is the wallet's name. -->
+    <string name="journal_wallet_imported">Wallet imported: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <!-- %1$s is the wallet's name. -->
+    <string name="journal_wallet_deleted">Wallet deleted: <xliff:g id="wallet" example="Old">%1$s</xliff:g></string>
+    <!-- %1$s is the wallet's name: marked cold, its seed stays shut at the app unlock. -->
+    <string name="journal_wallet_marked_cold">Marked cold: <xliff:g id="wallet" example="Savings">%1$s</xliff:g></string>
+    <!-- %1$s is the wallet's name: marked hot, its seed opens at the app unlock. -->
+    <string name="journal_wallet_marked_hot">Marked hot: <xliff:g id="wallet" example="Daily">%1$s</xliff:g></string>
+    <!-- %1$s: the old name; %2$s: the new name -->
+    <string name="journal_wallet_renamed">Renamed <xliff:g id="old" example="Main">%1$s</xliff:g> to <xliff:g id="new" example="Savings">%2$s</xliff:g></string>
+    <!-- %1$s: the network's title -->
+    <string name="journal_address_verified">Address confirmed on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s is the network's title. -->
+    <string name="journal_address_not_confirmed">Address not confirmed on <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$d: the wrong passwords counted; %2$s: the wait, minutes and seconds -->
+    <plurals name="journal_lockout">
+        <item quantity="one"><xliff:g id="failures" example="1">%1$d</xliff:g> wrong password: locked for <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="failures" example="5">%1$d</xliff:g> wrong passwords: locked for <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+    </plurals>
+    <!-- %1$d: the wallets removed -->
+    <plurals name="journal_storage_reset">
+        <item quantity="one">An update reset the storage and removed <xliff:g id="count" example="1">%1$d</xliff:g> wallet</item>
+        <item quantity="other">An update reset the storage and removed <xliff:g id="count" example="2">%1$d</xliff:g> wallets</item>
+    </plurals>
+    <!-- %1$d: the actions lost -->
+    <plurals name="journal_gap">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> action could not be recorded</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> actions could not be recorded</item>
+    </plurals>
+    <string name="journal_gap_key_lost">Older entries were lost: the journal\'s key could not be opened</string>
+    <string name="journal_unknown">An action this version cannot describe</string>
+    <!-- %1$s: the wallet's name, as the entry kept it -->
+    <string name="journal_wallet_deleted_mark"><xliff:g id="wallet" example="Old">%1$s</xliff:g> (wallet deleted)</string>
+    <!-- A row's second line. %1$s: the wallet (or the desktop); %2$s: the desktop (or how it was reached) -->
+    <string name="journal_line_pair"><xliff:g id="first" example="Main">%1$s</xliff:g> · <xliff:g id="second" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_over_ble">over Bluetooth</string>
+    <string name="journal_over_qr">over QR codes</string>
+    <string name="journal_over_nfc">over NFC</string>
+    <!-- A signature's third line. %1$s: the amount, with its token's symbol or its coin's ticker when the device names one (12.5 USDC); %2$s: the payee's address, shortened -->
+    <string name="journal_line_amount"><xliff:g id="amount" example="0.25">%1$s</xliff:g> to <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <!-- A token transfer: %1$s is the amount, %2$s the payee's address, shortened. -->
+    <string name="journal_line_token"><xliff:g id="amount" example="0.25">%1$s</xliff:g> (token) to <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <!-- %1$s: the payee's address, shortened -->
+    <string name="journal_line_to">To <xliff:g id="to" example="0x71C765…B5f6d8">%1$s</xliff:g></string>
+    <string name="journal_empty_title">No actions yet</string>
+    <string name="journal_empty_text">Your signatures, pairings and wallet changes appear here, encrypted on this phone.</string>
+    <string name="journal_empty_important">No important actions yet</string>
+    <string name="journal_show_all">Show all</string>
+    <string name="journal_empty_filtered">Nothing matches these filters</string>
+    <string name="journal_clear_filters">Clear filters</string>
+    <string name="journal_unreadable_some">Some older entries could not be read.</string>
+    <string name="journal_unreadable_all">The journal could not be read. New actions are still recorded.</string>
+    <string name="journal_unreadable_locked">The journal cannot be opened right now. Unlock the phone and try again.</string>
+    <!-- How an entry ended, on its page -->
+    <string name="journal_end_user">You declined</string>
+    <string name="journal_end_user_cancelled">You cancelled</string>
+    <string name="journal_end_window">The confirm window ran out</string>
+    <string name="journal_end_withdrawn">The desktop withdrew it</string>
+    <string name="journal_end_link">The link closed</string>
+    <string name="journal_end_lock">Ended when the app locked</string>
+    <string name="journal_end_abandoned">The screen was left without an answer</string>
+    <!-- %1$s: the rule's own sentence, as the device showed it -->
+    <string name="journal_end_rule">Declined under a system rule: <xliff:g id="rule" example="Unlimited approvals are blocked">%1$s</xliff:g></string>
+    <!-- An entry's page: %1$s is its number, %2$s the date and %3$s the time, as the list row gives them. -->
+    <string name="journal_entry_heading">#<xliff:g id="number" example="148">%1$s</xliff:g>\u0020\u0020<xliff:g id="date" example="Oct 16, 2026">%2$s</xliff:g>, <xliff:g id="time" example="10:31">%3$s</xliff:g></string>
+    <!-- %1$s: the desktop's name -->
+    <string name="journal_field_desktop">Desktop: <xliff:g id="value" example="office-pc">%1$s</xliff:g></string>
+    <!-- %1$s: the name the desktop had when the entry was written, shown when the Desktop line says another -->
+    <string name="journal_field_recorded_as">Recorded as: <xliff:g id="value" example="AirNox Wallet">%1$s</xliff:g></string>
+    <!-- %1$s: how the desktop reached the phone -->
+    <string name="journal_field_transport">Reached: <xliff:g id="value" example="over Bluetooth">%1$s</xliff:g></string>
+    <!-- %1$s: how it ended, in a sentence -->
+    <string name="journal_field_outcome">How it ended: <xliff:g id="value" example="You declined">%1$s</xliff:g></string>
+    <!-- %1$s: the network's name -->
+    <string name="journal_field_network">Network: <xliff:g id="value" example="Ethereum">%1$s</xliff:g></string>
+    <!-- %1$s: the address -->
+    <string name="journal_field_address">Address: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <!-- %1$s: the derivation path or URN -->
+    <string name="journal_field_path">Path: <xliff:g id="value" example="m/44\'/60\'/0\'/0/0">%1$s</xliff:g></string>
+    <!-- %1$s: the wallet contract's version -->
+    <string name="journal_field_contract_version">Wallet contract: <xliff:g id="value" example="v4r2">%1$s</xliff:g></string>
+    <!-- %1$s: the message's kind -->
+    <string name="journal_field_message_kind">Message kind: <xliff:g id="value" example="personal_sign">%1$s</xliff:g></string>
+    <!-- %1$s: the message's size in bytes -->
+    <string name="journal_field_message_bytes">Message size, bytes: <xliff:g id="value" example="64">%1$s</xliff:g></string>
+    <!-- %1$s: the message's SHA-256 in hex -->
+    <string name="journal_field_message_sha256">Message SHA-256: <xliff:g id="value" example="9f86d081">%1$s</xliff:g></string>
+    <!-- %1$s: the start of the message -->
+    <string name="journal_field_message">Message: <xliff:g id="value" example="Sign in to example">%1$s</xliff:g></string>
+    <!-- %1$s: the wallet's name before -->
+    <string name="journal_field_old_name">Old name: <xliff:g id="value" example="Main">%1$s</xliff:g></string>
+    <!-- %1$s: the wallet's name after -->
+    <string name="journal_field_new_name">New name: <xliff:g id="value" example="Savings">%1$s</xliff:g></string>
+    <!-- %1$s: the seed's kind -->
+    <string name="journal_field_seed">Seed: <xliff:g id="value" example="bip39">%1$s</xliff:g></string>
+    <!-- %1$s: how many wrong passwords -->
+    <string name="journal_field_failures">Wrong passwords: <xliff:g id="value" example="5">%1$s</xliff:g></string>
+    <!-- %1$s: minutes and seconds -->
+    <string name="journal_field_wait">Locked for: <xliff:g id="value" example="1:00">%1$s</xliff:g></string>
+    <!-- %1$s: the storage format number found -->
+    <string name="journal_field_epoch_found">Storage format found: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <!-- %1$s: the storage format number written -->
+    <string name="journal_field_epoch_written">Storage format written: <xliff:g id="value" example="4">%1$s</xliff:g></string>
+    <!-- %1$s: how many -->
+    <string name="journal_field_count">Count: <xliff:g id="value" example="12">%1$s</xliff:g></string>
+    <!-- %1$s: the address paid -->
+    <string name="journal_field_to">To: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <!-- %1$s: the amount and its unit -->
+    <string name="journal_field_amount">Amount: <xliff:g id="value" example="0.25 ETH">%1$s</xliff:g></string>
+    <!-- %1$s: the token contract's address -->
+    <string name="journal_field_contract">Contract: <xliff:g id="value" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <!-- %1$s: the fee cap and its unit -->
+    <string name="journal_field_fee">Fee cap: <xliff:g id="value" example="0.000021 ETH">%1$s</xliff:g></string>
+    <!-- %1$s: the address paying -->
+    <string name="journal_field_from">From: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <!-- %1$s: the wallet's name -->
+    <string name="journal_field_wallet">Wallet: <xliff:g id="value" example="Vault">%1$s</xliff:g></string>
+    <!-- %1$s: the signed digest in hex -->
+    <string name="journal_field_digest">Digest: <xliff:g id="value" example="dd">%1$s</xliff:g></string>
+    <!-- %1$s: what the checks found -->
+    <string name="journal_field_findings">Findings: <xliff:g id="value" example="none">%1$s</xliff:g></string>
+    <!-- %1$s: how many items the request held -->
+    <string name="journal_field_items_total">Items in the request: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <!-- %1$s: what the desktop reported -->
+    <string name="journal_field_broadcast">Broadcast: <xliff:g id="value" example="Broadcast, as the desktop reports">%1$s</xliff:g></string>
+    <!-- %1$s: the transaction hash -->
+    <string name="journal_field_tx_hash">Transaction hash: <xliff:g id="value" example="0x5c50">%1$s</xliff:g></string>
+    <!-- %1$s: the desktop's fingerprint -->
+    <string name="journal_field_fingerprint">Fingerprint: <xliff:g id="value" example="ab12cd34">%1$s</xliff:g></string>
+
+    <!-- ui/session: the address verification -->
+    <string name="session_verify_title">Verify address</string>
+    <string name="session_verify_cancel">Cancel</string>
+    <string name="session_verify_acknowledge">I have compared it</string>
+    <string name="session_verify_hint">Compare this address with the desktop\'s, character by character. If they differ, do not use the desktop\'s address.</string>
+    <string name="session_verify_caption">DERIVED ON THIS DEVICE</string>
+    <string name="session_verify_address_role">derived address</string>
+    <string name="session_verify_urn">URN</string>
+    <string name="help_verify_address_title">Checking an address</string>
+    <string name="help_verify_address_body">Compare the desktop\'s address with the one below, which this device derived itself, character by character; the pictures should match too. If they differ, the desktop may be compromised: do not use its address.\n\nConfirming tells the desktop you looked, not whether they matched. Cancelling tells it you did not compare, and it can ask again.</string>
+    <!-- %1$s is the label of the acknowledge button above (session_verify_acknowledge). -->
+    <string name="session_verify_what_it_tells">\"<xliff:g id="button" example="I have compared it">%1$s</xliff:g>\" tells the desktop you looked, not whether they matched. Cancel lets it ask again.</string>
+    <string name="session_verify_cannot_show_title">Cannot show this address</string>
+    <!-- %1$s is session_fault_unreadable_verify, or the platform's own words when it gave some. -->
+    <string name="session_verify_cannot_show_body">The desktop is asking this device to show an address it cannot read: <xliff:g id="reason" example="an address request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <!-- Placed into session_verify_cannot_show_body: what the request is, to a device that cannot read it. -->
+    <string name="session_fault_unreadable_verify">an address request this version of the app does not know how to show</string>
+    <string name="session_verify_cannot_show_stop">Stopping tells the desktop, so it does not wait. If it keeps happening, update the desktop and this app.</string>
+    <string name="session_verify_outcome_role">verify outcome</string>
+    <string name="session_verify_outcome_acknowledged">The address is going back to the desktop. Act on what you saw: matching means the desktop shows your real receive address.</string>
+    <string name="session_verify_outcome_late">Too late — the request was already gone, so the desktop received no answer.</string>
+    <string name="session_verify_outcome_session_gone">The link to the desktop dropped before your answer could be sent.</string>
+    <string name="session_verify_outcome_device_fault">This device could not carry out that step, and cannot say what the desktop received. Ask again from the desktop.</string>
+
+    <!-- ui/session: the QR and BLE responder flows -->
+    <string name="session_opening">Opening session…</string>
+    <string name="session_choose_desktop">Choose the desktop to sync with</string>
+    <string name="session_scan_desktop_code">Scan the desktop\'s code</string>
+    <string name="session_qr_title">Sync with desktop</string>
+    <string name="session_sign_another_hint">Another transaction? This phone can go straight back to the camera.</string>
+    <string name="session_pick_one_desktop">More than one desktop is paired with this phone. Pick the one you are syncing.</string>
+    <string name="session_paired_desktops_caption">PAIRED DESKTOPS</string>
+    <string name="session_waiting_for_answer">Waiting for your answer…</string>
+    <string name="session_hold_up_to_camera">Hold this screen up to the desktop\'s camera until the desktop moves on.</string>
+    <string name="session_card_answered_next">Scan its next code</string>
+    <string name="session_reply_shown_again">Nothing came back from the desktop, so this is the same reply. Hold it up until the desktop moves on.</string>
+    <string name="session_card_answered">Scan its code</string>
+    <string name="session_cancel">Cancel</string>
+    <string name="session_card_answer_hint">The desktop is asking which phone this is. Show this answer to its camera, and scan its code once it shows one.</string>
+    <!-- The QR sync straight after a pairing: the desktop starts it, so the phone says which button to press there. -->
+    <string name="session_after_pairing_press_sync">The pairing is done. Press Sync on the desktop, then point this phone\'s camera at the code it shows.</string>
+    <string name="session_point_the_camera">Point the camera at the desktop\'s code. When this screen shows a reply, tap the button under it.</string>
+    <!-- Under the camera once the scan turn has read no code for a while: the desktop may be waiting with its camera on. -->
+    <string name="session_scan_back_to_the_code">If the desktop shows its camera, choose Back to the code there.</string>
+    <string name="session_replies_sent">Replies sent</string>
+    <string name="session_done">Done</string>
+    <string name="session_reading_desktops">Reading the paired desktops…</string>
+    <string name="session_could_not_read_desktops">Could not read the paired desktops. Go back and try again.</string>
+    <string name="session_could_not_open">Could not open the session. Go back and try again.</string>
+    <!-- Over NFC a held signature or address waits for the person while the phone lies on the reader; the answer leaves on the reader's next poll. -->
+    <string name="session_nfc_keep_on_reader">Keep this phone on the desktop\'s reader: your answer goes to the desktop as soon as you give it.</string>
+    <string name="session_answer_not_sent">Your answer was recorded on this phone but could not be sent to the desktop. Nothing is lost — reconnect and the desktop can ask again.</string>
+    <string name="session_rearming">This phone becomes findable again in a moment. Keep this screen open to wait for the desktop.</string>
+    <string name="session_no_card_to_answer">This phone has no desktop code to answer, so it cannot become findable. Go back and scan the code on the desktop\'s screen.</string>
+    <string name="session_identity_not_ready">This phone\'s AirGap identity is not ready, so it cannot become findable yet. Open the app again.</string>
+    <!-- The forgotten desktop. Hedged on purpose: silence is all the phone can see. -->
+    <string name="session_desktop_not_answering">The desktop has not answered. If it no longer lists this phone, pair with it again.</string>
+    <string name="session_pair_again">Pair again</string>
+    <string name="session_keep_waiting">Keep waiting</string>
+    <string name="session_pair_again_hint">Show this answer to the desktop\'s camera; once it is read, continue to pairing. The old pairing stays until you confirm the codes match.</string>
+    <string name="session_stop_waiting">Stop waiting</string>
+    <!-- A desktop found this phone, then its link dropped with no goodbye and it has not come back. -->
+    <string name="session_link_lost_not_back">The desktop dropped the link and has not come back. Stop waiting to make this phone findable to every paired desktop again.</string>
+
+    <!-- ui/session: the confirm screen's action card: the risk, what the request does, and its standard -->
+    <string name="signing_action_caption">ACTION</string>
+    <string name="signing_risk_low">LOW</string>
+    <string name="signing_risk_medium">MEDIUM</string>
+    <string name="signing_risk_unknown">UNKNOWN</string>
+    <string name="signing_risk_high">HIGH</string>
+    <string name="signing_action_message">MESSAGE SIGNING</string>
+    <string name="signing_action_transfer">TRANSFER</string>
+    <string name="signing_action_token_transfer">TOKEN TRANSFER</string>
+    <string name="signing_action_asset_transfer">ASSET TRANSFER</string>
+    <string name="signing_action_approval">TOKEN APPROVAL</string>
+    <string name="signing_action_revocation">REVOKE APPROVAL</string>
+    <string name="signing_action_swap">SWAP</string>
+    <string name="signing_action_deployment">CONTRACT DEPLOYMENT</string>
+    <string name="signing_action_text">TEXT MESSAGE</string>
+    <string name="signing_action_several">SEVERAL OPERATIONS</string>
+    <string name="signing_action_unknown">UNKNOWN OPERATION</string>
+    <string name="signing_standard_eip191" translatable="false">EIP-191</string>
+    <string name="signing_standard_eip712" translatable="false">EIP-712</string>
+    <string name="signing_standard_erc20" translatable="false">ERC-20</string>
+    <string name="signing_standard_trc20" translatable="false">TRC-20</string>
+    <string name="signing_standard_eip1559" translatable="false">EIP-1559</string>
+    <string name="signing_standard_eip2930" translatable="false">EIP-2930</string>
+    <!-- %1$s is the call's standard, %2$s the transaction's envelope: "ERC-20 · EIP-1559". -->
+    <string name="signing_standard_with_envelope" translatable="false"><xliff:g id="standard" example="ERC-20">%1$s</xliff:g> · <xliff:g id="envelope" example="EIP-1559">%2$s</xliff:g></string>
+
+    <!-- ui/session: what the device DERIVED about a transaction, in the user's words -->
+    <string name="signing_derived_caption">READ FROM WHAT WILL BE SIGNED</string>
+    <string name="signing_transaction_caption">THIS TRANSACTION, TIED TO WHAT WILL BE SIGNED</string>
+    <string name="signing_op_native_transfer">Send</string>
+    <string name="signing_op_contract_creation">Deploy a contract</string>
+    <string name="signing_op_token_transfer">Token transfer</string>
+    <!-- On Sui every asset is an object and its Move type is on-chain state, so the bytes name no class. -->
+    <string name="signing_op_asset_transfer">Asset transfer</string>
+    <string name="signing_op_allowance">Token allowance</string>
+    <string name="signing_op_swap">Swap</string>
+    <string name="signing_op_unknown">An operation this device does not recognise</string>
+    <!-- A text sent to an account in the call data. -->
+    <string name="signing_op_message">Message</string>
+    <string name="signing_row_message">Message</string>
+    <!-- A Solana memo beside the operation it travels with. -->
+    <string name="signing_row_memo">Memo</string>
+    <!-- Under a memo shown as text: the bytes the transaction carries, in hex. -->
+    <string name="signing_row_memo_hex">Memo bytes (hex)</string>
+    <string name="signing_row_amount">Amount</string>
+    <string name="signing_row_spender">Spender</string>
+    <string name="signing_row_to">To</string>
+    <string name="signing_row_to_token_account">To (token account)</string>
+    <string name="signing_row_token_mint">Token mint</string>
+    <string name="signing_row_package">Package</string>
+    <string name="signing_row_contract">Contract</string>
+    <string name="signing_row_also_sends">Also sends</string>
+    <string name="signing_row_gas_limit">Gas limit</string>
+    <string name="signing_row_gas_budget">Gas budget</string>
+    <string name="signing_row_fee_limit">Fee limit</string>
+    <!-- The most this transaction may pay, read from what will be signed. -->
+    <string name="signing_row_fee_cap">Network fee, at most</string>
+    <string name="signing_row_nonce">Nonce</string>
+    <string name="signing_row_leaving">Leaving your wallet</string>
+    <string name="signing_row_back_to_you">Back to you</string>
+    <string name="signing_row_fee">Fee</string>
+    <string name="signing_unnameable_payee">a payee this device cannot name</string>
+    <!-- The amount, in its own family's unit: a neighbour's would be wrong by orders of magnitude. %1$s is the scaled
+         amount, named by its coin's ticker or a verified token's symbol where the device knows one, %2$s the raw
+         figure in the smallest unit, both protocol values placed by ProtocolText. -->
+    <string name="signing_amount_wei"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000000000000">%2$s</xliff:g> wei)</string>
+    <!-- %1$s is the scaled amount, %2$s the raw figure in lamports. -->
+    <string name="signing_amount_lamports"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> lamports)</string>
+    <!-- %1$s is the scaled amount, %2$s the raw figure in MIST. -->
+    <string name="signing_amount_mist"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> MIST)</string>
+    <string name="signing_amount_native_all">Everything on this address, less the network fee</string>
+    <!-- %1$s is the scaled amount, %2$s the raw figure in SUN. -->
+    <string name="signing_amount_sun"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> SUN)</string>
+    <!-- %1$s is the scaled amount, %2$s the raw figure in nanotons. -->
+    <string name="signing_amount_nanotons"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> nanotons)</string>
+    <!-- %1$s is the scaled amount, %2$s the raw figure in satoshis. -->
+    <string name="signing_amount_sat"><xliff:g id="amount" example="0.005">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> sat)</string>
+    <!-- %1$s is the scaled token amount, %2$s the raw figure in its smallest units. -->
+    <string name="signing_amount_token_scaled"><xliff:g id="amount" example="10">%1$s</xliff:g> (<xliff:g id="raw" example="10000000">%2$s</xliff:g> smallest units)</string>
+    <!-- %1$s is the raw figure in the token's smallest units. -->
+    <string name="signing_amount_token_unscaled"><xliff:g id="raw" example="250000">%1$s</xliff:g> smallest units (a token this device does not know)</string>
+    <!-- An amount named by what it is counted in. %1$s: the figure; %2$s: a verified token's symbol or the network's coin ticker (USDC, ETH), never translated -->
+    <string name="amount_named"><xliff:g id="amount" example="12.5">%1$s</xliff:g> <xliff:g id="name" example="USDC">%2$s</xliff:g></string>
+    <!-- A rounded amount, never smaller than the exact one. %1$s: the amount, named as amount_named names it -->
+    <string name="amount_approx">≈<xliff:g id="amount" example="0.0000210001 ETH">%1$s</xliff:g></string>
+    <!-- %1$s: an amount in its smallest unit, under the amount it scales to -->
+    <string name="amount_raw_wei"><xliff:g id="raw" example="120000000000000000">%1$s</xliff:g> wei</string>
+    <!-- %1$s: an amount in its smallest unit, under the amount it scales to -->
+    <string name="amount_raw_lamports"><xliff:g id="raw" example="120000000">%1$s</xliff:g> lamports</string>
+    <!-- %1$s: an amount in its smallest unit, under the amount it scales to -->
+    <string name="amount_raw_mist"><xliff:g id="raw" example="120000000">%1$s</xliff:g> MIST</string>
+    <!-- %1$s: an amount in its smallest unit, under the amount it scales to -->
+    <string name="amount_raw_sun"><xliff:g id="raw" example="120000">%1$s</xliff:g> SUN</string>
+    <!-- %1$s: an amount in its smallest unit, under the amount it scales to -->
+    <string name="amount_raw_nanotons"><xliff:g id="raw" example="120000000">%1$s</xliff:g> nanotons</string>
+    <!-- %1$s: an amount in its smallest unit, under the amount it scales to -->
+    <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
+    <!-- %1$s: a token amount in its smallest unit, under the amount it scales to -->
+    <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> smallest units</string>
+    <string name="signing_item_unreadable_described_above">This signature covers one input. What the whole transaction does is shown above.</string>
+    <!-- %1$s is the network's name as it reads inside a sentence. -->
+    <string name="signing_item_unreadable">This device cannot yet read <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> transactions. Approve only if you started this on the desktop.</string>
+    <string name="signing_tx_checked">Payees, amounts and fee were read from the transaction, and every signature covers exactly it.</string>
+    <!-- The findings. The subject is placed BY the sentence, because what it IS differs per finding. -->
+    <!-- %1$s is the token's contract address. -->
+    <string name="signing_finding_known_good_contract">This contract is on this device\'s list of known-good tokens: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
+    <!-- %1$s is the token's Move coin type. -->
+    <string name="signing_finding_known_good_coin_type">This coin type is on this device\'s list of known-good tokens: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
+    <!-- %1$s is the token's contract address. -->
+    <string name="signing_finding_unverified_contract">Contract <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> is not on this device\'s short list of known tokens. That alone is no warning.</string>
+    <!-- %1$s is the token's Move coin type. -->
+    <string name="signing_finding_unverified_coin_type">Coin type <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> is not on this device\'s short list of known tokens. That alone is no warning.</string>
+    <!-- %1$s is the spender's address. -->
+    <string name="signing_finding_allowance">This does not move tokens. It gives <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> the standing right to move them for you, and that right stays in force until you revoke it.</string>
+    <!-- %1$s is the spender's address. -->
+    <string name="signing_finding_allowance_revoked">This does not move tokens. It sets the allowance of <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> to zero, so it can no longer move them for you.</string>
+    <!-- %1$s is the spender's address. -->
+    <string name="signing_finding_allowance_zero">This does not move tokens. It names an amount of zero for <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, and this device cannot tell whether that ends its allowance.</string>
+    <!-- %1$s is the spender's address. -->
+    <string name="signing_finding_unlimited_allowance">The allowance is unlimited: <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> could move every token of this kind you will ever hold, at any time.</string>
+    <!-- %1$s is the spender's address. -->
+    <string name="signing_finding_allowance_additive">This amount is added to any allowance <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> already has. It does not replace it, and zero does not revoke it.</string>
+    <!-- %1$s is the gas limit the transaction budgets. -->
+    <string name="signing_finding_implausible_gas">This calls itself a transfer but budgets <xliff:g id="gas" example="250000">%1$s</xliff:g> gas — far more than a transfer can spend. It is doing something the call does not name.</string>
+    <!-- %1$s is the call's 4-byte selector, or on TRON its contract type. -->
+    <string name="signing_finding_unrecognised_call">This device does not recognise <xliff:g id="call" example="0xa9059cbb">%1$s</xliff:g>. It can tell you what will be signed, but not what it does.</string>
+    <string name="signing_finding_unnamed_token_sui">This device cannot tell what this moves: on this chain an object\'s type is not in what will be signed.</string>
+    <string name="signing_finding_unnamed_token_ton">This device cannot tell which token this moves: your jetton wallet\'s token is on the chain, not in the message.</string>
+    <string name="signing_finding_unnamed_token">This device cannot tell which token this moves: the token accounts\' token is on the chain, not in the bytes.</string>
+    <!-- %1$s is the step's number in the transaction. -->
+    <string name="signing_finding_unresolved_account_sui">No address is shown for step <xliff:g id="step" example="2">%1$s</xliff:g>: it sends to an earlier step\'s output, known only when it runs.</string>
+    <!-- %1$s is the instruction's number in the transaction. -->
+    <string name="signing_finding_unresolved_account">No address is shown for an account instruction <xliff:g id="instruction" example="2">%1$s</xliff:g> uses: it comes from a lookup table on the chain.</string>
+    <!-- %1$s is how many separate transfers the transaction makes, as the device counted them. -->
+    <plurals name="signing_finding_multiple_transfers">
+        <item quantity="one">This moves value in <xliff:g id="count" example="21">%1$s</xliff:g> separate place, so no single amount or recipient is shown.</item>
+        <item quantity="other">This moves value in <xliff:g id="count" example="3">%1$s</xliff:g> separate places, so no single amount or recipient is shown.</item>
+    </plurals>
+    <string name="signing_finding_transaction_not_supplied">The desktop sent only the parts to sign, not the transaction. Approve only if you started this on the desktop.</string>
+    <!-- NOT a missing piece — a CONTRADICTION, and the one this whole check exists to catch. -->
+    <string name="signing_finding_transaction_not_bound">The transaction sent is not the one you are asked to sign. Decline unless you know exactly why they differ.</string>
+    <!-- A Message's note. -->
+    <string name="signing_finding_text_may_call">This sends the text above to the account. If that account runs code, the text becomes a call to it — this device cannot check which it is.</string>
+    <!-- A system rule's row (the transaction filter): %1$s is the address it matched. -->
+    <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> is a system address: value sent there is lost, stranded or diverted.</string>
+    <!-- How a Solana wallet is drained with nothing leaving at signing time. An empty subject is a lookup-table slot
+         for the first and the last, and "nobody" for the handover. Here %1$s is the nonce account's address. -->
+    <string name="signing_finding_signature_never_expires">This signature never expires: until nonce account <xliff:g id="nonce_account" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> advances, whoever holds it can send this at any time.</string>
+    <string name="signing_finding_signature_never_expires_unresolved">This signature never expires: until its nonce account advances, whoever holds it can send this at any time.</string>
+    <!-- %1$s is the address of the new authority; it is placed twice. -->
+    <string name="signing_finding_control_handed_over">This hands control of an account to <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>. Nothing leaves now, but from then on <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> can move what the account holds.</string>
+    <string name="signing_finding_control_handed_over_none">This changes who controls an account: an authority over it is removed. Nothing leaves now.</string>
+    <!-- %1$s is the address that receives the closed account's balance. -->
+    <string name="signing_finding_account_closed_to_other">This closes a token account and sends its balance to <xliff:g id="recipient" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>, not to the account you sign with.</string>
+    <string name="signing_finding_account_closed_to_other_unresolved">This closes a token account and sends its balance to an account from a lookup table, not a signer here.</string>
+
+    <!-- device/: the refusals every link shares. One wording per condition: the same refusal over QR and over
+         Bluetooth must read the same, or the two links seem to have failed for different reasons. -->
+    <string name="link_locked">Unlock the app to sync.</string>
+    <string name="link_not_paired">Pair a desktop first, then sync.</string>
+    <string name="link_busy">Another link is busy — close it and try again.</string>
+    <string name="link_busy_pairing">This phone is in the middle of pairing. Finish or cancel that pairing first.</string>
+    <!-- %1$s is the name of the desktop on the other link. -->
+    <string name="link_busy_with">This phone is still finishing with <xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>. Give it a moment, or close that link, and try again.</string>
+    <!-- The same refusal when the roster record is gone or unnamed. A WHOLE sentence, not the missing
+         noun on its own: where "another computer" sits in it, and how it declines, is the language's. -->
+    <string name="link_busy_with_unnamed">This phone is still finishing with another computer. Give it a moment, or close that link, and try again.</string>
+    <string name="link_not_this_desktop">This phone is not paired with that desktop. Pair it first, or pick one of the desktops you know.</string>
+
+    <!-- ui/onboarding -->
+    <string name="onboarding_welcome_title">AirNox Vault</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="onboarding_welcome_lead">An offline signer for AirNox Wallet: this app never goes online.</string>
+    <string name="onboarding_role_seeds_title">Seeds stay on this phone</string>
+    <string name="onboarding_role_seeds_body">Made and kept here; the desktop never sees them.</string>
+    <string name="onboarding_role_desktop_title">The desktop prepares</string>
+    <string name="onboarding_role_desktop_body">AirNox Wallet on your computer builds the transactions.</string>
+    <string name="onboarding_role_sign_title">This phone signs</string>
+    <string name="onboarding_role_sign_body">Over QR, Bluetooth or NFC, after you check the details here.</string>
+    <string name="onboarding_password_title">Set app password</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_password_hint">It encrypts your wallets on this phone; nobody can recover or reset it.</string>
+    <string name="onboarding_password">Password</string>
+    <string name="onboarding_password_confirm">Confirm password</string>
+    <string name="onboarding_password_advisory">You can continue, but a stronger password is safer.</string>
+    <string name="onboarding_password_refused_plain">This password is too weak. Make it longer or mix more kinds of characters.</string>
+    <string name="onboarding_password_refused">This password is too weak. Start with the points above.</string>
+    <string name="help_app_password_title">Your app password</string>
+    <string name="help_app_password_body">Your app password encrypts the wallets on this phone, and a hardware key wraps the result. There is no server, so nobody can recover or reset it.\n\nA strong password has at least 12 characters of two kinds (lower case, upper case, digits, symbols), or 8 of three kinds; a passphrase of 20 characters or more needs no mix. Avoid three of the same character in a row.</string>
+    <string name="onboarding_password_mismatch">Passwords don\'t match.</string>
+    <string name="onboarding_strength_role">password strength</string>
+    <string name="onboarding_strength_weak">Weak</string>
+    <string name="onboarding_strength_fair">Fair</string>
+    <string name="onboarding_strength_good">Good</string>
+    <string name="onboarding_strength_strong">Strong</string>
+    <!-- The policy's objections, all shown at once. Each names its own threshold, %1$d. -->
+    <plurals name="onboarding_policy_min_length">
+        <item quantity="one">Use at least <xliff:g id="length" example="1">%1$d</xliff:g> character.</item>
+        <item quantity="other">Use at least <xliff:g id="length" example="12">%1$d</xliff:g> characters.</item>
+    </plurals>
+    <!-- %1$d is how many of the four character classes a password must mix. -->
+    <string name="onboarding_policy_classes">Mix at least <xliff:g id="classes" example="3">%1$d</xliff:g> of: lower case, upper case, digits, symbols.</string>
+    <!-- %1$d is the shortest run of one repeated character the policy refuses. -->
+    <plurals name="onboarding_policy_identical_run">
+        <item quantity="one">Avoid <xliff:g id="run" example="1">%1$d</xliff:g> or more of the same character in a row.</item>
+        <item quantity="other">Avoid <xliff:g id="run" example="4">%1$d</xliff:g> or more of the same character in a row.</item>
+    </plurals>
+    <string name="onboarding_unlock_title">Device unlock</string>
+    <string name="onboarding_unlock_lead">Every unlock asks for both, and it can\'t be turned off.</string>
+    <string name="onboarding_unlock_row_password">App password</string>
+    <string name="onboarding_unlock_row_password_body">The one you just set</string>
+    <string name="onboarding_unlock_row_device">Fingerprint or screen lock</string>
+    <string name="onboarding_unlock_row_device_body">Screen lock counts on Android 11 and later.</string>
+    <string name="onboarding_unlock_final">After Continue, the password can\'t be changed.</string>
+    <string name="onboarding_unlock_reenrol">A fingerprint added later opens the vault too, with your password. Keep your screen lock private.</string>
+    <string name="help_device_unlock_title">Biometric unlock</string>
+    <string name="help_device_unlock_body">Unlocking asks for your app password and then this phone\'s own check: a biometric, or on Android 11 and newer your screen lock too. One check opens the hardware key for a short while, so one unlock opens every wallet not marked cold.\n\nAny fingerprint enrolled on this phone, even one added later, opens the vault with your app password, and so does a face unlock the phone counts as secure. Let no one add a fingerprint or a face, and keep your screen lock and app password to yourself.\n\nIf the phone is lost, only your recovery phrase restores the wallets.</string>
+    <string name="onboarding_add_wallet_title">Add a wallet</string>
+    <string name="onboarding_add_wallet_lead">Your first one; you can add more on the Wallets tab.</string>
+    <string name="onboarding_add_wallet_local">Either way, the phrase never leaves this phone.</string>
+    <string name="onboarding_create_title">Create new wallet</string>
+    <string name="onboarding_create_subtitle">Generate a new recovery phrase on this phone.</string>
+    <string name="onboarding_import_title">Import existing</string>
+    <string name="onboarding_import_subtitle">Restore from a recovery phrase you already have.</string>
+    <string name="onboarding_length_title">Phrase length</string>
+    <string name="onboarding_length_hint">All are standard BIP-39; you cannot change the length later.</string>
+    <!-- A phrase length choice: %1$d is its number of words, and below it the bits of entropy it carries. -->
+    <plurals name="onboarding_length_words">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> word</item>
+        <item quantity="other"><xliff:g id="words" example="24">%1$d</xliff:g> words</item>
+    </plurals>
+    <!-- %1$d is the phrase's entropy in bits. -->
+    <string name="onboarding_length_entropy"><xliff:g id="bits" example="256">%1$d</xliff:g>-bit entropy</string>
+    <string name="onboarding_entropy_refused">This phone\'s random source failed its self-test, so no phrase was made. Try again; if it keeps failing, do not keep a wallet here.</string>
+    <!-- %1$s is the technical name of the failure. -->
+    <string name="onboarding_generate_failed">Could not generate a phrase (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>). Nothing was created; try again.</string>
+    <string name="onboarding_phrase_title">Your recovery phrase</string>
+    <string name="onboarding_phrase_written">I\'ve written it down</string>
+    <string name="onboarding_phrase_regenerate">Re-generate</string>
+    <string name="onboarding_try_again">Try again</string>
+    <string name="onboarding_checking_entropy">Checking this phone\'s random source…</string>
+    <string name="onboarding_generating">Generating your phrase…</string>
+    <string name="onboarding_phrase_warning">Write the words down in order and keep them offline. Never share them. If they are lost, nobody can recover them.</string>
+    <string name="onboarding_confirm_title">Confirm your phrase</string>
+    <string name="onboarding_confirm">Confirm</string>
+    <!-- %1$d, %2$d and %3$d are the three positions in the recovery phrase asked for, each counted from 1, in the
+         order the fields ask. -->
+    <string name="onboarding_confirm_hint">Enter these words from your written phrase: #<xliff:g id="first" example="2">%1$d</xliff:g>, #<xliff:g id="second" example="5">%2$d</xliff:g>, #<xliff:g id="third" example="9">%3$d</xliff:g>.</string>
+    <string name="onboarding_confirm_rule">Confirm turns on when all three words match.</string>
+    <!-- %1$d is the word's position in the recovery phrase, counted from 1. -->
+    <string name="onboarding_word_n">Word #<xliff:g id="position" example="7">%1$d</xliff:g></string>
+    <string name="onboarding_import_title_screen">Import wallet</string>
+    <string name="onboarding_import">Import</string>
+    <string name="onboarding_hex_seed">Hex seed</string>
+    <string name="onboarding_recovery_phrase">Recovery phrase</string>
+    <string name="onboarding_passphrase">Passphrase (optional)</string>
+    <string name="onboarding_import_local_only">Entered only on this phone. The desktop never sees your phrase.</string>
+    <string name="onboarding_name_title">Name your wallet</string>
+    <string name="onboarding_finish">Finish</string>
+    <string name="onboarding_wallet_name">Wallet name</string>
+    <string name="onboarding_name_hint">Up to 24 characters; paired desktops see this name too.</string>
+    <!-- The name step's checkbox that adds the wallet cold, and what it does. -->
+    <string name="onboarding_cold_wallet">Cold wallet</string>
+    <string name="onboarding_cold_wallet_hint">Stays locked until you unlock it by hand.</string>
+    <!-- The default name a new wallet gets: a word plus its ordinal, %1$d. -->
+    <string name="onboarding_default_wallet_name">Wallet <xliff:g id="ordinal" example="2">%1$d</xliff:g></string>
+    <string name="onboarding_done_title">Wallet ready</string>
+    <string name="onboarding_pair_desktop">Pair a desktop</string>
+    <string name="onboarding_later">Pair later</string>
+    <!-- %1$s is the wallet name the person chose. -->
+    <string name="onboarding_done_sealed">‘<xliff:g id="name" example="Main">%1$s</xliff:g>’ is ready. Its seed is sealed with your password and stays on this phone.</string>
+    <string name="onboarding_done_next">Next: pair the desktop app on the Devices tab and choose which wallets it may see.</string>
+    <string name="onboarding_sealing_title">Securing your wallet</string>
+    <string name="onboarding_sealing_body">Encrypting the seed with your app password. It never leaves this phone.</string>
+    <string name="onboarding_exists_title">Wallet already added</string>
+    <string name="onboarding_ok">OK</string>
+    <string name="onboarding_exists_body">This recovery phrase matches a wallet already on this phone. Nothing was changed.</string>
+    <string name="onboarding_seal_failed_title">Couldn\'t secure the wallet</string>
+    <string name="onboarding_seal_failed_body">The wallet could not be secured in hardware. Make sure a screen lock is set (on older phones, a biometric too), then try again.</string>
+    <string name="onboarding_seal_failed_memory">Not enough free memory to encrypt your wallet. Close other apps and try again. Nothing was saved.</string>
+    <!-- The spoken action of a suggestion chip: %1$s is the wordlist word it fills in. -->
+    <string name="onboarding_use_word">Use <xliff:g id="word" example="abandon">%1$s</xliff:g></string>
+    <!-- Whole sentences rather than a count with a clause added: where the "not in the wordlist" part sits is a
+         property of the language. The noun agrees with %1$d, the words typed; %2$d is the length expected, and the
+         last number how many words are not in the wordlist. -->
+    <plurals name="onboarding_word_count">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> word</item>
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> words</item>
+    </plurals>
+    <!-- %1$d is how many words are entered, %2$d how many the phrase needs, %3$d how many are not in the wordlist. -->
+    <plurals name="onboarding_word_count_unknown">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> word · <xliff:g id="unknown" example="1">%3$d</xliff:g> not in the wordlist</item>
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> words · <xliff:g id="unknown" example="2">%3$d</xliff:g> not in the wordlist</item>
+    </plurals>
+    <!-- %1$d is how many words are entered. -->
+    <plurals name="onboarding_word_count_any_length">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> word</item>
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> words</item>
+    </plurals>
+    <!-- %1$d is how many words are entered, %2$d how many are not in the wordlist. -->
+    <plurals name="onboarding_word_count_any_length_unknown">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> word · <xliff:g id="unknown" example="1">%2$d</xliff:g> not in the wordlist</item>
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> words · <xliff:g id="unknown" example="2">%2$d</xliff:g> not in the wordlist</item>
+    </plurals>
+    <!-- What the seed-mode picker calls each format. The spelling stored in a wallet's meta file is a separate,
+         untranslated value, SeedMode.label. -->
+    <string name="onboarding_seed_mode_bip39">BIP-39</string>
+    <string name="onboarding_seed_mode_bip39_detail">Standard mnemonic — BTC, EVM, TRON, Solana, Sui</string>
+    <string name="onboarding_seed_mode_ton">TON mnemonic</string>
+    <string name="onboarding_seed_mode_ton_detail">TON 24-word mnemonic</string>
+    <string name="onboarding_seed_mode_raw">Raw HD seed</string>
+    <string name="onboarding_seed_mode_raw_detail">Advanced — import a raw hex seed</string>
+
+    <!-- transport: what the Bluetooth peripheral tells the person; the stack's own words go to the log -->
+    <string name="ble_peripheral_unavailable">This phone\'s Bluetooth cannot make it findable to a desktop. Use the QR code link instead.</string>
+    <string name="ble_could_not_start">Bluetooth could not start on this phone. Turn Bluetooth off and on, then try again.</string>
+    <string name="ble_advertise_failed">This phone could not make itself findable over Bluetooth. Turn Bluetooth off and on, then try again.</string>
+    <string name="ble_could_not_send">This phone could not send to the desktop over Bluetooth. Move closer and try again.</string>
+    <string name="ble_link_failed">The Bluetooth link to the desktop failed and was dropped. Start again on the desktop.</string>
+
+    <!-- transport: the NFC service, as Android's NFC settings list it -->
+    <string name="nfc_service_description">AirNox Vault: the desktop link over NFC</string>
+</resources>

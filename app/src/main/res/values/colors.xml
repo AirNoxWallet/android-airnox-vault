@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The palette. Both halves live here, light_ and dark_ side by side: Compose picks the half from the user's
+         ThemeMode (ui/theme), the XML theme through values-night/. A screen reads a role, never a hex. -->
+
+    <!-- Brand, shared by both halves -->
+    <color name="accent">#FF3D7BF5</color>
+    <!-- Darker accent, used only as a SELECTED solid fill: White text on it reaches WCAG AA (~5.8:1),
+         unlike White on accent (~3.9:1). accent itself stays the brand colour for tints and icons. -->
+    <color name="accent_selected">#FF2A5FD0</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- The light half. -->
+    <color name="light_bg_screen">#FFF5F6F9</color>
+    <color name="light_surface">#FFFFFFFF</color>
+    <color name="light_border">#FFE3E6EE</color>
+    <color name="light_divider">#FFEEF0F5</color>
+    <color name="light_text_primary">#FF14161C</color>
+    <color name="light_text_secondary">#FF5A6273</color>
+    <color name="light_text_tertiary">#FF9097A6</color>
+    <color name="light_success">#FF12A572</color>
+    <color name="light_warning">#FFB26A00</color>
+    <color name="light_danger">#FFE23B30</color>
+    <color name="light_accent_text">#FF2F6FE8</color>
+
+    <!-- The dark half. -->
+    <color name="dark_bg_screen">#FF0D0E12</color>
+    <color name="dark_surface">#FF16181F</color>
+    <color name="dark_surface_2">#FF101218</color>
+    <color name="dark_border_card">#FF262A35</color>
+    <color name="dark_divider">#FF1C1F28</color>
+    <color name="dark_text_primary">#FFF3F5F9</color>
+    <color name="dark_text_secondary">#FF9AA1B1</color>
+    <color name="dark_text_tertiary">#FF646B7D</color>
+    <color name="dark_success">#FF2EC291</color>
+    <color name="dark_warning">#FFF2B84B</color>
+    <color name="dark_danger">#FFF0564B</color>
+    <color name="dark_accent_text_soft">#FF9BBCFF</color>
+
+    <!-- Network badges, the same in both halves; fallback is the badge of a network with no colour of its own. -->
+    <color name="network_btc">#FFF7931A</color>
+    <color name="network_eth">#FF627EEA</color>
+    <color name="network_sol">#FF9945FF</color>
+    <color name="network_trx">#FFEB0029</color>
+    <color name="network_bnb">#FFF3BA2F</color>
+    <color name="network_bnb_on">#FF1A1A1A</color>
+    <color name="network_ton">#FF0098EA</color>
+    <color name="network_sui">#FF4DA2FF</color>
+    <color name="network_fallback">#FF646B7D</color>
+
+    <!-- The branded QR symbol (Widget.AirNox.BrandedQr), in the colours the desktop wallet uses. Not themed: the ink
+         stays dark and the fields light under both themes, or no camera reads the symbol. BrandedQr refuses a field
+         with less than 4.5 WCAG contrast against the ink. -->
+    <color name="qr_ink">#FF0B1533</color>
+    <color name="qr_field_normal">#FFEAF2FB</color>
+    <color name="qr_field_soft">#FFC6D3E2</color>
+    <color name="qr_field_dim">#FF93A4C3</color>
+
+    <!-- The role colours of the light half, read only by Theme.AirNox in themes.xml (values-night/colors.xml
+         holds the dark half under the same names). Each is the resource AirNoxColors gives the same role. -->
+    <color name="role_screen">@color/light_bg_screen</color>
+    <color name="role_surface">@color/light_surface</color>
+    <!-- The light half has no second surface tone, as in lightAirNoxColors. -->
+    <color name="role_surface_alt">@color/light_surface</color>
+    <color name="role_border">@color/light_border</color>
+    <color name="role_divider">@color/light_divider</color>
+    <color name="role_text_primary">@color/light_text_primary</color>
+    <color name="role_text_secondary">@color/light_text_secondary</color>
+    <color name="role_text_tertiary">@color/light_text_tertiary</color>
+    <color name="role_accent_text_soft">@color/light_accent_text</color>
+    <color name="role_success">@color/light_success</color>
+    <color name="role_warning">@color/light_warning</color>
+    <color name="role_danger">@color/light_danger</color>
+    <color name="role_accent_highlight">@color/accent_selected</color>
+</resources>

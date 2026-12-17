@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The host (MainActivity): the container of the one screen shown, over it the responder that runs on every screen,
+     and the navigation drawer over both. The layout is focusable for the Back key only, so it draws no focus
+     highlight of its own. -->
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/host_drawer"
+    android:layout_width="match_parent"
+    android:defaultFocusHighlightEnabled="false"
+    android:layout_height="match_parent"
+    android:saveEnabled="false">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/host_screen"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <androidx.compose.ui.platform.ComposeView
+            android:id="@+id/host_responder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <app.airnox.vault.ui.shell.NavDrawerView
+        android:id="@+id/nav_drawer"
+        android:layout_width="@dimen/nav_drawer_width"
+        android:layout_height="match_parent"
+        android:layout_gravity="end" />
+</androidx.drawerlayout.widget.DrawerLayout>

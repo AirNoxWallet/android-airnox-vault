@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An address on a journal entry's page: an address block under its label ("To:"), as several lines. A long press
+     copies the address. -->
+<app.airnox.vault.ui.components.AddressBlockView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/space_s"
+    android:paddingBottom="@dimen/space_s"
+    tools:text="0x71C7656EC7ab88b098defB751B7401B5f6d8976F"
+    tools:title="To:" />

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A journal row's other lines: tertiary while activated (a deleted wallet's period of use), else secondary. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/anxColorTextTertiary" android:state_activated="true" />
+    <item android:color="?attr/anxColorTextSecondary" />
+</selector>

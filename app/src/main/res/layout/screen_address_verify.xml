@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The local verify: the address derived again on this device, for the person to compare with the desktop's. The
+     branch and index rows show only where the family has an address level; an all-hardened family shows its
+     account. -->
+<app.airnox.vault.ui.shell.WorkspaceScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/address_verify_title"
+    app:showBack="true">
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/address_verify_hint"
+        app:noticeTone="info" />
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/part_address_header" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/branch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_branch_row"
+        tools:text="@string/address_branch_external" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/index"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_index_row"
+        app:mono="true"
+        tools:text="0" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/account"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_account_row"
+        android:visibility="gone"
+        app:mono="true" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/verify_path"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_path"
+        app:mono="true"
+        tools:text="m/44'/60'/0'/0/0" />
+
+    <!-- The address's label as a field row draws one, over the address block. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/space_s"
+        android:paddingBottom="@dimen/space_s">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/address_address"
+            android:textAppearance="@style/TextAppearance.AirNox.Label"
+            android:textColor="?attr/anxColorTextSecondary" />
+
+        <app.airnox.vault.ui.components.AddressBlockView
+            android:id="@+id/verify_address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xxs"
+            tools:text="0xC33174D1c2a3B4e5F60718293a4b5C6d7E8f9012" />
+    </LinearLayout>
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/verify_public_key"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_public_key"
+        android:visibility="gone"
+        app:mono="true" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/verify_contract"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_wallet_contract"
+        android:visibility="gone" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/label_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_label_row"
+        android:visibility="gone" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/verify_cold"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/address_cold_verify"
+        android:visibility="gone"
+        app:noticeTone="warning" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/verify_urn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_urn"
+        app:mono="true" />
+</app.airnox.vault.ui.shell.WorkspaceScaffoldLayout>

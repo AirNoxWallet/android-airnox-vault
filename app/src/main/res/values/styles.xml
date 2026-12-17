@@ -1,0 +1,513 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The AirNox look of BrandedQrView: every value it reads comes from here, none from a layout. -->
+    <style name="Widget.AirNox.BrandedQr" parent="">
+        <item name="qrInk">@color/qr_ink</item>
+        <item name="qrFieldNormal">@color/qr_field_normal</item>
+        <item name="qrFieldSoft">@color/qr_field_soft</item>
+        <item name="qrFieldDim">@color/qr_field_dim</item>
+        <item name="qrLogo">@drawable/airnox_qr_logo</item>
+        <item name="qrCornerRadius">@dimen/qr_corner_radius</item>
+        <item name="qrLevel">normal</item>
+    </style>
+
+    <!-- A bare TextView: Body in the primary text colour, as a bare Compose Text (Material's default text
+         style is bodyLarge, its colour onSurface), and the tertiary one while disabled: a popup menu's entries
+         are bare TextViews, so an entry that is not offered reads as such. -->
+    <style name="Widget.AirNox.TextView" parent="android:Widget.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Body</item>
+        <item name="android:textColor">@color/anx_text_primary</item>
+    </style>
+
+    <!-- The primary action (PrimaryButton): filled with accentSelected, the onAccent label, the button radius
+         and height. No inset, so the drawn height is the token, as Compose draws it. -->
+    <style name="Widget.AirNox.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/anx_button_primary_container</item>
+        <item name="android:textColor">@color/anx_button_primary_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Button</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.AirNox.Button</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- A control that approves, signs, grants, deletes, unpairs or confirms a SAS: a touch that arrives through
+         another app's overlay is dropped. -->
+    <style name="Widget.AirNox.Button.Decisive">
+        <item name="android:filterTouchesWhenObscured">true</item>
+    </style>
+
+    <!-- A low-emphasis text action (LowEmphasisButton): no container, the secondary text colour, regular. -->
+    <style name="Widget.AirNox.Button.LowEmphasis" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">?attr/anxColorTextSecondary</item>
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Button.Quiet</item>
+    </style>
+
+    <!-- LowEmphasisButton with danger set: the danger colour in the button's medium, so a way out in red is
+         never a thin word; disabled, it takes the tertiary text, so a delete that is not offered never reads red. -->
+    <style name="Widget.AirNox.Button.LowEmphasis.Danger">
+        <item name="android:textColor">@color/anx_dialog_danger_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Button</item>
+    </style>
+
+    <!-- The standard card (AirNoxCard): the surface, a hairline border, the card radius, flat. The content's
+         padding belongs to the layout inside it: a CardView ignores its own padding. -->
+    <style name="Widget.AirNox.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">?attr/anxColorSurface</item>
+        <item name="strokeColor">?attr/anxColorBorder</item>
+        <item name="strokeWidth">@dimen/border_hairline</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.AirNox.Card</item>
+        <item name="cardElevation">0dp</item>
+        <item name="contentPaddingTop">@dimen/row_padding_v</item>
+        <item name="contentPaddingBottom">@dimen/row_padding_v</item>
+        <!-- A CardView names its content padding by side only; both sides are the same token. -->
+        <item name="contentPaddingLeft">@dimen/row_padding_h</item>
+        <!-- A CardView names its content padding by side only; both sides are the same token. -->
+        <item name="contentPaddingRight">@dimen/row_padding_h</item>
+    </style>
+
+    <!-- A card of rows that bring their own padding and run edge to edge (a journal day): no content padding. -->
+    <style name="Widget.AirNox.Card.Rows">
+        <item name="contentPaddingTop">0dp</item>
+        <item name="contentPaddingBottom">0dp</item>
+        <!-- A CardView names its content padding by side only; both sides are the same value. -->
+        <item name="contentPaddingLeft">0dp</item>
+        <!-- A CardView names its content padding by side only; both sides are the same value. -->
+        <item name="contentPaddingRight">0dp</item>
+    </style>
+
+    <!-- The frame of a screen that offers no navigation (ScreenScaffold): the screen colour, the screen's side
+         padding. -->
+    <style name="Widget.AirNox.ScreenScaffold" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">?attr/anxColorScreen</item>
+        <item name="android:paddingStart">@dimen/screen_padding</item>
+        <item name="android:paddingEnd">@dimen/screen_padding</item>
+    </style>
+
+    <!-- The workspace's frame (WorkspaceScaffold): the screen colour; its column takes the side padding, so the
+         bottom bar spans the width. -->
+    <style name="Widget.AirNox.WorkspaceScaffold" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">?attr/anxColorScreen</item>
+    </style>
+
+    <!-- Supporting body copy (BodyText): Body in the secondary text colour. -->
+    <style name="Widget.AirNox.TextView.Secondary">
+        <item name="android:textColor">?attr/anxColorTextSecondary</item>
+    </style>
+
+    <!-- A small section caption (SectionCaption): Micro, medium, tracked open, in the tertiary text colour. -->
+    <style name="Widget.AirNox.TextView.Caption">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Micro.Strong</item>
+        <item name="android:textColor">?attr/anxColorTextTertiary</item>
+    </style>
+
+    <!-- A value set in figures (MonoText): BodyS with tabular figures and the slashed zero. -->
+    <style name="Widget.AirNox.TextView.Mono">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.BodyS.Figures</item>
+    </style>
+
+    <!-- An address in groups of four (the address block's text): figures, primary text, the gaps of its tokens; a
+         faint "0x", and both ends in the accent's text colour at medium weight. No line limit and no ellipsis: the
+         view grows instead. -->
+    <style name="Widget.AirNox.TextView.AddressSegments" parent="Widget.AirNox.TextView.Mono">
+        <item name="android:textColor">?attr/anxColorTextPrimary</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="groupGap">@dimen/address_group_gap</item>
+        <item name="lineGap">@dimen/address_line_gap</item>
+        <item name="escapeColor">?attr/anxColorDanger</item>
+        <item name="prefixColor">?attr/anxColorTextTertiary</item>
+        <item name="highlightColor">?attr/anxColorAccentHighlight</item>
+        <item name="highlightWeight">500</item>
+    </style>
+
+    <!-- The address groups a step larger, where the address is the screen's subject (its detail). -->
+    <style name="Widget.AirNox.TextView.AddressSegments.Large">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.TitleS.Figures</item>
+    </style>
+
+    <!-- Set on an address block to draw its groups in Widget.AirNox.TextView.AddressSegments.Large. -->
+    <style name="ThemeOverlay.AirNox.AddressLarge" parent="">
+        <item name="anxAddressSegmentsStyle">@style/Widget.AirNox.TextView.AddressSegments.Large</item>
+    </style>
+
+    <!-- The address block (AddressBlock): its label over the picture and the groups side by side, aligned at the top. -->
+    <style name="Widget.AirNox.AddressBlock" parent="">
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- The onboarding step chip (StepChip): "2 / 3" in figures on a surfaceAlt pill. -->
+    <style name="Widget.AirNox.TextView.StepChip">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Micro.Figures</item>
+        <item name="android:textColor">?attr/anxColorTextSecondary</item>
+        <item name="android:background">@drawable/bg_step_chip</item>
+        <item name="android:paddingStart">@dimen/step_chip_padding_h</item>
+        <item name="android:paddingEnd">@dimen/step_chip_padding_h</item>
+        <item name="android:paddingTop">@dimen/step_chip_padding_v</item>
+        <item name="android:paddingBottom">@dimen/step_chip_padding_v</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- A pill-shaped single choice (SelectableChip): accentSelected and onAccent when selected, else the
+         secondary text on surfaceAlt. -->
+    <style name="Widget.AirNox.SelectableChip" parent="Widget.AirNox.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Label.Strong</item>
+        <item name="android:textColor">@color/anx_selectable_chip_content</item>
+        <item name="android:background">@drawable/bg_selectable_chip</item>
+        <item name="android:paddingStart">@dimen/selectable_chip_padding_h</item>
+        <item name="android:paddingEnd">@dimen/selectable_chip_padding_h</item>
+        <item name="android:paddingTop">@dimen/selectable_chip_padding_v</item>
+        <item name="android:paddingBottom">@dimen/selectable_chip_padding_v</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- SelectableChip inside a segmented track: no fill while unselected. -->
+    <style name="Widget.AirNox.SelectableChip.InTrack">
+        <item name="android:background">@drawable/bg_selectable_chip_in_track</item>
+    </style>
+
+    <!-- A field that opens a choice (the journal's Wallet and Kind): the current choice in Body, a chevron at the
+         end, outlined on the surface; the accent outline and text while [isSelected], a choice other than All. -->
+    <style name="Widget.AirNox.DropdownField" parent="Widget.AirNox.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Body</item>
+        <item name="android:textColor">@color/anx_dropdown_field_content</item>
+        <item name="android:background">@drawable/bg_dropdown_field</item>
+        <item name="android:minHeight">@dimen/min_touch</item>
+        <item name="android:paddingStart">@dimen/row_padding_h</item>
+        <item name="android:paddingEnd">@dimen/space_l</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:drawableEnd">@drawable/ic_angle_down</item>
+        <item name="android:drawablePadding">@dimen/space_m</item>
+        <item name="android:drawableTint">@color/anx_dropdown_field_content</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- A short status tag (TintBadge): Micro, medium, opened a little, in the caller's tint over a wash of it. -->
+    <style name="Widget.AirNox.TintBadge" parent="Widget.AirNox.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Micro.Tag</item>
+        <item name="android:background">@drawable/bg_tint_badge</item>
+        <item name="android:paddingStart">@dimen/tag_padding_h</item>
+        <item name="android:paddingEnd">@dimen/tag_padding_h</item>
+        <item name="android:paddingTop">@dimen/tag_padding_v</item>
+        <item name="android:paddingBottom">@dimen/tag_padding_v</item>
+    </style>
+
+    <!-- A chain's badge (NetworkBadge): its logo, or its ticker on the network colour, in a rounded square. -->
+    <style name="Widget.AirNox.NetworkBadge" parent="">
+        <item name="android:background">@drawable/bg_network_badge</item>
+    </style>
+
+    <!-- A tinted notice (HintCard): the tone's wash behind BodyS words, the card radius. -->
+    <style name="Widget.AirNox.Notice" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_notice</item>
+        <item name="android:paddingStart">@dimen/row_padding_h</item>
+        <item name="android:paddingEnd">@dimen/row_padding_h</item>
+        <item name="android:paddingTop">@dimen/row_padding_v</item>
+        <item name="android:paddingBottom">@dimen/row_padding_v</item>
+    </style>
+
+    <!-- A key/value row (FieldRow). -->
+    <style name="Widget.AirNox.FieldRow" parent="">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:paddingTop">@dimen/space_s</item>
+        <item name="android:paddingBottom">@dimen/space_s</item>
+    </style>
+
+    <!-- A row of a settings card (SettingRowView): a touch target's height at least, its parts on one line. -->
+    <style name="Widget.AirNox.SettingRow" parent="">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">@dimen/min_touch</item>
+        <item name="android:paddingTop">@dimen/space_m</item>
+        <item name="android:paddingBottom">@dimen/space_m</item>
+    </style>
+
+    <!-- The shared empty state (EmptyState): centred, with room above and below. -->
+    <style name="Widget.AirNox.EmptyState" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center_horizontal</item>
+        <item name="android:paddingTop">@dimen/space_xxxl</item>
+        <item name="android:paddingBottom">@dimen/space_xxxl</item>
+    </style>
+
+    <!-- A title and a trailing switch (ToggleRow): the whole row is the switch, its words its label. -->
+    <style name="Widget.AirNox.ToggleRow" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Body</item>
+        <item name="android:textColor">?attr/anxColorTextPrimary</item>
+        <item name="android:minHeight">@dimen/min_touch</item>
+    </style>
+
+    <!-- A box the user ticks to acknowledge the operation in front of them (AcknowledgeRow): the whole row is
+         the target, ticked in the danger colour, and never restored, so it is unticked every time it is shown. -->
+    <style name="Widget.AirNox.AcknowledgeRow" parent="Widget.Material3.CompoundButton.CheckBox">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.BodyS</item>
+        <item name="android:textColor">?attr/anxColorTextPrimary</item>
+        <item name="buttonTint">@color/anx_acknowledge_box</item>
+        <item name="android:paddingStart">@dimen/list_gap</item>
+        <item name="android:saveEnabled">false</item>
+    </style>
+
+    <!-- The same row for a choice, not a risk: it ticks in the accent colour. -->
+    <style name="Widget.AirNox.AcknowledgeRow.Neutral">
+        <item name="buttonTint">@color/anx_choice_box</item>
+    </style>
+
+    <!-- A text field (LabeledTextField): outlined, the button radius. -->
+    <style name="Widget.AirNox.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearance">@style/ShapeAppearance.AirNox.Button</item>
+    </style>
+
+    <!-- The password field (PasswordField): masked, with the show/hide toggle at the end. -->
+    <style name="Widget.AirNox.TextInputLayout.Password">
+        <item name="endIconMode">password_toggle</item>
+        <item name="endIconContentDescription">@string/components_show</item>
+    </style>
+
+    <!-- The workspace's bottom bar (ShellBottomBar): the surface, the selected tab in the accent over its
+         wash, the others tertiary, labels always shown. -->
+    <style name="Widget.AirNox.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="backgroundTint">?attr/anxColorSurface</item>
+        <item name="itemIconTint">@color/anx_nav_item</item>
+        <item name="itemTextColor">@color/anx_nav_item</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.AirNox.Micro.Selected</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.AirNox.Micro</item>
+        <!-- Material sets the current tab's label in a relative bold over its appearance by default, which would
+             draw it at the next face up instead of Micro.Selected's weight. -->
+        <item name="itemTextAppearanceActiveBoldEnabled">false</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.AirNox.BottomNavigation.ActiveIndicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+    <style name="Widget.AirNox.BottomNavigation.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/anx_wash_accent</item>
+    </style>
+
+    <!-- The pairing radar (RadarPulse): its square, decorative as a whole. -->
+    <style name="Widget.AirNox.RadarPulse" parent="">
+        <item name="android:minWidth">@dimen/radar_size</item>
+        <item name="android:minHeight">@dimen/radar_size</item>
+        <item name="android:importantForAccessibility">noHideDescendants</item>
+    </style>
+
+    <!-- The SAS block (SasBlock): its cells left to right in every locale, a protocol order. -->
+    <style name="Widget.AirNox.SasBlock" parent="">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:layoutDirection">ltr</item>
+        <item name="android:divider">@drawable/gap_list</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
+    <!-- The recovery phrase grid (WordGrid): word 1 first, left to right in every locale, a protocol order. -->
+    <style name="Widget.AirNox.WordGrid" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:layoutDirection">ltr</item>
+        <item name="android:divider">@drawable/gap_list</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
+    <!-- The recovery-phrase field (MnemonicField): the input, the strip of words and the count, a gap apart. -->
+    <style name="Widget.AirNox.MnemonicField" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:divider">@drawable/gap_list</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
+    <!-- A word the phrase field offers: a pill in the accent's wash. -->
+    <style name="Widget.AirNox.WordSuggestion" parent="Widget.AirNox.TextView">
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Button.Figures</item>
+        <item name="android:textColor">?attr/anxColorAccentTextSoft</item>
+        <item name="android:background">@drawable/bg_word_suggestion</item>
+        <item name="android:minHeight">@dimen/word_suggestion_touch</item>
+        <item name="android:paddingStart">@dimen/chip_padding_h</item>
+        <item name="android:paddingEnd">@dimen/chip_padding_h</item>
+        <item name="android:paddingTop">@dimen/chip_padding_v</item>
+        <item name="android:paddingBottom">@dimen/chip_padding_v</item>
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- A line icon on its tile (IconTile), at the start of a row; Large is the one over a large title. -->
+    <style name="Widget.AirNox.IconTile" parent="">
+        <item name="android:background">@drawable/bg_icon_tile</item>
+        <item name="android:padding">@dimen/space_m</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="Widget.AirNox.IconTile.Large">
+        <item name="android:padding">@dimen/space_l</item>
+    </style>
+
+    <!-- A choice row (ChoiceCard) inside a card of rows; Card is the row that is a card of its own. -->
+    <style name="Widget.AirNox.ChoiceRow" parent="">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:paddingStart">@dimen/row_padding_h</item>
+        <item name="android:paddingEnd">@dimen/row_padding_h</item>
+        <item name="android:paddingTop">@dimen/choice_card_padding_v</item>
+        <item name="android:paddingBottom">@dimen/choice_card_padding_v</item>
+    </style>
+    <style name="Widget.AirNox.ChoiceRow.Card">
+        <item name="android:background">@drawable/bg_choice_card</item>
+    </style>
+
+    <!-- A seed mode of the import step (SeedModeSelector): a card that is one of a single choice. -->
+    <style name="Widget.AirNox.SeedModeRow" parent="">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/bg_seed_mode_row</item>
+        <item name="android:padding">@dimen/space_l</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- The password strength meter (PasswordMeter): its lines a small step apart. -->
+    <style name="Widget.AirNox.PasswordMeter" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:divider">@drawable/gap_s</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
+    <!-- The scan progress (QrScanProgress): its lines stacked. -->
+    <style name="Widget.AirNox.QrScanProgress" parent="">
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <!-- The add button of a list screen (the Wallets FAB): the accent, its icon onAccent, the large radius. -->
+    <style name="Widget.AirNox.Fab" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">?attr/anxColorAccent</item>
+        <item name="tint">?attr/anxColorOnAccent</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.AirNox.Fab</item>
+    </style>
+
+    <!-- An action a swiped row reveals (the wallet card's Rename): the tone's fill, its word onAccent, square, as
+         tall as the row; the row's own outline rounds it. -->
+    <style name="Widget.AirNox.Button.Reveal" parent="Widget.Material3.Button">
+        <item name="backgroundTint">?attr/anxColorAccent</item>
+        <item name="android:textColor">@color/anx_reveal_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Button</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.AirNox</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">@dimen/space_xs</item>
+        <item name="android:paddingEnd">@dimen/space_xs</item>
+    </style>
+
+    <!-- The revealed Delete: the danger fill, and the alternate surface while it is not offered. -->
+    <style name="Widget.AirNox.Button.Reveal.Danger">
+        <item name="backgroundTint">@color/anx_reveal_danger_container</item>
+    </style>
+
+    <!-- A dialog's surface: the surface role. -->
+    <style name="Widget.AirNox.MaterialAlertDialog" parent="MaterialAlertDialog.Material3">
+        <item name="backgroundTint">?attr/anxColorSurface</item>
+    </style>
+
+    <!-- A dialog's answer: the accent word, the tertiary text while it is not offered. -->
+    <style name="Widget.AirNox.Button.Dialog" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/anx_dialog_accent_content</item>
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Button</item>
+    </style>
+
+    <!-- A dialog's way out that is not the question's point (Cancel): the secondary text, regular. -->
+    <style name="Widget.AirNox.Button.Dialog.Secondary">
+        <item name="android:textColor">?attr/anxColorTextSecondary</item>
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Button.Quiet</item>
+    </style>
+
+    <!-- A destructive question's way out (Keep wallet): the primary text. -->
+    <style name="Widget.AirNox.Button.Dialog.Keep">
+        <item name="android:textColor">?attr/anxColorTextPrimary</item>
+    </style>
+
+    <!-- A destructive answer: the danger word. ObscuredTouch.guard, set on the button once its dialog shows, drops a
+         touch that arrives through another app's overlay. -->
+    <style name="Widget.AirNox.Button.Dialog.Danger">
+        <item name="android:textColor">@color/anx_dialog_danger_content</item>
+    </style>
+
+    <!-- The help control (HelpSheet): the question-circle icon on a 48 dp target, in the secondary text colour. -->
+    <style name="Widget.AirNox.HelpButton" parent="">
+        <item name="android:layout_width">@dimen/help_touch</item>
+        <item name="android:layout_height">@dimen/help_touch</item>
+        <item name="android:minWidth">@dimen/help_touch</item>
+        <item name="android:minHeight">@dimen/help_touch</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:contentDescription">@string/components_help</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:src">@drawable/ic_question_circle</item>
+        <item name="tint">?attr/anxColorTextSecondary</item>
+    </style>
+
+    <!-- The burger on a workspace title row, the same in the XML frame and the Compose one: it opens the drawer. -->
+    <style name="Widget.AirNox.TopBarMenu" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">@drawable/bg_top_bar_menu</item>
+        <item name="android:contentDescription">@string/components_open_menu</item>
+        <item name="android:minWidth">@dimen/min_touch</item>
+        <item name="android:minHeight">@dimen/min_touch</item>
+        <item name="android:src">@drawable/ic_menu</item>
+        <item name="tint">?attr/anxColorTextPrimary</item>
+    </style>
+
+    <!-- The navigation drawer (NavDrawerView): a full-height column on the surface, over both bars. Clickable, so a
+         touch on it never reaches the screen below, and not focusable, which a clickable view otherwise is: a key
+         stop on the panel itself marks no entry, and its default focus highlight would wash the whole panel. -->
+    <style name="Widget.AirNox.NavDrawer" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">?attr/anxColorSurface</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">false</item>
+    </style>
+
+    <!-- One navigation drawer entry: its icon, then its word, a whole-width touch target. -->
+    <style name="Widget.AirNox.NavDrawerEntry" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/min_touch</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:paddingStart">@dimen/row_padding_h</item>
+        <item name="android:paddingEnd">@dimen/row_padding_h</item>
+        <item name="android:paddingTop">@dimen/space_m</item>
+        <item name="android:paddingBottom">@dimen/space_m</item>
+        <item name="android:drawablePadding">@dimen/space_l</item>
+        <item name="drawableTint">@color/anx_nav_entry</item>
+        <item name="android:textAppearance">@style/TextAppearance.AirNox.Body</item>
+        <item name="android:textColor">@color/anx_nav_entry</item>
+        <item name="android:background">@drawable/bg_nav_entry</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <!-- A sheet over a screen (ScreenSheet): the surface; Material's modal shape, rounded on top; open or closed,
+         with no half-way stop. -->
+    <style name="Widget.AirNox.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">?attr/anxColorSurface</item>
+        <item name="behavior_skipCollapsed">true</item>
+    </style>
+
+    <style name="ThemeOverlay.AirNox.BottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.AirNox.BottomSheet</item>
+    </style>
+
+    <!-- A question in a dialog (the wallet rename): the surface, an accent answer, a secondary way out. -->
+    <style name="ThemeOverlay.AirNox.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="alertDialogStyle">@style/Widget.AirNox.MaterialAlertDialog</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.AirNox.Button.Dialog</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.AirNox.Button.Dialog.Secondary</item>
+    </style>
+
+    <!-- A destructive question (the wallet delete): a danger answer, a primary way out. -->
+    <style name="ThemeOverlay.AirNox.MaterialAlertDialog.Destructive">
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.AirNox.Button.Dialog.Danger</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.AirNox.Button.Dialog.Keep</item>
+    </style>
+</resources>

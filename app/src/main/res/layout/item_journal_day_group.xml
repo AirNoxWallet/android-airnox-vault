@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One day in the journal's list: its header ("Today", "Yesterday", or the date, in local time), then a card the
+     list appends that day's entries into (item_journal_entry), a hairline between them. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/day"
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:paddingTop="@dimen/space_ml"
+        android:paddingBottom="@dimen/space_s"
+        tools:text="@string/journal_day_today" />
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.AirNox.Card.Rows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/day_rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/divider_hairline"
+            android:orientation="vertical"
+            android:showDividers="middle"
+            tools:layout_height="@dimen/min_touch" />
+    </com.google.android.material.card.MaterialCardView>
+</LinearLayout>

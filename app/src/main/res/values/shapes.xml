@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The shape ladder for the XML views: the Material shape slots airnoxShapes() fills in ui/theme/Shape.kt,
+         from the same tokens in dimens.xml, plus the semantic shapes a widget style names. -->
+    <style name="ShapeAppearance.AirNox" parent="">
+        <item name="cornerFamily">rounded</item>
+    </style>
+    <style name="ShapeAppearance.AirNox.ExtraSmall">
+        <item name="cornerSize">@dimen/shape_extra_small</item>
+    </style>
+    <style name="ShapeAppearance.AirNox.Small">
+        <item name="cornerSize">@dimen/shape_small</item>
+    </style>
+    <style name="ShapeAppearance.AirNox.Medium">
+        <item name="cornerSize">@dimen/shape_medium</item>
+    </style>
+    <style name="ShapeAppearance.AirNox.Large">
+        <item name="cornerSize">@dimen/shape_large</item>
+    </style>
+    <style name="ShapeAppearance.AirNox.ExtraLarge">
+        <item name="cornerSize">@dimen/shape_extra_large</item>
+    </style>
+
+    <!-- A card (AirNoxCard) and a button (PrimaryButton): the card radius and the button radius. -->
+    <style name="ShapeAppearance.AirNox.Card">
+        <item name="cornerSize">@dimen/radius_card</item>
+    </style>
+    <style name="ShapeAppearance.AirNox.Button">
+        <item name="cornerSize">@dimen/radius_button</item>
+    </style>
+
+    <!-- A floating add button (the Wallets FAB): the large radius. -->
+    <style name="ShapeAppearance.AirNox.Fab">
+        <item name="cornerSize">@dimen/radius_large</item>
+    </style>
+</resources>

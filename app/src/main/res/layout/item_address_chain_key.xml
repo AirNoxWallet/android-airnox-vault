@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One network on the master key: its caption (the account level a key could be quoted at, the accounts on
+     SLIP-10, or the chain's key where this device cannot derive), and why no key is shown for it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:divider="@drawable/gap_content"
+    android:orientation="vertical"
+    android:showDividers="middle">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/caption"
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        tools:text="@string/address_chain_caption_account_level" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/no_key"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:noticeTone="info"
+        tools:text="@string/address_no_account_key" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/not_batched"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:noticeTone="warning"
+        tools:text="@string/address_not_batched" />
+</LinearLayout>

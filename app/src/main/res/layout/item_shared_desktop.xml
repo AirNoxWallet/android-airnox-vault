@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A desktop that may see a wallet, on its detail: the name, which any desktop may share, and the fingerprint,
+     which tells two of them apart. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/desktop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/wallets_desktop"
+        tools:text="study desktop" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/peer_id"
+        style="@style/Widget.AirNox.TextView.Mono"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.AirNox.Micro"
+        android:textColor="?attr/anxColorTextTertiary"
+        tools:text="1a2b3c4d…5e6f7a8b" />
+</LinearLayout>

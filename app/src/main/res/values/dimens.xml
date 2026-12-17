@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The spacing, shape and type scale. Kotlin reads it only through ui/theme (Dimens, AirNoxShapes, the type
+         scale); a screen reads a token, never a number. The ladders hold the values and the semantic tokens refer to
+         a step, so two roles that share a value can still be changed apart. -->
+
+    <!-- ── Spacing ladder ───────────────────────────────────────────────────────────────────── -->
+    <dimen name="space_hairline">1dp</dimen>
+    <dimen name="space_xxs">2dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">6dp</dimen>
+    <dimen name="space_m">8dp</dimen>
+    <dimen name="space_ml">10dp</dimen>
+    <dimen name="space_l">12dp</dimen>
+    <dimen name="space_lg">14dp</dimen>
+    <dimen name="space_xl">16dp</dimen>
+    <dimen name="space_xxl">20dp</dimen>
+    <dimen name="space_xxxl">24dp</dimen>
+
+    <!-- ── Semantic spacing ─────────────────────────────────────────────────────────────────── -->
+    <!-- The screen's own side gutter, off the ladder on purpose. -->
+    <dimen name="screen_padding">22dp</dimen>
+    <dimen name="list_gap">@dimen/space_m</dimen>
+    <!-- The gap between the blocks of a screen body (ScreenScaffold / WorkspaceScaffold). -->
+    <dimen name="content_gap">@dimen/space_l</dimen>
+    <dimen name="row_padding_v">@dimen/space_l</dimen>
+    <dimen name="row_padding_h">@dimen/space_lg</dimen>
+    <dimen name="footer_padding_top">@dimen/space_l</dimen>
+    <dimen name="footer_padding_bottom">@dimen/space_xl</dimen>
+
+    <!-- ── Shape ladder (the Material Shapes slots) ─────────────────────────────────────────── -->
+    <dimen name="shape_extra_small">8dp</dimen>
+    <dimen name="shape_small">10dp</dimen>
+    <dimen name="shape_medium">12dp</dimen>
+    <dimen name="shape_large">14dp</dimen>
+    <dimen name="shape_extra_large">20dp</dimen>
+
+    <!-- ── Semantic radii ──────────────────────────────────────────────────────────────────── -->
+    <dimen name="radius_card">@dimen/shape_large</dimen>
+    <dimen name="radius_button">@dimen/shape_large</dimen>
+    <dimen name="radius_large">@dimen/shape_extra_large</dimen>
+    <dimen name="badge_radius">@dimen/shape_small</dimen>
+    <!-- Bordered input-shaped surfaces: a mnemonic word cell, a SAS digit cell. -->
+    <dimen name="radius_input">@dimen/shape_medium</dimen>
+    <dimen name="radius_tag">6dp</dimen>
+    <dimen name="radius_qr_frame">16dp</dimen>
+    <!-- The attested-value rail in a FieldRow: a 2dp bar, rounded by half its width. -->
+    <dimen name="radius_rail">1dp</dimen>
+    <!-- A radius no control can be tall enough to exceed, which is how a pill is drawn. -->
+    <dimen name="pill">999dp</dimen>
+
+    <!-- ── Strokes and lines ───────────────────────────────────────────────────────────────── -->
+    <dimen name="border_hairline">@dimen/space_hairline</dimen>
+    <dimen name="divider_thickness">@dimen/space_hairline</dimen>
+    <dimen name="field_rail_width">@dimen/space_xxs</dimen>
+
+    <!-- ── Controls ────────────────────────────────────────────────────────────────────────── -->
+    <!-- The accessibility floor for a touch target. -->
+    <dimen name="min_touch">44dp</dimen>
+    <!-- The help control's touch target: the Material minimum, as Compose's minimumInteractiveComponentSize. -->
+    <dimen name="help_touch">48dp</dimen>
+    <!-- A suggested word's touch target, the Material minimum: a near miss lands in the phrase under it. -->
+    <dimen name="word_suggestion_touch">48dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="empty_state_icon">@dimen/min_touch</dimen>
+    <dimen name="radio_ring">18dp</dimen>
+    <dimen name="radio_ring_stroke">@dimen/space_xxs</dimen>
+    <!-- The control a list row reveals when it is swiped toward the end (the devices list's Delete). -->
+    <dimen name="row_action_width">96dp</dimen>
+    <dimen name="radio_dot">@dimen/space_m</dimen>
+    <!-- The colour swatch in front of an address label. -->
+    <dimen name="label_dot">@dimen/space_m</dimen>
+    <dimen name="chip_padding_h">@dimen/space_l</dimen>
+    <dimen name="chip_padding_v">@dimen/space_s</dimen>
+    <dimen name="step_chip_padding_h">@dimen/space_ml</dimen>
+    <dimen name="step_chip_padding_v">5dp</dimen>
+    <dimen name="selectable_chip_padding_h">@dimen/space_lg</dimen>
+    <dimen name="selectable_chip_padding_v">@dimen/space_m</dimen>
+    <dimen name="tag_padding_h">@dimen/space_s</dimen>
+    <dimen name="tag_padding_v">@dimen/space_hairline</dimen>
+    <!-- Tight on purpose: twelve rows of these have to fit one phone screen with the large title and the buttons. -->
+    <dimen name="word_cell_padding_h">@dimen/space_m</dimen>
+    <dimen name="word_cell_padding_v">@dimen/space_xs</dimen>
+    <dimen name="choice_card_padding_v">@dimen/space_xl</dimen>
+    <!-- One segment of the password strength meter. Rounded with @dimen/pill, so it reads as a capsule. -->
+    <dimen name="meter_height">@dimen/space_s</dimen>
+    <!-- A progress indicator sized to sit in a line of text rather than to own the screen. -->
+    <dimen name="progress_inline">@dimen/space_xl</dimen>
+    <dimen name="progress_stroke">@dimen/space_xxs</dimen>
+
+    <!-- ── Named element sizes ─────────────────────────────────────────────────────────────── -->
+    <dimen name="network_badge">34dp</dimen>
+    <!-- How far a wallet card slides to reveal its two actions: enough for both buttons at a comfortable
+         touch size, and no further — a row that travelled its whole width would read as a dismissal. -->
+    <dimen name="swipe_reveal">160dp</dimen>
+    <!-- How far a released row must have travelled, as a share of its reveal, to settle open. -->
+    <item name="swipe_open_share" format="float" type="dimen">0.4</item>
+    <!-- The inset of a floating action button from the screen's gutter and from the bar below it. -->
+    <dimen name="fab_inset">@dimen/space_xl</dimen>
+
+    <!-- The badge in a chain/address row, one step down from the standalone one. -->
+    <dimen name="network_badge_row">30dp</dimen>
+    <dimen name="radar_size">168dp</dimen>
+    <dimen name="radar_core">120dp</dimen>
+    <!-- The radar's ring grows from half the core to one and a half times it, once per period. -->
+    <item name="radar_ring_scale_from" format="float" type="dimen">0.5</item>
+    <item name="radar_ring_scale_to" format="float" type="dimen">1.5</item>
+    <dimen name="sas_cell_width">46dp</dimen>
+    <dimen name="sas_cell_height">58dp</dimen>
+    <dimen name="qr_placeholder">200dp</dimen>
+    <!-- The Humanized Hash picture of an address, one side of the square: at least 64dp, since the picture backs a
+         decision, and rendered at exactly this many device pixels, never scaled. -->
+    <dimen name="hash_side">77dp</dimen>
+    <!-- The address block: picture to text, group to group on a line, and line to line over the line height. -->
+    <dimen name="address_block_gap">@dimen/space_l</dimen>
+    <dimen name="address_group_gap">@dimen/space_m</dimen>
+    <dimen name="address_line_gap">@dimen/space_xxs</dimen>
+
+    <!-- A line icon's size, read by the vector drawables themselves, so an Icon given no size renders at the token.
+         The standard one sits in a bar, a button or a row; the hero one is the picture a device-operation screen
+         shows for what the phone is doing. -->
+    <dimen name="icon_size">24dp</dimen>
+    <!-- A small glyph beside text, such as a dropdown field's chevron. -->
+    <dimen name="icon_size_s">@dimen/space_xl</dimen>
+    <dimen name="icon_size_hero">96dp</dimen>
+    <!-- The app's logo: over the welcome screen's title, on the lock screen, in the navigation drawer's header, and on
+         the About screen. -->
+    <dimen name="logo_size">56dp</dimen>
+    <dimen name="logo_header">40dp</dimen>
+    <dimen name="logo_about">72dp</dimen>
+
+    <!-- The navigation drawer's width; DrawerLayout keeps it at least 64dp short of the screen's. -->
+    <dimen name="nav_drawer_width">296dp</dimen>
+
+    <!-- ── Type scale ──────────────────────────────────────────────────────────────────────── -->
+    <!-- In sp, so the phone's font-size setting reaches them. Tracking is a float in em (a multiple
+         of the font size), the unit android:letterSpacing and Compose's em both take. -->
+    <dimen name="text_h1">24sp</dimen>
+    <dimen name="text_h2">20sp</dimen>
+    <dimen name="text_title">18sp</dimen>
+    <dimen name="text_title_s">15sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_body_s">13sp</dimen>
+    <dimen name="text_label">12sp</dimen>
+    <dimen name="text_micro">11sp</dimen>
+
+    <dimen name="line_h1">30sp</dimen>
+    <dimen name="line_h2">26sp</dimen>
+    <dimen name="line_title">24sp</dimen>
+    <dimen name="line_title_s">20sp</dimen>
+    <dimen name="line_body">20sp</dimen>
+    <dimen name="line_body_s">18sp</dimen>
+    <dimen name="line_label">16sp</dimen>
+    <dimen name="line_micro">14sp</dimen>
+
+    <!-- No tracking: every size of the scale below the titles. -->
+    <item name="tracking_none" format="float" type="dimen">0.0</item>
+    <!-- Headline tracking: large type needs pulling together. -->
+    <item name="tracking_tight" format="float" type="dimen">-0.02</item>
+    <!-- The second headline's tracking. -->
+    <item name="tracking_close" format="float" type="dimen">-0.015</item>
+    <!-- Screen-title tracking. -->
+    <item name="tracking_snug" format="float" type="dimen">-0.01</item>
+    <!-- A caption in capitals: opened up, as small capitals need. -->
+    <item name="tracking_caps" format="float" type="dimen">0.09</item>
+    <!-- A status tag: opened a little, less than a caption. -->
+    <item name="tracking_tag" format="float" type="dimen">0.02</item>
+
+    <!-- The branded QR card's corner radius; BrandedQrView caps it at three quiet-zone widths so no module is
+         ever clipped. -->
+    <dimen name="qr_corner_radius">12dp</dimen>
+</resources>

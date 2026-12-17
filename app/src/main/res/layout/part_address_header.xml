@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An address's network at the head of its detail and its verify: the badge, the network's name, and under it the
+     address's coordinate (the detail) or the chain's key (the verify), set by the binder. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <app.airnox.vault.ui.components.NetworkBadgeView
+        android:id="@+id/badge"
+        android:layout_width="@dimen/network_badge_row"
+        android:layout_height="@dimen/network_badge_row" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_l"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/network"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.Title"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="Ethereum" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/coordinate"
+            style="@style/Widget.AirNox.TextView.Mono"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.Micro.Figures"
+            android:textColor="?attr/anxColorTextSecondary"
+            tools:text="@string/address_detail_branch_index" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,1052 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">AirNox Vault</string>
+
+    <!-- ui/components -->
+    <string name="components_back">Назад</string>
+    <string name="components_help">Справка</string>
+    <string name="components_help_about">Подробнее</string>
+    <string name="components_help_about_topic">Подробнее: <xliff:g id="topic" example="Code backing">%1$s</xliff:g></string>
+    <string name="components_close">Закрыть</string>
+    <string name="components_open_menu">Открыть меню</string>
+    <string name="components_select">Выбрать <xliff:g id="label" example="Bluetooth">%1$s</xliff:g></string>
+    <string name="components_show">Показать</string>
+    <string name="components_copy_address">Копировать адрес</string>
+    <string name="components_address_foreign_characters">Внимание: этот адрес содержит символы, которых не бывает в адресах; они показаны в виде кодов</string>
+    <string name="components_hash_picture">Изображение адреса, <xliff:g id="tag" example="K7Q-M2X">%1$s</xliff:g></string>
+    <string name="components_step_chip"><xliff:g id="step" example="2">%1$d</xliff:g> / <xliff:g id="steps" example="5">%2$d</xliff:g></string>
+    <string name="components_frames">Кадры</string>
+    <plurals name="components_frames_progress">
+        <item quantity="one"><xliff:g id="read" example="39">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (остался <xliff:g id="left" example="1">%3$d</xliff:g>, <xliff:g id="percent" example="97">%4$d</xliff:g>%%)</item>
+        <item quantity="few"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (осталось <xliff:g id="left" example="28">%3$d</xliff:g>, <xliff:g id="percent" example="30">%4$d</xliff:g>%%)</item>
+        <item quantity="many"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (осталось <xliff:g id="left" example="28">%3$d</xliff:g>, <xliff:g id="percent" example="30">%4$d</xliff:g>%%)</item>
+        <item quantity="other"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (осталось <xliff:g id="left" example="28">%3$d</xliff:g>, <xliff:g id="percent" example="30">%4$d</xliff:g>%%)</item>
+    </plurals>
+    <string name="components_frames_waiting">Ожидание первого кадра…</string>
+    <string name="components_codes_read">Прочитано кодов</string>
+    <string name="components_foreign_symbol">Этот QR-код не от AirNox. Наведите камеру на окно AirNox Wallet.</string>
+    <string name="components_qr_backing_hint">Если десктоп не считывает код, приглушите подложку:</string>
+    <string name="components_qr_code">QR-код</string>
+    <string name="components_obscured_touch">Другое приложение перекрывает экран AirNox Vault. Закройте его, чтобы продолжить.</string>
+
+    <!-- ui/camera -->
+    <string name="camera_rationale">Для сканирования кодов десктопа нужна камера. Ничего не записывается и не сохраняется.</string>
+    <string name="camera_refused">Доступ к камере закрыт, поэтому коды не сканируются. Разрешите его в настройках системы.</string>
+    <string name="camera_allow">Разрешить камеру</string>
+    <string name="camera_could_not_start">Не удалось запустить камеру: <xliff:g id="reason" example="Camera in use">%1$s</xliff:g></string>
+    <string name="camera_no_back_camera">На этом телефоне нет подходящей задней камеры (<xliff:g id="reason" example="no back-facing lens">%1$s</xliff:g>).</string>
+
+    <!-- ui/lock -->
+    <string name="lock_title">Заблокировано</string>
+    <string name="lock_unlock">Разблокировать</string>
+    <string name="lock_unlocking">Разблокировка…</string>
+    <string name="lock_password">Пароль</string>
+    <string name="lock_wrong_password">Неверный пароль. Проверьте его и попробуйте снова.</string>
+    <string name="lock_vault_unavailable">Не удалось открыть ваши кошельки на этом телефоне. Закройте приложение и откройте его снова.</string>
+    <string name="lock_vault_old_format">Эта версия не может открыть кошельки, запечатанные более старой версией. Очистите хранилище приложения и восстановите каждый кошелек из фразы восстановления.</string>
+    <string name="lock_vault_key_lost">Возможно, этот телефон потерял ключ к вашим кошелькам. Перезагрузите телефон; если ошибка повторится, очистите хранилище приложения и восстановите каждый кошелек из его фразы.</string>
+    <string name="lock_clear_storage">Очистка хранилища удаляет все кошельки, сопряжения и метки на этом телефоне. Откройте: Настройки > Приложения > AirNox Vault > Хранилище.</string>
+    <string name="lock_auth_error">Отпечаток пальца сейчас недоступен: возможно, он заблокирован или не настроен. Разблокируйте телефон или настройте отпечаток пальца, затем попробуйте снова.</string>
+    <string name="lock_out_of_memory">Недостаточно свободной памяти для проверки пароля. Закройте другие приложения и попробуйте снова. Эта попытка не засчитана.</string>
+    <string name="lock_vault_damaged">Запечатанный seed этого кошелька не удается открыть: он поврежден или был запечатан на другом устройстве. Восстановите кошелек из фразы восстановления.</string>
+    <plurals name="lock_wait_seconds">
+        <item quantity="one">Слишком много неверных паролей. Попробуйте снова через <xliff:g id="seconds" example="1">%1$d</xliff:g> секунду.</item>
+        <item quantity="few">Слишком много неверных паролей. Попробуйте снова через <xliff:g id="seconds" example="30">%1$d</xliff:g> секунды.</item>
+        <item quantity="many">Слишком много неверных паролей. Попробуйте снова через <xliff:g id="seconds" example="30">%1$d</xliff:g> секунд.</item>
+        <item quantity="other">Слишком много неверных паролей. Попробуйте снова через <xliff:g id="seconds" example="30">%1$d</xliff:g> секунды.</item>
+    </plurals>
+    <plurals name="lock_wait_minutes">
+        <item quantity="one">Слишком много неверных паролей. Попробуйте снова через <xliff:g id="minutes" example="1">%1$d</xliff:g> минуту.</item>
+        <item quantity="few">Слишком много неверных паролей. Попробуйте снова через <xliff:g id="minutes" example="4">%1$d</xliff:g> минуты.</item>
+        <item quantity="many">Слишком много неверных паролей. Попробуйте снова через <xliff:g id="minutes" example="4">%1$d</xliff:g> минут.</item>
+        <item quantity="other">Слишком много неверных паролей. Попробуйте снова через <xliff:g id="minutes" example="4">%1$d</xliff:g> минуты.</item>
+    </plurals>
+    <string name="lock_required_title">Настройте блокировку экрана</string>
+    <string name="lock_required_open_settings">Открыть настройки</string>
+    <string name="lock_required_caption">ОБЯЗАТЕЛЬНО</string>
+    <string name="lock_required_body">Установите блокировку экрана (PIN, графический ключ или пароль) в настройках системы и вернитесь сюда.</string>
+    <string name="help_lock_required_title">Зачем нужна блокировка экрана</string>
+    <string name="help_lock_required_body">AirNox Vault запечатывает seed ваших кошельков с помощью аппаратного ключа на этом телефоне. Android позволяет этому ключу работать только на телефоне с блокировкой экрана и только пока телефон разблокирован.\n\nБез блокировки экрана seed негде надежно хранить, поэтому приложение ждет здесь. Установите PIN, графический ключ или пароль в настройках системы и вернитесь: приложение проверит все само.</string>
+
+    <!-- ui/shell -->
+    <string name="shell_tab_wallets">Кошельки</string>
+    <string name="shell_tab_scan">Сканер</string>
+    <string name="shell_tab_devices">Устройства</string>
+    <string name="shell_device_status">статус устройства</string>
+    <string name="shell_status_idle">ожидание</string>
+    <string name="shell_status_findable">виден десктопу</string>
+    <string name="shell_status_connected">подключен</string>
+    <string name="shell_status_syncing">синхронизация</string>
+    <string name="shell_status_pairing">сопряжение</string>
+    <string name="shell_status_bluetooth_off">Bluetooth выключен</string>
+    <string name="shell_locked_not_sent">Кошелек «<xliff:g id="wallet" example="Main">%1$s</xliff:g>» заблокирован, поэтому последняя синхронизация не смогла отправить его адреса. Разблокируйте его на вкладке «Кошельки» и синхронизируйте снова.</string>
+    <string name="nav_lock">Заблокировать</string>
+    <string name="nav_drawer_title">Меню</string>
+
+    <!-- ui/about -->
+    <string name="about_title">О приложении</string>
+    <string name="about_version">Версия <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
+    <string name="about_body">Автономный изолированный подписант, который никогда не выходит в сеть.</string>
+
+    <!-- ui/settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_appearance">ОФОРМЛЕНИЕ</string>
+    <string name="settings_theme">Тема</string>
+    <string name="settings_theme_hint">Авто следует теме телефона</string>
+    <string name="settings_linked_hint">Недоступно, пока подключен десктоп.</string>
+    <string name="settings_language_section">ЯЗЫК</string>
+    <string name="settings_language">Язык приложения</string>
+    <string name="settings_language_system">Как в системе</string>
+    <string name="settings_security">БЕЗОПАСНОСТЬ</string>
+    <string name="settings_autolock">Автоблокировка</string>
+    <string name="settings_autolock_hint">После выхода из приложения</string>
+    <string name="settings_journal_size">Размер истории</string>
+    <string name="settings_journal_size_hint">Когда история заполнена, первыми удаляются самые старые записи</string>
+    <plurals name="settings_journal_size_value">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> запись</item>
+        <item quantity="few"><xliff:g id="count" example="1024">%1$d</xliff:g> записи</item>
+        <item quantity="many"><xliff:g id="count" example="1024">%1$d</xliff:g> записей</item>
+        <item quantity="other"><xliff:g id="count" example="1024">%1$d</xliff:g> записи</item>
+    </plurals>
+    <string name="settings_journal_shrink_title">Удалить старые записи?</string>
+    <plurals name="settings_journal_shrink_body">
+        <item quantity="one"><xliff:g id="count" example="1024">%1$d</xliff:g> самая старая запись будет удалена сейчас. Это нельзя отменить.</item>
+        <item quantity="few"><xliff:g id="count" example="1024">%1$d</xliff:g> самые старые записи будут удалены сейчас. Это нельзя отменить.</item>
+        <item quantity="many"><xliff:g id="count" example="1024">%1$d</xliff:g> самых старых записей будут удалены сейчас. Это нельзя отменить.</item>
+        <item quantity="other"><xliff:g id="count" example="1024">%1$d</xliff:g> самые старые записи будут удалены сейчас. Это нельзя отменить.</item>
+    </plurals>
+    <plurals name="settings_journal_shrink_unknown">
+        <item quantity="one">Будут удалены все записи, кроме <xliff:g id="count" example="1024">%1$d</xliff:g> последней. Это нельзя отменить.</item>
+        <item quantity="few">Будут удалены все записи, кроме <xliff:g id="count" example="1024">%1$d</xliff:g> последних. Это нельзя отменить.</item>
+        <item quantity="many">Будут удалены все записи, кроме <xliff:g id="count" example="1024">%1$d</xliff:g> последних. Это нельзя отменить.</item>
+        <item quantity="other">Будут удалены все записи, кроме <xliff:g id="count" example="1024">%1$d</xliff:g> последних. Это нельзя отменить.</item>
+    </plurals>
+    <string name="settings_journal_shrink_confirm">Удалить записи</string>
+    <string name="settings_journal_shrink_cancel">Отмена</string>
+    <string name="settings_unlock_caption">Открытие кошелька также требует проверки на этом телефоне; ее нельзя отключить.</string>
+    <string name="help_unlock_title">Как защищены ваши кошельки</string>
+    <string name="help_unlock_body">Чтобы открыть кошелек, нужен пароль приложения, а затем проверка на этом телефоне: отпечаток пальца или, на Android 11 и новее, блокировка экрана. Эта проверка привязана к аппаратному ключу, поэтому ее нельзя отключить.\n\nВаши seed запечатаны паролем приложения и обернуты этим аппаратным ключом. Они никогда не покидают этот телефон.</string>
+    <string name="settings_scanning">СКАНИРОВАНИЕ</string>
+    <string name="settings_qr_backing">Подложка кода</string>
+    <string name="settings_qr_backing_hint">Если коды не сканируются</string>
+    <string name="help_qr_backing_title">Подложка кода</string>
+    <string name="help_qr_backing_body">Подложка — это светлый квадрат за каждым кодом, который этот телефон показывает камере десктопа.\n\nКамера вблизи яркого экрана настраивает экспозицию по белому. Из-за этого белый цвет засвечивает темные квадраты, и код перестает сканироваться.\n\nЕсли десктоп не может считать код, выберите «Мягкая» или «Тусклая». Более тусклая подложка помогает чаще, чем более яркая.</string>
+    <string name="settings_qr_frame_time">Время кадра</string>
+    <string name="settings_qr_frame_time_hint">Увеличьте, если десктоп пропускает кадры.</string>
+    <string name="help_qr_frame_time_title">Время кадра</string>
+    <string name="help_qr_frame_time_body">Время кадра — это длительность показа каждого кадра анимированного кода на этом экране.\n\nЕсли десктоп пропускает кадры, увеличьте это время. Более короткие кадры ускоряют передачу.\n\nУ десктопа есть отдельная настройка для его экрана.</string>
+    <string name="settings_qr_frame_time_value"><xliff:g id="millis" example="250">%1$d</xliff:g> мс</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Темная</string>
+    <string name="settings_theme_auto">Авто</string>
+    <string name="settings_autolock_immediately">Сразу</string>
+    <string name="settings_autolock_1_min">Через 1 минуту</string>
+    <string name="settings_autolock_5_min">Через 5 минут</string>
+    <string name="settings_autolock_manual">Только вручную</string>
+    <string name="settings_qr_backing_normal">Обычная</string>
+    <string name="settings_qr_backing_soft">Мягкая</string>
+    <string name="settings_qr_backing_dim">Тусклая</string>
+
+    <!-- ui/wallets -->
+    <string name="wallets_title">Кошельки</string>
+    <string name="wallets_add">Добавить кошелек</string>
+    <string name="wallets_hint">Seed никогда не покидает этот телефон; сопряженный десктоп видит только названия и адреса кошельков.</string>
+    <string name="wallets_rename">Переименовать</string>
+    <string name="wallets_info">О кошельке</string>
+    <string name="wallets_lock">Заблокировать кошелек</string>
+    <string name="wallets_mark_cold">Пометить как холодный</string>
+    <string name="wallets_mark_hot">Пометить как горячий</string>
+    <string name="wallets_open">Открыть <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="wallets_actions_for">Действия для <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="wallets_row_identity">fp <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · <xliff:g id="seed_kind" example="BIP-39">%2$s</xliff:g></string>
+    <string name="wallets_locked_mark">Заблокирован</string>
+    <string name="wallets_row_locked">Заблокирован на этом телефоне. Десктопы не получат его адреса, пока вы его не разблокируете.</string>
+    <string name="wallets_row_asked_locked">Последняя синхронизация запросила его адреса, пока он был заблокирован. Разблокируйте его и синхронизируйте снова.</string>
+    <string name="wallets_unlock">Разблокировать</string>
+    <string name="wallets_unlocking">Разблокировка…</string>
+    <string name="wallets_rename_title">Переименовать кошелек</string>
+    <string name="wallets_rename_field">Название кошелька</string>
+    <string name="wallets_rename_hint">До 24 символов; сопряженные десктопы тоже видят это название.</string>
+    <string name="wallet_name_taken">Другой кошелек уже носит это название.</string>
+    <string name="wallets_cancel">Отмена</string>
+    <string name="wallets_delete_title">Удалить «<xliff:g id="wallet" example="Main">%1$s</xliff:g>»?</string>
+    <string name="wallets_delete_body">Это удалит его seed с этого телефона. Без фразы восстановления средства будут потеряны.</string>
+    <string name="help_wallet_delete_title">Удаление кошелька</string>
+    <string name="help_wallet_delete_body">Удаление стирает seed кошелька с этого телефона. Вернуть кошелек может только фраза восстановления: без нее средства будут потеряны.\n\nКопия этого кошелька в режиме «только просмотр» на десктопе перестанет работать.\n\nТелефон сохранит запись об удалении кошелька, чтобы сопряженный десктоп узнал об этом при следующей синхронизации.</string>
+    <string name="wallets_delete">Удалить</string>
+    <string name="wallets_delete_waiting">Удалить (<xliff:g id="seconds" example="5">%1$d</xliff:g>)</string>
+    <string name="wallets_keep">Оставить кошелек</string>
+    <string name="wallets_identity">ИДЕНТИФИКАТОРЫ</string>
+    <string name="wallets_wallet_id">ID кошелька (wi)</string>
+    <string name="wallets_fingerprint">Отпечаток</string>
+    <string name="wallets_seed_mode">Режим seed</string>
+    <string name="wallets_device_meta">Метаданные устройства</string>
+    <string name="wallets_meta_value">эпоха <xliff:g id="epoch" example="3">%1$s</xliff:g> · пакет <xliff:g id="bundle" example="7">%2$s</xliff:g></string>
+    <string name="wallets_meta_value_unsynced">эпоха <xliff:g id="epoch" example="0">%1$s</xliff:g> · пакет <xliff:g id="bundle" example="0">%2$s</xliff:g> (еще не синхронизирован)</string>
+    <string name="wallets_shared_with">ДОСТУПЕН ДЕСКТОПАМ</string>
+    <string name="wallets_sharing_loading">Чтение сопряженных десктопов…</string>
+    <string name="wallets_sharing_unavailable">Не удалось узнать, каким десктопам доступен этот кошелек: <xliff:g id="reason" example="the journal is damaged">%1$s</xliff:g></string>
+    <string name="wallets_sharing_unreadable">не удалось прочитать сопряженные десктопы</string>
+    <string name="wallets_sharing_none">Не доступен ни одному десктопу. Разрешите доступ на вкладке «Устройства».</string>
+    <string name="wallets_desktop">Десктоп</string>
+    <string name="wallets_unnamed_desktop">Десктоп без имени</string>
+    <string name="wallets_manage">УПРАВЛЕНИЕ</string>
+    <string name="wallets_delete_wallet">Удалить кошелек</string>
+    <string name="wallets_last_wallet">Это ваш единственный кошелек, а на телефоне должен оставаться хотя бы один.</string>
+    <string name="wallets_delete_refused_grants">Кошелек «<xliff:g id="wallet" example="Main">%1$s</xliff:g>» не удален: не удалось обновить настройки доступа. Ничего не удалено.</string>
+    <string name="wallets_delete_failed_files">Кошелек «<xliff:g id="wallet" example="Main">%1$s</xliff:g>» не удален: доступ к нему отозван, но файлы остались на этом телефоне. Попробуйте снова.</string>
+
+    <!-- ui/address -->
+    <string name="address_branch_external">Получение</string>
+    <string name="address_branch_change">Сдача</string>
+    <string name="address_coordinate_index">#<xliff:g id="index" example="3">%1$s</xliff:g></string>
+    <string name="address_coordinate_account">аккаунт <xliff:g id="account" example="3">%1$s</xliff:g></string>
+    <string name="address_add_receiving">+ Адрес получения</string>
+    <string name="address_add_account">+ Аккаунт</string>
+    <string name="address_show_hidden">Показать скрытые адреса</string>
+    <string name="address_not_derivable">Адреса <xliff:g id="chain" example="TON">%1$s</xliff:g> зависят от неизвестной здесь версии контракта кошелька, поэтому они не показаны во избежание ошибки.</string>
+    <string name="address_branch_caption"><xliff:g id="branch" example="RECEIVING">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'/0">%2$s</xliff:g></string>
+    <string name="address_accounts_caption">АККАУНТЫ · по одному адресу</string>
+    <string name="address_all_hidden_addresses">Все адреса здесь скрыты. Включите «Показать скрытые адреса», чтобы увидеть их.</string>
+    <string name="address_all_hidden_accounts">Все аккаунты здесь скрыты. Включите «Показать скрытые адреса», чтобы увидеть их.</string>
+    <string name="address_pages_footer">Выведены на этом телефоне и переданы десктопу. Балансы здесь не хранятся.</string>
+    <string name="address_master_key_title">Мастер-ключ</string>
+    <string name="address_wallet">Кошелек</string>
+    <string name="address_fingerprint">Отпечаток</string>
+    <string name="address_wallet_id">ID кошелька (wi)</string>
+    <string name="address_master_key_hint">Отпечаток и ID кошелька идентифицируют этот кошелек; здесь ничто не может подписывать.</string>
+    <string name="help_master_key_title">Мастер-ключ</string>
+    <string name="help_master_key_body">Отпечаток мастер-ключа и ID кошелька идентифицируют этот кошелек.\n\nЭтот телефон сам выводит каждый адрес и передает их сопряженному десктопу по одному. Он никогда не экспортирует ключ аккаунта, который раскрыл бы все ваше дерево адресов, и никогда — ваш seed.\n\nНичто на этом экране не может подписывать.</string>
+    <string name="address_chain_caption_pending"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="key" example="nt:ethereum:ci:mainnet">%2$s</xliff:g></string>
+    <string name="address_chain_caption_accounts"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'">%2$s</xliff:g> (аккаунты)</string>
+    <string name="address_chain_caption_account_level"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'">%2$s</xliff:g></string>
+    <string name="address_no_account_key">Для <xliff:g id="chain" example="Solana">%1$s</xliff:g> ключ аккаунта не экспортируется. Его адреса выводятся здесь и передаются по одному.</string>
+    <string name="address_not_batched">Адреса <xliff:g id="chain" example="Sui">%1$s</xliff:g> не выводятся на этом телефоне пакетами, поэтому не показаны.</string>
+    <string name="address_verify_title">Проверить адрес</string>
+    <string name="address_verify_hint">Сравните с десктопом: совпадение доказывает, что десктоп показывает ваш настоящий адрес.</string>
+    <string name="address_branch_row">Ветка</string>
+    <string name="address_index_row">Индекс адреса</string>
+    <string name="address_account_row">Аккаунт</string>
+    <string name="address_path">Путь деривации</string>
+    <string name="address_address">Адрес</string>
+    <string name="address_public_key">Публичный ключ</string>
+    <string name="address_wallet_contract">Контракт кошелька</string>
+    <string name="address_label_row">Метка</string>
+    <string name="address_cold_verify">Помечен как холодный: метка хранится на этом телефоне. Любая подпись снимает ее.</string>
+    <string name="address_urn">URN</string>
+    <string name="address_detail_title">Адрес</string>
+    <string name="address_detail_branch_index"><xliff:g id="branch" example="Receiving">%1$s</xliff:g> · <xliff:g id="index" example="#3">%2$s</xliff:g></string>
+    <string name="address_cold_detail">Помечен как холодный: метка хранится на этом телефоне. Подтверждение на десктопе или любая подпись снимает ее.</string>
+    <string name="address_label_caption">МЕТКА</string>
+    <string name="address_label_field">Метка (редактируется на этом устройстве)</string>
+    <string name="address_label_clear">Очистить метку</string>
+    <string name="address_label_save">Сохранить метку</string>
+    <string name="address_visibility_caption">ВИДИМОСТЬ НА ДЕСКТОПЕ</string>
+    <string name="address_hidden">Скрыт</string>
+    <string name="address_verify_on_device">Проверить на устройстве</string>
+    <string name="address_show_qr">Показать QR</string>
+    <string name="address_hide_qr">Скрыть QR</string>
+    <string name="address_open_master_key">Открыть мастер-ключ</string>
+    <string name="address_master_key_row">Мастер-ключ · <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="address_master_key_identity">отпечаток <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · wi:<xliff:g id="wallet_id" example="9f86d081">%2$s</xliff:g></string>
+    <string name="address_badge_cold">ХОЛОДНЫЙ</string>
+    <string name="address_badge_web3">WEB3</string>
+    <string name="address_badge_hidden">СКРЫТ</string>
+    <string name="address_open_row">Открыть <xliff:g id="coordinate" example="#3">%1$s</xliff:g></string>
+    <string name="address_chains_locked">Seed этого кошелька не загружен. Разблокируйте его, чтобы видеть и выводить адреса.</string>
+    <string name="address_chains_unlock">Разблокировать кошелек</string>
+    <string name="address_chains_unlocking">Разблокировка…</string>
+    <string name="address_chains_open">Открыть <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="address_chains_counting">подсчет…</string>
+    <string name="address_chains_uncounted">не удалось подсчитать</string>
+    <plurals name="address_chains_count">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> адрес</item>
+        <item quantity="few"><xliff:g id="count" example="4">%1$d</xliff:g> адреса</item>
+        <item quantity="many"><xliff:g id="count" example="4">%1$d</xliff:g> адресов</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> адреса</item>
+    </plurals>
+    <string name="address_chains_pending">пока не выводится на этом телефоне</string>
+    <string name="address_home_addresses">Адреса</string>
+    <string name="address_home_findable">Доступен для BLE-синхронизации</string>
+    <string name="address_home_settings">Настройки</string>
+    <string name="address_declined_not_derivable">Сеть <xliff:g id="chain" example="TON">%1$s</xliff:g> здесь не выводится: для адреса нужны данные, которых нет в этом запросе.</string>
+    <string name="address_declined_no_change">У сети <xliff:g id="chain" example="Solana">%1$s</xliff:g> нет ветки сдачи: все уровни ее пути усиленные.</string>
+    <string name="address_declined_no_account">Сеть <xliff:g id="chain" example="TON">%1$s</xliff:g> сама считает аккаунты, поэтому второго уровня аккаунта у нее нет.</string>
+    <string name="address_declined_other">Этот телефон отклоняет данную координату для <xliff:g id="chain" example="Sui">%1$s</xliff:g>.</string>
+
+    <!-- the BiometricPrompt: drawn by the system, but the words are ours -->
+    <string name="biometric_unlock_title">Разблокировать кошелек</string>
+    <string name="biometric_unlock_subtitle">Подтвердите, что это вы, чтобы открыть хранилище</string>
+    <string name="biometric_seal_title">Защитите кошелек</string>
+    <string name="biometric_seal_subtitle">Подтвердите, что это вы, чтобы защитить этот кошелек</string>
+    <string name="biometric_cancel">Отмена</string>
+
+    <!-- ui/scan -->
+    <string name="scan_title">Сканировать десктоп</string>
+    <string name="scan_aim">Наведите камеру на код на экране десктопа.</string>
+    <string name="scan_known_desktop">Этот код от «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>», сопряженного с этим телефоном. Покажите этот ответ его камере; когда он будет считан, перейдите к синхронизации.</string>
+    <string name="scan_unknown_desktop">Этот десктоп не сопряжен с этим телефоном. Покажите этот ответ его камере; когда он будет считан, перейдите к сопряжению.</string>
+    <string name="scan_continue_to_sync">Перейти к синхронизации</string>
+    <string name="scan_continue_to_pairing">Перейти к сопряжению</string>
+    <string name="scan_again">Сканировать снова</string>
+    <string name="scan_ble_known">Этот код от «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>». Подключение по Bluetooth…</string>
+    <string name="scan_ble_unknown">Этот десктоп сопрягается по Bluetooth. Продолжаем…</string>
+    <string name="scan_nfc_known">Этот код от «<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>», сопряженного с этим телефоном. Повторное сопряжение по NFC…</string>
+    <string name="scan_nfc_unknown">Этот десктоп сопрягается по NFC. Продолжаем…</string>
+    <string name="scan_not_the_connection_code">Это не код подключения этого десктопа. Найдите его на странице «Устройства» десктопа; если камера наведена на него, держите телефон неподвижно.</string>
+    <string name="scan_past_the_connection_code">Десктоп уже миновал код подключения. Отмените там, затем начните заново.</string>
+    <string name="scan_no_usable_link">Этот код не предлагает способа связи, который может использовать этот телефон. Выберите другой способ подключения на десктопе.</string>
+    <string name="scan_identity_not_ready">Идентификатор устройства еще не готов. Заблокируйте и разблокируйте приложение, затем попробуйте снова.</string>
+    <string name="scan_ble_absent">Этот код предлагает только Bluetooth, а в этом телефоне нет Bluetooth. Выберите на десктопе подключение по QR-коду.</string>
+    <string name="scan_ble_off">Этот код предлагает только Bluetooth, а Bluetooth на этом телефоне выключен. Включите его, чтобы продолжить.</string>
+    <string name="scan_ble_no_advertiser">Этот код предлагает только Bluetooth, а Bluetooth этого телефона не может сделать так, чтобы телефон был виден десктопу. Выберите на десктопе подключение по QR-коду.</string>
+    <string name="scan_nfc_absent">Этот код предлагает только NFC, а в этом телефоне нет NFC. Выберите другой способ подключения на десктопе.</string>
+    <string name="scan_nfc_off">Этот код предлагает только NFC, а NFC на этом телефоне выключен. Включите его, чтобы продолжить.</string>
+    <string name="scan_open_nfc_settings">Открыть настройки NFC</string>
+    <string name="scan_could_not_read_desktops">Не удалось прочитать сопряженные десктопы. Вернитесь и попробуйте снова.</string>
+    <string name="scan_could_not_build_answer">Не удалось создать код ответа. Отсканируйте код десктопа снова.</string>
+    <string name="session_card_identity_not_ready">Идентификатор устройства еще не готов. Заблокируйте и разблокируйте приложение, затем попробуйте снова.</string>
+    <string name="session_card_ble_only">Этот код только для Bluetooth-синхронизации. Начните синхронизацию заново, выбрав Bluetooth.</string>
+
+    <!-- ui/pairing -->
+    <string name="pairing_devices_title">Устройства</string>
+    <string name="pairing_lock_ended">Блокировка прервала сопряжение. Начните его снова на десктопе.</string>
+    <string name="pairing_peers_loading">Чтение сопряженных десктопов…</string>
+    <string name="pairing_peers_unavailable">Не удалось прочитать сопряженные десктопы (<xliff:g id="reason" example="storage unavailable">%1$s</xliff:g>). Некоторые все еще могут быть сопряжены: разблокируйте приложение и попробуйте снова.</string>
+    <string name="pairing_no_peers_title">Сопряженных десктопов пока нет</string>
+    <string name="pairing_no_peers_body">Чтобы сопрячь десктоп-приложение AirNox Wallet, откройте «Сканер» и отсканируйте код на его экране.</string>
+    <string name="pairing_desktop_connected">Сейчас подключен десктоп. Настройки доступа подождут, пока он закончит, либо завершите его сессию здесь.</string>
+    <string name="pairing_end_the_link">Завершить сессию</string>
+    <string name="pairing_this_device">Этот телефон</string>
+    <string name="pairing_identity">идентификатор <xliff:g id="identity" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_identity_hint">Сопряженный десктоп отображает этот телефон под идентификатором, начинающимся с этих символов.</string>
+    <string name="pairing_identity_unavailable">Идентификатор AirGap недоступен: этому телефону нужно защищенное аппаратное хранилище ключей (StrongBox или TEE).</string>
+    <string name="pairing_discoverable_title">Сопрячь по Bluetooth</string>
+    <string name="pairing_cancel">Отмена</string>
+    <string name="pairing_ble_refused">Этот телефон сейчас не виден десктопу. Отмените и попробуйте снова.</string>
+    <string name="pairing_ble_preparing">Подготовка идентификатора AirGap…</string>
+    <string name="pairing_ble_failed">Сопряжение не удалось. Отмените и попробуйте снова.</string>
+    <string name="pairing_ble_connected">Десктоп подключен. Завершение защищенного рукопожатия…</string>
+    <string name="pairing_nfc_title">Сопрячь по NFC</string>
+    <string name="pairing_nfc_repair_hint">Этот телефон уже сопряжен с «<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>». Новое сопряжение заменит прежнее после завершения, и вы снова выберете доступные ему кошельки.</string>
+    <string name="pairing_nfc_hint">Положите этот телефон на NFC-считыватель десктопа и не убирайте его до завершения сопряжения.</string>
+    <string name="pairing_nfc_paired_hint">Сопряжено. Для синхронизации выберите «Синхронизация» на десктопе и снова положите этот телефон на считыватель.</string>
+    <string name="pairing_ble_advertising">Ожидание AirNox Wallet. Откройте его на десктопе и подключитесь к этому телефону.</string>
+    <string name="pairing_ble_starting">Запуск Bluetooth…</string>
+    <string name="pairing_ble_peripheral_hint">Этот телефон объявляет себя по Bluetooth, а десктоп подключается к нему.</string>
+    <string name="pairing_ble_stopped_away">Сопряжение остановлено, когда вы вышли из приложения. Отсканируйте код десктопа снова, чтобы сопрячь.</string>
+    <string name="pairing_ble_stopped_timeout">Десктоп не подключился вовремя, поэтому этот телефон перестал быть виден десктопу. Отсканируйте код десктопа снова.</string>
+    <string name="pairing_qr_stopped_timeout">Десктоп перестал отвечать, поэтому сопряжение остановлено. Отсканируйте код десктопа, чтобы попробовать снова.</string>
+    <string name="pairing_nfc_stopped_timeout">Считыватель не ответил вовремя, поэтому сопряжение остановлено. Начните его снова на десктопе.</string>
+    <string name="pairing_qr_title">Сопряжение по QR</string>
+    <string name="pairing_qr_flip_to_scan">Сканировать ответ</string>
+    <string name="pairing_qr_restart">Отмените, затем начните заново с кода десктопа.</string>
+    <string name="pairing_qr_step1">Шаг 1: наведите камеру на анимированный код десктопа так, чтобы он полностью помещался в кадре.</string>
+    <string name="pairing_qr_step3">Шаг 3: наведите камеру на ответ десктопа. Код проверки появится здесь сразу после считывания.</string>
+    <string name="pairing_qr_step2">Шаг 2: нажмите на десктопе «Мое устройство показывает код — далее» и покажите ему этот экран. Нажмите «Сканировать ответ» только после того, как на десктопе появится ответ.</string>
+    <string name="pairing_failed_mitm">Возможно, связь перехватывают: ответ десктопа не прошел проверку. Ничего не сохранено. Остановитесь и убедитесь, что рядом с экранами никого нет.</string>
+    <string name="pairing_failed_malformed">Десктоп прислал сообщение, которое этот телефон не смог прочитать. Ничего не сохранено.</string>
+    <string name="pairing_failed_card">Это не тот десктоп, чей код вы отсканировали. Ничего не сохранено.</string>
+    <string name="pairing_failed_other">Сопряжение не завершилось. Ничего не сохранено.</string>
+    <string name="pairing_qr_unavailable">Сопряжение по QR не удалось открыть на этом телефоне. Вернитесь и отсканируйте код десктопа снова.</string>
+    <string name="pairing_sas_title">Сравните код</string>
+    <string name="pairing_sas_match">Совпадают — подтвердить</string>
+    <string name="pairing_sas_mismatch">Не совпадают</string>
+    <string name="pairing_sas_hint">Код должен быть одинаковым на обоих экранах. Если он отличается, возможно, связь перехватывают: отклоните и попробуйте снова.</string>
+    <string name="pairing_sas_name_field">Название для этого десктопа</string>
+    <string name="pairing_grant_title">Доступ к кошелькам</string>
+    <string name="pairing_grant_share_nothing">Пока не делиться</string>
+    <string name="pairing_grant_share_and_sync">Поделиться и синхронизировать</string>
+    <string name="pairing_grant_paired_sees_nothing">«<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>» сопряжен и пока не видит ни одного вашего кошелька.</string>
+    <string name="pairing_grant_hint">Выберите кошельки, которые он может видеть. Он получит их названия, адреса и метки адресов, но никогда — seed.</string>
+    <string name="help_wallet_sharing_title">Что видит десктоп</string>
+    <string name="help_wallet_sharing_body">Сопряженный десктоп видит только те кошельки, которыми вы с ним поделились: их названия, типы seed и адреса вместе с тем, что вы задали для каждого адреса здесь (метку, цвет, скрытый, холодный, web3). Seed и ключи никогда не покидают этот телефон.\n\nКаждая запрошенная им подпись все равно ждет здесь вашего подтверждения. Изменение списка доступных кошельков вступит в силу при следующем подключении: этот телефон никогда сам не связывается с десктопом.</string>
+    <string name="pairing_grant_no_wallets_title">На этом телефоне нет кошельков</string>
+    <string name="pairing_grant_no_wallets_body">Создайте или импортируйте кошелек, затем предоставьте к нему доступ на вкладке «Устройства».</string>
+    <string name="pairing_grant_wallets_caption">КОШЕЛЬКИ</string>
+    <string name="pairing_done_title">Десктоп сопряжен</string>
+    <string name="pairing_done">Готово</string>
+    <string name="pairing_done_recorded">«<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>» сопряжен и сохранен на этом телефоне.</string>
+    <string name="pairing_done_no_access">Он пока не видит ни одного кошелька. Выберите доступные ему кошельки на вкладке «Устройства».</string>
+    <string name="pairing_forget_question">Разорвать сопряжение с «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>»? Он потеряет весь доступ, и его придется сопрячь снова.</string>
+    <string name="pairing_forget_confirm">Разорвать сопряжение</string>
+    <string name="pairing_forget_keep">Оставить</string>
+    <string name="pairing_unpair">Разорвать сопряжение</string>
+    <string name="pairing_peer_delete">Разорвать сопряжение</string>
+    <string name="pairing_peer_delete_named">Разорвать сопряжение с «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>»</string>
+    <string name="pairing_replace_caption">СОПРЯЖЕННЫЕ РАНЕЕ</string>
+    <string name="pairing_replace_hint">Коснитесь десктопа, замененного этим, чтобы разорвать с ним сопряжение.</string>
+    <string name="pairing_replace_keep_all">Оставить все</string>
+    <string name="pairing_replace_unpaired">Сопряжение с «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>» разорвано, он больше не видит ваши кошельки.</string>
+    <string name="pairing_fingerprint">отпечаток <xliff:g id="fingerprint" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_shared_wallets">ДОСТУПНЫЕ КОШЕЛЬКИ</string>
+    <string name="pairing_shared_wallets_hint">Отмеченные кошельки доступны этому десктопу.</string>
+    <plurals name="pairing_unknown_grants">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> разрешение указывает на кошелек, которого нет на этом телефоне. Оно продолжит действовать, если этот кошелек вернется; чтобы очистить его, разорвите сопряжение.</item>
+        <item quantity="few"><xliff:g id="count" example="2">%1$d</xliff:g> разрешения указывают на кошельки, которых нет на этом телефоне. Они продолжат действовать, если эти кошельки вернутся; чтобы очистить их, разорвите сопряжение.</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> разрешений указывают на кошельки, которых нет на этом телефоне. Они продолжат действовать, если эти кошельки вернутся; чтобы очистить их, разорвите сопряжение.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> разрешения указывают на кошельки, которых нет на этом телефоне. Они продолжат действовать, если эти кошельки вернутся; чтобы очистить их, разорвите сопряжение.</item>
+    </plurals>
+    <string name="pairing_grant_will_share">Кошелек «<xliff:g id="wallet" example="Main">%1$s</xliff:g>» станет доступен для «<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>» при следующем подключении.</string>
+    <string name="pairing_grant_will_remove">Кошелек «<xliff:g id="wallet" example="Main">%1$s</xliff:g>» будет удален с «<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>» при следующем подключении.</string>
+    <string name="pairing_pro_caption">PRO</string>
+    <string name="pairing_pro_toggle">Разрешить проверку ключа Pro</string>
+    <string name="pairing_could_not_save">Не удалось сохранить: <xliff:g id="reason" example="storage unavailable">%1$s</xliff:g></string>
+    <string name="pairing_pro_hint">Позволяет этому десктопу проверять ваше право на Pro. Включайте только для доверенного десктопа.</string>
+    <string name="pairing_bluetooth_rationale">Bluetooth позволяет вашему десктопу подключаться к этому телефону. Приложение никогда не ищет другие устройства и не определяет ваше местоположение.</string>
+    <string name="pairing_bluetooth_refused">Разрешение на Bluetooth отключено, поэтому десктоп не может подключиться. Разрешите «Устройства поблизости» в настройках системы.</string>
+    <string name="pairing_bluetooth_allow">Разрешить Bluetooth</string>
+    <string name="bluetooth_enable">Включить Bluetooth</string>
+    <string name="pairing_identity_unreadable">Сопряжено, но этот телефон не смог прочитать обратно идентификатор десктопа. Поделитесь кошельками на вкладке «Устройства».</string>
+    <string name="pairing_rejection_not_relayed">Отказ не удалось передать десктопу. Отмените сопряжение и на нем.</string>
+    <string name="pairing_desktop_already_removed">Этот десктоп уже удален.</string>
+    <string name="pairing_could_not_open">не удалось открыть сессию сопряжения</string>
+    <string name="pairing_link_open_no_roster_edit">Открыта связь с десктопом. Завершите или отмените ее, прежде чем менять то, что может видеть десктоп.</string>
+    <string name="pairing_no_sas_readable">Этот телефон не смог прочитать код проверки. Отмените и сопрягите снова.</string>
+    <string name="pairing_step_failed">Этот телефон не смог выполнить этот шаг. Отмените и сопрягите снова.</string>
+    <string name="pairing_step_dropped">Этот телефон не смог выполнить этот шаг. Вернитесь и начните сопряжение заново.</string>
+    <string name="pairing_outcome_paired">Сопряжено.</string>
+    <string name="pairing_outcome_rejected">Сопряжение отклонено: коды различались.</string>
+    <string name="pairing_outcome_mitm">Сопряжение прервано: возможно, связь перехватывают. Ничего не сохранено. Не повторяйте здесь; сопрягите по QR-коду прямо перед десктопом.</string>
+    <string name="pairing_outcome_malformed">Сопряжение не удалось: десктоп прислал сообщение, которое этот телефон не смог прочитать.</string>
+    <string name="pairing_outcome_card">Сопряжение остановлено: ответил не тот десктоп, чей код вы отсканировали.</string>
+    <string name="pairing_outcome_nothing_to_confirm">Нечего подтверждать.</string>
+    <string name="pairing_outcome_not_completed">Сопряжение не завершилось. Отсканируйте код десктопа снова, чтобы сопрячь.</string>
+    <string name="session_could_not_open_session">не удалось открыть сессию</string>
+    <string name="session_step_dropped">Этот телефон не смог выполнить этот шаг. Вернитесь и начните синхронизацию заново.</string>
+    <string name="pairing_no_link_slot">В этой сборке нет слота связи, поэтому сопряжение открыть нельзя.</string>
+    <string name="pairing_nothing_to_confirm">Рукопожатия для подтверждения больше нет. Отсканируйте код десктопа снова.</string>
+    <string name="pairing_app_locked">Приложение заблокировано. Разблокируйте его, чтобы сопрячь.</string>
+    <string name="pairing_confirm_not_answered">Этот телефон не ответил вовремя. Отмените и сопрягите снова.</string>
+    <string name="pairing_confirm_still_saving">Этот телефон еще сохраняет сопряжение. Проверьте «Устройства», прежде чем сопрягать снова.</string>
+    <string name="pairing_retry_save">Сохранить снова</string>
+    <string name="pairing_retry_saved_desktop_left">Сохранено, но десктоп отключился раньше. Проверьте этот десктоп в разделе «Устройства».</string>
+    <string name="pairing_no_card_window">У этого телефона нет кода десктопа для ответа. Вернитесь, выберите «Сканировать десктоп» и отсканируйте код на экране десктопа.</string>
+    <string name="pairing_failed_with">Этот шаг не удался на этом телефоне (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>).</string>
+    <string name="pairing_no_wallet_access">нет доступа к кошелькам</string>
+    <plurals name="pairing_wallet_count">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> кошелек</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> кошелька</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> кошельков</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> кошелька</item>
+    </plurals>
+    <string name="pairing_peer_summary"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g></string>
+    <string name="pairing_peer_summary_pro"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g> · Pro</string>
+    <string name="pairing_no_session_yet">сессий пока не было</string>
+    <string name="pairing_unreadable_clock">последний раз: время не прочитано</string>
+    <string name="pairing_last_seen">последний раз <xliff:g id="time" example="2026-10-16 10:31">%1$s</xliff:g></string>
+    <plurals name="pairing_not_seen_for_days">
+        <item quantity="one">сессий не было более <xliff:g id="days" example="30">%1$d</xliff:g> дня</item>
+        <item quantity="few">сессий не было более <xliff:g id="days" example="30">%1$d</xliff:g> дней</item>
+        <item quantity="many">сессий не было более <xliff:g id="days" example="30">%1$d</xliff:g> дней</item>
+        <item quantity="other">сессий не было более <xliff:g id="days" example="30">%1$d</xliff:g> дня</item>
+    </plurals>
+    <string name="pairing_transport_ble">Bluetooth</string>
+    <string name="pairing_transport_ble_detail">Этот телефон объявляет себя; десктоп подключается к нему</string>
+    <string name="pairing_transport_qr">QR-код</string>
+    <string name="pairing_transport_qr_detail">Показывайте и сканируйте анимированные коды между экранами</string>
+    <string name="pairing_transport_loopback">Внутри процесса</string>
+    <string name="pairing_transport_loopback_detail">Тестовая связь — не настоящий десктоп</string>
+    <string name="pairing_transport_nfc">NFC</string>
+    <string name="pairing_transport_nfc_detail">Положите телефон на NFC-считыватель десктопа</string>
+
+    <!-- ui/session: the two responder screens -->
+    <string name="session_ble_card_routed_title">Синхронизация по Bluetooth</string>
+    <string name="session_ble_card_routed_hint">Десктоп переподключается по Bluetooth, чтобы прочитать адреса ваших кошельков. Каждая подпись ждет здесь вашего подтверждения.</string>
+    <string name="session_ble_card_routed_waiting">Ожидание AirNox Wallet. Он переподключится по Bluetooth, чтобы завершить настройку.</string>
+    <string name="session_ble_card_free_title">Доступен для BLE-синхронизации</string>
+    <string name="session_ble_card_free_hint">Сопряженные десктопы могут найти этот телефон, пока приложение открыто. Каждая подпись ждет здесь вашего подтверждения.</string>
+    <string name="session_ble_card_free_waiting">Ожидание десктопа. Любой сопряженный десктоп может переподключиться по Bluetooth.</string>
+    <string name="help_findable_title">Как десктопы находят телефон</string>
+    <string name="help_findable_body">Здесь ничего не нужно сканировать, и оставаться на этом экране не обязательно. Пока приложение открыто, сопряженные с этим телефоном десктопы могут его найти. Закройте приложение, и он перестанет быть виден десктопу.\n\nТелефон объявляет себя под именем, которое меняется каждые несколько минут, поэтому его невозможно отследить. Каждая подпись ждет здесь вашего подтверждения.</string>
+
+    <!-- ui/session: the live status line -->
+    <string name="session_status_desktop_connected">Десктоп подключен. Обработка его запросов…</string>
+    <string name="session_status_bluetooth_off">Bluetooth на этом телефоне выключен. Включите его, чтобы десктоп смог переподключиться.</string>
+    <string name="session_status_starting">Запуск Bluetooth…</string>
+
+    <!-- ui/session: how a session ended, and the two exits -->
+    <string name="session_end_closed">Десктоп закрыл сессию.</string>
+    <string name="session_end_sync_finished">Десктоп завершил синхронизацию и закрыл сессию.</string>
+    <string name="session_end_unpaired">Десктоп разорвал сопряжение с этим телефоном и больше не может ничего у него запрашивать.</string>
+    <string name="session_end_unexpected">Сессия неожиданно завершилась. Ничего не осталось незавершенным; начните ее снова.</string>
+    <string name="session_end_bluetooth_off_here">На этом телефоне выключили Bluetooth, поэтому сессия остановлена. Ничего не осталось незавершенным; включите Bluetooth для переподключения.</string>
+    <string name="session_end_signed_then_lost">Связь прервалась после того, как этот телефон поставил подпись. Проверьте десктоп перед повторной подписью: возможно, подпись уже дошла.</string>
+    <string name="session_end_desktop_unreachable">Потеряна связь с десктопом: возможно, он вне зоны действия или остановлены его Bluetooth или приложение. Ничего не осталось незавершенным; начните снова, когда он вернется.</string>
+    <string name="session_stall_ended">Десктоп перестал отвечать, поэтому телефон завершил сессию. Начните снова на десктопе.</string>
+    <string name="session_stall_sync_not_started">Десктоп не начал синхронизацию. Нажмите «Синхронизация» на десктопе, пока это приложение открыто.</string>
+    <string name="session_lock_ended_qr_session">Блокировка прервала QR-сессию. Начните ее снова на десктопе.</string>
+    <string name="session_stall_card_unanswered">Десктоп не подключился вовремя. Отсканируйте код десктопа снова.</string>
+    <string name="session_stall_idle_ended">Десктоп перестал присылать запросы, поэтому телефон завершил сессию. Начните снова на десктопе.</string>
+    <string name="session_end_sign_another">Подписать еще</string>
+    <string name="session_end_wait_for_another">Ждать еще</string>
+    <string name="session_end_finished">Готово</string>
+    <string name="session_end_advertise_again">Еще транзакция? Нажмите «Ждать еще»: этот телефон снова станет виден десктопу, и десктоп переподключится сам.</string>
+
+    <!-- ui/session: a card-routed session's notifications: why they are asked for, and what their absence costs. -->
+    <string name="session_notifications_rationale">AirNox Vault уведомляет вас, когда десктоп запрашивает подпись, пока приложение работает в фоне.</string>
+    <string name="session_notifications_off">Уведомления выключены: запрос, пришедший в фоне, отклоняется через минуту. Разрешите их в настройках системы.</string>
+
+    <!-- ui/notify: the system notifications a held request and a desktop link raise. They never carry a transaction's
+         detail: the review happens in the app. -->
+    <string name="notify_channel_requests">Запросы подписи</string>
+    <string name="notify_channel_requests_description">Десктоп запрашивает ответ, пока AirNox Vault работает в фоне.</string>
+    <string name="notify_channel_link">Связь с десктопом</string>
+    <string name="notify_channel_link_description">AirNox Vault продолжает обслуживать десктоп по Bluetooth в фоновом режиме.</string>
+    <string name="notify_request_sign_title">Запрос подписи</string>
+    <string name="notify_request_verify_title">Проверка адреса</string>
+    <string name="notify_request_body">Откройте AirNox Vault для проверки, пока запрос не отклонен</string>
+    <string name="notify_request_public_body">Десктоп ждет ответа</string>
+    <string name="notify_declined_sign_title">Запрос подписи отклонен</string>
+    <string name="notify_declined_verify_title">Проверка адреса отменена</string>
+    <string name="notify_declined_body">Ответ не дан вовремя</string>
+    <string name="notify_locked_title">Запрос отклонен: приложение заблокировано</string>
+    <string name="notify_locked_body">Время автоблокировки истекло, поэтому приложение заблокировалось и сообщило об этом десктопу. Разблокируйте его и отправьте запрос снова с десктопа.</string>
+    <string name="notify_declined_public_body">Запрос десктопа не получил ответа вовремя</string>
+    <string name="notify_locked_public_body">AirNox Vault заблокирован</string>
+    <string name="notify_link_title">Подключен к десктопу</string>
+    <string name="notify_link_body">AirNox Vault продолжает обслуживать его в фоне</string>
+    <string name="notify_link_waiting_title">Ожидание десктопа</string>
+    <string name="notify_link_waiting_body">Сейчас десктоп не подключен. Откройте AirNox Vault, чтобы продолжить ожидание или остановить его.</string>
+
+    <!-- ui/session: the held-question countdown -->
+    <string name="session_auto_declines">Автоотклонение</string>
+    <string name="session_auto_cancels">Автоотмена</string>
+    <string name="session_deadline_line"><xliff:g id="consequence" example="Auto-declines">%1$s</xliff:g> через <xliff:g id="minutes" example="0">%2$d</xliff:g>:<xliff:g id="seconds" example="20">%3$02d</xliff:g></string>
+    <string name="session_answer_sent">Ответ отправлен десктопу.</string>
+
+    <!-- ui/session: the signing confirm -->
+    <string name="session_confirm_transaction_for">Подтвердите транзакцию (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_sign_message_for">Подписать сообщение (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_accept">Принять</string>
+    <string name="session_decline">Отклонить</string>
+    <string name="session_acknowledge">Предупреждения выше прочитаны, и я все равно хочу это подписать.</string>
+    <string name="session_cannot_show_title">Не удается показать запрос</string>
+    <string name="session_will_not_sign">Это устройство не подпишет то, что не может вам показать: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
+    <string name="session_decline_it_here">Отклоните его здесь. Если это повторяется, обновите десктоп и это приложение.</string>
+    <string name="session_wallet">Кошелек</string>
+    <string name="session_show_bytes">Показать байты</string>
+    <string name="session_hide_bytes">Скрыть байты</string>
+    <string name="session_show_digest">Показать дайджест</string>
+    <string name="session_hide_digest">Скрыть дайджест</string>
+    <string name="session_verified_caption">ПРОВЕРЕНО НА ЭТОМ УСТРОЙСТВЕ</string>
+    <string name="session_item_caption">ЭЛЕМЕНТ <xliff:g id="item" example="2">%1$d</xliff:g> ИЗ <xliff:g id="items" example="3">%2$d</xliff:g></string>
+    <string name="session_network">Сеть</string>
+    <string name="session_testnet_mark">Testnet: тестовая сеть, монеты в ней не имеют ценности.</string>
+    <string name="session_wallet_contract">Контракт кошелька</string>
+    <string name="session_from">Отправитель</string>
+    <string name="session_filter_refused">Это устройство не подпишет этот запрос. <xliff:g id="rule" example="Unlimited approvals are blocked.">%1$s</xliff:g></string>
+    <string name="session_path">Путь</string>
+    <string name="session_path_value"><xliff:g id="path" example="m/44'/60'/0'/0/0">%1$s</xliff:g> (<xliff:g id="scheme" example="bip32">%2$s</xliff:g>)</string>
+    <string name="session_digest">Дайджест</string>
+    <string name="session_digest_profile">Профиль дайджеста</string>
+    <string name="session_item_header"><xliff:g id="operation" example="Send">%1$s</xliff:g> · <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_item_header_spoken"><xliff:g id="operation" example="Send">%1$s</xliff:g>, <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_message_caption">СООБЩЕНИЕ (<xliff:g id="kind" example="personal_sign">%1$s</xliff:g>)</string>
+    <string name="session_message_unknown_domain">неизвестный домен</string>
+    <plurals name="session_message_bytes_caption">
+        <item quantity="one">БАЙТЫ СООБЩЕНИЯ · <xliff:g id="bytes" example="1">%1$d</xliff:g> БАЙТ</item>
+        <item quantity="few">БАЙТЫ СООБЩЕНИЯ · <xliff:g id="bytes" example="110">%1$d</xliff:g> БАЙТА</item>
+        <item quantity="many">БАЙТЫ СООБЩЕНИЯ · <xliff:g id="bytes" example="110">%1$d</xliff:g> БАЙТ</item>
+        <item quantity="other">БАЙТЫ СООБЩЕНИЯ · <xliff:g id="bytes" example="110">%1$d</xliff:g> БАЙТА</item>
+    </plurals>
+    <string name="session_message_not_text">Это сообщение не является читаемым текстом, поэтому показаны только его байты. Подписывайте его, только если знаете, что его создало.</string>
+    <string name="help_signing_title">Что показывает этот экран</string>
+    <string name="help_signing_body">Все здесь вычислено на этом устройстве из байтов, которые будут подписаны: оно никогда не показывает собственное описание запроса от десктопа.\n\nТокен, которого нет в коротком списке проверенных токенов устройства, отмечен как таковой — само по себе это не предупреждение. Когда в байтах нет каких-то сведений (например, какой токен хранится на аккаунте), устройство прямо сообщает об этом вместо догадок и не показывает получателя или сумму, которые описали бы другую транзакцию.\n\nПредупреждение, которое нужно прочитать, держит кнопку «Принять» выключенной, пока вы не отметите флажок под ним. Подпись без срока действия остается действительной, пока не обновится ее nonce-аккаунт, поэтому ее можно отправить спустя дни.</string>
+    <string name="help_request_unreadable_title">Когда запрос нельзя показать</string>
+    <string name="help_request_unreadable_body">Это устройство подписывает или подтверждает только то, что может показать вам полностью. Запрос, который оно не может прочитать или части которого не сходятся, вовсе не получает кнопки «Принять».\n\nОстановка сразу сообщает об этом десктопу, чтобы он не ждал ответа, который не придет.\n\nЕсли это повторяется, вероятно, версии десктопа и этого приложения не согласованы: обновите оба.</string>
+    <string name="session_no_meta_transaction">Все выше вычислено на этом устройстве из байтов, которые будут подписаны.</string>
+    <string name="session_no_meta_message">Это устройство не может показать, зачем десктоп это запросил. Подтверждайте, только если вы сами начали это на десктопе.</string>
+    <string name="session_cannot_read_title">Не удается прочитать запрос</string>
+    <string name="session_tell_and_stop">Сообщить десктопу и остановить</string>
+    <string name="session_cannot_read_body">Десктоп просит это устройство подписать то, что оно не может прочитать: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <string name="session_fault_unreadable_request">вид запроса, который эта версия приложения не умеет показывать</string>
+    <string name="session_cannot_read_nothing_signed">Ничего не подписано. Остановка сообщит десктопу, чтобы он не ждал.</string>
+    <string name="session_undisplayable_ragged">части запроса не сходятся, поэтому это устройство не может сказать, что покрыла бы каждая подпись</string>
+    <plurals name="session_undisplayable_oversized">
+        <item quantity="one">сообщение занимает <xliff:g id="bytes" example="5001">%1$d</xliff:g> байт — больше, чем этот экран может показать целиком, а подпись нельзя давать за байты, которых вам не показали</item>
+        <item quantity="few">сообщение занимает <xliff:g id="bytes" example="5000">%1$d</xliff:g> байта — больше, чем этот экран может показать целиком, а подпись нельзя давать за байты, которых вам не показали</item>
+        <item quantity="many">сообщение занимает <xliff:g id="bytes" example="5000">%1$d</xliff:g> байт — больше, чем этот экран может показать целиком, а подпись нельзя давать за байты, которых вам не показали</item>
+        <item quantity="other">сообщение занимает <xliff:g id="bytes" example="5000">%1$d</xliff:g> байта — больше, чем этот экран может показать целиком, а подпись нельзя давать за байты, которых вам не показали</item>
+    </plurals>
+
+    <!-- ui/session: what happened to a decision -->
+    <string name="session_decision_role">решение</string>
+    <string name="session_decision_about_line"><xliff:g id="line" example="0.12 ETH to 0x8b2E5f…41aF">%1$s</xliff:g> в сети <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_decision_about_tx">Транзакция в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="session_decision_about_msg">Сообщение в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="session_decision_signed">Подписано и отправлено на десктоп. Дошла ли транзакция до сети, видно на десктопе.</string>
+    <string name="session_decision_signed_message">Подписано и отправлено на десктоп.</string>
+    <string name="session_decision_signed_here">Подписано на этом устройстве.</string>
+    <string name="session_decision_sent">Отправлено. Десктоп передал эту транзакцию в сеть — <xliff:g id="hash" example="0x5c50…e1f2">%1$s</xliff:g></string>
+    <string name="session_decision_rejected">Отклонено. Ничего не подписано, и десктопу об этом сообщено.</string>
+    <string name="session_decision_rejected_here">Отклонено. Ничего не подписано.</string>
+    <string name="session_decision_withdrawn">Десктоп отозвал этот запрос. Ничего не подписано.</string>
+    <string name="session_decision_timed_out">Время ответа истекло. Ничего не подписано, и десктопу об этом сообщено.</string>
+    <string name="session_decision_timed_out_here">Время ответа истекло. Ничего не подписано.</string>
+    <string name="session_decision_sign_failed">Это устройство не смогло поставить подпись (кошелек заблокирован или удален). Десктопу об этом сообщено; ничего не подписано.</string>
+    <string name="session_decision_sign_failed_here">Это устройство не смогло поставить подпись (кошелек заблокирован или удален). Ничего не подписано.</string>
+    <string name="session_decision_late">Слишком поздно — запроса уже нет, поэтому десктоп не получил ответа. Ничего не подписано.</string>
+    <string name="session_decision_session_gone">Связь с десктопом прервалась до отправки вашего ответа. Ничего не подписано.</string>
+    <string name="session_decision_device_fault">Ваше решение не удалось выполнить, и неизвестно, что получил десктоп. Здесь ничего не подписано; начните заново на десктопе.</string>
+    <!-- journal: an approval the action journal could not record is not signed; each says why and what to do -->
+    <string name="journal_refused_storage">Не подписано: не удалось записать подпись в историю. Освободите память на этом телефоне и попробуйте снова.</string>
+    <string name="journal_refused_locked">Не подписано: не удалось записать подпись в историю. Разблокируйте телефон и попробуйте снова.</string>
+    <string name="journal_refused_fault">Не подписано: не удалось записать подпись в историю. Попробуйте снова; если ошибка повторится, перезапустите приложение.</string>
+    <!-- journal: the journal screen, its list, its filters and an entry's page -->
+    <string name="journal_menu">История</string>
+    <string name="journal_title">История</string>
+    <string name="journal_entry_title">Запись истории</string>
+    <string name="journal_filter_important">Важное</string>
+    <string name="journal_filter_everything">Все</string>
+    <string name="journal_filter_all">Все</string>
+    <string name="journal_filter_deleted_wallets">Удаленные кошельки</string>
+    <string name="journal_filter_wallet">Кошелек: <xliff:g id="wallet" example="All">%1$s</xliff:g></string>
+    <string name="journal_filter_kind">Тип: <xliff:g id="kind" example="All">%1$s</xliff:g></string>
+    <string name="journal_kind_signatures">Подписи</string>
+    <string name="journal_kind_requests">Запросы</string>
+    <string name="journal_kind_addresses">Адреса</string>
+    <string name="journal_kind_devices">Устройства</string>
+    <string name="journal_kind_wallets">Кошельки</string>
+    <string name="journal_kind_security">Безопасность</string>
+    <string name="journal_filter_title">Фильтр истории</string>
+    <string name="journal_filter_kind_caption">Тип</string>
+    <string name="journal_filter_wallet_caption">Кошелек</string>
+    <string name="journal_filter_done">Готово</string>
+    <string name="journal_kind_all_hint">Все записанные действия</string>
+    <string name="journal_kind_signatures_hint">Подписано, ошибка подписи, отправлено в сеть</string>
+    <string name="journal_kind_requests_hint">Отклонено, время истекло, отозвано, без ответа</string>
+    <string name="journal_kind_addresses_hint">Адреса, проверенные на этом телефоне</string>
+    <string name="journal_kind_devices_hint">Сопряжение, разрыв сопряжения, доступ к кошельку</string>
+    <string name="journal_kind_wallets_hint">Создан, импортирован, переименован, помечен, удален</string>
+    <string name="journal_kind_security_hint">Блокировки, пароль приложения, фраза восстановления, сбросы, незаписанные действия</string>
+    <string name="journal_day_today">Сегодня</string>
+    <string name="journal_day_yesterday">Вчера</string>
+    <string name="journal_reading">Чтение истории</string>
+    <string name="journal_copy">Копировать</string>
+    <string name="journal_tx_signed">Подписано в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_msg_signed">Подписано сообщение в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_approved_no_result">Подтверждено в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g>; результат не записан</string>
+    <string name="journal_tx_sign_failed">Ошибка подписи в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_late">Подтверждено слишком поздно в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_device_fault">Это устройство не смогло подписать в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_declined">Отклонено в сети <xliff:g id="network" example="Solana">%1$s</xliff:g></string>
+    <string name="journal_tx_declined_by_rule">Отклонено системным правилом в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_timed_out">Время ответа истекло в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_expired_unopened">Истекло без открытия в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_withdrawn">Отозвано десктопом в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_link_closed">Связь закрылась до ответа в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_abandoned">Оставлено без ответа в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_app_locked">Прервано блокировкой приложения в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_journal_refused">Не подписано в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g>: не удалось записать в историю</string>
+    <string name="journal_broadcast_reported">Отправлено в сеть, по данным десктопа</string>
+    <string name="journal_paired">Сопряжен десктоп «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>»</string>
+    <string name="journal_pair_refused">Вы отклонили сопряжение</string>
+    <string name="journal_pair_refused_by_phone">Этот телефон отклонил сопряжение</string>
+    <string name="journal_unpaired">Разорвано сопряжение с «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>»</string>
+    <string name="journal_unpaired_by_desktop">Десктоп «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>» разорвал сопряжение с этим телефоном</string>
+    <string name="journal_shared">Открыт доступ к «<xliff:g id="wallet" example="Main">%1$s</xliff:g>» для «<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>»</string>
+    <string name="journal_withdrawn">Закрыт доступ к «<xliff:g id="wallet" example="Main">%1$s</xliff:g>» для «<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>»</string>
+    <string name="journal_withdrawn_by_desktop">Десктоп «<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>» перестал использовать «<xliff:g id="wallet" example="Main">%1$s</xliff:g>»</string>
+    <string name="journal_wallet_created">Создан кошелек: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_imported">Импортирован кошелек: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_deleted">Удален кошелек: <xliff:g id="wallet" example="Old">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_cold">Помечен как холодный: <xliff:g id="wallet" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_hot">Помечен как горячий: <xliff:g id="wallet" example="Daily">%1$s</xliff:g></string>
+    <string name="journal_wallet_renamed">Переименован «<xliff:g id="old" example="Main">%1$s</xliff:g>» в «<xliff:g id="new" example="Savings">%2$s</xliff:g>»</string>
+    <string name="journal_address_verified">Адрес подтвержден в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_address_not_confirmed">Адрес не подтвержден в сети <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <plurals name="journal_lockout">
+        <item quantity="one"><xliff:g id="failures" example="1">%1$d</xliff:g> неверный пароль: блокировка на <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="failures" example="5">%1$d</xliff:g> неверных пароля: блокировка на <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="failures" example="5">%1$d</xliff:g> неверных паролей: блокировка на <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="failures" example="5">%1$d</xliff:g> неверных пароля: блокировка на <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="journal_storage_reset">
+        <item quantity="one">Обновление сбросило хранилище и удалило <xliff:g id="count" example="1">%1$d</xliff:g> кошелек</item>
+        <item quantity="few">Обновление сбросило хранилище и удалило <xliff:g id="count" example="2">%1$d</xliff:g> кошелька</item>
+        <item quantity="many">Обновление сбросило хранилище и удалило <xliff:g id="count" example="2">%1$d</xliff:g> кошельков</item>
+        <item quantity="other">Обновление сбросило хранилище и удалило <xliff:g id="count" example="2">%1$d</xliff:g> кошелька</item>
+    </plurals>
+    <plurals name="journal_gap">
+        <item quantity="one">Не удалось записать <xliff:g id="count" example="1">%1$d</xliff:g> действие</item>
+        <item quantity="few">Не удалось записать <xliff:g id="count" example="3">%1$d</xliff:g> действия</item>
+        <item quantity="many">Не удалось записать <xliff:g id="count" example="3">%1$d</xliff:g> действий</item>
+        <item quantity="other">Не удалось записать <xliff:g id="count" example="3">%1$d</xliff:g> действия</item>
+    </plurals>
+    <string name="journal_gap_key_lost">Старые записи потеряны: не удалось открыть ключ истории</string>
+    <string name="journal_unknown">Действие, которое эта версия не умеет описывать</string>
+    <string name="journal_wallet_deleted_mark"><xliff:g id="wallet" example="Old">%1$s</xliff:g> (кошелек удален)</string>
+    <string name="journal_line_pair"><xliff:g id="first" example="Main">%1$s</xliff:g> · <xliff:g id="second" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_over_ble">по Bluetooth</string>
+    <string name="journal_over_qr">по QR-кодам</string>
+    <string name="journal_over_nfc">по NFC</string>
+    <string name="journal_line_amount"><xliff:g id="amount" example="0.25">%1$s</xliff:g> на <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_token"><xliff:g id="amount" example="0.25">%1$s</xliff:g> (токен) на <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_to">На <xliff:g id="to" example="0x71C765…B5f6d8">%1$s</xliff:g></string>
+    <string name="journal_empty_title">Действий пока нет</string>
+    <string name="journal_empty_text">Ваши подписи, сопряжения и изменения кошельков появляются здесь в зашифрованном виде на этом телефоне.</string>
+    <string name="journal_empty_important">Важных действий пока нет</string>
+    <string name="journal_show_all">Показать все</string>
+    <string name="journal_empty_filtered">Ничего не найдено по этим фильтрам</string>
+    <string name="journal_clear_filters">Сбросить фильтры</string>
+    <string name="journal_unreadable_some">Некоторые старые записи не удалось прочитать.</string>
+    <string name="journal_unreadable_all">Не удалось прочитать историю. Новые действия по-прежнему записываются.</string>
+    <string name="journal_unreadable_locked">Историю сейчас нельзя открыть. Разблокируйте телефон и попробуйте снова.</string>
+    <string name="journal_end_user">Вы отклонили</string>
+    <string name="journal_end_user_cancelled">Вы отменили</string>
+    <string name="journal_end_window">Истекло время подтверждения</string>
+    <string name="journal_end_withdrawn">Десктоп отозвал запрос</string>
+    <string name="journal_end_link">Связь закрылась</string>
+    <string name="journal_end_lock">Завершено при блокировке приложения</string>
+    <string name="journal_end_abandoned">Экран оставлен без ответа</string>
+    <string name="journal_end_rule">Отклонено системным правилом: <xliff:g id="rule" example="Unlimited approvals are blocked">%1$s</xliff:g></string>
+    <string name="journal_entry_heading">#<xliff:g id="number" example="148">%1$s</xliff:g>\u0020\u0020<xliff:g id="date" example="Oct 16, 2026">%2$s</xliff:g>, <xliff:g id="time" example="10:31">%3$s</xliff:g></string>
+    <string name="journal_field_desktop">Десктоп: <xliff:g id="value" example="office-pc">%1$s</xliff:g></string>
+    <string name="journal_field_recorded_as">Записано как: <xliff:g id="value" example="AirNox Wallet">%1$s</xliff:g></string>
+    <string name="journal_field_transport">Способ связи: <xliff:g id="value" example="over Bluetooth">%1$s</xliff:g></string>
+    <string name="journal_field_outcome">Чем завершилось: <xliff:g id="value" example="You declined">%1$s</xliff:g></string>
+    <string name="journal_field_network">Сеть: <xliff:g id="value" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_field_address">Адрес: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_path">Путь: <xliff:g id="value" example="m/44\'/60\'/0\'/0/0">%1$s</xliff:g></string>
+    <string name="journal_field_contract_version">Контракт кошелька: <xliff:g id="value" example="v4r2">%1$s</xliff:g></string>
+    <string name="journal_field_message_kind">Тип сообщения: <xliff:g id="value" example="personal_sign">%1$s</xliff:g></string>
+    <string name="journal_field_message_bytes">Размер сообщения, байт: <xliff:g id="value" example="64">%1$s</xliff:g></string>
+    <string name="journal_field_message_sha256">SHA-256 сообщения: <xliff:g id="value" example="9f86d081">%1$s</xliff:g></string>
+    <string name="journal_field_message">Сообщение: <xliff:g id="value" example="Sign in to example">%1$s</xliff:g></string>
+    <string name="journal_field_old_name">Старое название: <xliff:g id="value" example="Main">%1$s</xliff:g></string>
+    <string name="journal_field_new_name">Новое название: <xliff:g id="value" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_field_seed">Seed: <xliff:g id="value" example="bip39">%1$s</xliff:g></string>
+    <string name="journal_field_failures">Неверных паролей: <xliff:g id="value" example="5">%1$s</xliff:g></string>
+    <string name="journal_field_wait">Блокировка на: <xliff:g id="value" example="1:00">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_found">Найден формат хранилища: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_written">Записан формат хранилища: <xliff:g id="value" example="4">%1$s</xliff:g></string>
+    <string name="journal_field_count">Количество: <xliff:g id="value" example="12">%1$s</xliff:g></string>
+    <string name="journal_field_to">Получатель: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_amount">Сумма: <xliff:g id="value" example="0.25 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_contract">Контракт: <xliff:g id="value" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="journal_field_fee">Предел комиссии: <xliff:g id="value" example="0.000021 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_from">Отправитель: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_wallet">Кошелек: <xliff:g id="value" example="Vault">%1$s</xliff:g></string>
+    <string name="journal_field_digest">Дайджест: <xliff:g id="value" example="dd">%1$s</xliff:g></string>
+    <string name="journal_field_findings">Замечания: <xliff:g id="value" example="none">%1$s</xliff:g></string>
+    <string name="journal_field_items_total">Элементов в запросе: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_broadcast">Отправка в сеть: <xliff:g id="value" example="Broadcast, as the desktop reports">%1$s</xliff:g></string>
+    <string name="journal_field_tx_hash">Хеш транзакции: <xliff:g id="value" example="0x5c50">%1$s</xliff:g></string>
+    <string name="journal_field_fingerprint">Отпечаток: <xliff:g id="value" example="ab12cd34">%1$s</xliff:g></string>
+
+    <!-- ui/session: the address verification -->
+    <string name="session_verify_title">Проверить адрес</string>
+    <string name="session_verify_cancel">Отмена</string>
+    <string name="session_verify_acknowledge">Сравнение выполнено</string>
+    <string name="session_verify_hint">Сравните этот адрес с адресом на десктопе посимвольно. Если они различаются, не используйте адрес с десктопа.</string>
+    <string name="session_verify_caption">ВЫВЕДЕН НА ЭТОМ УСТРОЙСТВЕ</string>
+    <string name="session_verify_address_role">выведенный адрес</string>
+    <string name="session_verify_urn">URN</string>
+    <string name="help_verify_address_title">Проверка адреса</string>
+    <string name="help_verify_address_body">Посимвольно сравните адрес на десктопе с адресом ниже, который это устройство вывело самостоятельно; изображения тоже должны совпасть. Если они различаются, десктоп может быть скомпрометирован: не используйте его адрес.\n\nПодтверждение сообщает десктопу, что вы проверили адрес, но не говорит, совпал ли он. Отмена сообщает, что вы не сравнивали, и десктоп сможет запросить проверку снова.</string>
+    <string name="session_verify_what_it_tells">«<xliff:g id="button" example="I have compared it">%1$s</xliff:g>» сообщает десктопу, что вы проверили адрес, а не совпал ли он. Отмена позволяет запросить снова.</string>
+    <string name="session_verify_cannot_show_title">Не удается показать этот адрес</string>
+    <string name="session_verify_cannot_show_body">Десктоп просит это устройство показать адрес, который оно не может прочитать: <xliff:g id="reason" example="an address request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <string name="session_fault_unreadable_verify">запрос адреса, который эта версия приложения не умеет показывать</string>
+    <string name="session_verify_cannot_show_stop">Остановка сообщит десктопу, чтобы он не ждал. Если это повторяется, обновите десктоп и это приложение.</string>
+    <string name="session_verify_outcome_role">итог проверки</string>
+    <string name="session_verify_outcome_acknowledged">Адрес возвращается на десктоп. Действуйте по результату: совпадение означает, что десктоп показывает ваш настоящий адрес получения.</string>
+    <string name="session_verify_outcome_late">Слишком поздно — запроса уже нет, поэтому десктоп не получил ответа.</string>
+    <string name="session_verify_outcome_session_gone">Связь с десктопом прервалась до отправки вашего ответа.</string>
+    <string name="session_verify_outcome_device_fault">Это устройство не смогло выполнить этот шаг и не может сказать, что получил десктоп. Запросите снова с десктопа.</string>
+
+    <!-- ui/session: the QR and BLE responder flows -->
+    <string name="session_opening">Открытие сессии…</string>
+    <string name="session_choose_desktop">Выберите десктоп для синхронизации</string>
+    <string name="session_scan_desktop_code">Отсканируйте код десктопа</string>
+    <string name="session_qr_title">Синхронизация с десктопом</string>
+    <string name="session_sign_another_hint">Еще транзакция? Этот телефон может сразу вернуться к камере.</string>
+    <string name="session_pick_one_desktop">С этим телефоном сопряжено несколько десктопов. Выберите тот, с которым синхронизируетесь.</string>
+    <string name="session_paired_desktops_caption">СОПРЯЖЕННЫЕ ДЕСКТОПЫ</string>
+    <string name="session_waiting_for_answer">Ожидание вашего ответа…</string>
+    <string name="session_hold_up_to_camera">Держите этот экран перед камерой десктопа, пока десктоп не перейдет дальше.</string>
+    <string name="session_card_answered_next">Сканировать следующий код</string>
+    <string name="session_reply_shown_again">Десктоп ничего не прислал, поэтому показан тот же ответ. Держите экран перед камерой, пока десктоп не перейдет дальше.</string>
+    <string name="session_card_answered">Сканировать код</string>
+    <string name="session_cancel">Отмена</string>
+    <string name="session_card_answer_hint">Десктоп спрашивает, какой это телефон. Покажите этот ответ его камере и отсканируйте его код, как только он появится.</string>
+    <string name="session_after_pairing_press_sync">Сопряжение завершено. Нажмите «Синхронизация» на десктопе, затем наведите камеру этого телефона на показанный код.</string>
+    <string name="session_point_the_camera">Наведите камеру на код десктопа. Когда на этом экране появится ответ, нажмите кнопку под ним.</string>
+    <string name="session_scan_back_to_the_code">Если на десктопе открыта камера, выберите там «Назад к коду».</string>
+    <string name="session_replies_sent">Ответы отправлены</string>
+    <string name="session_done">Готово</string>
+    <string name="session_reading_desktops">Чтение сопряженных десктопов…</string>
+    <string name="session_could_not_read_desktops">Не удалось прочитать сопряженные десктопы. Вернитесь и попробуйте снова.</string>
+    <string name="session_could_not_open">Не удалось открыть сессию. Вернитесь и попробуйте снова.</string>
+    <string name="session_nfc_keep_on_reader">Держите этот телефон на считывателе десктопа: ваш ответ уйдет на десктоп сразу, как только вы его дадите.</string>
+    <string name="session_answer_not_sent">Ваш ответ записан на этом телефоне, но его не удалось отправить на десктоп. Ничего не потеряно — переподключитесь, и десктоп сможет запросить снова.</string>
+    <string name="session_rearming">Этот телефон скоро снова станет виден десктопу. Не закрывайте этот экран, чтобы дождаться десктопа.</string>
+    <string name="session_no_card_to_answer">У этого телефона нет кода десктопа для ответа, поэтому он не может стать виден десктопу. Вернитесь и отсканируйте код на экране десктопа.</string>
+    <string name="session_identity_not_ready">Идентификатор AirGap этого телефона не готов, поэтому он пока не может быть виден десктопу. Откройте приложение снова.</string>
+    <string name="session_desktop_not_answering">Десктоп не отвечает. Если в его списке больше нет этого телефона, сопрягите его снова.</string>
+    <string name="session_pair_again">Сопрячь снова</string>
+    <string name="session_keep_waiting">Продолжать ждать</string>
+    <string name="session_pair_again_hint">Покажите этот ответ камере десктопа; когда он будет считан, перейдите к сопряжению. Старое сопряжение сохраняется, пока вы не подтвердите совпадение кодов.</string>
+    <string name="session_stop_waiting">Перестать ждать</string>
+    <string name="session_link_lost_not_back">Десктоп разорвал связь и не вернулся. Перестаньте ждать, чтобы этот телефон снова стал виден всем сопряженным десктопам.</string>
+
+    <!-- ui/session: the confirm screen's action card: the risk, what the request does, and its standard -->
+    <string name="signing_action_caption">ДЕЙСТВИЕ</string>
+    <string name="signing_risk_low">НИЗКИЙ</string>
+    <string name="signing_risk_medium">СРЕДНИЙ</string>
+    <string name="signing_risk_unknown">НЕИЗВЕСТНЫЙ</string>
+    <string name="signing_risk_high">ВЫСОКИЙ</string>
+    <string name="signing_action_message">ПОДПИСЬ СООБЩЕНИЯ</string>
+    <string name="signing_action_transfer">ПЕРЕВОД</string>
+    <string name="signing_action_token_transfer">ПЕРЕВОД ТОКЕНОВ</string>
+    <string name="signing_action_asset_transfer">ПЕРЕВОД АКТИВА</string>
+    <string name="signing_action_approval">РАЗРЕШЕНИЕ НА СПИСАНИЕ</string>
+    <string name="signing_action_revocation">ОТЗЫВ РАЗРЕШЕНИЯ</string>
+    <string name="signing_action_swap">ОБМЕН</string>
+    <string name="signing_action_deployment">РАЗВЕРТЫВАНИЕ КОНТРАКТА</string>
+    <string name="signing_action_text">ТЕКСТОВОЕ СООБЩЕНИЕ</string>
+    <string name="signing_action_several">НЕСКОЛЬКО ОПЕРАЦИЙ</string>
+    <string name="signing_action_unknown">НЕИЗВЕСТНАЯ ОПЕРАЦИЯ</string>
+
+    <!-- ui/session: what the device DERIVED about a transaction, in the user's words -->
+    <string name="signing_derived_caption">ПРОЧИТАНО ИЗ ПОДПИСЫВАЕМЫХ ДАННЫХ</string>
+    <string name="signing_transaction_caption">ЭТА ТРАНЗАКЦИЯ, СВЯЗАННАЯ С ПОДПИСЫВАЕМЫМИ ДАННЫМИ</string>
+    <string name="signing_op_native_transfer">Отправка</string>
+    <string name="signing_op_contract_creation">Развертывание контракта</string>
+    <string name="signing_op_token_transfer">Перевод токенов</string>
+    <string name="signing_op_asset_transfer">Перевод актива</string>
+    <string name="signing_op_allowance">Разрешение на списание</string>
+    <string name="signing_op_swap">Обмен</string>
+    <string name="signing_op_unknown">Операция, которую это устройство не распознает</string>
+    <string name="signing_op_message">Сообщение</string>
+    <string name="signing_row_message">Сообщение</string>
+    <string name="signing_row_memo">Мемо</string>
+    <string name="signing_row_memo_hex">Байты мемо (hex)</string>
+    <string name="signing_row_amount">Сумма</string>
+    <string name="signing_row_spender">Получатель разрешения</string>
+    <string name="signing_row_to">Кому</string>
+    <string name="signing_row_to_token_account">Кому (токен-аккаунт)</string>
+    <string name="signing_row_token_mint">Минт токена</string>
+    <string name="signing_row_package">Пакет</string>
+    <string name="signing_row_contract">Контракт</string>
+    <string name="signing_row_also_sends">Также отправляет</string>
+    <string name="signing_row_gas_limit">Лимит газа</string>
+    <string name="signing_row_gas_budget">Бюджет газа</string>
+    <string name="signing_row_fee_limit">Лимит комиссии</string>
+    <string name="signing_row_fee_cap">Комиссия сети, не более</string>
+    <string name="signing_row_nonce">Nonce</string>
+    <string name="signing_row_leaving">Уходит из вашего кошелька</string>
+    <string name="signing_row_back_to_you">Возвращается вам</string>
+    <string name="signing_row_fee">Комиссия</string>
+    <string name="signing_unnameable_payee">получатель, которого устройство не может определить</string>
+    <string name="signing_amount_wei"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000000000000">%2$s</xliff:g> wei)</string>
+    <string name="signing_amount_lamports"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> lamports)</string>
+    <string name="signing_amount_mist"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> MIST)</string>
+    <string name="signing_amount_native_all">Все средства с этого адреса за вычетом комиссии сети</string>
+    <string name="signing_amount_sun"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> SUN)</string>
+    <string name="signing_amount_nanotons"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> nanotons)</string>
+    <string name="signing_amount_sat"><xliff:g id="amount" example="0.005">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> sat)</string>
+    <string name="signing_amount_token_scaled"><xliff:g id="amount" example="10">%1$s</xliff:g> (<xliff:g id="raw" example="10000000">%2$s</xliff:g> наименьших единиц)</string>
+    <string name="signing_amount_token_unscaled"><xliff:g id="raw" example="250000">%1$s</xliff:g> наименьших единиц (токен, неизвестный этому устройству)</string>
+    <string name="amount_named"><xliff:g id="amount" example="12.5">%1$s</xliff:g> <xliff:g id="name" example="USDC">%2$s</xliff:g></string>
+    <string name="amount_approx">≈<xliff:g id="amount" example="0.0000210001 ETH">%1$s</xliff:g></string>
+    <string name="amount_raw_wei"><xliff:g id="raw" example="120000000000000000">%1$s</xliff:g> wei</string>
+    <string name="amount_raw_lamports"><xliff:g id="raw" example="120000000">%1$s</xliff:g> lamports</string>
+    <string name="amount_raw_mist"><xliff:g id="raw" example="120000000">%1$s</xliff:g> MIST</string>
+    <string name="amount_raw_sun"><xliff:g id="raw" example="120000">%1$s</xliff:g> SUN</string>
+    <string name="amount_raw_nanotons"><xliff:g id="raw" example="120000000">%1$s</xliff:g> nanotons</string>
+    <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
+    <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> наименьших единиц</string>
+    <string name="signing_item_unreadable_described_above">Эта подпись покрывает один вход. Действие всей транзакции показано выше.</string>
+    <string name="signing_item_unreadable">Это устройство пока не умеет читать транзакции <xliff:g id="network" example="Bitcoin">%1$s</xliff:g>. Подтверждайте, только если вы сами начали это на десктопе.</string>
+    <string name="signing_tx_checked">Получатели, суммы и комиссия прочитаны из транзакции, и каждая подпись покрывает именно ее.</string>
+    <string name="signing_finding_known_good_contract">Этот контракт есть в списке проверенных токенов этого устройства: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
+    <string name="signing_finding_known_good_coin_type">Этот тип монеты есть в списке проверенных токенов этого устройства: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
+    <string name="signing_finding_unverified_contract">Контракта <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> нет в коротком списке известных токенов этого устройства. Само по себе это не предупреждение.</string>
+    <string name="signing_finding_unverified_coin_type">Типа монеты <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> нет в коротком списке известных токенов этого устройства. Само по себе это не предупреждение.</string>
+    <string name="signing_finding_allowance">Эта операция не переводит токены. Она дает <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> постоянное разрешение на списание токенов от вашего имени, и оно действует, пока вы его не отзовете.</string>
+    <string name="signing_finding_allowance_revoked">Эта операция не переводит токены. Она обнуляет разрешение на списание для <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, чтобы он больше не мог распоряжаться ими за вас.</string>
+    <string name="signing_finding_allowance_zero">Эта операция не переводит токены. Она задает нулевую сумму для <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, и это устройство не может определить, прекращает ли это разрешение на списание.</string>
+    <string name="signing_finding_unlimited_allowance">Разрешение на списание не ограничено: <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> сможет в любой момент списать все токены этого вида, которые когда-либо окажутся у вас.</string>
+    <string name="signing_finding_allowance_additive">Эта сумма прибавляется к разрешению на списание, если оно уже есть у <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>. Она его не заменяет, а нулевая сумма его не отзывает.</string>
+    <string name="signing_finding_implausible_gas">Операция заявлена как перевод, но закладывает <xliff:g id="gas" example="250000">%1$s</xliff:g> газа — намного больше, чем может потратить перевод. Она выполняет действие, которое не указано в вызове.</string>
+    <string name="signing_finding_unrecognised_call">Это устройство не распознает <xliff:g id="call" example="0xa9059cbb">%1$s</xliff:g>. Оно может показать, что будет подписано, но не что именно это сделает.</string>
+    <string name="signing_finding_unnamed_token_sui">Это устройство не может определить, что перемещается: в этой сети тип объекта не входит в подписываемые данные.</string>
+    <string name="signing_finding_unnamed_token_ton">Это устройство не может определить, какой токен перемещается: токен вашего jetton-кошелька хранится в сети, а не в сообщении.</string>
+    <string name="signing_finding_unnamed_token">Это устройство не может определить, какой токен перемещается: токен у токен-аккаунтов хранится в сети, а не в байтах.</string>
+    <string name="signing_finding_unresolved_account_sui">Для шага <xliff:g id="step" example="2">%1$s</xliff:g> адрес не показан: отправка идет на результат предыдущего шага, который станет известен только при выполнении.</string>
+    <string name="signing_finding_unresolved_account">Для аккаунта, используемого инструкцией <xliff:g id="instruction" example="2">%1$s</xliff:g>, адрес не показан: он берется из таблицы поиска в сети.</string>
+    <plurals name="signing_finding_multiple_transfers">
+        <item quantity="one">Средства перемещаются в <xliff:g id="count" example="21">%1$s</xliff:g> отдельном месте, поэтому единая сумма и получатель не показаны.</item>
+        <item quantity="few">Средства перемещаются в <xliff:g id="count" example="3">%1$s</xliff:g> отдельных местах, поэтому единая сумма и получатель не показаны.</item>
+        <item quantity="many">Средства перемещаются в <xliff:g id="count" example="3">%1$s</xliff:g> отдельных местах, поэтому единая сумма и получатель не показаны.</item>
+        <item quantity="other">Средства перемещаются в <xliff:g id="count" example="3">%1$s</xliff:g> отдельных местах, поэтому единая сумма и получатель не показаны.</item>
+    </plurals>
+    <string name="signing_finding_transaction_not_supplied">Десктоп прислал только части для подписи, но не саму транзакцию. Подтверждайте, только если вы сами начали это на десктопе.</string>
+    <string name="signing_finding_transaction_not_bound">Присланная транзакция не совпадает с той, которую вас просят подписать. Отклоните, если не знаете точно, почему они различаются.</string>
+    <string name="signing_finding_text_may_call">Этот запрос отправляет текст выше на аккаунт. Если на этом аккаунте работает код, текст станет его вызовом — это устройство не может проверить, так ли это.</string>
+    <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> — системный адрес: отправленные туда средства будут потеряны, заблокированы или перенаправлены.</string>
+    <string name="signing_finding_signature_never_expires">У этой подписи нет срока действия: пока не обновится nonce-аккаунт <xliff:g id="nonce_account" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>, любой, у кого она есть, сможет отправить это в любой момент.</string>
+    <string name="signing_finding_signature_never_expires_unresolved">У этой подписи нет срока действия: пока не обновится ее nonce-аккаунт, любой, у кого она есть, сможет отправить это в любой момент.</string>
+    <string name="signing_finding_control_handed_over">Эта операция передает управление аккаунтом адресу <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>. Сейчас ничего не уходит, но после этого <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> сможет распоряжаться средствами аккаунта.</string>
+    <string name="signing_finding_control_handed_over_none">Эта операция меняет управление аккаунтом: полномочие над ним удаляется. Сейчас ничего не уходит.</string>
+    <string name="signing_finding_account_closed_to_other">Эта операция закрывает токен-аккаунт и отправляет его баланс на <xliff:g id="recipient" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>, а не на аккаунт, которым вы подписываете.</string>
+    <string name="signing_finding_account_closed_to_other_unresolved">Эта операция закрывает токен-аккаунт и отправляет его баланс на аккаунт из таблицы поиска, который здесь не подписывает.</string>
+
+    <!-- device/ — shared link refusals -->
+    <string name="link_locked">Разблокируйте приложение для синхронизации.</string>
+    <string name="link_not_paired">Сначала сопрягите десктоп, затем синхронизируйте.</string>
+    <string name="link_busy">Другая связь занята — закройте ее и попробуйте снова.</string>
+    <string name="link_busy_pairing">Этот телефон сейчас выполняет сопряжение. Сначала завершите или отмените его.</string>
+    <string name="link_busy_with">Этот телефон еще завершает работу с «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>». Подождите немного или закройте ту связь и попробуйте снова.</string>
+    <string name="link_busy_with_unnamed">Этот телефон еще завершает работу с другим десктопом. Подождите немного или закройте ту связь и попробуйте снова.</string>
+    <string name="link_not_this_desktop">Этот телефон не сопряжен с тем десктопом. Сначала сопрягите его или выберите один из известных десктопов.</string>
+
+    <!-- ui/onboarding -->
+    <string name="onboarding_welcome_title">AirNox Vault</string>
+    <string name="onboarding_get_started">Начать</string>
+    <string name="onboarding_welcome_lead">Офлайн-подписант для AirNox Wallet: это приложение никогда не выходит в сеть.</string>
+    <string name="onboarding_role_seeds_title">Seed остается на этом телефоне</string>
+    <string name="onboarding_role_seeds_body">Создается и хранится здесь; десктоп его никогда не видит.</string>
+    <string name="onboarding_role_desktop_title">Десктоп готовит</string>
+    <string name="onboarding_role_desktop_body">AirNox Wallet на вашем десктопе составляет транзакции.</string>
+    <string name="onboarding_role_sign_title">Этот телефон подписывает</string>
+    <string name="onboarding_role_sign_body">По QR, Bluetooth или NFC, после того как вы проверите данные здесь.</string>
+    <string name="onboarding_password_title">Задайте пароль приложения</string>
+    <string name="onboarding_continue">Продолжить</string>
+    <string name="onboarding_password_hint">Он шифрует ваши кошельки на этом телефоне; никто не сможет его восстановить или сбросить.</string>
+    <string name="onboarding_password">Пароль</string>
+    <string name="onboarding_password_confirm">Подтвердите пароль</string>
+    <string name="onboarding_password_advisory">Вы можете продолжить, но более надежный пароль безопаснее.</string>
+    <string name="onboarding_password_refused_plain">Этот пароль слишком слабый. Сделайте его длиннее или добавьте больше типов символов.</string>
+    <string name="onboarding_password_refused">Этот пароль слишком слабый. Начните с пунктов выше.</string>
+    <string name="help_app_password_title">Ваш пароль приложения</string>
+    <string name="help_app_password_body">Пароль приложения шифрует кошельки на этом телефоне, а аппаратный ключ оборачивает результат. Сервера нет, поэтому никто не сможет восстановить или сбросить пароль.\n\nНадежный пароль содержит не менее 12 символов двух типов (строчные, прописные, цифры, символы) или 8 символов трех типов; парольной фразе от 20 символов смешивание типов не требуется. Избегайте трех одинаковых символов подряд.</string>
+    <string name="onboarding_password_mismatch">Пароли не совпадают.</string>
+    <string name="onboarding_strength_role">надежность пароля</string>
+    <string name="onboarding_strength_weak">Слабый</string>
+    <string name="onboarding_strength_fair">Средний</string>
+    <string name="onboarding_strength_good">Хороший</string>
+    <string name="onboarding_strength_strong">Надежный</string>
+    <plurals name="onboarding_policy_min_length">
+        <item quantity="one">Используйте не менее <xliff:g id="length" example="1">%1$d</xliff:g> символа.</item>
+        <item quantity="few">Используйте не менее <xliff:g id="length" example="12">%1$d</xliff:g> символов.</item>
+        <item quantity="many">Используйте не менее <xliff:g id="length" example="12">%1$d</xliff:g> символов.</item>
+        <item quantity="other">Используйте не менее <xliff:g id="length" example="12">%1$d</xliff:g> символа.</item>
+    </plurals>
+    <string name="onboarding_policy_classes">Сочетайте не менее <xliff:g id="classes" example="3">%1$d</xliff:g> типов: строчные, прописные, цифры, символы.</string>
+    <plurals name="onboarding_policy_identical_run">
+        <item quantity="one">Избегайте <xliff:g id="run" example="1">%1$d</xliff:g> и более одинаковых символов подряд.</item>
+        <item quantity="few">Избегайте <xliff:g id="run" example="4">%1$d</xliff:g> и более одинаковых символов подряд.</item>
+        <item quantity="many">Избегайте <xliff:g id="run" example="4">%1$d</xliff:g> и более одинаковых символов подряд.</item>
+        <item quantity="other">Избегайте <xliff:g id="run" example="4">%1$d</xliff:g> и более одинаковых символов подряд.</item>
+    </plurals>
+    <string name="onboarding_unlock_title">Разблокировка устройства</string>
+    <string name="onboarding_unlock_lead">Каждая разблокировка требует оба способа, и это нельзя отключить.</string>
+    <string name="onboarding_unlock_row_password">Пароль приложения</string>
+    <string name="onboarding_unlock_row_password_body">Тот, который вы только что задали</string>
+    <string name="onboarding_unlock_row_device">Отпечаток пальца или блокировка экрана</string>
+    <string name="onboarding_unlock_row_device_body">Блокировка экрана подходит на Android 11 и новее.</string>
+    <string name="onboarding_unlock_final">После нажатия «Продолжить» пароль нельзя будет изменить.</string>
+    <string name="onboarding_unlock_reenrol">Отпечаток пальца, добавленный позже, тоже открывает хранилище вместе с вашим паролем. Держите блокировку экрана в тайне.</string>
+    <string name="help_device_unlock_title">Отпечаток пальца</string>
+    <string name="help_device_unlock_body">Для разблокировки нужен пароль приложения, а затем проверка на этом телефоне: отпечаток пальца или, на Android 11 и новее, также блокировка экрана. Одна проверка ненадолго открывает аппаратный ключ, поэтому одной разблокировкой открываются все кошельки, не помеченные как холодные.\n\nЛюбой отпечаток пальца, зарегистрированный на этом телефоне — даже добавленный позже — открывает хранилище вместе с паролем приложения, как и разблокировка по лицу, которую телефон считает надежной. Не позволяйте никому добавлять отпечаток пальца или лицо и держите блокировку экрана и пароль приложения в тайне.\n\nЕсли телефон потерян, восстановить кошельки можно только по фразе восстановления.</string>
+    <string name="onboarding_add_wallet_title">Добавить кошелек</string>
+    <string name="onboarding_add_wallet_lead">Ваш первый кошелек; остальные можно добавить на вкладке «Кошельки».</string>
+    <string name="onboarding_add_wallet_local">В любом случае фраза никогда не покидает этот телефон.</string>
+    <string name="onboarding_create_title">Создать новый кошелек</string>
+    <string name="onboarding_create_subtitle">Сгенерировать новую фразу восстановления на этом телефоне.</string>
+    <string name="onboarding_import_title">Импортировать существующий</string>
+    <string name="onboarding_import_subtitle">Восстановить из уже имеющейся фразы восстановления.</string>
+    <string name="onboarding_length_title">Длина фразы</string>
+    <string name="onboarding_length_hint">Все варианты соответствуют BIP-39; изменить длину позже нельзя.</string>
+    <plurals name="onboarding_length_words">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> слово</item>
+        <item quantity="few"><xliff:g id="words" example="24">%1$d</xliff:g> слова</item>
+        <item quantity="many"><xliff:g id="words" example="24">%1$d</xliff:g> слов</item>
+        <item quantity="other"><xliff:g id="words" example="24">%1$d</xliff:g> слова</item>
+    </plurals>
+    <string name="onboarding_length_entropy"><xliff:g id="bits" example="256">%1$d</xliff:g> бит энтропии</string>
+    <string name="onboarding_entropy_refused">Источник случайности этого телефона не прошел самопроверку, поэтому фраза не создана. Попробуйте снова; если сбой повторится, не храните кошелек на этом устройстве.</string>
+    <string name="onboarding_generate_failed">Не удалось создать фразу (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>). Ничего не создано; попробуйте снова.</string>
+    <string name="onboarding_phrase_title">Ваша фраза восстановления</string>
+    <string name="onboarding_phrase_written">Фраза записана</string>
+    <string name="onboarding_phrase_regenerate">Создать заново</string>
+    <string name="onboarding_try_again">Попробовать снова</string>
+    <string name="onboarding_checking_entropy">Проверка источника случайности этого телефона…</string>
+    <string name="onboarding_generating">Создание вашей фразы…</string>
+    <string name="onboarding_phrase_warning">Запишите слова по порядку и храните их офлайн. Никогда никому их не передавайте и не показывайте. При утере никто не сможет их восстановить.</string>
+    <string name="onboarding_confirm_title">Подтвердите фразу</string>
+    <string name="onboarding_confirm">Подтвердить</string>
+    <string name="onboarding_confirm_hint">Введите эти слова из записанной фразы: №<xliff:g id="first" example="2">%1$d</xliff:g>, №<xliff:g id="second" example="5">%2$d</xliff:g>, №<xliff:g id="third" example="9">%3$d</xliff:g>.</string>
+    <string name="onboarding_confirm_rule">Кнопка «Подтвердить» станет активна, когда все три слова совпадут.</string>
+    <string name="onboarding_word_n">Слово №<xliff:g id="position" example="7">%1$d</xliff:g></string>
+    <string name="onboarding_import_title_screen">Импорт кошелька</string>
+    <string name="onboarding_import">Импортировать</string>
+    <string name="onboarding_hex_seed">Seed (hex)</string>
+    <string name="onboarding_recovery_phrase">Фраза восстановления</string>
+    <string name="onboarding_passphrase">Парольная фраза (необязательно)</string>
+    <string name="onboarding_import_local_only">Вводится только на этом телефоне. Десктоп никогда не видит вашу фразу.</string>
+    <string name="onboarding_name_title">Назовите кошелек</string>
+    <string name="onboarding_finish">Завершить</string>
+    <string name="onboarding_wallet_name">Название кошелька</string>
+    <string name="onboarding_name_hint">До 24 символов; сопряженные десктопы тоже видят это название.</string>
+    <string name="onboarding_cold_wallet">Холодный кошелек</string>
+    <string name="onboarding_cold_wallet_hint">Остается заблокированным, пока вы не разблокируете его вручную.</string>
+    <string name="onboarding_default_wallet_name">Кошелек <xliff:g id="ordinal" example="2">%1$d</xliff:g></string>
+    <string name="onboarding_done_title">Кошелек готов</string>
+    <string name="onboarding_pair_desktop">Сопрячь десктоп</string>
+    <string name="onboarding_later">Сопрячь позже</string>
+    <string name="onboarding_done_sealed">Кошелек «<xliff:g id="name" example="Main">%1$s</xliff:g>» готов. Его seed запечатан вашим паролем и остается на этом телефоне.</string>
+    <string name="onboarding_done_next">Далее: сопрягите десктоп-приложение на вкладке «Устройства» и выберите, какие кошельки ему видны.</string>
+    <string name="onboarding_sealing_title">Защита кошелька</string>
+    <string name="onboarding_sealing_body">Шифрование seed паролем приложения. Он никогда не покидает этот телефон.</string>
+    <string name="onboarding_exists_title">Кошелек уже добавлен</string>
+    <string name="onboarding_ok">OK</string>
+    <string name="onboarding_exists_body">Эта фраза восстановления соответствует кошельку, который уже есть на этом телефоне. Ничего не изменено.</string>
+    <string name="onboarding_seal_failed_title">Не удалось защитить кошелек</string>
+    <string name="onboarding_seal_failed_body">Не удалось защитить кошелек аппаратно. Убедитесь, что установлена блокировка экрана (на более старых телефонах — также отпечаток пальца), и попробуйте снова.</string>
+    <string name="onboarding_seal_failed_memory">Недостаточно свободной памяти для шифрования кошелька. Закройте другие приложения и попробуйте снова. Ничего не сохранено.</string>
+    <string name="onboarding_use_word">Использовать <xliff:g id="word" example="abandon">%1$s</xliff:g></string>
+    <plurals name="onboarding_word_count">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> слово из <xliff:g id="expected" example="12">%2$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="words" example="11">%1$d</xliff:g> слова из <xliff:g id="expected" example="12">%2$d</xliff:g></item>
+        <item quantity="many"><xliff:g id="words" example="11">%1$d</xliff:g> слов из <xliff:g id="expected" example="12">%2$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> слова из <xliff:g id="expected" example="12">%2$d</xliff:g></item>
+    </plurals>
+    <plurals name="onboarding_word_count_unknown">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> слово из <xliff:g id="expected" example="12">%2$d</xliff:g> · не из словаря: <xliff:g id="unknown" example="1">%3$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="words" example="11">%1$d</xliff:g> слова из <xliff:g id="expected" example="12">%2$d</xliff:g> · не из словаря: <xliff:g id="unknown" example="2">%3$d</xliff:g></item>
+        <item quantity="many"><xliff:g id="words" example="11">%1$d</xliff:g> слов из <xliff:g id="expected" example="12">%2$d</xliff:g> · не из словаря: <xliff:g id="unknown" example="2">%3$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> слова из <xliff:g id="expected" example="12">%2$d</xliff:g> · не из словаря: <xliff:g id="unknown" example="2">%3$d</xliff:g></item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> слово</item>
+        <item quantity="few"><xliff:g id="words" example="12">%1$d</xliff:g> слова</item>
+        <item quantity="many"><xliff:g id="words" example="12">%1$d</xliff:g> слов</item>
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> слова</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length_unknown">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> слово · не из словаря: <xliff:g id="unknown" example="1">%2$d</xliff:g></item>
+        <item quantity="few"><xliff:g id="words" example="12">%1$d</xliff:g> слова · не из словаря: <xliff:g id="unknown" example="2">%2$d</xliff:g></item>
+        <item quantity="many"><xliff:g id="words" example="12">%1$d</xliff:g> слов · не из словаря: <xliff:g id="unknown" example="2">%2$d</xliff:g></item>
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> слова · не из словаря: <xliff:g id="unknown" example="2">%2$d</xliff:g></item>
+    </plurals>
+    <string name="onboarding_seed_mode_bip39">BIP-39</string>
+    <string name="onboarding_seed_mode_bip39_detail">Стандартная мнемоника — BTC, EVM, TRON, Solana, Sui</string>
+    <string name="onboarding_seed_mode_ton">Мнемоника TON</string>
+    <string name="onboarding_seed_mode_ton_detail">Мнемоника TON из 24 слов</string>
+    <string name="onboarding_seed_mode_raw">Сырой HD seed</string>
+    <string name="onboarding_seed_mode_raw_detail">Для опытных — импорт сырого hex seed</string>
+
+    <!-- transport: what the Bluetooth peripheral tells the person; the stack's own words go to the log -->
+    <string name="ble_peripheral_unavailable">Bluetooth этого телефона не может сделать так, чтобы телефон был виден десктопу. Используйте вместо этого подключение по QR-коду.</string>
+    <string name="ble_could_not_start">Не удалось запустить Bluetooth на этом телефоне. Выключите и включите Bluetooth, затем попробуйте снова.</string>
+    <string name="ble_advertise_failed">Не удалось сделать так, чтобы телефон был виден десктопу по Bluetooth. Выключите и снова включите Bluetooth, затем попробуйте снова.</string>
+    <string name="ble_could_not_send">Этот телефон не смог отправить данные десктопу по Bluetooth. Поднесите его ближе и попробуйте снова.</string>
+    <string name="ble_link_failed">Связь по Bluetooth с десктопом прервалась и была закрыта. Начните заново на десктопе.</string>
+
+    <!-- transport: the NFC service, as Android's NFC settings list it -->
+    <string name="nfc_service_description">AirNox Vault: связь с десктопом по NFC</string>
+</resources>

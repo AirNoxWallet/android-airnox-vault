@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The wallet's master key: its name, fingerprint and wallet id, what this device exports and what it does not,
+     then one item_address_chain_key per network. Nothing here can sign. -->
+<app.airnox.vault.ui.shell.WorkspaceScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/address_master_key_title"
+    app:showBack="true">
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/wallet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_wallet"
+        tools:text="Main" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/fingerprint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_fingerprint"
+        app:mono="true"
+        tools:text="73c5da0a" />
+
+    <app.airnox.vault.ui.components.FieldRowView
+        android:id="@+id/wallet_id"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:title="@string/address_wallet_id"
+        app:mono="true"
+        tools:text="73c5da0a03d2d080" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/address_master_key_hint"
+        app:noticeTone="info" />
+
+    <LinearLayout
+        android:id="@+id/chain_keys"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/gap_content"
+        android:orientation="vertical"
+        android:showDividers="middle" />
+</app.airnox.vault.ui.shell.WorkspaceScaffoldLayout>

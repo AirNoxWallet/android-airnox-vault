@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One choice of the journal's Wallet filter in its sheet: All, a wallet on this phone by name, or Deleted wallets.
+     Selected while it is the filter in force. -->
+<app.airnox.vault.ui.components.SelectableChipView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    tools:text="@string/journal_filter_all" />

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MnemonicFieldView's parts: the input, the strip of offered words, which scrolls sideways rather than wrapping, and
+     the count. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:divider="@drawable/gap_list"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout"
+    tools:showDividers="middle">
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/mnemonic_box"
+        style="@style/Widget.AirNox.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:hint="@string/onboarding_recovery_phrase">
+
+        <app.airnox.vault.ui.components.SecretEditText
+            android:id="@+id/mnemonic_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="top|start"
+            android:inputType="textMultiLine"
+            android:textAppearance="@style/TextAppearance.AirNox.Body.Figures"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="@tools:sample/lorem" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <HorizontalScrollView
+        android:id="@+id/mnemonic_strip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/mnemonic_suggestions"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/gap_list"
+            android:orientation="horizontal"
+            android:showDividers="middle" />
+    </HorizontalScrollView>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/mnemonic_counter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.AirNox.Label"
+        android:textColor="?attr/anxColorTextTertiary"
+        tools:text="@tools:sample/us_zipcodes" />
+</merge>

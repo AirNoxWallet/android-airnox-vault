@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Wallets (WalletsFragment): the Wallets tab's two steps in one frame. The list holds one card per wallet
+     (item_wallet_card) and the add button; the detail holds one wallet's identity, the desktops that may see it,
+     and its delete. The fragment shows one step at a time, and sets the frame's title and back for it. -->
+<app.airnox.vault.ui.shell.WorkspaceScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/wallets_title">
+
+    <LinearLayout
+        android:id="@+id/list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/gap_content"
+        android:orientation="vertical"
+        android:showDividers="middle">
+
+        <app.airnox.vault.ui.components.NoticeView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/wallets_hint"
+            app:noticeTone="info" />
+
+        <app.airnox.vault.ui.components.NoticeView
+            android:id="@+id/delete_refused"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:noticeTone="warning"
+            tools:text="@string/wallets_delete_refused_grants" />
+
+        <LinearLayout
+            android:id="@+id/cards"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/gap_content"
+            android:orientation="vertical"
+            android:showDividers="middle" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/detail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/gap_content"
+        android:orientation="vertical"
+        android:showDividers="middle"
+        android:visibility="gone">
+
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Widget.AirNox.TextView.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:text="@string/wallets_identity" />
+
+        <app.airnox.vault.ui.components.FieldRowView
+            android:id="@+id/wallet_id"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:title="@string/wallets_wallet_id"
+            app:mono="true"
+            tools:text="73c5da0a03d2d080" />
+
+        <app.airnox.vault.ui.components.FieldRowView
+            android:id="@+id/fingerprint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:title="@string/wallets_fingerprint"
+            app:mono="true"
+            tools:text="73c5da0a" />
+
+        <app.airnox.vault.ui.components.FieldRowView
+            android:id="@+id/seed_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:title="@string/wallets_seed_mode"
+            tools:text="BIP-39 · 24 words" />
+
+        <app.airnox.vault.ui.components.FieldRowView
+            android:id="@+id/device_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:title="@string/wallets_device_meta"
+            tools:text="@string/wallets_meta_value_unsynced" />
+
+        <com.google.android.material.textview.MaterialTextView
+            style="@style/Widget.AirNox.TextView.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:text="@string/wallets_shared_with" />
+
+        <!-- Three answers, never two: still reading, could not read, and read. Read and empty is default-deny
+             working; could not read is a locked or broken device, and is never shown as the first. -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sharing_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/wallets_sharing_loading" />
+
+        <app.airnox.vault.ui.components.NoticeView
+            android:id="@+id/sharing_unavailable"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:noticeTone="warning"
+            tools:text="@string/wallets_sharing_unavailable" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/sharing_none"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/wallets_sharing_none"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/desktops"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
+        <!-- The section's caption and its help: what deleting a wallet takes away is the topic's, not the dialog's. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.textview.MaterialTextView
+                style="@style/Widget.AirNox.TextView.Caption"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:accessibilityHeading="true"
+                android:text="@string/wallets_manage" />
+
+            <include
+                android:id="@+id/delete_help"
+                layout="@layout/view_help_button" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/delete_wallet"
+            style="@style/Widget.AirNox.Button.LowEmphasis.Danger"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/wallets_delete_wallet" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/last_wallet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/wallets_last_wallet"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/add_wallet"
+        style="@style/Widget.AirNox.Fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/wallets_add"
+        app:layout_slot="fab"
+        app:srcCompat="@drawable/ic_add" />
+</app.airnox.vault.ui.shell.WorkspaceScaffoldLayout>

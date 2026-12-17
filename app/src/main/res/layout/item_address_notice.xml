@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A notice in the address tree: the device's refusal for a branch (info), or a family this device cannot derive
+     (warning); the binder sets the tone and the words. -->
+<app.airnox.vault.ui.components.NoticeView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/content_gap"
+    app:noticeTone="info"
+    tools:text="@string/address_declined_no_account" />

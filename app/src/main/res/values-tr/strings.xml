@@ -1,0 +1,1005 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">AirNox Vault</string>
+
+    <!-- ui/components -->
+    <string name="components_back">Geri</string>
+    <string name="components_help">Yardım</string>
+    <string name="components_help_about">Bu konuda</string>
+    <string name="components_help_about_topic"><xliff:g id="topic" example="Code backing">%1$s</xliff:g> hakkında</string>
+    <string name="components_close">Kapat</string>
+    <string name="components_open_menu">Menüyü aç</string>
+    <string name="components_select"><xliff:g id="label" example="Bluetooth">%1$s</xliff:g> seçeneğini seç</string>
+    <string name="components_show">Göster</string>
+    <string name="components_copy_address">Adresi kopyala</string>
+    <string name="components_address_foreign_characters">Uyarı: Bu adres hiçbir adreste bulunmayan karakterler içeriyor; her biri kod olarak gösteriliyor</string>
+    <string name="components_hash_picture">Adres görseli, <xliff:g id="tag" example="K7Q-M2X">%1$s</xliff:g></string>
+    <string name="components_step_chip"><xliff:g id="step" example="2">%1$d</xliff:g> / <xliff:g id="steps" example="5">%2$d</xliff:g></string>
+    <string name="components_frames">Kareler</string>
+    <plurals name="components_frames_progress">
+        <item quantity="one"><xliff:g id="read" example="39">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (<xliff:g id="left" example="1">%3$d</xliff:g> kaldı, %%<xliff:g id="percent" example="97">%4$d</xliff:g>)</item>
+        <item quantity="other"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (<xliff:g id="left" example="28">%3$d</xliff:g> kaldı, %%<xliff:g id="percent" example="30">%4$d</xliff:g>)</item>
+    </plurals>
+    <string name="components_frames_waiting">İlk kare bekleniyor…</string>
+    <string name="components_codes_read">Okunan kodlar</string>
+    <string name="components_foreign_symbol">Bu QR kodu AirNox’a ait değil. Kamerayı AirNox Wallet penceresine doğrultun.</string>
+    <string name="components_qr_backing_hint">Bilgisayar okuyamıyorsa kod zeminini kısın:</string>
+    <string name="components_qr_code">QR kodu</string>
+    <string name="components_obscured_touch">Başka bir uygulama AirNox Vault üzerinde görüntüleniyor. Devam etmek için o uygulamayı kapatın.</string>
+
+    <!-- ui/camera -->
+    <string name="camera_rationale">Bilgisayarın kodlarını taramak için kamera gerekir. Hiçbir şey kaydedilmez veya saklanmaz.</string>
+    <string name="camera_refused">Kamera kapalı olduğu için kodlar taranamıyor. Sistem ayarlarından izin verin.</string>
+    <string name="camera_allow">Kameraya izin ver</string>
+    <string name="camera_could_not_start">Kamera başlatılamadı: <xliff:g id="reason" example="Camera in use">%1$s</xliff:g></string>
+    <string name="camera_no_back_camera">Bu telefonda kullanılabilir bir arka kamera yok (<xliff:g id="reason" example="no back-facing lens">%1$s</xliff:g>).</string>
+
+    <!-- ui/lock -->
+    <string name="lock_title">Kilitli</string>
+    <string name="lock_unlock">Kilidi aç</string>
+    <string name="lock_unlocking">Kilit açılıyor…</string>
+    <string name="lock_password">Parola</string>
+    <string name="lock_wrong_password">Parola yanlış. Kontrol edip tekrar deneyin.</string>
+    <string name="lock_vault_unavailable">Cüzdanlarınız bu telefonda açılamadı. Tekrar denemek için uygulamayı kapatıp yeniden açın.</string>
+    <string name="lock_vault_old_format">Bu sürüm, daha eski bir sürümle mühürlenmiş cüzdanları açamaz. Uygulama depolama alanını temizleyin, ardından her cüzdanı kurtarma ifadesiyle geri yükleyin.</string>
+    <string name="lock_vault_key_lost">Bu telefon cüzdanlarınızın anahtarını kaybetmiş olabilir. Telefonu yeniden başlatın; sorun sürerse uygulama depolama alanını temizleyin ve her cüzdanı kurtarma ifadesiyle geri yükleyin.</string>
+    <string name="lock_clear_storage">Depolama alanını temizlemek buradaki tüm cüzdanları, eşleştirmeleri ve etiketleri siler. Bunu Ayarlar > Uygulamalar > AirNox Vault > Depolama altında bulabilirsiniz.</string>
+    <string name="lock_auth_error">Biyometri şu anda kullanılamıyor: kilitlenmiş veya ayarlanmamış olabilir. Telefonunuzun kilidini açın ya da biyometri ayarlayın, ardından tekrar deneyin.</string>
+    <string name="lock_out_of_memory">Parolanızı doğrulamak için yeterli boş bellek yok. Diğer uygulamaları kapatıp tekrar deneyin. Bu deneme sayılmadı.</string>
+    <string name="lock_vault_damaged">Bu cüzdanın mühürlü tohumu açılamıyor: hasar görmüş veya başka bir yerde mühürlenmiş. Kurtarma ifadesiyle geri yükleyin.</string>
+    <plurals name="lock_wait_seconds">
+        <item quantity="one">Çok fazla yanlış parola girildi. <xliff:g id="seconds" example="1">%1$d</xliff:g> saniye sonra tekrar deneyin.</item>
+        <item quantity="other">Çok fazla yanlış parola girildi. <xliff:g id="seconds" example="30">%1$d</xliff:g> saniye sonra tekrar deneyin.</item>
+    </plurals>
+    <plurals name="lock_wait_minutes">
+        <item quantity="one">Çok fazla yanlış parola girildi. <xliff:g id="minutes" example="1">%1$d</xliff:g> dakika sonra tekrar deneyin.</item>
+        <item quantity="other">Çok fazla yanlış parola girildi. <xliff:g id="minutes" example="4">%1$d</xliff:g> dakika sonra tekrar deneyin.</item>
+    </plurals>
+    <string name="lock_required_title">Ekran kilidi ayarlayın</string>
+    <string name="lock_required_open_settings">Ayarları aç</string>
+    <string name="lock_required_caption">GEREKLİ</string>
+    <string name="lock_required_body">Sistem ayarlarından bir ekran kilidi (PIN, desen veya parola) ayarlayın, ardından buraya dönün.</string>
+    <string name="help_lock_required_title">Neden ekran kilidi gerekir</string>
+    <string name="help_lock_required_body">AirNox Vault, cüzdan tohumlarınızı bu telefondaki bir donanım anahtarıyla mühürler. Android bu anahtarın yalnızca ekran kilidi olan bir telefonda ve yalnızca telefonun kilidi açıkken çalışmasına izin verir.\n\nEkran kilidi olmadan tohumları saklayacak güvenli bir yer yoktur; bu nedenle uygulama burada bekler. Sistem ayarlarından bir PIN, desen veya parola ayarlayıp geri dönün: uygulama kendiliğinden yeniden kontrol eder.</string>
+
+    <!-- ui/shell -->
+    <string name="shell_tab_wallets">Cüzdanlar</string>
+    <string name="shell_tab_scan">Tara</string>
+    <string name="shell_tab_devices">Cihazlar</string>
+    <string name="shell_device_status">cihaz durumu</string>
+    <string name="shell_status_idle">boşta</string>
+    <string name="shell_status_findable">bulunabilir</string>
+    <string name="shell_status_connected">bağlı</string>
+    <string name="shell_status_syncing">eşitleniyor</string>
+    <string name="shell_status_pairing">eşleştiriliyor</string>
+    <string name="shell_status_bluetooth_off">Bluetooth kapalı</string>
+    <string name="shell_locked_not_sent">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” cüzdanı kilitli olduğu için son eşitleme adreslerini gönderemedi. Cüzdanlar sekmesinden kilidini açın ve yeniden eşitleyin.</string>
+    <string name="nav_lock">Kilitle</string>
+    <string name="nav_drawer_title">Menü</string>
+
+    <!-- ui/about -->
+    <string name="about_title">Hakkında</string>
+    <string name="about_version">Sürüm <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
+    <string name="about_body">Ağa hiç dokunmayan, çevrimdışı ve hava boşluklu bir imzalayıcı.</string>
+
+    <!-- ui/settings -->
+    <string name="settings_title">Ayarlar</string>
+    <string name="settings_appearance">GÖRÜNÜM</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_hint">Otomatik, telefonunuzun temasını izler</string>
+    <string name="settings_linked_hint">Bir bilgisayar bağlıyken kullanılamaz.</string>
+    <string name="settings_language_section">DİL</string>
+    <string name="settings_language">Uygulama dili</string>
+    <string name="settings_language_system">Sistem varsayılanı</string>
+    <string name="settings_security">GÜVENLİK</string>
+    <string name="settings_autolock">Otomatik kilit</string>
+    <string name="settings_autolock_hint">Uygulamadan ayrıldıktan sonra</string>
+    <string name="settings_journal_size">Günlük boyutu</string>
+    <string name="settings_journal_size_hint">Dolduğunda önce en eski kayıtlar silinir</string>
+    <plurals name="settings_journal_size_value">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> kayıt</item>
+        <item quantity="other"><xliff:g id="count" example="1024">%1$d</xliff:g> kayıt</item>
+    </plurals>
+    <string name="settings_journal_shrink_title">Eski kayıtlar kaldırılsın mı?</string>
+    <plurals name="settings_journal_shrink_body">
+        <item quantity="one">En eski <xliff:g id="count" example="1024">%1$d</xliff:g> kayıt şimdi kaldırılacak. Bu işlem geri alınamaz.</item>
+        <item quantity="other">En eski <xliff:g id="count" example="1024">%1$d</xliff:g> kayıt şimdi kaldırılacak. Bu işlem geri alınamaz.</item>
+    </plurals>
+    <plurals name="settings_journal_shrink_unknown">
+        <item quantity="one">En yeni <xliff:g id="count" example="1024">%1$d</xliff:g> kayıt dışındaki tüm kayıtlar kaldırılacak. Bu işlem geri alınamaz.</item>
+        <item quantity="other">En yeni <xliff:g id="count" example="1024">%1$d</xliff:g> kayıt dışındaki kayıtlar kaldırılacak. Bu işlem geri alınamaz.</item>
+    </plurals>
+    <string name="settings_journal_shrink_confirm">Kayıtları kaldır</string>
+    <string name="settings_journal_shrink_cancel">İptal</string>
+    <string name="settings_unlock_caption">Bir cüzdanı açmak ayrıca bu telefonda kapatılamayan bir cihaz denetimi gerektirir.</string>
+    <string name="help_unlock_title">Cüzdanlarınız nasıl korunur</string>
+    <string name="help_unlock_body">Bir cüzdanı açmak için önce uygulama parolanız, ardından bu telefonun kendi denetimi gerekir: biyometri veya Android 11 ve sonrasında ekran kilidiniz. Bu denetim bir donanım anahtarına bağlıdır ve kapatılamaz.\n\nTohumlarınız uygulama parolanızla mühürlenir ve bu donanım anahtarıyla sarılır. Bu telefondan asla çıkmazlar.</string>
+    <string name="settings_scanning">TARAMA</string>
+    <string name="settings_qr_backing">Kod zemini</string>
+    <string name="settings_qr_backing_hint">Kodlar taranamıyorsa</string>
+    <string name="help_qr_backing_title">Kod zemini</string>
+    <string name="help_qr_backing_body">Kod zemini, bu telefonun bilgisayar kamerasına gösterdiği her kodun arkasındaki açık renkli karedir.\n\nParlak bir ekrana yakın tutulan kamera pozlamasını beyaza göre ayarlar. Beyaz ışık koyu karelerin üzerine taşar ve kod okunmaz hâle gelir.\n\nBilgisayar bir kodu okuyamıyorsa Yumuşak veya Kısık seçeneğini seçin. Daha kısık bir zemin çoğu zaman daha parlak olandan daha iyi sonuç verir.</string>
+    <string name="settings_qr_frame_time">Kare süresi</string>
+    <string name="settings_qr_frame_time_hint">Bilgisayar kare kaçırıyorsa süreyi uzatın.</string>
+    <string name="help_qr_frame_time_title">Kare süresi</string>
+    <string name="help_qr_frame_time_body">Kare süresi, hareketli bir kodun her karesinin bu ekranda ne kadar süreyle kalacağını belirler.\n\nBilgisayar sürekli kare kaçırıyorsa süreyi uzatın. Daha kısa kareler aktarımı daha çabuk tamamlar.\n\nBilgisayarın kendi ekranı için ayrı bir ayarı vardır.</string>
+    <string name="settings_qr_frame_time_value"><xliff:g id="millis" example="250">%1$d</xliff:g> ms</string>
+    <string name="settings_theme_light">Açık</string>
+    <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_theme_auto">Otomatik</string>
+    <string name="settings_autolock_immediately">Hemen</string>
+    <string name="settings_autolock_1_min">1 dakika sonra</string>
+    <string name="settings_autolock_5_min">5 dakika sonra</string>
+    <string name="settings_autolock_manual">Yalnızca elle</string>
+    <string name="settings_qr_backing_normal">Normal</string>
+    <string name="settings_qr_backing_soft">Yumuşak</string>
+    <string name="settings_qr_backing_dim">Kısık</string>
+
+    <!-- ui/wallets -->
+    <string name="wallets_title">Cüzdanlar</string>
+    <string name="wallets_add">Cüzdan ekle</string>
+    <string name="wallets_hint">Tohumlar bu telefondan asla çıkmaz; eşleştirilmiş bir bilgisayar yalnızca cüzdan adlarını ve adreslerini görür.</string>
+    <string name="wallets_rename">Yeniden adlandır</string>
+    <string name="wallets_info">Cüzdan bilgileri</string>
+    <string name="wallets_lock">Bu cüzdanı kilitle</string>
+    <string name="wallets_mark_cold">Soğuk olarak işaretle</string>
+    <string name="wallets_mark_hot">Sıcak olarak işaretle</string>
+    <string name="wallets_open">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” cüzdanını aç</string>
+    <string name="wallets_actions_for">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” için işlemler</string>
+    <string name="wallets_row_identity">anahtar parmak izi <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · <xliff:g id="seed_kind" example="BIP-39">%2$s</xliff:g></string>
+    <string name="wallets_locked_mark">Kilitli</string>
+    <string name="wallets_row_locked">Bu telefonda kilitli. Siz kilidini açana kadar bilgisayarlar hiçbir adresini alamaz.</string>
+    <string name="wallets_row_asked_locked">Son eşitleme, bu cüzdan kilitliyken adreslerini istedi. Kilidini açın ve yeniden eşitleyin.</string>
+    <string name="wallets_unlock">Kilidi aç</string>
+    <string name="wallets_unlocking">Kilit açılıyor…</string>
+    <string name="wallets_rename_title">Cüzdanı yeniden adlandır</string>
+    <string name="wallets_rename_field">Cüzdan adı</string>
+    <string name="wallets_rename_hint">En fazla 24 karakter; eşleştirilmiş bilgisayarlar da bu adı görür.</string>
+    <string name="wallet_name_taken">Başka bir cüzdan bu adı zaten kullanıyor.</string>
+    <string name="wallets_cancel">İptal</string>
+    <string name="wallets_delete_title">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” silinsin mi?</string>
+    <string name="wallets_delete_body">Bu işlem cüzdanın tohumunu bu telefondan kaldırır. Kurtarma ifadesi olmadan fonlar kaybedilir.</string>
+    <string name="help_wallet_delete_title">Cüzdan silme</string>
+    <string name="help_wallet_delete_body">Silme işlemi cüzdanın tohumunu bu telefondan kaldırır. Onu yalnızca kurtarma ifadesi geri getirebilir: ifade olmadan fonlar kaybedilir.\n\nBilgisayardaki salt izleme kopyası artık çalışmaz.\n\nTelefon cüzdanın silindiğine dair bir kayıt tutar; böylece eşleştirilmiş bir bilgisayar bir sonraki eşitlemede cüzdanın kaldırıldığını öğrenir.</string>
+    <string name="wallets_delete">Sil</string>
+    <string name="wallets_delete_waiting">Sil (<xliff:g id="seconds" example="5">%1$d</xliff:g>)</string>
+    <string name="wallets_keep">Cüzdanı tut</string>
+    <string name="wallets_identity">KİMLİK</string>
+    <string name="wallets_wallet_id">Cüzdan kimliği (wi)</string>
+    <string name="wallets_fingerprint">Anahtar parmak izi</string>
+    <string name="wallets_seed_mode">Tohum türü</string>
+    <string name="wallets_device_meta">Cihaz üst verisi</string>
+    <string name="wallets_meta_value">dönem <xliff:g id="epoch" example="3">%1$s</xliff:g> · paket <xliff:g id="bundle" example="7">%2$s</xliff:g></string>
+    <string name="wallets_meta_value_unsynced">dönem <xliff:g id="epoch" example="0">%1$s</xliff:g> · paket <xliff:g id="bundle" example="0">%2$s</xliff:g> (henüz eşitlenmedi)</string>
+    <string name="wallets_shared_with">PAYLAŞILDIĞI BİLGİSAYARLAR</string>
+    <string name="wallets_sharing_loading">Eşleştirilmiş bilgisayarlar okunuyor…</string>
+    <string name="wallets_sharing_unavailable">Bu cüzdanı hangi bilgisayarların görebileceği okunamadı: <xliff:g id="reason" example="the journal is damaged">%1$s</xliff:g></string>
+    <string name="wallets_sharing_unreadable">eşleştirilmiş bilgisayarlar okunamadı</string>
+    <string name="wallets_sharing_none">Hiçbir bilgisayarla paylaşılmıyor. Cihazlar sekmesinden bir bilgisayara izin verin.</string>
+    <string name="wallets_desktop">Bilgisayar</string>
+    <string name="wallets_unnamed_desktop">Adsız bilgisayar</string>
+    <string name="wallets_manage">YÖNET</string>
+    <string name="wallets_delete_wallet">Cüzdanı sil</string>
+    <string name="wallets_last_wallet">Bu tek cüzdanınız; telefonda en az bir cüzdan bulunmalıdır.</string>
+    <string name="wallets_delete_refused_grants">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” silinmedi: paylaşım ayarları güncellenemedi. Hiçbir şey kaldırılmadı.</string>
+    <string name="wallets_delete_failed_files">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” silinmedi: paylaşımı geri çekildi ancak dosyaları bu telefonda kaldı. Tekrar deneyin.</string>
+
+    <!-- ui/address -->
+    <string name="address_branch_external">Alma</string>
+    <string name="address_branch_change">Para üstü</string>
+    <string name="address_coordinate_index">#<xliff:g id="index" example="3">%1$s</xliff:g></string>
+    <string name="address_coordinate_account">hesap <xliff:g id="account" example="3">%1$s</xliff:g></string>
+    <string name="address_add_receiving">+ Alma adresi</string>
+    <string name="address_add_account">+ Hesap</string>
+    <string name="address_show_hidden">Gizli adresleri göster</string>
+    <string name="address_not_derivable"><xliff:g id="chain" example="TON">%1$s</xliff:g> adresleri burada bilinmeyen bir cüzdan sözleşmesi sürümüne bağlıdır; yanlış adres göstermemek için hiçbiri gösterilmiyor.</string>
+    <string name="address_branch_caption"><xliff:g id="branch" example="RECEIVING">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'/0">%2$s</xliff:g></string>
+    <string name="address_accounts_caption">HESAPLAR · her biri bir adres</string>
+    <string name="address_all_hidden_addresses">Buradaki tüm adresler gizli. Görmek için “Gizli adresleri göster” seçeneğini açın.</string>
+    <string name="address_all_hidden_accounts">Buradaki tüm hesaplar gizli. Görmek için “Gizli adresleri göster” seçeneğini açın.</string>
+    <string name="address_pages_footer">Bu telefonda türetilir ve bilgisayarla paylaşılır. Burada bakiye tutulmaz.</string>
+    <string name="address_master_key_title">Ana anahtar</string>
+    <string name="address_wallet">Cüzdan</string>
+    <string name="address_fingerprint">Anahtar parmak izi</string>
+    <string name="address_wallet_id">Cüzdan kimliği (wi)</string>
+    <string name="address_master_key_hint">Anahtar parmak izi ve cüzdan kimliği bu cüzdanı tanımlar; buradaki hiçbir şey imza atamaz.</string>
+    <string name="help_master_key_title">Ana anahtar</string>
+    <string name="help_master_key_body">Ana anahtar parmak izi ve cüzdan kimliği bu cüzdanı tanımlar.\n\nBu telefon her adresi kendisi türetir ve eşleştirilmiş bir bilgisayarla tek tek paylaşır. Tüm adres ağacınızı ortaya çıkaracak bir hesap anahtarını ya da tohumunuzu asla dışa aktarmaz.\n\nBu ekrandaki hiçbir şey imza atamaz.</string>
+    <string name="address_chain_caption_pending"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="key" example="nt:ethereum:ci:mainnet">%2$s</xliff:g></string>
+    <string name="address_chain_caption_accounts"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'">%2$s</xliff:g> (hesaplar)</string>
+    <string name="address_chain_caption_account_level"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'">%2$s</xliff:g></string>
+    <string name="address_no_account_key"><xliff:g id="chain" example="Solana">%1$s</xliff:g> ağı için hesap anahtarı dışa aktarılmaz. Adresleri burada türetilir ve tek tek paylaşılır.</string>
+    <string name="address_not_batched"><xliff:g id="chain" example="Sui">%1$s</xliff:g> adresleri bu telefonda toplu olarak türetilmediği için hiçbiri gösterilmiyor.</string>
+    <string name="address_verify_title">Adresi doğrula</string>
+    <string name="address_verify_hint">Bilgisayardaki adresle karşılaştırın; eşleşmesi, bilgisayarın gerçek adresinizi gösterdiğini kanıtlar.</string>
+    <string name="address_branch_row">Dal</string>
+    <string name="address_index_row">Adres dizini</string>
+    <string name="address_account_row">Hesap</string>
+    <string name="address_path">Türetme yolu</string>
+    <string name="address_address">Adres</string>
+    <string name="address_public_key">Açık anahtar</string>
+    <string name="address_wallet_contract">Cüzdan sözleşmesi</string>
+    <string name="address_label_row">Etiket</string>
+    <string name="address_cold_verify">Soğuk etiketli: etiketi bu telefon tutar. Herhangi bir imza bu etiketi kaldırır.</string>
+    <string name="address_urn">URN</string>
+    <string name="address_detail_title">Adres</string>
+    <string name="address_detail_branch_index"><xliff:g id="branch" example="Receiving">%1$s</xliff:g> · <xliff:g id="index" example="#3">%2$s</xliff:g></string>
+    <string name="address_cold_detail">Soğuk etiketli: etiketi bu telefon tutar. Bilgisayar onayı veya herhangi bir imza bu etiketi kaldırır.</string>
+    <string name="address_label_caption">ETİKET</string>
+    <string name="address_label_field">Etiket (bu cihazda düzenlenir)</string>
+    <string name="address_label_clear">Etiketi temizle</string>
+    <string name="address_label_save">Etiketi kaydet</string>
+    <string name="address_visibility_caption">BİLGİSAYARDA GÖRÜNÜRLÜK</string>
+    <string name="address_hidden">Gizli</string>
+    <string name="address_verify_on_device">Cihazda doğrula</string>
+    <string name="address_show_qr">QR olarak göster</string>
+    <string name="address_hide_qr">QR kodunu gizle</string>
+    <string name="address_open_master_key">Ana anahtarı aç</string>
+    <string name="address_master_key_row">Ana anahtar · <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="address_master_key_identity">anahtar parmak izi <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · wi:<xliff:g id="wallet_id" example="9f86d081">%2$s</xliff:g></string>
+    <string name="address_badge_cold">SOĞUK</string>
+    <string name="address_badge_web3">WEB3</string>
+    <string name="address_badge_hidden">GİZLİ</string>
+    <string name="address_open_row"><xliff:g id="coordinate" example="#3">%1$s</xliff:g> adresini aç</string>
+    <string name="address_chains_locked">Bu cüzdanın tohumu yüklü değil. Adreslerini görmek ve türetmek için kilidini açın.</string>
+    <string name="address_chains_unlock">Bu cüzdanın kilidini aç</string>
+    <string name="address_chains_unlocking">Kilit açılıyor…</string>
+    <string name="address_chains_open"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağını aç</string>
+    <string name="address_chains_counting">sayılıyor…</string>
+    <string name="address_chains_uncounted">sayılamadı</string>
+    <plurals name="address_chains_count">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> adres</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> adres</item>
+    </plurals>
+    <string name="address_chains_pending">bu telefonda henüz türetilemiyor</string>
+    <string name="address_home_addresses">Adresler</string>
+    <string name="address_home_findable">Bilgisayarlar tarafından bulunabilir</string>
+    <string name="address_home_settings">Ayarlar</string>
+    <string name="address_declined_not_derivable"><xliff:g id="chain" example="TON">%1$s</xliff:g> burada türetilemiyor: adresi bu isteğin taşımadığı girdiler gerektiriyor.</string>
+    <string name="address_declined_no_change"><xliff:g id="chain" example="Solana">%1$s</xliff:g> ağında para üstü dalı yoktur: türetme yolunun her düzeyi sertleştirilmiştir.</string>
+    <string name="address_declined_no_account"><xliff:g id="chain" example="TON">%1$s</xliff:g> hesapları kendisi sayar; bu nedenle ikinci bir hesap düzeyi yoktur.</string>
+    <string name="address_declined_other">Bu telefon <xliff:g id="chain" example="Sui">%1$s</xliff:g> ağı için bu koordinatı reddediyor.</string>
+
+    <!-- the BiometricPrompt: drawn by the system, but the words are ours -->
+    <string name="biometric_unlock_title">Cüzdan kilidini aç</string>
+    <string name="biometric_unlock_subtitle">Kasayı açmak için kimliğinizi onaylayın</string>
+    <string name="biometric_seal_title">Cüzdanınızı koruyun</string>
+    <string name="biometric_seal_subtitle">Bu cüzdanı korumak için kimliğinizi onaylayın</string>
+    <string name="biometric_cancel">İptal</string>
+
+    <!-- ui/scan -->
+    <string name="scan_title">Bilgisayarı tara</string>
+    <string name="scan_aim">Kamerayı bilgisayar ekranındaki koda doğrultun.</string>
+    <string name="scan_known_desktop">Bu kod, bu telefonla eşleştirilmiş “<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” bilgisayarına ait. Bu yanıtı kamerasına gösterin; okunduğunda eşitlemeye devam edin.</string>
+    <string name="scan_unknown_desktop">Bu bilgisayar bu telefonla eşleştirilmemiş. Bu yanıtı kamerasına gösterin; okunduğunda eşleştirmeye devam edin.</string>
+    <string name="scan_continue_to_sync">Eşitlemeye devam et</string>
+    <string name="scan_continue_to_pairing">Eşleştirmeye devam et</string>
+    <string name="scan_again">Yeniden tara</string>
+    <string name="scan_ble_known">Bu kod “<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” bilgisayarına ait. Bluetooth üzerinden bağlanılıyor…</string>
+    <string name="scan_ble_unknown">Bu bilgisayar Bluetooth üzerinden eşleşiyor. Devam ediliyor…</string>
+    <string name="scan_nfc_known">Bu kod, bu telefonla eşleştirilmiş “<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>” bilgisayarına ait. NFC üzerinden yeniden eşleştiriliyor…</string>
+    <string name="scan_nfc_unknown">Bu bilgisayar NFC üzerinden eşleşiyor. Devam ediliyor…</string>
+    <string name="scan_not_the_connection_code">Bu, bilgisayarın bağlantı kodu değil. Bilgisayardaki Cihazlar sayfasında bulabilirsiniz; zaten oraya doğrulttuysanız telefonu sabit tutun.</string>
+    <string name="scan_past_the_connection_code">Bilgisayar bağlantı kodunu geride bıraktı. Orada iptal edin, ardından yeniden başlayın.</string>
+    <string name="scan_no_usable_link">Bu kod bu telefonun kullanabileceği bir bağlantı sunmuyor. Bilgisayarda başka bir bağlantı yolu seçin.</string>
+    <string name="scan_identity_not_ready">Bu telefonun AirGap kimliği hazır değil. Uygulamayı kilitleyip kilidini açın, ardından tekrar deneyin.</string>
+    <string name="scan_ble_absent">Bu kod yalnızca Bluetooth sunuyor ve bu telefonda Bluetooth yok. Bilgisayarda QR kodu bağlantısını seçin.</string>
+    <string name="scan_ble_off">Bu kod yalnızca Bluetooth sunuyor ve bu telefonda Bluetooth kapalı. Devam etmek için Bluetooth’u açın.</string>
+    <string name="scan_ble_no_advertiser">Bu kod yalnızca Bluetooth sunuyor ancak bu telefonun Bluetooth donanımı telefonu bulunabilir yapamıyor. Bilgisayarda QR kodu bağlantısını seçin.</string>
+    <string name="scan_nfc_absent">Bu kod yalnızca NFC sunuyor ve bu telefonda NFC yok. Bilgisayarda başka bir bağlantı yolu seçin.</string>
+    <string name="scan_nfc_off">Bu kod yalnızca NFC sunuyor ve bu telefonda NFC kapalı. Devam etmek için NFC’yi açın.</string>
+    <string name="scan_open_nfc_settings">NFC ayarlarını aç</string>
+    <string name="scan_could_not_read_desktops">Eşleştirilmiş bilgisayarlar okunamadı. Geri dönüp tekrar deneyin.</string>
+    <string name="scan_could_not_build_answer">Yanıt kodu oluşturulamadı. Bilgisayarın kodunu yeniden tarayın.</string>
+    <string name="session_card_identity_not_ready">Bu telefonun AirGap kimliği hazır değil. Uygulamayı kilitleyip kilidini açın, ardından tekrar deneyin.</string>
+    <string name="session_card_ble_only">Bu kod yalnızca Bluetooth sunuyor. Eşitlemeyi bilgisayarın Cihazlar sayfasından Bluetooth üzerinden başlatın.</string>
+
+    <!-- ui/pairing -->
+    <string name="pairing_devices_title">Cihazlar</string>
+    <string name="pairing_lock_ended">Kilit eşleştirmeyi sonlandırdı. Bilgisayardan yeniden başlatın.</string>
+    <string name="pairing_peers_loading">Eşleştirilmiş bilgisayarlar okunuyor…</string>
+    <string name="pairing_peers_unavailable">Eşleştirilmiş bilgisayarlar okunamadı (<xliff:g id="reason" example="storage unavailable">%1$s</xliff:g>). Bazıları hâlâ eşleştirilmiş olabilir: uygulamanın kilidini açıp tekrar deneyin.</string>
+    <string name="pairing_no_peers_title">Henüz eşleştirilmiş bilgisayar yok</string>
+    <string name="pairing_no_peers_body">AirNox Wallet bilgisayar uygulamasını eşleştirmek için Tara sekmesini açıp ekranındaki kodu okutun.</string>
+    <string name="pairing_desktop_connected">Şu anda bir bilgisayar bağlı. Paylaşım değişiklikleri bu oturum bitene kadar bekler; isterseniz oturumu buradan sonlandırabilirsiniz.</string>
+    <string name="pairing_end_the_link">Oturumu sonlandır</string>
+    <string name="pairing_this_device">Bu telefon</string>
+    <string name="pairing_identity">kimlik <xliff:g id="identity" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_identity_hint">Eşleştirilmiş bir bilgisayar bu telefonu bu karakterlerle başlayan bir kimlik altında listeler.</string>
+    <string name="pairing_identity_unavailable">AirGap kimliği kullanılamıyor: bu telefonda güvenli bir donanım anahtar deposu (StrongBox veya TEE) gerekir.</string>
+    <string name="pairing_discoverable_title">Bluetooth ile eşleştir</string>
+    <string name="pairing_cancel">İptal</string>
+    <string name="pairing_ble_refused">Bu telefon şu anda bulunabilir değil. İptal edip tekrar deneyin.</string>
+    <string name="pairing_ble_preparing">AirGap kimliği hazırlanıyor…</string>
+    <string name="pairing_ble_failed">Eşleştirme başarısız oldu. İptal edip tekrar deneyin.</string>
+    <string name="pairing_ble_connected">Bilgisayar bağlandı. Güvenli el sıkışma tamamlanıyor…</string>
+    <string name="pairing_nfc_title">NFC ile eşleştir</string>
+    <string name="pairing_nfc_repair_hint">Bu telefon “<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>” bilgisayarıyla zaten eşleştirilmiş. Yeni eşleştirme tamamlandığında eskisinin yerini alır ve paylaşılacak cüzdanları yeniden seçersiniz.</string>
+    <string name="pairing_nfc_hint">Bu telefonu bilgisayarın NFC okuyucusunun üzerine koyun ve eşleştirme bitene kadar orada tutun.</string>
+    <string name="pairing_nfc_paired_hint">Eşleştirildi. Eşitlemek için bilgisayarda Eşitle seçeneğini seçin ve bu telefonu yeniden okuyucunun üzerine koyun.</string>
+    <string name="pairing_ble_advertising">AirNox Wallet bekleniyor. Bilgisayarda uygulamayı açın ve bu telefona bağlanın.</string>
+    <string name="pairing_ble_starting">Bluetooth başlatılıyor…</string>
+    <string name="pairing_ble_peripheral_hint">Bu telefon Bluetooth üzerinden yayın yapar ve bilgisayar buna bağlanır.</string>
+    <string name="pairing_ble_stopped_away">Uygulamadan ayrıldığınız için eşleştirme durdu. Eşleştirmek için bilgisayarın kodunu yeniden tarayın.</string>
+    <string name="pairing_ble_stopped_timeout">Süresi içinde hiçbir bilgisayar bağlanmadığı için bu telefon bulunabilir olmaktan çıktı. Bilgisayarın kodunu yeniden tarayın.</string>
+    <string name="pairing_qr_stopped_timeout">Bilgisayar yanıt vermeyi durdurduğu için eşleştirme durdu. Tekrar denemek için bilgisayarın kodunu tarayın.</string>
+    <string name="pairing_nfc_stopped_timeout">Süresi içinde hiçbir okuyucu yanıt vermediği için eşleştirme durdu. Bilgisayardan yeniden başlatın.</string>
+    <string name="pairing_qr_title">QR eşleştirme</string>
+    <string name="pairing_qr_flip_to_scan">Yanıtı tara</string>
+    <string name="pairing_qr_restart">İptal edin, ardından bilgisayarın kodundan yeniden başlayın.</string>
+    <string name="pairing_qr_step1">1. adım: Kamerayı bilgisayarın hareketli koduna doğrultun ve tamamını kadrajda tutun.</string>
+    <string name="pairing_qr_step3">3. adım: Kamerayı bilgisayarın yanıtına doğrultun. Okunduğunda karşılaştırma kodu burada görünür.</string>
+    <string name="pairing_qr_step2">2. adım: Bilgisayarda “Cihazım kodunu gösteriyor — ileri” seçeneğine basın ve bu ekranı kamerasına gösterin. Yalnızca bilgisayar yanıtını gösterdiğinde “Yanıtı tara” düğmesine dokunun.</string>
+    <string name="pairing_failed_mitm">Birisi bağlantıyı dinliyor olabilir: bilgisayarın yanıtı denetimden geçemedi. Hiçbir şey kaydedilmedi. Durun ve ekranların yakınında kimse olmadığını kontrol edin.</string>
+    <string name="pairing_failed_malformed">Bilgisayar bu telefonun okuyamadığı bir mesaj gönderdi. Hiçbir şey kaydedilmedi.</string>
+    <string name="pairing_failed_card">Bu, kodunu taradığınız bilgisayar değil. Hiçbir şey kaydedilmedi.</string>
+    <string name="pairing_failed_other">Eşleştirme tamamlanamadı. Hiçbir şey kaydedilmedi.</string>
+    <string name="pairing_qr_unavailable">QR eşleştirme bu telefonda açılamadı. Geri dönün ve bilgisayarın kodunu yeniden tarayın.</string>
+    <string name="pairing_sas_title">Kodu karşılaştırın</string>
+    <string name="pairing_sas_match">Eşleşiyor — onayla</string>
+    <string name="pairing_sas_mismatch">Eşleşmiyor</string>
+    <string name="pairing_sas_hint">Karşılaştırma kodu her iki ekranda da aynı olmalıdır. Farklıysa birisi bağlantıyı dinliyor olabilir: reddedin ve tekrar deneyin.</string>
+    <string name="pairing_sas_name_field">Bu bilgisayar için ad</string>
+    <string name="pairing_grant_title">Cüzdanları paylaş</string>
+    <string name="pairing_grant_share_nothing">Şimdilik hiçbirini paylaşma</string>
+    <string name="pairing_grant_share_and_sync">Paylaş ve eşitle</string>
+    <string name="pairing_grant_paired_sees_nothing">“<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” eşleştirildi ancak henüz hiçbir cüzdanınızı göremez.</string>
+    <string name="pairing_grant_hint">Görebileceği cüzdanları seçin. Yalnızca adlarını, adreslerini ve adres etiketlerini alır; tohumları asla almaz.</string>
+    <string name="help_wallet_sharing_title">Bir bilgisayar neleri görür</string>
+    <string name="help_wallet_sharing_body">Eşleştirilmiş bir bilgisayar yalnızca kendisiyle paylaştığınız cüzdanları görür: adlarını, tohum türlerini, adreslerini ve burada her adres için ayarladığınız özellikleri (etiket, renk, gizli, soğuk, web3). Tohumlar ve anahtarlar bu telefondan asla çıkmaz.\n\nİstediği her imza yine de onayınız için burada durur. Bilgisayarın neleri görebileceğinde yaptığınız bir değişiklik, bilgisayar bir sonraki kez bağlandığında geçerli olur: bu telefon kendi kendine bir bilgisayara asla bağlanmaz.</string>
+    <string name="pairing_grant_no_wallets_title">Bu telefonda cüzdan yok</string>
+    <string name="pairing_grant_no_wallets_body">Bir cüzdan oluşturun veya içe aktarın, ardından Cihazlar listesinden paylaşın.</string>
+    <string name="pairing_grant_wallets_caption">CÜZDANLAR</string>
+    <string name="pairing_done_title">Bilgisayar eşleştirildi</string>
+    <string name="pairing_done">Bitti</string>
+    <string name="pairing_done_recorded">“<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” eşleştirildi ve bu telefona kaydedildi.</string>
+    <string name="pairing_done_no_access">Henüz hiçbir cüzdanı göremez. Cihazlar listesinde görebileceği cüzdanları seçin.</string>
+    <string name="pairing_forget_question">“<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” eşleştirmesi kaldırılsın mı? Tüm erişimini kaybeder ve yeniden eşleştirilmesi gerekir.</string>
+    <string name="pairing_forget_confirm">Bu bilgisayarın eşleştirmesini kaldır</string>
+    <string name="pairing_forget_keep">Kalsın</string>
+    <string name="pairing_unpair">Bu bilgisayarın eşleştirmesini kaldır</string>
+    <string name="pairing_peer_delete">Eşleştirmeyi kaldır</string>
+    <string name="pairing_peer_delete_named">“<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” eşleştirmesini kaldır</string>
+    <string name="pairing_replace_caption">DAHA ÖNCE EŞLEŞTİRİLENLER</string>
+    <string name="pairing_replace_hint">Eşleştirmeyi kaldırmak için bu bilgisayarın yerini aldığı bilgisayara dokunun.</string>
+    <string name="pairing_replace_keep_all">Hepsini koru</string>
+    <string name="pairing_replace_unpaired">“<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” eşleştirmesi kaldırıldı ve artık cüzdanlarınızı göremez.</string>
+    <string name="pairing_fingerprint">anahtar parmak izi <xliff:g id="fingerprint" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_shared_wallets">PAYLAŞILAN CÜZDANLAR</string>
+    <string name="pairing_shared_wallets_hint">İşaretli cüzdanlar bu bilgisayarla paylaşılır.</string>
+    <plurals name="pairing_unknown_grants">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> paylaşım izni bu telefonda olmayan bir cüzdanı gösteriyor. O cüzdan geri gelirse izin geçerliliğini korur; temizlemek için eşleştirmeyi kaldırın.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> paylaşım izni bu telefonda olmayan cüzdanları gösteriyor. O cüzdanlar geri gelirse izinler geçerliliğini korur; temizlemek için eşleştirmeyi kaldırın.</item>
+    </plurals>
+    <string name="pairing_grant_will_share">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” cüzdanı, “<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>” bir sonraki kez bağlandığında onunla paylaşılacak.</string>
+    <string name="pairing_grant_will_remove">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” cüzdanı, “<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>” bir sonraki kez bağlandığında o bilgisayarın erişiminden kaldırılacak.</string>
+    <string name="pairing_pro_caption">PRO</string>
+    <string name="pairing_pro_toggle">Pro anahtar doğrulamasına izin ver</string>
+    <string name="pairing_could_not_save">Kaydedilemedi: <xliff:g id="reason" example="storage unavailable">%1$s</xliff:g></string>
+    <string name="pairing_pro_hint">Bu bilgisayarın Pro yetkinizi denetlemesine izin verir. Yalnızca güvendiğiniz bir bilgisayar için açın.</string>
+    <string name="pairing_bluetooth_rationale">Bluetooth, bilgisayarınızın bu telefona bağlanmasını sağlar. Uygulama asla başka cihazları taramaz ve konumunuzu okumaz.</string>
+    <string name="pairing_bluetooth_refused">Bluetooth izni kapalı olduğundan bilgisayar bağlanamıyor. Sistem ayarlarından “Yakındaki cihazlar” iznini verin.</string>
+    <string name="pairing_bluetooth_allow">Bluetooth’a izin ver</string>
+    <string name="bluetooth_enable">Bluetooth’u etkinleştir</string>
+    <string name="pairing_identity_unreadable">Eşleştirildi ancak bu telefon bilgisayarın kimliğini geri okuyamadı. Cüzdanları Cihazlar listesinden paylaşın.</string>
+    <string name="pairing_rejection_not_relayed">Reddetme bilgisi bilgisayara ulaşamadı. Eşleştirmeyi bilgisayarda da iptal edin.</string>
+    <string name="pairing_desktop_already_removed">Bu bilgisayar zaten kaldırılmış.</string>
+    <string name="pairing_could_not_open">eşleştirme oturumu açılamadı</string>
+    <string name="pairing_link_open_no_roster_edit">Bir bilgisayarla bağlantı açık. Bir bilgisayarın görebileceği cüzdanları değiştirmeden önce oturumu tamamlayın veya iptal edin.</string>
+    <string name="pairing_no_sas_readable">Bu telefon karşılaştırma kodunu okuyamadı. İptal edip yeniden eşleştirin.</string>
+    <string name="pairing_step_failed">Bu telefon bu adımı tamamlayamadı. İptal edip yeniden eşleştirin.</string>
+    <string name="pairing_step_dropped">Bu telefon bu adımı gerçekleştiremedi. Geri dönün ve eşleştirmeyi yeniden başlatın.</string>
+    <string name="pairing_outcome_paired">Eşleştirildi.</string>
+    <string name="pairing_outcome_rejected">Eşleştirme reddedildi: kodlar farklıydı.</string>
+    <string name="pairing_outcome_mitm">Eşleştirme iptal edildi: birisi bağlantıyı dinliyor olabilir. Hiçbir şey kaydedilmedi. Burada tekrar denemeyin; bilgisayarın önünde QR kodu ile eşleştirin.</string>
+    <string name="pairing_outcome_malformed">Eşleştirme başarısız oldu: bilgisayar bu telefonun okuyamadığı bir mesaj gönderdi.</string>
+    <string name="pairing_outcome_card">Eşleştirme durduruldu: yanıt veren bilgisayar, kodunu taradığınız bilgisayar değil.</string>
+    <string name="pairing_outcome_nothing_to_confirm">Onaylanacak bir şey yok.</string>
+    <string name="pairing_outcome_not_completed">Eşleştirme tamamlanamadı. Eşleştirmek için bilgisayarın kodunu yeniden tarayın.</string>
+    <string name="session_could_not_open_session">oturum açılamadı</string>
+    <string name="session_step_dropped">Bu telefon bu adımı gerçekleştiremedi. Geri dönün ve eşitlemeyi yeniden başlatın.</string>
+    <string name="pairing_no_link_slot">Bu derlemede bağlantı yuvası olmadığından eşleştirme açılamıyor.</string>
+    <string name="pairing_nothing_to_confirm">Artık onaylanacak bir el sıkışma yok. Bilgisayarın kodunu yeniden tarayın.</string>
+    <string name="pairing_app_locked">Uygulama kilitli. Eşleştirmek için kilidi açın.</string>
+    <string name="pairing_confirm_not_answered">Bu telefon zamanında yanıt vermedi. İptal edip yeniden eşleştirin.</string>
+    <string name="pairing_confirm_still_saving">Bu telefon eşleştirmeyi hâlâ kaydediyor. Yeniden eşleştirmeden önce Cihazlar sekmesini kontrol edin.</string>
+    <string name="pairing_retry_save">Tekrar kaydetmeyi dene</string>
+    <string name="pairing_retry_saved_desktop_left">Kaydedildi ancak bilgisayar önce ayrıldı. Cihazlar altında bu bilgisayarı kontrol edin.</string>
+    <string name="pairing_no_card_window">Bu telefonda yanıtlanacak bir bilgisayar kodu yok. Geri dönün, “Bilgisayarı tara” seçeneğini seçin ve bilgisayar ekranındaki kodu tarayın.</string>
+    <string name="pairing_failed_with">Bu adım bu telefonda başarısız oldu (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>).</string>
+    <string name="pairing_no_wallet_access">cüzdan erişimi yok</string>
+    <plurals name="pairing_wallet_count">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> cüzdan</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> cüzdan</item>
+    </plurals>
+    <string name="pairing_peer_summary"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g></string>
+    <string name="pairing_peer_summary_pro"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g> · Pro</string>
+    <string name="pairing_no_session_yet">henüz oturum yok</string>
+    <string name="pairing_unreadable_clock">son görülme: saat okunamıyor</string>
+    <string name="pairing_last_seen">son görülme <xliff:g id="time" example="2026-10-16 10:31">%1$s</xliff:g></string>
+    <plurals name="pairing_not_seen_for_days">
+        <item quantity="one"><xliff:g id="days" example="30">%1$d</xliff:g> günden uzun süredir bağlantı yok</item>
+        <item quantity="other"><xliff:g id="days" example="30">%1$d</xliff:g> günden uzun süredir bağlantı yok</item>
+    </plurals>
+    <string name="pairing_transport_ble">Bluetooth</string>
+    <string name="pairing_transport_ble_detail">Bu telefon yayın yapar; bilgisayar buna bağlanır</string>
+    <string name="pairing_transport_qr">QR kodu</string>
+    <string name="pairing_transport_qr_detail">Ekranlar arasında hareketli kodları gösterin ve tarayın</string>
+    <string name="pairing_transport_loopback">Uygulama içi</string>
+    <string name="pairing_transport_loopback_detail">Bir test bağlantısı — gerçek bir bilgisayar değil</string>
+    <string name="pairing_transport_nfc">NFC</string>
+    <string name="pairing_transport_nfc_detail">Telefonu bilgisayarın NFC okuyucusunun üzerine koyun</string>
+
+    <!-- ui/session: the two responder screens -->
+    <string name="session_ble_card_routed_title">Bluetooth ile eşitle</string>
+    <string name="session_ble_card_routed_hint">Bilgisayar, cüzdan adreslerinizi okumak için Bluetooth üzerinden yeniden bağlanır. Her imza onayınız için burada durur.</string>
+    <string name="session_ble_card_routed_waiting">AirNox Wallet bekleniyor. Kurulumu tamamlamak için Bluetooth üzerinden yeniden bağlanacak.</string>
+    <string name="session_ble_card_free_title">Bilgisayarlar tarafından bulunabilir</string>
+    <string name="session_ble_card_free_hint">Uygulama açıkken eşleştirilmiş bilgisayarlar bu telefonu bulabilir. Her imza onayınız için burada durur.</string>
+    <string name="session_ble_card_free_waiting">Bir bilgisayar bekleniyor. Eşleştirdiğiniz herhangi bir bilgisayar Bluetooth üzerinden yeniden bağlanabilir.</string>
+    <string name="help_findable_title">Bilgisayarlar bu telefonu nasıl bulur</string>
+    <string name="help_findable_body">Burada hiçbir şey taramanız ve bu ekranda kalmanız gerekmez. Uygulama açıkken bu telefonla eşleştirilmiş bilgisayarlar onu bulabilir. Uygulamayı kapattığınızda bulunabilir olmaktan çıkar.\n\nBirkaç dakikada bir değişen bir adla yayın yapar, böylece hiçbir şey onu takip edemez. Her imza onayınız için burada durur.</string>
+
+    <!-- ui/session: the live status line -->
+    <string name="session_status_desktop_connected">Bilgisayar bağlandı. İstekleri işleniyor…</string>
+    <string name="session_status_bluetooth_off">Bu telefonda Bluetooth kapalı. Açtığınızda bilgisayar yeniden bağlanabilir.</string>
+    <string name="session_status_starting">Bluetooth başlatılıyor…</string>
+
+    <!-- ui/session: how a session ended, and the two exits -->
+    <string name="session_end_closed">Bilgisayar oturumu kapattı.</string>
+    <string name="session_end_sync_finished">Bilgisayar eşitlemeyi tamamladı ve oturumu kapattı.</string>
+    <string name="session_end_unpaired">Bilgisayar bu telefonla eşleştirmesini kaldırdı ve artık istek gönderemez.</string>
+    <string name="session_end_unexpected">Oturum beklenmedik şekilde sona erdi. Yarım kalan bir işlem yok; yeniden başlatın.</string>
+    <string name="session_end_bluetooth_off_here">Bu telefonda Bluetooth kapatıldığı için oturum durdu. Yarım kalan bir işlem yok; yeniden bağlanmak için Bluetooth’u açın.</string>
+    <string name="session_end_signed_then_lost">Bağlantı, bu telefon imzaladıktan sonra kesildi. Yeniden imzalamadan önce bilgisayarı kontrol edin: imzayı zaten almış olabilir.</string>
+    <string name="session_end_desktop_unreachable">Bilgisayarla bağlantı kesildi: kapsama alanı dışında olabilir veya Bluetooth’u ya da uygulaması durmuş olabilir. Yarım kalan bir işlem yok; geri geldiğinde yeniden başlatın.</string>
+    <string name="session_stall_ended">Bilgisayar yanıt vermeyi durdurduğu için telefon oturumu sonlandırdı. Bilgisayardan yeniden başlatın.</string>
+    <string name="session_stall_sync_not_started">Bilgisayar eşitlemeyi başlatmadı. Bu uygulama açıkken bilgisayarda Eşitle düğmesine basın.</string>
+    <string name="session_lock_ended_qr_session">Kilit QR oturumunu sonlandırdı. Bilgisayardan yeniden başlatın.</string>
+    <string name="session_stall_card_unanswered">Süresi içinde hiçbir bilgisayar bağlanmadı. Bilgisayarın kodunu yeniden tarayın.</string>
+    <string name="session_stall_idle_ended">Bilgisayar yeni bir istek göndermeyi durdurduğu için telefon oturumu sonlandırdı. Bilgisayardan yeniden başlatın.</string>
+    <string name="session_end_sign_another">Başka işlem imzala</string>
+    <string name="session_end_wait_for_another">Başka işlem bekle</string>
+    <string name="session_end_finished">Tamamlandı</string>
+    <string name="session_end_advertise_again">Başka bir işlem mi var? “Başka işlem bekle” düğmesine dokunun: bu telefon yeniden bulunabilir olur ve bilgisayar kendiliğinden yeniden bağlanır.</string>
+
+    <!-- ui/session: a card-routed session's notifications -->
+    <string name="session_notifications_rationale">Uygulama arka plandayken bir bilgisayar imza istediğinde AirNox Vault size bildirim gönderir.</string>
+    <string name="session_notifications_off">Bildirimler kapalı: arka planda gelen bir istek bir dakika sonra reddedilir. Sistem ayarlarından bildirimlere izin verin.</string>
+
+    <!-- ui/notify -->
+    <string name="notify_channel_requests">İmza istekleri</string>
+    <string name="notify_channel_requests_description">AirNox Vault arka plandayken bir bilgisayar yanıt istiyor.</string>
+    <string name="notify_channel_link">Bilgisayar bağlantısı</string>
+    <string name="notify_channel_link_description">AirNox Vault arka plandayken bir bilgisayara Bluetooth üzerinden hizmet vermeye devam eder.</string>
+    <string name="notify_request_sign_title">İmza isteği</string>
+    <string name="notify_request_verify_title">Adres denetimi</string>
+    <string name="notify_request_body">Reddedilmeden önce incelemek için AirNox Vault’u açın</string>
+    <string name="notify_request_public_body">Bir bilgisayar yanıt bekliyor</string>
+    <string name="notify_declined_sign_title">İmza isteği reddedildi</string>
+    <string name="notify_declined_verify_title">Adres denetimi iptal edildi</string>
+    <string name="notify_declined_body">Zamanında yanıtlanmadı</string>
+    <string name="notify_locked_title">İstek reddedildi: uygulama kilitli</string>
+    <string name="notify_locked_body">Otomatik kilit süresi dolduğu için uygulama kilitlendi ve bilgisayara bildirildi. Kilidi açın, ardından isteği bilgisayardan yeniden gönderin.</string>
+    <string name="notify_declined_public_body">Bir bilgisayar isteği zamanında yanıtlanmadı</string>
+    <string name="notify_locked_public_body">AirNox Vault kilitlendi</string>
+    <string name="notify_link_title">Bir bilgisayara bağlı</string>
+    <string name="notify_link_body">AirNox Vault arka plandayken hizmet vermeye devam ediyor</string>
+    <string name="notify_link_waiting_title">Bilgisayar bekleniyor</string>
+    <string name="notify_link_waiting_body">Şu anda bağlı bilgisayar yok. Beklemeye devam etmek veya durdurmak için AirNox Vault’u açın.</string>
+
+    <!-- ui/session: the held-question countdown -->
+    <string name="session_auto_declines">otomatik reddedilir</string>
+    <string name="session_auto_cancels">otomatik iptal edilir</string>
+    <string name="session_deadline_line"><xliff:g id="minutes" example="0">%2$d</xliff:g>:<xliff:g id="seconds" example="20">%3$02d</xliff:g> sonra <xliff:g id="consequence" example="Auto-declines">%1$s</xliff:g></string>
+    <string name="session_answer_sent">Yanıt bilgisayara gönderildi.</string>
+
+    <!-- ui/session: the signing confirm -->
+    <string name="session_confirm_transaction_for">İşlemi onayla (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_sign_message_for">Mesajı imzala (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_accept">Kabul et</string>
+    <string name="session_decline">Reddet</string>
+    <string name="session_acknowledge">Yukarıdaki uyarıları okudum ve yine de bunu imzalamak istiyorum.</string>
+    <string name="session_cannot_show_title">Bu istek gösterilemiyor</string>
+    <string name="session_will_not_sign">Bu cihaz size gösteremediği bir şeyi imzalamaz: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
+    <string name="session_decline_it_here">Buradan reddedin. Sorun sürerse bilgisayarı ve bu uygulamayı güncelleyin.</string>
+    <string name="session_wallet">Cüzdan</string>
+    <string name="session_show_bytes">Baytları göster</string>
+    <string name="session_hide_bytes">Baytları gizle</string>
+    <string name="session_show_digest">Özeti göster</string>
+    <string name="session_hide_digest">Özeti gizle</string>
+    <string name="session_verified_caption">BU CİHAZDA DOĞRULANDI</string>
+    <string name="session_item_caption">ÖĞE <xliff:g id="item" example="2">%1$d</xliff:g> / <xliff:g id="items" example="3">%2$d</xliff:g></string>
+    <string name="session_network">Ağ</string>
+    <string name="session_testnet_mark">Test ağı: coin’lerinin gerçek değeri olmayan bir test ağı.</string>
+    <string name="session_wallet_contract">Cüzdan sözleşmesi</string>
+    <string name="session_from">Gönderen</string>
+    <string name="session_filter_refused">Bu cihaz bunu imzalamayacak. <xliff:g id="rule" example="Unlimited approvals are blocked.">%1$s</xliff:g></string>
+    <string name="session_path">Türetme yolu</string>
+    <string name="session_path_value"><xliff:g id="path" example="m/44'/60'/0'/0/0">%1$s</xliff:g> (<xliff:g id="scheme" example="bip32">%2$s</xliff:g>)</string>
+    <string name="session_digest">Özet</string>
+    <string name="session_digest_profile">Özet profili</string>
+    <string name="session_item_header"><xliff:g id="operation" example="Send">%1$s</xliff:g> · <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_item_header_spoken"><xliff:g id="operation" example="Send">%1$s</xliff:g>, <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_message_caption">MESAJ (<xliff:g id="kind" example="personal_sign">%1$s</xliff:g>)</string>
+    <string name="session_message_unknown_domain">bilinmeyen alan adı</string>
+    <plurals name="session_message_bytes_caption">
+        <item quantity="one">MESAJ BAYTLARI · <xliff:g id="bytes" example="1">%1$d</xliff:g> BAYT</item>
+        <item quantity="other">MESAJ BAYTLARI · <xliff:g id="bytes" example="110">%1$d</xliff:g> BAYT</item>
+    </plurals>
+    <string name="session_message_not_text">Bu mesaj okunabilir metin değil; bu nedenle yalnızca baytları gösteriliyor. Yalnızca onu neyin ürettiğini biliyorsanız imzalayın.</string>
+    <string name="help_signing_title">Bu ekran neyi gösterir</string>
+    <string name="help_signing_body">Buradaki her şey, bu cihazın imzalayacağı baytlardan doğrudan kendi içinde çıkarılmıştır: bilgisayarın istek için gönderdiği açıklama asla gösterilmez.\n\nCihazın bilinen güvenli token’lar kısa listesinde yer almayan bir token bu şekilde belirtilir; bu durum tek başına bir uyarı değildir. Baytların göstermediği bir bilgi olduğunda (örneğin bir hesabın tuttuğu token) cihaz tahmin yürütmek yerine bunu açıkça belirtir ve yanlış bir işlemi anlatabilecek bir alıcıyı ya da tutarı göstermez.\n\nOkumanız gereken bir uyarı, altındaki kutuyu işaretleyene kadar “Kabul et” düğmesini kapalı tutar. Süresi hiç dolmayan bir imza, nonce hesabı ilerleyene kadar geçerli kalır; bu yüzden günler sonra bile gönderilebilir.</string>
+    <string name="help_request_unreadable_title">Bir istek gösterilemediğinde</string>
+    <string name="help_request_unreadable_body">Bu cihaz yalnızca size eksiksiz gösterebildiği istekleri imzalar veya onaylar. Okuyamadığı ya da parçaları birbiriyle uyuşmayan bir istekte “Kabul et” seçeneği hiç sunulmaz.\n\nDurdurmak bilgisayara anında haber verir; böylece gelmeyecek bir yanıtı beklemez.\n\nBu durum tekrarlanıyorsa bilgisayar ve bu uygulama büyük olasılıkla birbiriyle uyumsuz sürümlerdedir: her ikisini de güncelleyin.</string>
+    <string name="session_no_meta_transaction">Yukarıdaki her şey, bu cihazın imzalayacağı baytlardan doğrudan kendi içinde çıkarıldı.</string>
+    <string name="session_no_meta_message">Bu cihaz bilgisayarın bunu neden istediğini gösteremiyor. Yalnızca bu işlemi bilgisayarda siz başlattıysanız onaylayın.</string>
+    <string name="session_cannot_read_title">Bu istek okunamıyor</string>
+    <string name="session_tell_and_stop">Bilgisayara bildir ve durdur</string>
+    <string name="session_cannot_read_body">Bilgisayar, bu cihazdan okuyamadığı bir şeyi imzalamasını istiyor: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <string name="session_fault_unreadable_request">uygulamanın bu sürümünün nasıl göstereceğini bilmediği bir istek türü</string>
+    <string name="session_cannot_read_nothing_signed">Hiçbir şey imzalanmadı. Durdurmak bilgisayara haber verir; böylece beklemez.</string>
+    <string name="session_undisplayable_ragged">isteğin parçaları birbiriyle uyuşmuyor; bu nedenle cihaz her imzanın neyi kapsayacağını söyleyemiyor</string>
+    <plurals name="session_undisplayable_oversized">
+        <item quantity="one">mesaj <xliff:g id="bytes" example="5001">%1$d</xliff:g> bayt boyutunda ve bu ekranın tamamını gösterebileceğinden büyük; size gösterilmeyen baytlar için imza verilmemelidir</item>
+        <item quantity="other">mesaj <xliff:g id="bytes" example="5000">%1$d</xliff:g> bayt boyutunda ve bu ekranın tamamını gösterebileceğinden büyük; size gösterilmeyen baytlar için imza verilmemelidir</item>
+    </plurals>
+
+    <!-- ui/session: what happened to a decision -->
+    <string name="session_decision_role">karar</string>
+    <string name="session_decision_about_line"><xliff:g id="network" example="Ethereum">%2$s</xliff:g> ağı · <xliff:g id="line" example="0.12 ETH to 0x8b2E5f…41aF">%1$s</xliff:g></string>
+    <string name="session_decision_about_tx"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında bir işlem</string>
+    <string name="session_decision_about_msg"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında bir mesaj</string>
+    <string name="session_decision_signed">İmzalandı ve bilgisayara gönderildi. Ağa ulaşıp ulaşmadığı bilgisayarda görünür.</string>
+    <string name="session_decision_signed_message">İmzalandı ve bilgisayara gönderildi.</string>
+    <string name="session_decision_signed_here">Bu cihazda imzalandı.</string>
+    <string name="session_decision_sent">Gönderildi. Bilgisayar bu işlemi yayınladı — <xliff:g id="hash" example="0x5c50…e1f2">%1$s</xliff:g></string>
+    <string name="session_decision_rejected">Reddedildi. Hiçbir şey imzalanmadı ve bilgisayara bildirildi.</string>
+    <string name="session_decision_rejected_here">Reddedildi. Hiçbir şey imzalanmadı.</string>
+    <string name="session_decision_withdrawn">Bilgisayar bu isteği geri çekti. Hiçbir şey imzalanmadı.</string>
+    <string name="session_decision_timed_out">Zamanında yanıtlanmadı. Hiçbir şey imzalanmadı ve bilgisayara bildirildi.</string>
+    <string name="session_decision_timed_out_here">Zamanında yanıtlanmadı. Hiçbir şey imzalanmadı.</string>
+    <string name="session_decision_sign_failed">Bu cihaz imzalayamadı (cüzdan kilitli veya kaldırılmış). Bilgisayara bildirildi; hiçbir şey imzalanmadı.</string>
+    <string name="session_decision_sign_failed_here">Bu cihaz imzalayamadı (cüzdan kilitli veya kaldırılmış). Hiçbir şey imzalanmadı.</string>
+    <string name="session_decision_late">Çok geç — istek zaten sona ermişti; bu nedenle bilgisayar yanıt almadı. Hiçbir şey imzalanmadı.</string>
+    <string name="session_decision_session_gone">Yanıtınız gönderilemeden bilgisayarla bağlantı kesildi. Hiçbir şey imzalanmadı.</string>
+    <string name="session_decision_device_fault">Kararınız uygulanamadı ve bilgisayarın ne aldığı bilinmiyor. Burada hiçbir şey imzalanmadı; bilgisayardan yeniden başlatın.</string>
+
+    <!-- journal -->
+    <string name="journal_refused_storage">İmzalanmadı: günlük bu imzayı kaydedemedi. Bu telefonda depolama alanı açıp tekrar deneyin.</string>
+    <string name="journal_refused_locked">İmzalanmadı: günlük bu imzayı kaydedemedi. Telefonun kilidini açıp tekrar deneyin.</string>
+    <string name="journal_refused_fault">İmzalanmadı: günlük bu imzayı kaydedemedi. Tekrar deneyin; sorun sürerse uygulamayı yeniden başlatın.</string>
+    <string name="journal_menu">Günlük</string>
+    <string name="journal_title">Günlük</string>
+    <string name="journal_entry_title">Günlük kaydı</string>
+    <string name="journal_filter_important">Önemli</string>
+    <string name="journal_filter_everything">Tümü</string>
+    <string name="journal_filter_all">Tümü</string>
+    <string name="journal_filter_deleted_wallets">Silinen cüzdanlar</string>
+    <string name="journal_filter_wallet">Cüzdan: <xliff:g id="wallet" example="All">%1$s</xliff:g></string>
+    <string name="journal_filter_kind">Tür: <xliff:g id="kind" example="All">%1$s</xliff:g></string>
+    <string name="journal_kind_signatures">İmzalar</string>
+    <string name="journal_kind_requests">İstekler</string>
+    <string name="journal_kind_addresses">Adresler</string>
+    <string name="journal_kind_devices">Cihazlar</string>
+    <string name="journal_kind_wallets">Cüzdanlar</string>
+    <string name="journal_kind_security">Güvenlik</string>
+    <string name="journal_filter_title">Günlüğü filtrele</string>
+    <string name="journal_filter_kind_caption">Tür</string>
+    <string name="journal_filter_wallet_caption">Cüzdan</string>
+    <string name="journal_filter_done">Bitti</string>
+    <string name="journal_kind_all_hint">Kaydedilen tüm işlemler</string>
+    <string name="journal_kind_signatures_hint">İmzalandı, imzalanamadı, yayınlandı</string>
+    <string name="journal_kind_requests_hint">Reddedildi, zaman aşımına uğradı, geri çekildi, yanıtsız bırakıldı</string>
+    <string name="journal_kind_addresses_hint">Bu telefonda kontrol edilen adresler</string>
+    <string name="journal_kind_devices_hint">Eşleştirme, eşleştirmeyi kaldırma, cüzdan paylaşma</string>
+    <string name="journal_kind_wallets_hint">Oluşturuldu, içe aktarıldı, yeniden adlandırıldı, işaretlendi, silindi</string>
+    <string name="journal_kind_security_hint">Kilitlemeler, uygulama parolası, kurtarma ifadesi, sıfırlamalar, kaydedilemeyen işlemler</string>
+    <string name="journal_day_today">Bugün</string>
+    <string name="journal_day_yesterday">Dün</string>
+    <string name="journal_reading">Günlük okunuyor</string>
+    <string name="journal_copy">Kopyala</string>
+    <string name="journal_tx_signed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında imzalandı</string>
+    <string name="journal_msg_signed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında bir mesaj imzalandı</string>
+    <string name="journal_tx_approved_no_result"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında onaylandı; sonuç kaydedilmedi</string>
+    <string name="journal_tx_sign_failed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında imzalama başarısız oldu</string>
+    <string name="journal_tx_late"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında çok geç onaylandı</string>
+    <string name="journal_tx_device_fault">Bu cihaz <xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında imzalayamadı</string>
+    <string name="journal_tx_declined"><xliff:g id="network" example="Solana">%1$s</xliff:g> ağında reddedildi</string>
+    <string name="journal_tx_declined_by_rule"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında bir sistem kuralıyla reddedildi</string>
+    <string name="journal_tx_timed_out"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında zaman aşımına uğradı</string>
+    <string name="journal_tx_expired_unopened"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında açılmadan süresi doldu</string>
+    <string name="journal_tx_withdrawn"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında bilgisayar tarafından geri çekildi</string>
+    <string name="journal_tx_link_closed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında yanıt verilmeden bağlantı kapandı</string>
+    <string name="journal_tx_abandoned"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında yanıtsız bırakıldı</string>
+    <string name="journal_tx_app_locked"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında uygulama kilidi nedeniyle sona erdi</string>
+    <string name="journal_tx_journal_refused"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında imzalanmadı: günlük kaydedemedi</string>
+    <string name="journal_broadcast_reported">Yayınlandı (bilgisayarın bildirdiğine göre)</string>
+    <string name="journal_paired">“<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” eşleştirildi</string>
+    <string name="journal_pair_refused">Bir eşleştirmeyi reddettiniz</string>
+    <string name="journal_pair_refused_by_phone">Bu telefon bir eşleştirmeyi reddetti</string>
+    <string name="journal_unpaired">“<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” eşleştirmesi kaldırıldı</string>
+    <string name="journal_unpaired_by_desktop">“<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” bu telefonla eşleştirmeyi kaldırdı</string>
+    <string name="journal_shared">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” cüzdanı “<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>” ile paylaşıldı</string>
+    <string name="journal_withdrawn">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” cüzdanı “<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>” erişiminden geri çekildi</string>
+    <string name="journal_withdrawn_by_desktop">“<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>”, “<xliff:g id="wallet" example="Main">%1$s</xliff:g>” cüzdanını kullanmayı bıraktı</string>
+    <string name="journal_wallet_created">Cüzdan oluşturuldu: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_imported">Cüzdan içe aktarıldı: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_deleted">Cüzdan silindi: <xliff:g id="wallet" example="Old">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_cold">Soğuk olarak işaretlendi: <xliff:g id="wallet" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_hot">Sıcak olarak işaretlendi: <xliff:g id="wallet" example="Daily">%1$s</xliff:g></string>
+    <string name="journal_wallet_renamed">“<xliff:g id="old" example="Main">%1$s</xliff:g>” adı “<xliff:g id="new" example="Savings">%2$s</xliff:g>” olarak değiştirildi</string>
+    <string name="journal_address_verified"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında adres onaylandı</string>
+    <string name="journal_address_not_confirmed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> ağında adres onaylanmadı</string>
+    <plurals name="journal_lockout">
+        <item quantity="one"><xliff:g id="failures" example="1">%1$d</xliff:g> yanlış parola: <xliff:g id="wait" example="5:00">%2$s</xliff:g> süreyle kilitlendi</item>
+        <item quantity="other"><xliff:g id="failures" example="5">%1$d</xliff:g> yanlış parola: <xliff:g id="wait" example="5:00">%2$s</xliff:g> süreyle kilitlendi</item>
+    </plurals>
+    <plurals name="journal_storage_reset">
+        <item quantity="one">Bir güncelleme depolamayı sıfırladı ve <xliff:g id="count" example="1">%1$d</xliff:g> cüzdanı kaldırdı</item>
+        <item quantity="other">Bir güncelleme depolamayı sıfırladı ve <xliff:g id="count" example="2">%1$d</xliff:g> cüzdanı kaldırdı</item>
+    </plurals>
+    <plurals name="journal_gap">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> işlem kaydedilemedi</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> işlem kaydedilemedi</item>
+    </plurals>
+    <string name="journal_gap_key_lost">Daha eski kayıtlar kayboldu: günlüğün anahtarı açılamadı</string>
+    <string name="journal_unknown">Bu sürümün açıklayamadığı bir işlem</string>
+    <string name="journal_wallet_deleted_mark"><xliff:g id="wallet" example="Old">%1$s</xliff:g> (silinen cüzdan)</string>
+    <string name="journal_line_pair"><xliff:g id="first" example="Main">%1$s</xliff:g> · <xliff:g id="second" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_over_ble">Bluetooth üzerinden</string>
+    <string name="journal_over_qr">QR kodları üzerinden</string>
+    <string name="journal_over_nfc">NFC üzerinden</string>
+    <string name="journal_line_amount"><xliff:g id="amount" example="0.25">%1$s</xliff:g> · Alıcı: <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_token"><xliff:g id="amount" example="0.25">%1$s</xliff:g> (token) · Alıcı: <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_to">Alıcı: <xliff:g id="to" example="0x71C765…B5f6d8">%1$s</xliff:g></string>
+    <string name="journal_empty_title">Henüz işlem yok</string>
+    <string name="journal_empty_text">İmzalarınız, eşleştirmeleriniz ve cüzdan değişiklikleriniz burada, bu telefonda şifrelenmiş olarak görünür.</string>
+    <string name="journal_empty_important">Henüz önemli bir işlem yok</string>
+    <string name="journal_show_all">Tümünü göster</string>
+    <string name="journal_empty_filtered">Bu filtrelere uyan kayıt yok</string>
+    <string name="journal_clear_filters">Filtreleri temizle</string>
+    <string name="journal_unreadable_some">Bazı eski kayıtlar okunamadı.</string>
+    <string name="journal_unreadable_all">Günlük okunamadı. Yeni işlemler kaydedilmeye devam ediyor.</string>
+    <string name="journal_unreadable_locked">Günlük şu anda açılamıyor. Telefonun kilidini açıp tekrar deneyin.</string>
+    <string name="journal_end_user">Reddettiniz</string>
+    <string name="journal_end_user_cancelled">İptal ettiniz</string>
+    <string name="journal_end_window">Onay süresi doldu</string>
+    <string name="journal_end_withdrawn">Bilgisayar geri çekti</string>
+    <string name="journal_end_link">Bağlantı kapandı</string>
+    <string name="journal_end_lock">Uygulama kilitlendiğinde sona erdi</string>
+    <string name="journal_end_abandoned">Ekran yanıt verilmeden terk edildi</string>
+    <string name="journal_end_rule">Bir sistem kuralıyla reddedildi: <xliff:g id="rule" example="Unlimited approvals are blocked">%1$s</xliff:g></string>
+    <string name="journal_entry_heading">#<xliff:g id="number" example="148">%1$s</xliff:g>\u0020\u0020<xliff:g id="date" example="Oct 16, 2026">%2$s</xliff:g>, <xliff:g id="time" example="10:31">%3$s</xliff:g></string>
+    <string name="journal_field_desktop">Bilgisayar: <xliff:g id="value" example="office-pc">%1$s</xliff:g></string>
+    <string name="journal_field_recorded_as">Kayıtlı ad: <xliff:g id="value" example="AirNox Wallet">%1$s</xliff:g></string>
+    <string name="journal_field_transport">Bağlantı: <xliff:g id="value" example="over Bluetooth">%1$s</xliff:g></string>
+    <string name="journal_field_outcome">Sonuç: <xliff:g id="value" example="You declined">%1$s</xliff:g></string>
+    <string name="journal_field_network">Ağ: <xliff:g id="value" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_field_address">Adres: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_path">Türetme yolu: <xliff:g id="value" example="m/44\'/60\'/0\'/0/0">%1$s</xliff:g></string>
+    <string name="journal_field_contract_version">Cüzdan sözleşmesi: <xliff:g id="value" example="v4r2">%1$s</xliff:g></string>
+    <string name="journal_field_message_kind">Mesaj türü: <xliff:g id="value" example="personal_sign">%1$s</xliff:g></string>
+    <string name="journal_field_message_bytes">Mesaj boyutu (bayt): <xliff:g id="value" example="64">%1$s</xliff:g></string>
+    <string name="journal_field_message_sha256">Mesaj SHA-256: <xliff:g id="value" example="9f86d081">%1$s</xliff:g></string>
+    <string name="journal_field_message">Mesaj: <xliff:g id="value" example="Sign in to example">%1$s</xliff:g></string>
+    <string name="journal_field_old_name">Eski ad: <xliff:g id="value" example="Main">%1$s</xliff:g></string>
+    <string name="journal_field_new_name">Yeni ad: <xliff:g id="value" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_field_seed">Tohum: <xliff:g id="value" example="bip39">%1$s</xliff:g></string>
+    <string name="journal_field_failures">Yanlış parolalar: <xliff:g id="value" example="5">%1$s</xliff:g></string>
+    <string name="journal_field_wait">Kilit süresi: <xliff:g id="value" example="1:00">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_found">Bulunan depolama biçimi: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_written">Yazılan depolama biçimi: <xliff:g id="value" example="4">%1$s</xliff:g></string>
+    <string name="journal_field_count">Sayı: <xliff:g id="value" example="12">%1$s</xliff:g></string>
+    <string name="journal_field_to">Alıcı: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_amount">Tutar: <xliff:g id="value" example="0.25 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_contract">Sözleşme: <xliff:g id="value" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="journal_field_fee">İşlem ücreti üst sınırı: <xliff:g id="value" example="0.000021 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_from">Gönderen: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_wallet">Cüzdan: <xliff:g id="value" example="Vault">%1$s</xliff:g></string>
+    <string name="journal_field_digest">Özet: <xliff:g id="value" example="dd">%1$s</xliff:g></string>
+    <string name="journal_field_findings">Bulgular: <xliff:g id="value" example="none">%1$s</xliff:g></string>
+    <string name="journal_field_items_total">İstekteki öğeler: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_broadcast">Yayın: <xliff:g id="value" example="Broadcast, as the desktop reports">%1$s</xliff:g></string>
+    <string name="journal_field_tx_hash">İşlem karma değeri: <xliff:g id="value" example="0x5c50">%1$s</xliff:g></string>
+    <string name="journal_field_fingerprint">Anahtar parmak izi: <xliff:g id="value" example="ab12cd34">%1$s</xliff:g></string>
+
+    <!-- ui/session: the address verification -->
+    <string name="session_verify_title">Adresi doğrula</string>
+    <string name="session_verify_cancel">İptal</string>
+    <string name="session_verify_acknowledge">Karşılaştırdım</string>
+    <string name="session_verify_hint">Bu adresi bilgisayardaki adresle karakter karakter karşılaştırın. Farklıysa bilgisayardaki adresi kullanmayın.</string>
+    <string name="session_verify_caption">BU CİHAZDA TÜRETİLDİ</string>
+    <string name="session_verify_address_role">türetilen adres</string>
+    <string name="session_verify_urn">URN</string>
+    <string name="help_verify_address_title">Adresi kontrol etme</string>
+    <string name="help_verify_address_body">Bilgisayardaki adresi, bu cihazın kendisinin türettiği aşağıdaki adresle karakter karakter karşılaştırın; görseller de eşleşmelidir. Farklıysa bilgisayar ele geçirilmiş olabilir: bilgisayardaki adresi kullanmayın.\n\nOnaylamak bilgisayara yalnızca baktığınızı bildirir, eşleşip eşleşmediğini değil. İptal etmek karşılaştırmadığınızı bildirir ve bilgisayar yeniden sorabilir.</string>
+    <string name="session_verify_what_it_tells">“<xliff:g id="button" example="I have compared it">%1$s</xliff:g>” bilgisayara yalnızca baktığınızı bildirir, eşleşip eşleşmediğini değil. İptal, yeniden sormasına olanak tanır.</string>
+    <string name="session_verify_cannot_show_title">Bu adres gösterilemiyor</string>
+    <string name="session_verify_cannot_show_body">Bilgisayar, bu cihazdan okuyamadığı bir adresi göstermesini istiyor: <xliff:g id="reason" example="an address request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <string name="session_fault_unreadable_verify">uygulamanın bu sürümünün nasıl göstereceğini bilmediği bir adres isteği</string>
+    <string name="session_verify_cannot_show_stop">Durdurmak bilgisayara haber verir; böylece beklemez. Sorun sürerse bilgisayarı ve bu uygulamayı güncelleyin.</string>
+    <string name="session_verify_outcome_role">doğrulama sonucu</string>
+    <string name="session_verify_outcome_acknowledged">Adres bilgisayara geri gönderiliyor. Gördüğünüze göre hareket edin: eşleşiyorsa bilgisayar gerçek alma adresinizi gösteriyor demektir.</string>
+    <string name="session_verify_outcome_late">Çok geç — istek zaten sona ermişti; bu nedenle bilgisayar yanıt almadı.</string>
+    <string name="session_verify_outcome_session_gone">Yanıtınız gönderilemeden bilgisayarla bağlantı kesildi.</string>
+    <string name="session_verify_outcome_device_fault">Bu cihaz bu adımı gerçekleştiremedi ve bilgisayarın ne aldığını söyleyemiyor. Bilgisayardan yeniden isteyin.</string>
+
+    <!-- ui/session: the QR and BLE responder flows -->
+    <string name="session_opening">Oturum açılıyor…</string>
+    <string name="session_choose_desktop">Eşitlenecek bilgisayarı seçin</string>
+    <string name="session_scan_desktop_code">Bilgisayarın kodunu tarayın</string>
+    <string name="session_qr_title">Bilgisayarla eşitle</string>
+    <string name="session_sign_another_hint">Başka bir işlem mi var? Bu telefon doğrudan kameraya geri dönebilir.</string>
+    <string name="session_pick_one_desktop">Bu telefon birden fazla bilgisayarla eşleştirilmiş. Eşitlediğiniz bilgisayarı seçin.</string>
+    <string name="session_paired_desktops_caption">EŞLEŞTİRİLMİŞ BİLGİSAYARLAR</string>
+    <string name="session_waiting_for_answer">Yanıtınız bekleniyor…</string>
+    <string name="session_hold_up_to_camera">Bilgisayar bir sonraki adıma geçene kadar bu ekranı bilgisayarın kamerasına tutun.</string>
+    <string name="session_card_answered_next">Sonraki kodunu tara</string>
+    <string name="session_reply_shown_again">Bilgisayardan hiçbir şey gelmediği için aynı yanıt gösteriliyor. Bilgisayar ilerleyene kadar kameraya tutmaya devam edin.</string>
+    <string name="session_card_answered">Kodunu tara</string>
+    <string name="session_cancel">İptal</string>
+    <string name="session_card_answer_hint">Bilgisayar bu telefonun hangisi olduğunu soruyor. Bu yanıtı kamerasına gösterin; yeni bir kod gösterdiğinde onu tarayın.</string>
+    <string name="session_after_pairing_press_sync">Eşleştirme tamamlandı. Bilgisayarda Eşitle düğmesine basın, ardından bu telefonun kamerasını gösterdiği koda doğrultun.</string>
+    <string name="session_point_the_camera">Kamerayı bilgisayarın koduna doğrultun. Bu ekran bir yanıt gösterdiğinde altındaki düğmeye dokunun.</string>
+    <string name="session_scan_back_to_the_code">Bilgisayar kamerasını gösteriyorsa orada Koda dön seçeneğini seçin.</string>
+    <string name="session_replies_sent">Yanıtlar gönderildi</string>
+    <string name="session_done">Bitti</string>
+    <string name="session_reading_desktops">Eşleştirilmiş bilgisayarlar okunuyor…</string>
+    <string name="session_could_not_read_desktops">Eşleştirilmiş bilgisayarlar okunamadı. Geri dönüp tekrar deneyin.</string>
+    <string name="session_could_not_open">Oturum açılamadı. Geri dönüp tekrar deneyin.</string>
+    <string name="session_nfc_keep_on_reader">Bu telefonu bilgisayarın okuyucusunun üzerinde tutun: yanıtınız siz verir vermez bilgisayara iletilir.</string>
+    <string name="session_answer_not_sent">Yanıtınız bu telefonda kaydedildi ancak bilgisayara gönderilemedi. Hiçbir şey kaybolmadı — yeniden bağlandığınızda bilgisayar tekrar sorabilir.</string>
+    <string name="session_rearming">Bu telefon birazdan yeniden bulunabilir olacak. Bilgisayarı beklemek için bu ekranı açık tutun.</string>
+    <string name="session_no_card_to_answer">Bu telefonda yanıtlanacak bir bilgisayar kodu olmadığından bulunabilir olamıyor. Geri dönün ve bilgisayar ekranındaki kodu tarayın.</string>
+    <string name="session_identity_not_ready">Bu telefonun AirGap kimliği hazır olmadığından henüz bulunabilir olamıyor. Uygulamayı yeniden açın.</string>
+    <string name="session_desktop_not_answering">Bilgisayar yanıt vermedi. Artık bu telefonu listelemiyorsa yeniden eşleştirin.</string>
+    <string name="session_pair_again">Yeniden eşleştir</string>
+    <string name="session_keep_waiting">Beklemeye devam et</string>
+    <string name="session_pair_again_hint">Bu yanıtı bilgisayarın kamerasına gösterin; okunduğunda eşleştirmeye devam edin. Kodların eşleştiğini onaylayana kadar eski eşleştirme korunur.</string>
+    <string name="session_stop_waiting">Beklemeyi durdur</string>
+    <string name="session_link_lost_not_back">Bilgisayar bağlantıyı kesti ve geri dönmedi. Bu telefonu tüm eşleştirilmiş bilgisayarlar için yeniden bulunabilir yapmak üzere beklemeyi durdurun.</string>
+
+    <!-- ui/session: the confirm screen's action card: the risk, what the request does, and its standard -->
+    <string name="signing_action_caption">İŞLEM</string>
+    <string name="signing_risk_low">DÜŞÜK</string>
+    <string name="signing_risk_medium">ORTA</string>
+    <string name="signing_risk_unknown">BİLİNMİYOR</string>
+    <string name="signing_risk_high">YÜKSEK</string>
+    <string name="signing_action_message">MESAJ İMZALAMA</string>
+    <string name="signing_action_transfer">GÖNDERİM</string>
+    <string name="signing_action_token_transfer">TOKEN TRANSFERİ</string>
+    <string name="signing_action_asset_transfer">VARLIK TRANSFERİ</string>
+    <string name="signing_action_approval">HARCAMA İZNİ</string>
+    <string name="signing_action_revocation">İZİN İPTALİ</string>
+    <string name="signing_action_swap">TAKAS</string>
+    <string name="signing_action_deployment">SÖZLEŞME YAYINLAMA</string>
+    <string name="signing_action_text">METİN MESAJI</string>
+    <string name="signing_action_several">BİRDEN FAZLA İŞLEM</string>
+    <string name="signing_action_unknown">BİLİNMEYEN İŞLEM</string>
+
+    <!-- ui/session: what the device DERIVED about a transaction, in the user's words -->
+    <string name="signing_derived_caption">İMZALANACAK VERİDEN OKUNDU</string>
+    <string name="signing_transaction_caption">BU İŞLEM, İMZALANACAK VERİYE BAĞLIDIR</string>
+    <string name="signing_op_native_transfer">Gönder</string>
+    <string name="signing_op_contract_creation">Sözleşme yayınla</string>
+    <string name="signing_op_token_transfer">Token transferi</string>
+    <string name="signing_op_asset_transfer">Varlık transferi</string>
+    <string name="signing_op_allowance">Token harcama izni</string>
+    <string name="signing_op_swap">Takas</string>
+    <string name="signing_op_unknown">Bu cihazın tanımadığı bir işlem</string>
+    <string name="signing_op_message">Mesaj</string>
+    <string name="signing_row_message">Mesaj</string>
+    <string name="signing_row_memo">Not</string>
+    <string name="signing_row_memo_hex">Not baytları (hex)</string>
+    <string name="signing_row_amount">Tutar</string>
+    <string name="signing_row_spender">Yetkili adres</string>
+    <string name="signing_row_to">Alıcı</string>
+    <string name="signing_row_to_token_account">Alıcı (token hesabı)</string>
+    <string name="signing_row_token_mint">Token mint adresi</string>
+    <string name="signing_row_package">Paket</string>
+    <string name="signing_row_contract">Sözleşme</string>
+    <string name="signing_row_also_sends">Ayrıca gönderir</string>
+    <string name="signing_row_gas_limit">Gaz sınırı</string>
+    <string name="signing_row_gas_budget">Gaz bütçesi</string>
+    <string name="signing_row_fee_limit">İşlem ücreti sınırı</string>
+    <string name="signing_row_fee_cap">Ağ işlem ücreti (en fazla)</string>
+    <string name="signing_row_nonce">Nonce</string>
+    <string name="signing_row_leaving">Cüzdanınızdan çıkan</string>
+    <string name="signing_row_back_to_you">Size dönen</string>
+    <string name="signing_row_fee">İşlem ücreti</string>
+    <string name="signing_unnameable_payee">bu cihazın adlandıramadığı bir alıcı</string>
+    <string name="signing_amount_wei"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000000000000">%2$s</xliff:g> wei)</string>
+    <string name="signing_amount_lamports"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> lamports)</string>
+    <string name="signing_amount_mist"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> MIST)</string>
+    <string name="signing_amount_native_all">Bu adresteki tüm bakiye (ağ işlem ücreti hariç)</string>
+    <string name="signing_amount_sun"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> SUN)</string>
+    <string name="signing_amount_nanotons"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> nanotons)</string>
+    <string name="signing_amount_sat"><xliff:g id="amount" example="0.005">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> sat)</string>
+    <string name="signing_amount_token_scaled"><xliff:g id="amount" example="10">%1$s</xliff:g> (<xliff:g id="raw" example="10000000">%2$s</xliff:g> en küçük birim)</string>
+    <string name="signing_amount_token_unscaled"><xliff:g id="raw" example="250000">%1$s</xliff:g> en küçük birim (bu cihazın tanımadığı bir token)</string>
+    <string name="amount_named"><xliff:g id="amount" example="12.5">%1$s</xliff:g> <xliff:g id="name" example="USDC">%2$s</xliff:g></string>
+    <string name="amount_approx">≈<xliff:g id="amount" example="0.0000210001 ETH">%1$s</xliff:g></string>
+    <string name="amount_raw_wei"><xliff:g id="raw" example="120000000000000000">%1$s</xliff:g> wei</string>
+    <string name="amount_raw_lamports"><xliff:g id="raw" example="120000000">%1$s</xliff:g> lamports</string>
+    <string name="amount_raw_mist"><xliff:g id="raw" example="120000000">%1$s</xliff:g> MIST</string>
+    <string name="amount_raw_sun"><xliff:g id="raw" example="120000">%1$s</xliff:g> SUN</string>
+    <string name="amount_raw_nanotons"><xliff:g id="raw" example="120000000">%1$s</xliff:g> nanotons</string>
+    <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
+    <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> en küçük birim</string>
+    <string name="signing_item_unreadable_described_above">Bu imza tek bir girdiyi kapsar. İşlemin tamamının ne yaptığı yukarıda gösterilmiştir.</string>
+    <string name="signing_item_unreadable">Bu cihaz henüz <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> işlemlerini okuyamıyor. Yalnızca bunu bilgisayarda siz başlattıysanız onaylayın.</string>
+    <string name="signing_tx_checked">Alıcılar, tutarlar ve işlem ücreti işlemden okundu ve her imza tam olarak bunu kapsıyor.</string>
+    <string name="signing_finding_known_good_contract">Bu sözleşme, bu cihazın bilinen güvenli token’lar listesinde yer alıyor: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
+    <string name="signing_finding_known_good_coin_type">Bu coin türü, bu cihazın bilinen güvenli token’lar listesinde yer alıyor: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
+    <string name="signing_finding_unverified_contract"><xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> sözleşmesi, bu cihazın bilinen token’lar kısa listesinde yer almıyor. Bu durum tek başına bir uyarı değildir.</string>
+    <string name="signing_finding_unverified_coin_type"><xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> coin türü, bu cihazın bilinen token’lar kısa listesinde yer almıyor. Bu durum tek başına bir uyarı değildir.</string>
+    <string name="signing_finding_allowance">Bu işlem token taşımaz. <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> adresine token’larınızı sizin adınıza taşıma konusunda süresiz yetki verir; siz iptal edene kadar bu yetki geçerli kalır.</string>
+    <string name="signing_finding_allowance_revoked">Bu işlem token taşımaz. <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> adresinin harcama iznini sıfırlar; böylece artık token’larınızı sizin adınıza taşıyamaz.</string>
+    <string name="signing_finding_allowance_zero">Bu işlem token taşımaz. <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> adresi için sıfır tutar belirtir ve bu cihaz bunun harcama iznini sonlandırıp sonlandırmadığını bilemez.</string>
+    <string name="signing_finding_unlimited_allowance">Harcama izni sınırsızdır: <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> adresi, şimdi veya gelecekte sahip olacağınız bu türdeki tüm token’ları istediği zaman taşıyabilir.</string>
+    <string name="signing_finding_allowance_additive">Bu tutar, <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> adresinin varsa mevcut harcama iznine eklenir. Onun yerine geçmez ve sıfır tutar izni iptal etmez.</string>
+    <string name="signing_finding_implausible_gas">Bu işlem kendini transfer olarak gösteriyor ancak <xliff:g id="gas" example="250000">%1$s</xliff:g> gaz ayırıyor — bir transferin harcayabileceğinden çok daha fazla. Çağrının adlandırmadığı başka bir şey yapıyor.</string>
+    <string name="signing_finding_unrecognised_call">Bu cihaz <xliff:g id="call" example="0xa9059cbb">%1$s</xliff:g> çağrısını tanımıyor. Neyin imzalanacağını gösterebilir ama ne yaptığını söyleyemez.</string>
+    <string name="signing_finding_unnamed_token_sui">Bu cihaz bunun ne taşıdığını bilemez: bu ağda bir nesnenin türü imzalanacak verinin içinde yer almaz.</string>
+    <string name="signing_finding_unnamed_token_ton">Bu cihaz bunun hangi token’ı taşıdığını bilemez: jetton cüzdanınızın token’ı zincir üzerindedir, mesajın içinde değil.</string>
+    <string name="signing_finding_unnamed_token">Bu cihaz bunun hangi token’ı taşıdığını bilemez: token hesaplarının token’ı zincir üzerindedir, baytların içinde değil.</string>
+    <string name="signing_finding_unresolved_account_sui"><xliff:g id="step" example="2">%1$s</xliff:g> numaralı adım için adres gösterilmiyor: daha önceki bir adımın çıktısına gönderim yapıyor ve bu yalnızca çalıştırıldığında belli olur.</string>
+    <string name="signing_finding_unresolved_account"><xliff:g id="instruction" example="2">%1$s</xliff:g> numaralı yönergenin kullandığı bir hesap için adres gösterilmiyor: zincir üzerindeki bir arama tablosundan geliyor.</string>
+    <plurals name="signing_finding_multiple_transfers">
+        <item quantity="one">Bu işlem <xliff:g id="count" example="21">%1$s</xliff:g> ayrı noktada değer taşıyor; bu nedenle tek bir tutar veya alıcı gösterilmiyor.</item>
+        <item quantity="other">Bu işlem <xliff:g id="count" example="3">%1$s</xliff:g> ayrı noktada değer taşıyor; bu nedenle tek bir tutar veya alıcı gösterilmiyor.</item>
+    </plurals>
+    <string name="signing_finding_transaction_not_supplied">Bilgisayar yalnızca imzalanacak parçaları gönderdi, işlemin kendisini göndermedi. Yalnızca bunu bilgisayarda siz başlattıysanız onaylayın.</string>
+    <string name="signing_finding_transaction_not_bound">Gönderilen işlem, imzalamanız istenen işlem değil. Neden farklı olduklarını tam olarak bilmiyorsanız reddedin.</string>
+    <string name="signing_finding_text_may_call">Bu işlem yukarıdaki metni hesaba gönderir. O hesap kod çalıştırıyorsa metin bir çağrıya dönüşür — bu cihaz hangisi olduğunu kontrol edemez.</string>
+    <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> bir sistem adresidir: oraya gönderilen değer kaybolur, mahsur kalır veya yönlendirilir.</string>
+    <string name="signing_finding_signature_never_expires">Bu imzanın süresi hiç dolmaz: <xliff:g id="nonce_account" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> nonce hesabı ilerleyene kadar, bu imzaya sahip olan herkes işlemi istediği zaman gönderebilir.</string>
+    <string name="signing_finding_signature_never_expires_unresolved">Bu imzanın süresi hiç dolmaz: nonce hesabı ilerleyene kadar, bu imzaya sahip olan herkes işlemi istediği zaman gönderebilir.</string>
+    <string name="signing_finding_control_handed_over">Bu işlem bir hesabın kontrolünü <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> adresine devreder. Şu anda hiçbir şey çıkmaz ancak bundan sonra <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> adresi hesaptaki her şeyi taşıyabilir.</string>
+    <string name="signing_finding_control_handed_over_none">Bu işlem bir hesabı kimin kontrol ettiğini değiştirir: hesap üzerindeki bir yetki kaldırılır. Şu anda hiçbir şey çıkmaz.</string>
+    <string name="signing_finding_account_closed_to_other">Bu işlem bir token hesabını kapatır ve bakiyesini imzaladığınız hesaba değil, <xliff:g id="recipient" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> adresine gönderir.</string>
+    <string name="signing_finding_account_closed_to_other_unresolved">Bu işlem bir token hesabını kapatır ve bakiyesini buradaki imzalayanlardan biri olmayan, arama tablosundaki bir hesaba gönderir.</string>
+
+    <!-- device/ -->
+    <string name="link_locked">Eşitlemek için uygulamanın kilidini açın.</string>
+    <string name="link_not_paired">Önce bir bilgisayar eşleştirin, ardından eşitleyin.</string>
+    <string name="link_busy">Başka bir bağlantı meşgul — kapatıp tekrar deneyin.</string>
+    <string name="link_busy_pairing">Bu telefon şu anda eşleştirme yapıyor. Önce o eşleştirmeyi tamamlayın veya iptal edin.</string>
+    <string name="link_busy_with">Bu telefon hâlâ “<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” bilgisayarıyla işlemi tamamlıyor. Biraz bekleyin veya o bağlantıyı kapatıp tekrar deneyin.</string>
+    <string name="link_busy_with_unnamed">Bu telefon hâlâ başka bir bilgisayarla işlemi tamamlıyor. Biraz bekleyin veya o bağlantıyı kapatıp tekrar deneyin.</string>
+    <string name="link_not_this_desktop">Bu telefon o bilgisayarla eşleştirilmemiş. Önce onu eşleştirin veya bildiğiniz bilgisayarlardan birini seçin.</string>
+
+    <!-- ui/onboarding -->
+    <string name="onboarding_welcome_title">AirNox Vault</string>
+    <string name="onboarding_get_started">Başla</string>
+    <string name="onboarding_welcome_lead">AirNox Wallet için çevrimdışı bir imzalayıcı: bu uygulama asla internete bağlanmaz.</string>
+    <string name="onboarding_role_seeds_title">Tohumlar bu telefonda kalır</string>
+    <string name="onboarding_role_seeds_body">Burada oluşturulur ve saklanır; bilgisayar onları asla görmez.</string>
+    <string name="onboarding_role_desktop_title">Bilgisayar hazırlar</string>
+    <string name="onboarding_role_desktop_body">Bilgisayarınızdaki AirNox Wallet işlemleri hazırlar.</string>
+    <string name="onboarding_role_sign_title">Bu telefon imzalar</string>
+    <string name="onboarding_role_sign_body">Ayrıntıları burada kontrol ettikten sonra QR, Bluetooth veya NFC üzerinden.</string>
+    <string name="onboarding_password_title">Uygulama parolasını belirleyin</string>
+    <string name="onboarding_continue">Devam et</string>
+    <string name="onboarding_password_hint">Bu telefondaki cüzdanlarınızı şifreler; kimse kurtaramaz veya sıfırlayamaz.</string>
+    <string name="onboarding_password">Parola</string>
+    <string name="onboarding_password_confirm">Parolayı onayla</string>
+    <string name="onboarding_password_advisory">Devam edebilirsiniz ancak daha güçlü bir parola daha güvenlidir.</string>
+    <string name="onboarding_password_refused_plain">Bu parola çok zayıf. Daha uzun yapın veya daha fazla karakter türü karıştırın.</string>
+    <string name="onboarding_password_refused">Bu parola çok zayıf. Yukarıdaki maddelerden başlayın.</string>
+    <string name="help_app_password_title">Uygulama parolanız</string>
+    <string name="help_app_password_body">Uygulama parolanız bu telefondaki cüzdanları şifreler ve sonuç bir donanım anahtarıyla sarılır. Sunucu yoktur; bu nedenle kimse parolanızı kurtaramaz veya sıfırlayamaz.\n\nGüçlü bir parola, en az iki türden (küçük harf, büyük harf, rakam, sembol) oluşan en az 12 karakter veya üç türden oluşan 8 karakter içerir; 20 karakter veya daha uzun bir parola tümcesinde karışım gerekmez. Aynı karakteri üç kez art arda kullanmaktan kaçının.</string>
+    <string name="onboarding_password_mismatch">Parolalar eşleşmiyor.</string>
+    <string name="onboarding_strength_role">parola gücü</string>
+    <string name="onboarding_strength_weak">Zayıf</string>
+    <string name="onboarding_strength_fair">Orta</string>
+    <string name="onboarding_strength_good">İyi</string>
+    <string name="onboarding_strength_strong">Güçlü</string>
+    <plurals name="onboarding_policy_min_length">
+        <item quantity="one">En az <xliff:g id="length" example="1">%1$d</xliff:g> karakter kullanın.</item>
+        <item quantity="other">En az <xliff:g id="length" example="12">%1$d</xliff:g> karakter kullanın.</item>
+    </plurals>
+    <string name="onboarding_policy_classes">Şunlardan en az <xliff:g id="classes" example="3">%1$d</xliff:g> türünü karıştırın: küçük harf, büyük harf, rakam, sembol.</string>
+    <plurals name="onboarding_policy_identical_run">
+        <item quantity="one">Aynı karakteri art arda <xliff:g id="run" example="1">%1$d</xliff:g> veya daha fazla kez kullanmaktan kaçının.</item>
+        <item quantity="other">Aynı karakteri art arda <xliff:g id="run" example="4">%1$d</xliff:g> veya daha fazla kez kullanmaktan kaçının.</item>
+    </plurals>
+    <string name="onboarding_unlock_title">Cihaz kilidi açma</string>
+    <string name="onboarding_unlock_lead">Her kilit açmada ikisi birden istenir ve bu kapatılamaz.</string>
+    <string name="onboarding_unlock_row_password">Uygulama parolası</string>
+    <string name="onboarding_unlock_row_password_body">Az önce belirlediğiniz parola</string>
+    <string name="onboarding_unlock_row_device">Parmak izi veya ekran kilidi</string>
+    <string name="onboarding_unlock_row_device_body">Android 11 ve sonrasında ekran kilidi de geçerlidir.</string>
+    <string name="onboarding_unlock_final">“Devam et” sonrasında parola değiştirilemez.</string>
+    <string name="onboarding_unlock_reenrol">Sonradan eklenen bir parmak izi de parolanızla birlikte kasayı açar. Ekran kilidinizi gizli tutun.</string>
+    <string name="help_device_unlock_title">Biyometri ile kilit açma</string>
+    <string name="help_device_unlock_body">Kilidi açmak için önce uygulama parolanız, ardından bu telefonun kendi denetimi istenir: biyometri veya Android 11 ve sonrasında ekran kilidiniz. Tek bir denetim donanım anahtarını kısa süreliğine açar; böylece tek bir kilit açma, soğuk olarak işaretlenmemiş tüm cüzdanları açar.\n\nBu telefona kayıtlı herhangi bir parmak izi (sonradan eklenenler dâhil) uygulama parolanızla birlikte kasayı açar; telefonun güvenli saydığı yüz tanıma da aynı şekilde çalışır. Kimsenin parmak izi veya yüz eklemesine izin vermeyin; ekran kilidinizi ve uygulama parolanızı yalnızca kendinize saklayın.\n\nTelefon kaybolursa cüzdanları yalnızca kurtarma ifadeniz geri yükleyebilir.</string>
+    <string name="onboarding_add_wallet_title">Cüzdan ekleyin</string>
+    <string name="onboarding_add_wallet_lead">İlk cüzdanınız; Cüzdanlar sekmesinden daha fazlasını ekleyebilirsiniz.</string>
+    <string name="onboarding_add_wallet_local">Her iki durumda da kurtarma ifadesi bu telefondan asla çıkmaz.</string>
+    <string name="onboarding_create_title">Yeni cüzdan oluştur</string>
+    <string name="onboarding_create_subtitle">Bu telefonda yeni bir kurtarma ifadesi oluşturun.</string>
+    <string name="onboarding_import_title">Mevcut cüzdanı içe aktar</string>
+    <string name="onboarding_import_subtitle">Zaten sahip olduğunuz bir kurtarma ifadesiyle geri yükleyin.</string>
+    <string name="onboarding_length_title">İfade uzunluğu</string>
+    <string name="onboarding_length_hint">Hepsi standart BIP-39 biçimindedir; uzunluğu sonradan değiştiremezsiniz.</string>
+    <plurals name="onboarding_length_words">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> kelime</item>
+        <item quantity="other"><xliff:g id="words" example="24">%1$d</xliff:g> kelime</item>
+    </plurals>
+    <string name="onboarding_length_entropy"><xliff:g id="bits" example="256">%1$d</xliff:g> bit entropi</string>
+    <string name="onboarding_entropy_refused">Bu telefonun rastgelelik kaynağı kendi testinden geçemediği için kurtarma ifadesi oluşturulmadı. Tekrar deneyin; sorun sürerse bu telefonda cüzdan tutmayın.</string>
+    <string name="onboarding_generate_failed">Kurtarma ifadesi oluşturulamadı (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>). Hiçbir şey oluşturulmadı; tekrar deneyin.</string>
+    <string name="onboarding_phrase_title">Kurtarma ifadeniz</string>
+    <string name="onboarding_phrase_written">Not aldım</string>
+    <string name="onboarding_phrase_regenerate">Yeniden oluştur</string>
+    <string name="onboarding_try_again">Tekrar dene</string>
+    <string name="onboarding_checking_entropy">Bu telefonun rastgelelik kaynağı kontrol ediliyor…</string>
+    <string name="onboarding_generating">Kurtarma ifadeniz oluşturuluyor…</string>
+    <string name="onboarding_phrase_warning">Kelimeleri sırasıyla bir yere yazın ve çevrimdışı saklayın. Asla paylaşmayın. Kaybolurlarsa kimse kurtaramaz.</string>
+    <string name="onboarding_confirm_title">İfadenizi onaylayın</string>
+    <string name="onboarding_confirm">Onayla</string>
+    <string name="onboarding_confirm_hint">Yazdığınız kurtarma ifadesinden şu kelimeleri girin: #<xliff:g id="first" example="2">%1$d</xliff:g>, #<xliff:g id="second" example="5">%2$d</xliff:g>, #<xliff:g id="third" example="9">%3$d</xliff:g>.</string>
+    <string name="onboarding_confirm_rule">Üç kelimenin tamamı eşleştiğinde “Onayla” etkinleşir.</string>
+    <string name="onboarding_word_n">Kelime #<xliff:g id="position" example="7">%1$d</xliff:g></string>
+    <string name="onboarding_import_title_screen">Cüzdanı içe aktar</string>
+    <string name="onboarding_import">İçe aktar</string>
+    <string name="onboarding_hex_seed">Hex tohum</string>
+    <string name="onboarding_recovery_phrase">Kurtarma ifadesi</string>
+    <string name="onboarding_passphrase">Ek parola (isteğe bağlı)</string>
+    <string name="onboarding_import_local_only">Yalnızca bu telefonda girilir. Bilgisayar kurtarma ifadenizi asla görmez.</string>
+    <string name="onboarding_name_title">Cüzdanınıza ad verin</string>
+    <string name="onboarding_finish">Bitir</string>
+    <string name="onboarding_wallet_name">Cüzdan adı</string>
+    <string name="onboarding_name_hint">En fazla 24 karakter; eşleştirilmiş bilgisayarlar da bu adı görür.</string>
+    <string name="onboarding_cold_wallet">Soğuk cüzdan</string>
+    <string name="onboarding_cold_wallet_hint">Siz elle kilidini açana kadar kilitli kalır.</string>
+    <string name="onboarding_default_wallet_name">Cüzdan <xliff:g id="ordinal" example="2">%1$d</xliff:g></string>
+    <string name="onboarding_done_title">Cüzdan hazır</string>
+    <string name="onboarding_pair_desktop">Bilgisayar eşleştir</string>
+    <string name="onboarding_later">Daha sonra eşleştir</string>
+    <string name="onboarding_done_sealed">“<xliff:g id="name" example="Main">%1$s</xliff:g>” hazır. Tohumu parolanızla mühürlendi ve bu telefonda kalır.</string>
+    <string name="onboarding_done_next">Sonraki adım: Cihazlar sekmesinde bilgisayar uygulamasını eşleştirin ve görebileceği cüzdanları seçin.</string>
+    <string name="onboarding_sealing_title">Cüzdanınız korunuyor</string>
+    <string name="onboarding_sealing_body">Tohum uygulama parolanızla şifreleniyor. Bu telefondan asla çıkmaz.</string>
+    <string name="onboarding_exists_title">Cüzdan zaten ekli</string>
+    <string name="onboarding_ok">Tamam</string>
+    <string name="onboarding_exists_body">Bu kurtarma ifadesi bu telefonda zaten bulunan bir cüzdanla eşleşiyor. Hiçbir değişiklik yapılmadı.</string>
+    <string name="onboarding_seal_failed_title">Cüzdan koruma altına alınamadı</string>
+    <string name="onboarding_seal_failed_body">Cüzdan donanımda koruma altına alınamadı. Bir ekran kilidinin ayarlı olduğundan emin olun (eski telefonlarda biyometri de gerekir), ardından tekrar deneyin.</string>
+    <string name="onboarding_seal_failed_memory">Cüzdanınızı şifrelemek için yeterli boş bellek yok. Diğer uygulamaları kapatıp tekrar deneyin. Hiçbir şey kaydedilmedi.</string>
+    <string name="onboarding_use_word">“<xliff:g id="word" example="abandon">%1$s</xliff:g>” kelimesini kullan</string>
+    <plurals name="onboarding_word_count">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> kelime</item>
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> kelime</item>
+    </plurals>
+    <plurals name="onboarding_word_count_unknown">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> kelime · <xliff:g id="unknown" example="1">%3$d</xliff:g> kelime listede yok</item>
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> kelime · <xliff:g id="unknown" example="2">%3$d</xliff:g> kelime listede yok</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> kelime</item>
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> kelime</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length_unknown">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> kelime · <xliff:g id="unknown" example="1">%2$d</xliff:g> kelime listede yok</item>
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> kelime · <xliff:g id="unknown" example="2">%2$d</xliff:g> kelime listede yok</item>
+    </plurals>
+    <string name="onboarding_seed_mode_bip39">BIP-39</string>
+    <string name="onboarding_seed_mode_bip39_detail">Standart kurtarma ifadesi — BTC, EVM, TRON, Solana, Sui</string>
+    <string name="onboarding_seed_mode_ton">TON kurtarma ifadesi</string>
+    <string name="onboarding_seed_mode_ton_detail">TON 24 kelimelik kurtarma ifadesi</string>
+    <string name="onboarding_seed_mode_raw">Ham HD tohum</string>
+    <string name="onboarding_seed_mode_raw_detail">Gelişmiş — ham bir hex tohum içe aktarın</string>
+
+    <!-- transport: what the Bluetooth peripheral tells the person -->
+    <string name="ble_peripheral_unavailable">Bu telefonun Bluetooth donanımı telefonu bir bilgisayar için bulunabilir yapamıyor. Bunun yerine QR kodu bağlantısını kullanın.</string>
+    <string name="ble_could_not_start">Bu telefonda Bluetooth başlatılamadı. Bluetooth’u kapatıp açın, ardından tekrar deneyin.</string>
+    <string name="ble_advertise_failed">Bu telefon Bluetooth üzerinden bulunabilir olamadı. Bluetooth’u kapatıp açın, ardından tekrar deneyin.</string>
+    <string name="ble_could_not_send">Bu telefon Bluetooth üzerinden bilgisayara veri gönderemedi. Daha yakına gelip tekrar deneyin.</string>
+    <string name="ble_link_failed">Bilgisayarla Bluetooth bağlantısı başarısız oldu ve kesildi. Bilgisayardan yeniden başlatın.</string>
+
+    <!-- transport: the NFC service, as Android's NFC settings list it -->
+    <string name="nfc_service_description">AirNox Vault: NFC üzerinden bilgisayar bağlantısı</string>
+</resources>

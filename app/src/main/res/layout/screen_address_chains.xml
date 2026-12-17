@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A wallet's networks and how many addresses it holds on each, answered from the metadata store, so a locked
+     wallet still says what it holds: the locked notice and its Unlock above the master key's row, then one
+     item_address_chain per network. The title is the wallet's name, set at run time. -->
+<app.airnox.vault.ui.shell.WorkspaceScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/address_home_addresses"
+    app:showBack="true"
+    tools:title="Main">
+
+    <LinearLayout
+        android:id="@+id/locked"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:divider="@drawable/gap_content"
+        android:orientation="vertical"
+        android:showDividers="middle"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <app.airnox.vault.ui.components.NoticeView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/address_chains_locked"
+            app:noticeTone="warning" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/unlock"
+            style="@style/Widget.AirNox.Button.LowEmphasis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/address_chains_unlock" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/master_key_row"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_master_key_row"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/row_padding_h"
+        android:paddingVertical="@dimen/row_padding_v">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/master_key_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.AirNox.TitleS"
+                android:textColor="?attr/anxColorTextPrimary"
+                tools:text="@string/address_master_key_row" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/master_key_identity"
+                style="@style/Widget.AirNox.TextView.Mono"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xxs"
+                android:textAppearance="@style/TextAppearance.AirNox.Micro.Figures"
+                android:textColor="?attr/anxColorAccentTextSoft"
+                tools:text="@string/address_master_key_identity" />
+        </LinearLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:text="@string/glyph_chevron_right"
+            android:textAppearance="@style/TextAppearance.AirNox.Title"
+            android:textColor="?attr/anxColorTextTertiary" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/networks"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+</app.airnox.vault.ui.shell.WorkspaceScaffoldLayout>

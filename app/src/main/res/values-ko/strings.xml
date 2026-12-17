@@ -1,0 +1,981 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">AirNox Vault</string>
+
+    <!-- ui/components -->
+    <string name="components_back">뒤로</string>
+    <string name="components_help">도움말</string>
+    <string name="components_help_about">자세히 알아보기</string>
+    <string name="components_help_about_topic"><xliff:g id="topic" example="Code backing">%1$s</xliff:g> 정보</string>
+    <string name="components_close">닫기</string>
+    <string name="components_open_menu">메뉴 열기</string>
+    <string name="components_select"><xliff:g id="label" example="Bluetooth">%1$s</xliff:g> 선택</string>
+    <string name="components_show">표시</string>
+    <string name="components_copy_address">주소 복사</string>
+    <string name="components_address_foreign_characters">경고: 이 주소에는 일반 주소에 쓰이지 않는 문자가 포함되어 있으며 코드로 표시됩니다</string>
+    <string name="components_hash_picture">주소 그림, <xliff:g id="tag" example="K7Q-M2X">%1$s</xliff:g></string>
+    <string name="components_step_chip"><xliff:g id="step" example="2">%1$d</xliff:g> / <xliff:g id="steps" example="5">%2$d</xliff:g></string>
+    <string name="components_frames">프레임</string>
+    <plurals name="components_frames_progress">
+        <item quantity="other"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (<xliff:g id="left" example="28">%3$d</xliff:g>개 남음, <xliff:g id="percent" example="30">%4$d</xliff:g>%%)</item>
+    </plurals>
+    <string name="components_frames_waiting">첫 번째 프레임 대기 중…</string>
+    <string name="components_codes_read">읽은 코드</string>
+    <string name="components_foreign_symbol">AirNox의 QR 코드가 아닙니다. 카메라를 AirNox Wallet 창에 맞추세요.</string>
+    <string name="components_qr_backing_hint">컴퓨터에서 인식하지 못하면 코드 배경을 어둡게 하세요:</string>
+    <string name="components_qr_code">QR 코드</string>
+    <string name="components_obscured_touch">다른 앱이 AirNox Vault 위에 표시되고 있습니다. 계속하려면 해당 앱을 닫으세요.</string>
+
+    <!-- ui/camera -->
+    <string name="camera_rationale">컴퓨터의 코드를 스캔하려면 카메라 권한이 필요합니다. 영상은 녹화되거나 저장되지 않습니다.</string>
+    <string name="camera_refused">카메라가 꺼져 있어 코드를 스캔할 수 없습니다. 시스템 설정에서 권한을 허용하세요.</string>
+    <string name="camera_allow">카메라 허용</string>
+    <string name="camera_could_not_start">카메라를 시작할 수 없습니다: <xliff:g id="reason" example="Camera in use">%1$s</xliff:g></string>
+    <string name="camera_no_back_camera">이 휴대전화에는 사용할 수 있는 후면 카메라가 없습니다(<xliff:g id="reason" example="no back-facing lens">%1$s</xliff:g>).</string>
+
+    <!-- ui/lock -->
+    <string name="lock_title">잠김</string>
+    <string name="lock_unlock">잠금 해제</string>
+    <string name="lock_unlocking">잠금 해제 중…</string>
+    <string name="lock_password">비밀번호</string>
+    <string name="lock_wrong_password">비밀번호가 올바르지 않습니다. 확인 후 다시 시도하세요.</string>
+    <string name="lock_vault_unavailable">이 휴대전화에서 지갑을 열 수 없습니다. 앱을 닫고 다시 열어 시도하세요.</string>
+    <string name="lock_vault_old_format">이 버전에서는 이전 버전에서 봉인된 지갑을 열 수 없습니다. 앱 저장공간을 지운 뒤 각 지갑의 복구 구문으로 복원하세요.</string>
+    <string name="lock_vault_key_lost">이 휴대전화에서 지갑 키가 유실되었을 수 있습니다. 휴대전화를 재시작해 보시고, 문제가 반복되면 앱 저장공간을 지운 뒤 복구 구문으로 각 지갑을 복원하세요.</string>
+    <string name="lock_clear_storage">저장공간을 지우면 이 휴대전화의 모든 지갑, 페어링 및 라벨이 삭제됩니다. 설정 > 앱 > AirNox Vault > 저장공간에서 찾을 수 있습니다.</string>
+    <string name="lock_auth_error">지금은 생체 인증을 사용할 수 없습니다. 잠겨 있거나 설정되지 않았을 수 있습니다. 휴대전화 잠금을 해제하거나 생체 인증을 설정한 후 다시 시도하세요.</string>
+    <string name="lock_out_of_memory">비밀번호를 확인하기에 여유 메모리가 부족합니다. 다른 앱을 닫고 다시 시도하세요. 이번 시도는 횟수에 포함되지 않았습니다.</string>
+    <string name="lock_vault_damaged">이 지갑의 봉인된 시드를 열 수 없습니다. 손상되었거나 다른 곳에서 봉인되었습니다. 복구 구문으로 복원하세요.</string>
+    <plurals name="lock_wait_seconds">
+        <item quantity="other">비밀번호 입력 오류가 너무 많습니다. <xliff:g id="seconds" example="30">%1$d</xliff:g>초 후에 다시 시도하세요.</item>
+    </plurals>
+    <plurals name="lock_wait_minutes">
+        <item quantity="other">비밀번호 입력 오류가 너무 많습니다. <xliff:g id="minutes" example="4">%1$d</xliff:g>분 후에 다시 시도하세요.</item>
+    </plurals>
+    <string name="lock_required_title">화면 잠금 설정</string>
+    <string name="lock_required_open_settings">설정 열기</string>
+    <string name="lock_required_caption">필수</string>
+    <string name="lock_required_body">시스템 설정에서 화면 잠금(PIN, 패턴 또는 비밀번호)을 설정한 뒤 여기로 돌아오세요.</string>
+    <string name="help_lock_required_title">화면 잠금이 필요한 이유</string>
+    <string name="help_lock_required_body">AirNox Vault는 이 휴대전화의 하드웨어 키로 지갑 시드를 봉인합니다. Android는 화면 잠금이 설정된 휴대전화에서 잠금이 해제된 상태일 때만 해당 키의 사용을 허용합니다.\n\n화면 잠금이 없으면 시드를 안전하게 보관할 수 없으므로 앱이 이 화면에서 대기합니다. 시스템 설정에서 PIN, 패턴 또는 비밀번호를 설정하고 돌아오면 앱이 자동으로 다시 확인합니다.</string>
+
+    <!-- ui/shell -->
+    <string name="shell_tab_wallets">지갑</string>
+    <string name="shell_tab_scan">스캔</string>
+    <string name="shell_tab_devices">기기</string>
+    <string name="shell_device_status">기기 상태</string>
+    <string name="shell_status_idle">대기 중</string>
+    <string name="shell_status_findable">검색 가능</string>
+    <string name="shell_status_connected">연결됨</string>
+    <string name="shell_status_syncing">동기화 중</string>
+    <string name="shell_status_pairing">페어링 중</string>
+    <string name="shell_status_bluetooth_off">블루투스 꺼짐</string>
+    <string name="shell_locked_not_sent">“<xliff:g id="wallet" example="Main">%1$s</xliff:g>” 지갑이 잠겨 있어 마지막 동기화에서 주소를 보내지 못했습니다. 지갑 탭에서 잠금 해제한 뒤 다시 동기화하세요.</string>
+    <string name="nav_lock">잠금</string>
+    <string name="nav_drawer_title">메뉴</string>
+
+    <!-- ui/about -->
+    <string name="about_title">앱 정보</string>
+    <string name="about_version">버전 <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
+    <string name="about_body">네트워크에 전혀 연결되지 않는 오프라인 에어갭 서명기입니다.</string>
+
+    <!-- ui/settings -->
+    <string name="settings_title">설정</string>
+    <string name="settings_appearance">화면 표시</string>
+    <string name="settings_theme">테마</string>
+    <string name="settings_theme_hint">자동은 휴대전화 테마를 따릅니다</string>
+    <string name="settings_linked_hint">컴퓨터가 연결된 동안에는 변경할 수 없습니다.</string>
+    <string name="settings_language_section">언어</string>
+    <string name="settings_language">앱 언어</string>
+    <string name="settings_language_system">시스템 기본값</string>
+    <string name="settings_security">보안</string>
+    <string name="settings_autolock">자동 잠금</string>
+    <string name="settings_autolock_hint">앱에서 나간 후</string>
+    <string name="settings_journal_size">기록 크기</string>
+    <string name="settings_journal_size_hint">가득 차면 가장 오래된 항목부터 삭제됩니다</string>
+    <plurals name="settings_journal_size_value">
+        <item quantity="other"><xliff:g id="count" example="1024">%1$d</xliff:g>개 항목</item>
+    </plurals>
+    <string name="settings_journal_shrink_title">오래된 항목을 삭제할까요?</string>
+    <plurals name="settings_journal_shrink_body">
+        <item quantity="other">가장 오래된 항목 <xliff:g id="count" example="1024">%1$d</xliff:g>개가 지금 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</item>
+    </plurals>
+    <plurals name="settings_journal_shrink_unknown">
+        <item quantity="other">최신 <xliff:g id="count" example="1024">%1$d</xliff:g>개보다 오래된 항목은 삭제됩니다. 이 작업은 되돌릴 수 없습니다.</item>
+    </plurals>
+    <string name="settings_journal_shrink_confirm">항목 삭제</string>
+    <string name="settings_journal_shrink_cancel">취소</string>
+    <string name="settings_unlock_caption">지갑을 열 때는 이 휴대전화의 본인 확인도 함께 요청되며, 이 기능은 끌 수 없습니다.</string>
+    <string name="help_unlock_title">지갑 보호 방식</string>
+    <string name="help_unlock_body">지갑을 열려면 앱 비밀번호를 입력한 뒤 이 휴대전화의 본인 확인을 거쳐야 합니다. 생체 인증이 사용되며 Android 11 이상에서는 화면 잠금도 사용할 수 있습니다. 이 확인은 하드웨어 키에 연결되어 있어 끌 수 없습니다.\n\n시드는 앱 비밀번호로 봉인된 뒤 해당 하드웨어 키로 감싸 보관되며, 이 휴대전화 밖으로 절대 나가지 않습니다.</string>
+    <string name="settings_scanning">스캔</string>
+    <string name="settings_qr_backing">코드 배경</string>
+    <string name="settings_qr_backing_hint">코드가 스캔되지 않을 때</string>
+    <string name="help_qr_backing_title">코드 배경</string>
+    <string name="help_qr_backing_body">코드 배경은 이 휴대전화가 컴퓨터 카메라에 보여 주는 각 코드 뒤의 밝은 사각형 영역입니다.\n\n카메라가 밝은 화면 가까이 있으면 노출이 흰색에 맞춰집니다. 그러면 흰색 빛이 어두운 사각형으로 번져 코드가 스캔되지 않습니다.\n\n컴퓨터가 코드를 읽지 못하면 ‘부드럽게’ 또는 ‘어둡게’를 선택하세요. 밝게 하는 것보다 어두운 코드 배경이 더 효과적인 경우가 많습니다.</string>
+    <string name="settings_qr_frame_time">프레임 시간</string>
+    <string name="settings_qr_frame_time_hint">컴퓨터가 프레임을 놓치면 더 길게 설정하세요.</string>
+    <string name="help_qr_frame_time_title">프레임 시간</string>
+    <string name="help_qr_frame_time_body">프레임 시간은 애니메이션 코드의 각 프레임이 화면에 유지되는 시간입니다.\n\n컴퓨터가 프레임을 계속 놓치면 시간을 더 길게 설정하세요. 프레임 시간이 짧으면 전송이 더 빨리 끝납니다.\n\n컴퓨터 화면에도 별도의 설정이 있습니다.</string>
+    <string name="settings_qr_frame_time_value"><xliff:g id="millis" example="250">%1$d</xliff:g> ms</string>
+    <string name="settings_theme_light">라이트</string>
+    <string name="settings_theme_dark">다크</string>
+    <string name="settings_theme_auto">자동</string>
+    <string name="settings_autolock_immediately">즉시</string>
+    <string name="settings_autolock_1_min">1분 후</string>
+    <string name="settings_autolock_5_min">5분 후</string>
+    <string name="settings_autolock_manual">수동만 사용</string>
+    <string name="settings_qr_backing_normal">보통</string>
+    <string name="settings_qr_backing_soft">부드럽게</string>
+    <string name="settings_qr_backing_dim">어둡게</string>
+
+    <!-- ui/wallets -->
+    <string name="wallets_title">지갑</string>
+    <string name="wallets_add">지갑 추가</string>
+    <string name="wallets_hint">시드는 이 휴대전화 밖으로 나가지 않습니다. 페어링된 컴퓨터에는 지갑 이름과 주소만 표시됩니다.</string>
+    <string name="wallets_rename">이름 변경</string>
+    <string name="wallets_info">지갑 정보</string>
+    <string name="wallets_lock">이 지갑 잠금</string>
+    <string name="wallets_mark_cold">콜드 지갑으로 표시</string>
+    <string name="wallets_mark_hot">핫 지갑으로 표시</string>
+    <string name="wallets_open"><xliff:g id="wallet" example="Main">%1$s</xliff:g> 열기</string>
+    <string name="wallets_actions_for"><xliff:g id="wallet" example="Main">%1$s</xliff:g> 작업</string>
+    <string name="wallets_row_identity">키 지문 <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · <xliff:g id="seed_kind" example="BIP-39">%2$s</xliff:g></string>
+    <string name="wallets_locked_mark">잠김</string>
+    <string name="wallets_row_locked">이 휴대전화에서 잠겨 있습니다. 잠금 해제하기 전에는 컴퓨터에 주소가 전달되지 않습니다.</string>
+    <string name="wallets_row_asked_locked">잠겨 있는 동안 마지막 동기화에서 주소를 요청했습니다. 잠금 해제한 뒤 다시 동기화하세요.</string>
+    <string name="wallets_unlock">잠금 해제</string>
+    <string name="wallets_unlocking">잠금 해제 중…</string>
+    <string name="wallets_rename_title">지갑 이름 변경</string>
+    <string name="wallets_rename_field">지갑 이름</string>
+    <string name="wallets_rename_hint">최대 24자; 페어링된 컴퓨터에도 이 이름이 표시됩니다.</string>
+    <string name="wallet_name_taken">같은 이름의 지갑이 이미 있습니다.</string>
+    <string name="wallets_cancel">취소</string>
+    <string name="wallets_delete_title">‘<xliff:g id="wallet" example="Main">%1$s</xliff:g>’ 지갑을 삭제할까요?</string>
+    <string name="wallets_delete_body">이 휴대전화에서 시드가 제거됩니다. 복구 구문이 없으면 자산을 되찾을 수 없습니다.</string>
+    <string name="help_wallet_delete_title">지갑 삭제</string>
+    <string name="help_wallet_delete_body">삭제하면 이 휴대전화에서 해당 지갑의 시드가 제거됩니다. 복구 구문이 있어야만 복원할 수 있으며, 구문이 없으면 자산을 되찾을 수 없습니다.\n\n컴퓨터의 보기 전용 지갑 사본은 더 이상 작동하지 않습니다.\n\n이 휴대전화는 지갑이 삭제되었다는 기록을 남겨 두므로, 페어링된 컴퓨터는 다음 동기화 시 해당 지갑이 삭제되었음을 알게 됩니다.</string>
+    <string name="wallets_delete">삭제</string>
+    <string name="wallets_delete_waiting">삭제 (<xliff:g id="seconds" example="5">%1$d</xliff:g>)</string>
+    <string name="wallets_keep">지갑 유지</string>
+    <string name="wallets_identity">식별 정보</string>
+    <string name="wallets_wallet_id">지갑 ID (wi)</string>
+    <string name="wallets_fingerprint">키 지문</string>
+    <string name="wallets_seed_mode">시드 모드</string>
+    <string name="wallets_device_meta">기기 메타데이터</string>
+    <string name="wallets_meta_value">에포크 <xliff:g id="epoch" example="3">%1$s</xliff:g> · 번들 <xliff:g id="bundle" example="7">%2$s</xliff:g></string>
+    <string name="wallets_meta_value_unsynced">에포크 <xliff:g id="epoch" example="0">%1$s</xliff:g> · 번들 <xliff:g id="bundle" example="0">%2$s</xliff:g> (아직 동기화되지 않음)</string>
+    <string name="wallets_shared_with">공유 대상</string>
+    <string name="wallets_sharing_loading">페어링된 컴퓨터 목록을 읽는 중…</string>
+    <string name="wallets_sharing_unavailable">이 지갑을 볼 수 있는 컴퓨터를 확인할 수 없습니다: <xliff:g id="reason" example="the journal is damaged">%1$s</xliff:g></string>
+    <string name="wallets_sharing_unreadable">페어링된 컴퓨터 목록을 읽을 수 없음</string>
+    <string name="wallets_sharing_none">공유된 컴퓨터가 없습니다. 기기 탭에서 컴퓨터를 허용하세요.</string>
+    <string name="wallets_desktop">컴퓨터</string>
+    <string name="wallets_unnamed_desktop">이름 없는 컴퓨터</string>
+    <string name="wallets_manage">관리</string>
+    <string name="wallets_delete_wallet">지갑 삭제</string>
+    <string name="wallets_last_wallet">유일한 지갑입니다. 휴대전화에는 최소 하나의 지갑이 있어야 합니다.</string>
+    <string name="wallets_delete_refused_grants">‘<xliff:g id="wallet" example="Main">%1$s</xliff:g>’ 지갑이 삭제되지 않았습니다. 공유 설정을 업데이트할 수 없어 아무것도 제거되지 않았습니다.</string>
+    <string name="wallets_delete_failed_files">‘<xliff:g id="wallet" example="Main">%1$s</xliff:g>’ 지갑이 삭제되지 않았습니다. 공유는 해제되었지만 파일이 이 휴대전화에 남아 있습니다. 다시 시도하세요.</string>
+
+    <!-- ui/address -->
+    <string name="address_branch_external">수신</string>
+    <string name="address_branch_change">잔돈</string>
+    <string name="address_coordinate_index">#<xliff:g id="index" example="3">%1$s</xliff:g></string>
+    <string name="address_coordinate_account">계정 <xliff:g id="account" example="3">%1$s</xliff:g></string>
+    <string name="address_add_receiving">+ 수신 주소</string>
+    <string name="address_add_account">+ 계정</string>
+    <string name="address_show_hidden">숨겨진 주소 표시</string>
+    <string name="address_not_derivable"><xliff:g id="chain" example="TON">%1$s</xliff:g> 주소는 여기서 알 수 없는 지갑 컨트랙트 버전에 따라 달라지므로, 잘못된 주소를 보여 주는 대신 표시하지 않습니다.</string>
+    <string name="address_branch_caption"><xliff:g id="branch" example="RECEIVING">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'/0">%2$s</xliff:g></string>
+    <string name="address_accounts_caption">계정 · 계정당 주소 1개</string>
+    <string name="address_all_hidden_addresses">여기의 모든 주소가 숨겨져 있습니다. 보려면 ‘숨겨진 주소 표시’를 켜세요.</string>
+    <string name="address_all_hidden_accounts">여기의 모든 계정이 숨겨져 있습니다. 보려면 ‘숨겨진 주소 표시’를 켜세요.</string>
+    <string name="address_pages_footer">이 휴대전화에서 파생되어 컴퓨터와 공유됩니다. 잔액은 여기에 보관되지 않습니다.</string>
+    <string name="address_master_key_title">마스터 키</string>
+    <string name="address_wallet">지갑</string>
+    <string name="address_fingerprint">키 지문</string>
+    <string name="address_wallet_id">지갑 ID (wi)</string>
+    <string name="address_master_key_hint">키 지문과 지갑 ID는 이 지갑을 식별하는 데 쓰이며, 여기 있는 정보로는 서명할 수 없습니다.</string>
+    <string name="help_master_key_title">마스터 키</string>
+    <string name="help_master_key_body">마스터 키 지문과 지갑 ID는 이 지갑을 식별합니다.\n\n이 휴대전화는 모든 주소를 직접 파생해 페어링된 컴퓨터와 하나씩 공유합니다. 전체 주소 트리를 노출하는 계정 키나 시드는 절대 내보내지 않습니다.\n\n이 화면의 어떤 정보로도 서명할 수 없습니다.</string>
+    <string name="address_chain_caption_pending"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="key" example="nt:ethereum:ci:mainnet">%2$s</xliff:g></string>
+    <string name="address_chain_caption_accounts"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'">%2$s</xliff:g> (계정)</string>
+    <string name="address_chain_caption_account_level"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'">%2$s</xliff:g></string>
+    <string name="address_no_account_key"><xliff:g id="chain" example="Solana">%1$s</xliff:g>의 계정 키는 내보내지 않습니다. 주소는 여기서 파생되어 하나씩 공유됩니다.</string>
+    <string name="address_not_batched"><xliff:g id="chain" example="Sui">%1$s</xliff:g> 주소는 이 휴대전화에서 일괄 파생되지 않으므로 표시되지 않습니다.</string>
+    <string name="address_verify_title">주소 확인</string>
+    <string name="address_verify_hint">컴퓨터의 주소와 비교하세요. 일치하면 컴퓨터에 표시된 주소가 실제 주소임을 뜻합니다.</string>
+    <string name="address_branch_row">분기</string>
+    <string name="address_index_row">주소 인덱스</string>
+    <string name="address_account_row">계정</string>
+    <string name="address_path">파생 경로</string>
+    <string name="address_address">주소</string>
+    <string name="address_public_key">공개 키</string>
+    <string name="address_wallet_contract">지갑 컨트랙트</string>
+    <string name="address_label_row">라벨</string>
+    <string name="address_cold_verify">콜드 태그됨: 이 휴대전화가 태그를 보관합니다. 서명하면 태그가 제거됩니다.</string>
+    <string name="address_urn">URN</string>
+    <string name="address_detail_title">주소</string>
+    <string name="address_detail_branch_index"><xliff:g id="branch" example="Receiving">%1$s</xliff:g> · <xliff:g id="index" example="#3">%2$s</xliff:g></string>
+    <string name="address_cold_detail">콜드 태그됨: 이 휴대전화가 태그를 보관합니다. 컴퓨터에서 확인하거나 서명하면 태그가 제거됩니다.</string>
+    <string name="address_label_caption">라벨</string>
+    <string name="address_label_field">라벨 (이 기기에서 편집)</string>
+    <string name="address_label_clear">라벨 지우기</string>
+    <string name="address_label_save">라벨 저장</string>
+    <string name="address_visibility_caption">컴퓨터 표시 여부</string>
+    <string name="address_hidden">숨겨짐</string>
+    <string name="address_verify_on_device">기기에서 확인</string>
+    <string name="address_show_qr">QR로 표시</string>
+    <string name="address_hide_qr">QR 숨기기</string>
+    <string name="address_open_master_key">마스터 키 열기</string>
+    <string name="address_master_key_row">마스터 키 · <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="address_master_key_identity">키 지문 <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · wi:<xliff:g id="wallet_id" example="9f86d081">%2$s</xliff:g></string>
+    <string name="address_badge_cold">콜드</string>
+    <string name="address_badge_web3">WEB3</string>
+    <string name="address_badge_hidden">숨김</string>
+    <string name="address_open_row"><xliff:g id="coordinate" example="#3">%1$s</xliff:g> 열기</string>
+    <string name="address_chains_locked">이 지갑의 시드가 로드되지 않았습니다. 주소를 보고 파생하려면 잠금 해제하세요.</string>
+    <string name="address_chains_unlock">이 지갑 잠금 해제</string>
+    <string name="address_chains_unlocking">잠금 해제 중…</string>
+    <string name="address_chains_open"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 열기</string>
+    <string name="address_chains_counting">계산 중…</string>
+    <string name="address_chains_uncounted">계산할 수 없음</string>
+    <plurals name="address_chains_count">
+        <item quantity="other">주소 <xliff:g id="count" example="4">%1$d</xliff:g>개</item>
+    </plurals>
+    <string name="address_chains_pending">아직 이 휴대전화에서 파생할 수 없음</string>
+    <string name="address_home_addresses">주소</string>
+    <string name="address_home_findable">컴퓨터에 검색 가능</string>
+    <string name="address_home_settings">설정</string>
+    <string name="address_declined_not_derivable">여기서는 <xliff:g id="chain" example="TON">%1$s</xliff:g> 주소를 파생할 수 없습니다. 이 요청에 없는 입력값이 필요합니다.</string>
+    <string name="address_declined_no_change"><xliff:g id="chain" example="Solana">%1$s</xliff:g>에는 잔돈 분기가 없습니다. 파생 경로의 모든 단계가 강화(hardened)되어 있습니다.</string>
+    <string name="address_declined_no_account"><xliff:g id="chain" example="TON">%1$s</xliff:g> 네트워크는 계정을 자체적으로 세므로 두 번째 계정 단계가 없습니다.</string>
+    <string name="address_declined_other">이 휴대전화는 <xliff:g id="chain" example="Sui">%1$s</xliff:g>의 해당 좌표를 거부합니다.</string>
+
+    <!-- the BiometricPrompt: drawn by the system, but the words are ours -->
+    <string name="biometric_unlock_title">지갑 잠금 해제</string>
+    <string name="biometric_unlock_subtitle">볼트를 열려면 본인 확인을 진행하세요</string>
+    <string name="biometric_seal_title">지갑 보호</string>
+    <string name="biometric_seal_subtitle">이 지갑을 보호하려면 본인 확인을 진행하세요</string>
+    <string name="biometric_cancel">취소</string>
+
+    <!-- ui/scan -->
+    <string name="scan_title">컴퓨터 스캔</string>
+    <string name="scan_aim">컴퓨터 화면의 코드에 카메라를 맞추세요.</string>
+    <string name="scan_known_desktop">이 휴대전화와 페어링된 “<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” 컴퓨터의 코드입니다. 이 응답을 컴퓨터 카메라에 보여 주고, 인식되면 동기화를 계속하세요.</string>
+    <string name="scan_unknown_desktop">이 휴대전화와 페어링되지 않은 컴퓨터입니다. 이 응답을 컴퓨터 카메라에 보여 주고, 인식되면 페어링을 계속하세요.</string>
+    <string name="scan_continue_to_sync">동기화 계속</string>
+    <string name="scan_continue_to_pairing">페어링 계속</string>
+    <string name="scan_again">다시 스캔</string>
+    <string name="scan_ble_known">“<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>” 컴퓨터의 코드입니다. 블루투스로 연결 중…</string>
+    <string name="scan_ble_unknown">이 컴퓨터는 블루투스로 페어링합니다. 계속하는 중…</string>
+    <string name="scan_nfc_known">이 휴대전화와 페어링된 “<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>” 컴퓨터의 코드입니다. NFC로 다시 페어링하는 중…</string>
+    <string name="scan_nfc_unknown">이 컴퓨터는 NFC로 페어링합니다. 계속하는 중…</string>
+    <string name="scan_not_the_connection_code">이 컴퓨터의 연결 코드가 아닙니다. 컴퓨터의 기기 페이지에서 코드를 찾으세요. 올바른 코드를 비추고 있다면 휴대전화를 흔들리지 않게 고정하세요.</string>
+    <string name="scan_past_the_connection_code">컴퓨터가 이미 연결 코드 단계를 지났습니다. 컴퓨터에서 취소한 뒤 다시 시작하세요.</string>
+    <string name="scan_no_usable_link">이 코드에는 이 휴대전화가 사용할 수 있는 연결 방식이 없습니다. 컴퓨터에서 다른 연결 방식을 선택하세요.</string>
+    <string name="scan_identity_not_ready">이 휴대전화의 AirGap 식별 정보가 준비되지 않았습니다. 앱을 잠갔다가 다시 잠금 해제한 후 시도하세요.</string>
+    <string name="scan_ble_absent">이 코드는 블루투스만 지원하지만, 이 휴대전화에는 블루투스가 없습니다. 컴퓨터에서 QR 코드 연결을 선택하세요.</string>
+    <string name="scan_ble_off">이 코드는 블루투스만 지원하지만, 이 휴대전화의 블루투스가 꺼져 있습니다. 계속하려면 블루투스를 켜세요.</string>
+    <string name="scan_ble_no_advertiser">이 코드는 블루투스만 지원하지만, 이 휴대전화의 블루투스는 검색 가능 모드를 지원하지 않습니다. 컴퓨터에서 QR 코드 연결을 선택하세요.</string>
+    <string name="scan_nfc_absent">이 코드는 NFC만 지원하지만, 이 휴대전화에는 NFC가 없습니다. 컴퓨터에서 다른 연결 방식을 선택하세요.</string>
+    <string name="scan_nfc_off">이 코드는 NFC만 지원하지만, 이 휴대전화의 NFC가 꺼져 있습니다. 계속하려면 NFC를 켜세요.</string>
+    <string name="scan_open_nfc_settings">NFC 설정 열기</string>
+    <string name="scan_could_not_read_desktops">페어링된 컴퓨터 목록을 읽을 수 없습니다. 뒤로 가서 다시 시도하세요.</string>
+    <string name="scan_could_not_build_answer">응답 코드를 만들 수 없습니다. 컴퓨터의 코드를 다시 스캔하세요.</string>
+    <string name="session_card_identity_not_ready">이 휴대전화의 AirGap 식별 정보가 준비되지 않았습니다. 앱을 잠갔다가 다시 잠금 해제한 후 시도하세요.</string>
+    <string name="session_card_ble_only">이 코드는 블루투스만 지원합니다. 컴퓨터의 기기 페이지에서 블루투스로 동기화를 시작하세요.</string>
+
+    <!-- ui/pairing -->
+    <string name="pairing_devices_title">기기</string>
+    <string name="pairing_lock_ended">잠금으로 페어링이 종료되었습니다. 컴퓨터에서 다시 시작하세요.</string>
+    <string name="pairing_peers_loading">페어링된 컴퓨터를 읽는 중…</string>
+    <string name="pairing_peers_unavailable">페어링된 컴퓨터를 읽을 수 없습니다(<xliff:g id="reason" example="storage unavailable">%1$s</xliff:g>). 페어링된 컴퓨터가 남아 있을 수 있으니 앱을 잠금 해제하고 다시 시도하세요.</string>
+    <string name="pairing_no_peers_title">페어링된 컴퓨터 없음</string>
+    <string name="pairing_no_peers_body">AirNox Wallet 컴퓨터 앱을 페어링하려면 스캔 탭을 열어 화면의 코드를 읽으세요.</string>
+    <string name="pairing_desktop_connected">지금 컴퓨터가 연결되어 있습니다. 공유 설정은 연결이 끝난 뒤 변경할 수 있으며, 여기서 세션을 종료할 수도 있습니다.</string>
+    <string name="pairing_end_the_link">세션 종료</string>
+    <string name="pairing_this_device">이 휴대전화</string>
+    <string name="pairing_identity">식별자 <xliff:g id="identity" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_identity_hint">페어링된 컴퓨터에는 이 문자로 시작하는 ID로 이 휴대전화가 표시됩니다.</string>
+    <string name="pairing_identity_unavailable">AirGap 식별 정보를 사용할 수 없습니다. 이 휴대전화에 보안 하드웨어 키저장소(StrongBox 또는 TEE)가 필요합니다.</string>
+    <string name="pairing_discoverable_title">블루투스로 페어링</string>
+    <string name="pairing_cancel">취소</string>
+    <string name="pairing_ble_refused">지금은 이 휴대전화가 검색 가능 상태가 아닙니다. 취소하고 다시 시도하세요.</string>
+    <string name="pairing_ble_preparing">AirGap 식별 정보 준비 중…</string>
+    <string name="pairing_ble_failed">페어링에 실패했습니다. 취소하고 다시 시도하세요.</string>
+    <string name="pairing_ble_connected">컴퓨터가 연결되었습니다. 보안 핸드셰이크를 완료하는 중…</string>
+    <string name="pairing_nfc_title">NFC로 페어링</string>
+    <string name="pairing_nfc_repair_hint">이 휴대전화는 이미 “<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>” 컴퓨터와 페어링되어 있습니다. 새 페어링이 완료되면 기존 페어링이 대체되며, 공유할 지갑을 다시 선택해야 합니다.</string>
+    <string name="pairing_nfc_hint">이 휴대전화를 컴퓨터의 NFC 리더기에 올려 두고 페어링이 끝날 때까지 유지하세요.</string>
+    <string name="pairing_nfc_paired_hint">페어링되었습니다. 동기화하려면 컴퓨터에서 ‘동기화’를 선택하고 이 휴대전화를 다시 리더기에 올려 두세요.</string>
+    <string name="pairing_ble_advertising">AirNox Wallet을 기다리는 중입니다. 컴퓨터에서 앱을 열어 이 휴대전화에 연결하세요.</string>
+    <string name="pairing_ble_starting">블루투스 시작 중…</string>
+    <string name="pairing_ble_peripheral_hint">이 휴대전화가 블루투스로 신호를 보내면 컴퓨터가 연결합니다.</string>
+    <string name="pairing_ble_stopped_away">앱을 벗어나 페어링이 중지되었습니다. 페어링하려면 컴퓨터의 코드를 다시 스캔하세요.</string>
+    <string name="pairing_ble_stopped_timeout">시간 내에 연결된 컴퓨터가 없어 검색 가능 상태가 종료되었습니다. 컴퓨터의 코드를 다시 스캔하세요.</string>
+    <string name="pairing_qr_stopped_timeout">컴퓨터가 응답을 멈춰 페어링이 중지되었습니다. 다시 시도하려면 컴퓨터의 코드를 스캔하세요.</string>
+    <string name="pairing_nfc_stopped_timeout">시간 내에 응답한 리더기가 없어 페어링이 중지되었습니다. 컴퓨터에서 다시 시작하세요.</string>
+    <string name="pairing_qr_title">QR 페어링</string>
+    <string name="pairing_qr_flip_to_scan">응답 스캔</string>
+    <string name="pairing_qr_restart">취소한 뒤 컴퓨터의 코드부터 다시 시작하세요.</string>
+    <string name="pairing_qr_step1">1단계: 컴퓨터의 애니메이션 코드 전체가 화면에 들어오도록 카메라를 맞추세요.</string>
+    <string name="pairing_qr_step3">3단계: 컴퓨터의 응답 코드에 카메라를 맞추세요. 인식되면 대조 코드가 여기에 표시됩니다.</string>
+    <string name="pairing_qr_step2">2단계: 컴퓨터에서 ‘내 기기에 코드가 표시됨 — 다음’을 누르고 이 화면을 보여 주세요. 컴퓨터에 응답이 표시된 후에만 ‘응답 스캔’을 누르세요.</string>
+    <string name="pairing_failed_mitm">누군가 연결을 가로채고 있을 수 있습니다. 컴퓨터의 응답 검증에 실패해 아무것도 저장되지 않았습니다. 작업을 멈추고 화면 주변에 다른 사람이 없는지 확인하세요.</string>
+    <string name="pairing_failed_malformed">컴퓨터가 이 휴대전화에서 읽을 수 없는 메시지를 보냈습니다. 아무것도 저장되지 않았습니다.</string>
+    <string name="pairing_failed_card">코드를 스캔한 컴퓨터가 아닙니다. 아무것도 저장되지 않았습니다.</string>
+    <string name="pairing_failed_other">페어링이 완료되지 않았습니다. 아무것도 저장되지 않았습니다.</string>
+    <string name="pairing_qr_unavailable">이 휴대전화에서 QR 페어링을 열 수 없습니다. 뒤로 가서 컴퓨터의 코드를 다시 스캔하세요.</string>
+    <string name="pairing_sas_title">대조 코드 비교</string>
+    <string name="pairing_sas_match">일치함 — 확인</string>
+    <string name="pairing_sas_mismatch">일치하지 않음</string>
+    <string name="pairing_sas_hint">두 화면의 대조 코드가 같아야 합니다. 다르면 누군가 연결을 가로채고 있을 수 있으므로 거부하고 다시 시도하세요.</string>
+    <string name="pairing_sas_name_field">이 컴퓨터의 이름</string>
+    <string name="pairing_grant_title">지갑 공유</string>
+    <string name="pairing_grant_share_nothing">아직 공유 안 함</string>
+    <string name="pairing_grant_share_and_sync">공유 및 동기화</string>
+    <string name="pairing_grant_paired_sees_nothing">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ 컴퓨터가 페어링되었으며 아직 어떤 지갑도 볼 수 없습니다.</string>
+    <string name="pairing_grant_hint">이 컴퓨터에 표시할 지갑을 선택하세요. 지갑 이름, 주소, 주소 라벨만 전달되며 시드는 절대 공유되지 않습니다.</string>
+    <string name="help_wallet_sharing_title">컴퓨터에 표시되는 정보</string>
+    <string name="help_wallet_sharing_body">페어링된 컴퓨터에는 공유한 지갑의 이름, 시드 유형, 주소와 각 주소에 설정한 정보(라벨, 색상, 숨김, 콜드, WEB3)만 표시됩니다. 시드와 키는 이 휴대전화 밖으로 절대 나가지 않습니다.\n\n컴퓨터가 요청하는 모든 서명은 이곳에서 직접 승인해야 합니다. 공유 설정 변경 사항은 다음 연결 시 반영되며, 이 휴대전화가 먼저 컴퓨터에 연결하는 일은 없습니다.</string>
+    <string name="pairing_grant_no_wallets_title">이 휴대전화에 지갑이 없습니다</string>
+    <string name="pairing_grant_no_wallets_body">지갑을 만들거나 가져온 뒤 기기 목록에서 공유하세요.</string>
+    <string name="pairing_grant_wallets_caption">지갑</string>
+    <string name="pairing_done_title">컴퓨터 페어링 완료</string>
+    <string name="pairing_done">완료</string>
+    <string name="pairing_done_recorded">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ 컴퓨터가 페어링되어 이 휴대전화에 저장되었습니다.</string>
+    <string name="pairing_done_no_access">아직 어떤 지갑도 볼 수 없습니다. 기기 목록에서 공유할 지갑을 선택하세요.</string>
+    <string name="pairing_forget_question">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ 컴퓨터의 페어링을 해제할까요? 모든 접근 권한이 사라지며 다시 페어링해야 합니다.</string>
+    <string name="pairing_forget_confirm">이 컴퓨터 페어링 해제</string>
+    <string name="pairing_forget_keep">유지</string>
+    <string name="pairing_unpair">이 컴퓨터 페어링 해제</string>
+    <string name="pairing_peer_delete">페어링 해제</string>
+    <string name="pairing_peer_delete_named">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ 페어링 해제</string>
+    <string name="pairing_replace_caption">이전에 페어링됨</string>
+    <string name="pairing_replace_hint">이 컴퓨터가 대체하는 컴퓨터를 탭하여 페어링을 해제하세요.</string>
+    <string name="pairing_replace_keep_all">모두 유지</string>
+    <string name="pairing_replace_unpaired">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ 컴퓨터의 페어링이 해제되어 더 이상 지갑을 볼 수 없습니다.</string>
+    <string name="pairing_fingerprint">키 지문 <xliff:g id="fingerprint" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_shared_wallets">공유된 지갑</string>
+    <string name="pairing_shared_wallets_hint">선택한 지갑이 이 컴퓨터와 공유됩니다.</string>
+    <plurals name="pairing_unknown_grants">
+        <item quantity="other">이 휴대전화에 없는 지갑에 대한 공유 권한이 <xliff:g id="count" example="2">%1$d</xliff:g>개 있습니다. 해당 지갑을 복원하면 권한이 유지되며, 지우려면 페어링을 해제하세요.</item>
+    </plurals>
+    <string name="pairing_grant_will_share">다음 연결 시 ‘<xliff:g id="wallet" example="Main">%1$s</xliff:g>’ 지갑이 ‘<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>’ 컴퓨터와 공유됩니다.</string>
+    <string name="pairing_grant_will_remove">다음 연결 시 ‘<xliff:g id="wallet" example="Main">%1$s</xliff:g>’ 지갑이 ‘<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>’ 컴퓨터에서 제거됩니다.</string>
+    <string name="pairing_pro_caption">PRO</string>
+    <string name="pairing_pro_toggle">Pro 키 확인 허용</string>
+    <string name="pairing_could_not_save">저장할 수 없음: <xliff:g id="reason" example="storage unavailable">%1$s</xliff:g></string>
+    <string name="pairing_pro_hint">이 컴퓨터가 Pro 이용 권한을 확인할 수 있도록 합니다. 신뢰하는 컴퓨터에서만 켜세요.</string>
+    <string name="pairing_bluetooth_rationale">블루투스를 사용하면 컴퓨터가 이 휴대전화에 연결할 수 있습니다. 이 앱은 다른 기기를 검색하거나 위치 정보를 읽지 않습니다.</string>
+    <string name="pairing_bluetooth_refused">블루투스 권한이 꺼져 있어 컴퓨터가 연결할 수 없습니다. 시스템 설정에서 ‘근처 기기’ 권한을 허용하세요.</string>
+    <string name="pairing_bluetooth_allow">블루투스 허용</string>
+    <string name="bluetooth_enable">블루투스 켜기</string>
+    <string name="pairing_identity_unreadable">페어링되었지만 이 휴대전화가 컴퓨터의 식별 정보를 다시 읽지 못했습니다. 기기 목록에서 지갑을 공유하세요.</string>
+    <string name="pairing_rejection_not_relayed">거부 응답이 컴퓨터에 전달되지 않았습니다. 컴퓨터에서도 페어링을 취소하세요.</string>
+    <string name="pairing_desktop_already_removed">해당 컴퓨터는 이미 제거되었습니다.</string>
+    <string name="pairing_could_not_open">페어링 세션을 열 수 없음</string>
+    <string name="pairing_link_open_no_roster_edit">컴퓨터와의 연결이 열려 있습니다. 컴퓨터에 표시할 지갑을 변경하려면 먼저 연결을 마치거나 취소하세요.</string>
+    <string name="pairing_no_sas_readable">이 휴대전화가 대조 코드를 읽지 못했습니다. 취소하고 다시 페어링하세요.</string>
+    <string name="pairing_step_failed">이 휴대전화가 해당 단계를 완료하지 못했습니다. 취소하고 다시 페어링하세요.</string>
+    <string name="pairing_step_dropped">이 휴대전화가 해당 단계를 수행하지 못했습니다. 뒤로 가서 페어링을 다시 시작하세요.</string>
+    <string name="pairing_outcome_paired">페어링되었습니다.</string>
+    <string name="pairing_outcome_rejected">페어링 거부됨: 대조 코드가 일치하지 않습니다.</string>
+    <string name="pairing_outcome_mitm">페어링 중단됨: 누군가 연결을 가로채고 있을 수 있습니다. 아무것도 저장되지 않았습니다. 여기서 다시 시도하지 말고 컴퓨터 앞에서 QR 코드로 페어링하세요.</string>
+    <string name="pairing_outcome_malformed">페어링 실패: 컴퓨터가 이 휴대전화에서 읽을 수 없는 메시지를 보냈습니다.</string>
+    <string name="pairing_outcome_card">페어링 중지됨: 응답한 컴퓨터가 코드를 스캔한 컴퓨터와 다릅니다.</string>
+    <string name="pairing_outcome_nothing_to_confirm">확인할 항목이 없습니다.</string>
+    <string name="pairing_outcome_not_completed">페어링이 완료되지 않았습니다. 페어링하려면 컴퓨터의 코드를 다시 스캔하세요.</string>
+    <string name="session_could_not_open_session">세션을 열 수 없음</string>
+    <string name="session_step_dropped">이 휴대전화가 해당 단계를 수행하지 못했습니다. 뒤로 가서 동기화를 다시 시작하세요.</string>
+    <string name="pairing_no_link_slot">이 빌드에는 연결 슬롯이 없어 페어링을 열 수 없습니다.</string>
+    <string name="pairing_nothing_to_confirm">더 이상 확인할 핸드셰이크가 없습니다. 컴퓨터의 코드를 다시 스캔하세요.</string>
+    <string name="pairing_app_locked">앱이 잠겨 있습니다. 페어링하려면 잠금 해제하세요.</string>
+    <string name="pairing_confirm_not_answered">이 휴대전화가 시간 내에 응답하지 못했습니다. 취소하고 다시 페어링하세요.</string>
+    <string name="pairing_confirm_still_saving">이 휴대전화가 페어링을 저장하고 있습니다. 다시 페어링하기 전에 기기 목록을 확인하세요.</string>
+    <string name="pairing_retry_save">저장 다시 시도</string>
+    <string name="pairing_retry_saved_desktop_left">저장되었지만 컴퓨터가 먼저 연결을 종료했습니다. 기기 목록에서 이 컴퓨터를 확인하세요.</string>
+    <string name="pairing_no_card_window">응답할 컴퓨터 코드가 없습니다. 뒤로 가서 ‘컴퓨터 스캔’을 선택하고 컴퓨터 화면의 코드를 스캔하세요.</string>
+    <string name="pairing_failed_with">이 휴대전화에서 해당 단계가 실패했습니다(<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>).</string>
+    <string name="pairing_no_wallet_access">지갑 접근 권한 없음</string>
+    <plurals name="pairing_wallet_count">
+        <item quantity="other">지갑 <xliff:g id="count" example="3">%1$d</xliff:g>개</item>
+    </plurals>
+    <string name="pairing_peer_summary"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g></string>
+    <string name="pairing_peer_summary_pro"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g> · Pro</string>
+    <string name="pairing_no_session_yet">아직 세션 없음</string>
+    <string name="pairing_unreadable_clock">마지막 연결: 시간 읽을 수 없음</string>
+    <string name="pairing_last_seen">마지막 연결 <xliff:g id="time" example="2026-10-16 10:31">%1$s</xliff:g></string>
+    <plurals name="pairing_not_seen_for_days">
+        <item quantity="other"><xliff:g id="days" example="30">%1$d</xliff:g>일 넘게 연결 없음</item>
+    </plurals>
+    <string name="pairing_transport_ble">블루투스</string>
+    <string name="pairing_transport_ble_detail">이 휴대전화가 신호를 보내고 컴퓨터가 연결합니다</string>
+    <string name="pairing_transport_qr">QR 코드</string>
+    <string name="pairing_transport_qr_detail">두 화면 간에 애니메이션 코드를 보여 주고 스캔합니다</string>
+    <string name="pairing_transport_loopback">인프로세스</string>
+    <string name="pairing_transport_loopback_detail">테스트 연결 — 실제 컴퓨터가 아님</string>
+    <string name="pairing_transport_nfc">NFC</string>
+    <string name="pairing_transport_nfc_detail">휴대전화를 컴퓨터의 NFC 리더기에 올려 두세요</string>
+
+    <!-- ui/session: the two responder screens -->
+    <string name="session_ble_card_routed_title">블루투스로 동기화</string>
+    <string name="session_ble_card_routed_hint">컴퓨터가 블루투스로 다시 연결해 지갑 주소를 읽어 갑니다. 모든 서명은 이곳에서 직접 승인해야 합니다.</string>
+    <string name="session_ble_card_routed_waiting">AirNox Wallet을 기다리는 중입니다. 초기 설정을 마치기 위해 블루투스로 다시 연결합니다.</string>
+    <string name="session_ble_card_free_title">컴퓨터에 검색 가능</string>
+    <string name="session_ble_card_free_hint">앱이 열려 있는 동안 페어링된 컴퓨터가 이 휴대전화를 찾을 수 있습니다. 모든 서명은 이곳에서 직접 승인해야 합니다.</string>
+    <string name="session_ble_card_free_waiting">컴퓨터를 기다리는 중입니다. 페어링된 컴퓨터가 블루투스로 다시 연결할 수 있습니다.</string>
+    <string name="help_findable_title">컴퓨터가 이 휴대전화를 찾는 방법</string>
+    <string name="help_findable_body">여기서는 아무것도 스캔할 필요가 없으며, 이 화면에 머물러 있지 않아도 됩니다. 앱이 열려 있는 동안 페어링된 컴퓨터가 이 휴대전화를 찾을 수 있고, 앱을 닫으면 검색 가능 상태가 해제됩니다.\n\n몇 분마다 바뀌는 이름으로 신호를 보내므로 추적할 수 없습니다. 모든 서명은 이곳에서 직접 승인해야 합니다.</string>
+
+    <!-- ui/session: the live status line -->
+    <string name="session_status_desktop_connected">컴퓨터가 연결되었습니다. 요청을 처리하는 중…</string>
+    <string name="session_status_bluetooth_off">이 휴대전화의 블루투스가 꺼져 있습니다. 켜면 컴퓨터가 다시 연결할 수 있습니다.</string>
+    <string name="session_status_starting">블루투스 시작 중…</string>
+
+    <!-- ui/session: how a session ended, and the two exits -->
+    <string name="session_end_closed">컴퓨터가 세션을 종료했습니다.</string>
+    <string name="session_end_sync_finished">컴퓨터가 동기화를 마치고 세션을 종료했습니다.</string>
+    <string name="session_end_unpaired">컴퓨터가 이 휴대전화와의 페어링을 해제해 더 이상 요청을 보낼 수 없습니다.</string>
+    <string name="session_end_unexpected">세션이 예기치 않게 종료되었습니다. 미완료된 작업은 없으니 다시 시작하세요.</string>
+    <string name="session_end_bluetooth_off_here">이 휴대전화의 블루투스가 꺼져 세션이 중지되었습니다. 미완료된 작업은 없으니 블루투스를 켜고 다시 연결하세요.</string>
+    <string name="session_end_signed_then_lost">이 휴대전화에서 서명한 직후 연결이 끊겼습니다. 다시 서명하기 전에 컴퓨터가 서명을 받았는지 확인하세요.</string>
+    <string name="session_end_desktop_unreachable">컴퓨터와의 연결이 끊겼습니다. 범위를 벗어났거나 블루투스 또는 앱이 중지되었을 수 있습니다. 미완료된 작업은 없으니 복구된 뒤 다시 시작하세요.</string>
+    <string name="session_stall_ended">컴퓨터가 응답을 멈춰 휴대전화가 세션을 종료했습니다. 컴퓨터에서 다시 시작하세요.</string>
+    <string name="session_stall_sync_not_started">컴퓨터가 동기화를 시작하지 않았습니다. 이 앱이 열려 있는 상태에서 컴퓨터의 ‘동기화’를 누르세요.</string>
+    <string name="session_lock_ended_qr_session">잠금으로 QR 세션이 종료되었습니다. 컴퓨터에서 다시 시작하세요.</string>
+    <string name="session_stall_card_unanswered">시간 내에 연결된 컴퓨터가 없습니다. 컴퓨터의 코드를 다시 스캔하세요.</string>
+    <string name="session_stall_idle_ended">컴퓨터가 더 이상 요청을 보내지 않아 휴대전화가 세션을 종료했습니다. 컴퓨터에서 다시 시작하세요.</string>
+    <string name="session_end_sign_another">다른 항목 서명</string>
+    <string name="session_end_wait_for_another">다음 요청 대기</string>
+    <string name="session_end_finished">완료</string>
+    <string name="session_end_advertise_again">다른 트랜잭션이 있나요? ‘다음 요청 대기’를 누르면 이 휴대전화가 다시 검색 가능 상태가 되어 컴퓨터가 자동으로 재연결합니다.</string>
+
+    <!-- ui/session: a card-routed session's notifications: why they are asked for, and what their absence costs. -->
+    <string name="session_notifications_rationale">앱이 백그라운드에 있을 때 컴퓨터가 서명을 요청하면 AirNox Vault가 알림을 보냅니다.</string>
+    <string name="session_notifications_off">알림이 꺼져 있습니다. 백그라운드에서 도착한 요청은 1분 후 자동 거부됩니다. 시스템 설정에서 알림을 허용하세요.</string>
+
+    <!-- ui/notify: the system notifications a held request and a desktop link raise. -->
+    <string name="notify_channel_requests">서명 요청</string>
+    <string name="notify_channel_requests_description">AirNox Vault가 백그라운드에 있을 때 컴퓨터가 응답을 요청합니다.</string>
+    <string name="notify_channel_link">컴퓨터 연결</string>
+    <string name="notify_channel_link_description">AirNox Vault가 백그라운드에서도 블루투스로 컴퓨터 요청을 계속 처리합니다.</string>
+    <string name="notify_request_sign_title">서명 요청</string>
+    <string name="notify_request_verify_title">주소 확인</string>
+    <string name="notify_request_body">거부되기 전에 AirNox Vault를 열어 검토하세요</string>
+    <string name="notify_request_public_body">컴퓨터가 응답을 기다리고 있습니다</string>
+    <string name="notify_declined_sign_title">서명 요청 거부됨</string>
+    <string name="notify_declined_verify_title">주소 확인 취소됨</string>
+    <string name="notify_declined_body">시간 내에 응답하지 않음</string>
+    <string name="notify_locked_title">요청 거부됨: 앱 잠김</string>
+    <string name="notify_locked_body">자동 잠금 시간이 지나 앱이 잠겼으며 컴퓨터에도 알렸습니다. 잠금 해제한 뒤 컴퓨터에서 요청을 다시 보내세요.</string>
+    <string name="notify_declined_public_body">컴퓨터 요청에 시간 내에 응답하지 않았습니다</string>
+    <string name="notify_locked_public_body">AirNox Vault 잠김</string>
+    <string name="notify_link_title">컴퓨터와 연결됨</string>
+    <string name="notify_link_body">백그라운드에서 요청을 계속 처리하는 중입니다</string>
+    <string name="notify_link_waiting_title">컴퓨터 대기 중</string>
+    <string name="notify_link_waiting_body">현재 연결된 컴퓨터가 없습니다. 계속 기다리거나 중지하려면 AirNox Vault를 여세요.</string>
+
+    <!-- ui/session: the held-question countdown -->
+    <string name="session_auto_declines">자동 거부</string>
+    <string name="session_auto_cancels">자동 취소</string>
+    <string name="session_deadline_line"><xliff:g id="minutes" example="0">%2$d</xliff:g>:<xliff:g id="seconds" example="20">%3$02d</xliff:g> 후 <xliff:g id="consequence" example="Auto-declines">%1$s</xliff:g></string>
+    <string name="session_answer_sent">컴퓨터로 응답을 보냈습니다.</string>
+
+    <!-- ui/session: the signing confirm -->
+    <string name="session_confirm_transaction_for">트랜잭션 확인 (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_sign_message_for">메시지 서명 (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_accept">승인</string>
+    <string name="session_decline">거부</string>
+    <string name="session_acknowledge">위의 경고를 모두 읽었으며 그래도 서명하겠습니다.</string>
+    <string name="session_cannot_show_title">이 요청을 표시할 수 없음</string>
+    <string name="session_will_not_sign">이 기기는 표시할 수 없는 항목에 서명하지 않습니다: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
+    <string name="session_decline_it_here">여기서 거부하세요. 문제가 계속되면 컴퓨터 앱과 이 앱을 모두 업데이트하세요.</string>
+    <string name="session_wallet">지갑</string>
+    <string name="session_show_bytes">바이트 표시</string>
+    <string name="session_hide_bytes">바이트 숨기기</string>
+    <string name="session_show_digest">다이제스트 표시</string>
+    <string name="session_hide_digest">다이제스트 숨기기</string>
+    <string name="session_verified_caption">이 기기에서 검증됨</string>
+    <string name="session_item_caption">항목 <xliff:g id="item" example="2">%1$d</xliff:g> / <xliff:g id="items" example="3">%2$d</xliff:g></string>
+    <string name="session_network">네트워크</string>
+    <string name="session_testnet_mark">테스트넷: 코인에 실제 가치가 없는 테스트 네트워크입니다.</string>
+    <string name="session_wallet_contract">지갑 컨트랙트</string>
+    <string name="session_from">보내는 주소</string>
+    <string name="session_filter_refused">이 기기는 이 요청에 서명하지 않습니다. <xliff:g id="rule" example="Unlimited approvals are blocked.">%1$s</xliff:g></string>
+    <string name="session_path">파생 경로</string>
+    <string name="session_path_value"><xliff:g id="path" example="m/44'/60'/0'/0/0">%1$s</xliff:g> (<xliff:g id="scheme" example="bip32">%2$s</xliff:g>)</string>
+    <string name="session_digest">다이제스트</string>
+    <string name="session_digest_profile">다이제스트 프로필</string>
+    <string name="session_item_header"><xliff:g id="operation" example="Send">%1$s</xliff:g> · <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_item_header_spoken"><xliff:g id="operation" example="Send">%1$s</xliff:g>, <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_message_caption">메시지 (<xliff:g id="kind" example="personal_sign">%1$s</xliff:g>)</string>
+    <string name="session_message_unknown_domain">알 수 없는 도메인</string>
+    <plurals name="session_message_bytes_caption">
+        <item quantity="other">메시지 바이트 · <xliff:g id="bytes" example="110">%1$d</xliff:g>바이트</item>
+    </plurals>
+    <string name="session_message_not_text">읽을 수 있는 텍스트가 아니므로 바이트만 표시됩니다. 이 메시지를 생성한 출처를 확실히 아는 경우에만 서명하세요.</string>
+    <string name="help_signing_title">이 화면에 표시되는 내용</string>
+    <string name="help_signing_body">여기에 표시된 모든 내용은 서명할 바이트에서 이 기기가 직접 분석한 것입니다. 컴퓨터가 보낸 요청 설명은 절대 표시하지 않습니다.\n\n이 기기의 확인된 토큰 목록에 없는 토큰은 그대로 안내되며, 그 자체로 경고는 아닙니다. 계정이 보유한 토큰처럼 바이트만으로 알 수 없는 정보는 추측하지 않고 알 수 없다고 표시하며, 잘못된 트랜잭션 설명이 될 수 있는 수취인이나 금액은 생략합니다.\n\n반드시 읽어야 하는 경고가 있으면 아래 확인란에 체크해야 ‘승인’ 버튼이 활성화됩니다. 만료되지 않는 서명은 논스 계정이 갱신되기 전까지 유효하므로 며칠 뒤에도 전송될 수 있습니다.</string>
+    <string name="help_request_unreadable_title">요청을 표시할 수 없을 때</string>
+    <string name="help_request_unreadable_body">이 기기는 전체 내용을 표시할 수 있는 요청만 서명하거나 확인합니다. 읽을 수 없거나 구성 요소가 서로 맞지 않는 요청에는 ‘승인’ 버튼이 아예 표시되지 않습니다.\n\n중지하면 컴퓨터에 즉시 알리므로, 오지 않을 응답을 계속 기다리지 않습니다.\n\n이 문제가 반복된다면 컴퓨터 앱과 이 앱의 버전이 서로 맞지 않을 가능성이 높습니다. 두 앱을 모두 업데이트하세요.</string>
+    <string name="session_no_meta_transaction">위의 모든 내용은 서명할 바이트에서 이 기기가 직접 분석했습니다.</string>
+    <string name="session_no_meta_message">컴퓨터가 이 서명을 요청한 이유는 이 기기에서 확인할 수 없습니다. 직접 컴퓨터에서 시작한 작업인 경우에만 승인하세요.</string>
+    <string name="session_cannot_read_title">이 요청을 읽을 수 없음</string>
+    <string name="session_tell_and_stop">컴퓨터에 알리고 중지</string>
+    <string name="session_cannot_read_body">컴퓨터가 이 기기에서 읽을 수 없는 항목의 서명을 요청하고 있습니다: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <string name="session_fault_unreadable_request">이 버전의 앱에서 표시할 수 없는 요청 유형</string>
+    <string name="session_cannot_read_nothing_signed">아무것도 서명되지 않았습니다. 중지하면 컴퓨터가 기다리지 않도록 즉시 알립니다.</string>
+    <string name="session_undisplayable_ragged">요청의 구성 요소가 서로 일치하지 않아 각 서명이 무엇을 포함하는지 확인할 수 없습니다</string>
+    <plurals name="session_undisplayable_oversized">
+        <item quantity="other">메시지 크기가 <xliff:g id="bytes" example="5000">%1$d</xliff:g>바이트로 이 화면에 전체를 표시할 수 있는 한도를 넘었습니다. 표시되지 않은 바이트에는 서명할 수 없습니다</item>
+    </plurals>
+
+    <!-- ui/session: what happened to a decision -->
+    <string name="session_decision_role">결정</string>
+    <string name="session_decision_about_line"><xliff:g id="network" example="Ethereum">%2$s</xliff:g> · <xliff:g id="line" example="0.12 ETH to 0x8b2E5f…41aF">%1$s</xliff:g></string>
+    <string name="session_decision_about_tx"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 트랜잭션</string>
+    <string name="session_decision_about_msg"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 메시지</string>
+    <string name="session_decision_signed">서명하여 컴퓨터로 보냈습니다. 네트워크 전송 여부는 컴퓨터에 표시됩니다.</string>
+    <string name="session_decision_signed_message">서명하여 컴퓨터로 보냈습니다.</string>
+    <string name="session_decision_signed_here">이 기기에서 서명했습니다.</string>
+    <string name="session_decision_sent">전송됨. 컴퓨터가 이 트랜잭션을 브로드캐스트했습니다 — <xliff:g id="hash" example="0x5c50…e1f2">%1$s</xliff:g></string>
+    <string name="session_decision_rejected">거부되었습니다. 아무것도 서명되지 않았으며 컴퓨터에도 알렸습니다.</string>
+    <string name="session_decision_rejected_here">거부되었습니다. 아무것도 서명되지 않았습니다.</string>
+    <string name="session_decision_withdrawn">컴퓨터가 이 요청을 철회했습니다. 아무것도 서명되지 않았습니다.</string>
+    <string name="session_decision_timed_out">시간 내에 응답하지 않았습니다. 아무것도 서명되지 않았으며 컴퓨터에도 알렸습니다.</string>
+    <string name="session_decision_timed_out_here">시간 내에 응답하지 않았습니다. 아무것도 서명되지 않았습니다.</string>
+    <string name="session_decision_sign_failed">이 기기가 서명할 수 없습니다(지갑이 잠겼거나 삭제됨). 컴퓨터에 알렸으며 아무것도 서명되지 않았습니다.</string>
+    <string name="session_decision_sign_failed_here">이 기기가 서명할 수 없습니다(지갑이 잠겼거나 삭제됨). 아무것도 서명되지 않았습니다.</string>
+    <string name="session_decision_late">시간 초과 — 요청이 이미 만료되어 컴퓨터가 응답을 받지 못했습니다. 아무것도 서명되지 않았습니다.</string>
+    <string name="session_decision_session_gone">응답을 보내기 전에 컴퓨터와의 연결이 끊겼습니다. 아무것도 서명되지 않았습니다.</string>
+    <string name="session_decision_device_fault">결정을 처리할 수 없었으며 컴퓨터가 무엇을 받았는지 알 수 없습니다. 여기서는 아무것도 서명되지 않았으니 컴퓨터에서 다시 시작하세요.</string>
+    <!-- journal -->
+    <string name="journal_refused_storage">서명되지 않음: 기록에 이 서명을 남길 수 없습니다. 이 휴대전화의 저장공간을 확보한 뒤 다시 시도하세요.</string>
+    <string name="journal_refused_locked">서명되지 않음: 기록에 이 서명을 남길 수 없습니다. 휴대전화 잠금을 해제한 뒤 다시 시도하세요.</string>
+    <string name="journal_refused_fault">서명되지 않음: 기록에 이 서명을 남길 수 없습니다. 다시 시도하고 문제가 반복되면 앱을 재시작하세요.</string>
+    <string name="journal_menu">기록</string>
+    <string name="journal_title">기록</string>
+    <string name="journal_entry_title">기록 상세</string>
+    <string name="journal_filter_important">중요</string>
+    <string name="journal_filter_everything">전체</string>
+    <string name="journal_filter_all">전체</string>
+    <string name="journal_filter_deleted_wallets">삭제된 지갑</string>
+    <string name="journal_filter_wallet">지갑: <xliff:g id="wallet" example="All">%1$s</xliff:g></string>
+    <string name="journal_filter_kind">유형: <xliff:g id="kind" example="All">%1$s</xliff:g></string>
+    <string name="journal_kind_signatures">서명</string>
+    <string name="journal_kind_requests">요청</string>
+    <string name="journal_kind_addresses">주소</string>
+    <string name="journal_kind_devices">기기</string>
+    <string name="journal_kind_wallets">지갑</string>
+    <string name="journal_kind_security">보안</string>
+    <string name="journal_filter_title">기록 필터</string>
+    <string name="journal_filter_kind_caption">유형</string>
+    <string name="journal_filter_wallet_caption">지갑</string>
+    <string name="journal_filter_done">완료</string>
+    <string name="journal_kind_all_hint">기록된 모든 작업</string>
+    <string name="journal_kind_signatures_hint">서명됨, 서명 실패, 브로드캐스트</string>
+    <string name="journal_kind_requests_hint">거부됨, 시간 초과, 철회됨, 미응답</string>
+    <string name="journal_kind_addresses_hint">이 휴대전화에서 확인한 주소</string>
+    <string name="journal_kind_devices_hint">페어링, 페어링 해제, 지갑 공유</string>
+    <string name="journal_kind_wallets_hint">생성, 가져오기, 이름 변경, 표시 변경, 삭제</string>
+    <string name="journal_kind_security_hint">잠금 제한, 앱 비밀번호, 복구 구문, 초기화, 미기록 작업</string>
+    <string name="journal_day_today">오늘</string>
+    <string name="journal_day_yesterday">어제</string>
+    <string name="journal_reading">기록을 읽는 중</string>
+    <string name="journal_copy">복사</string>
+    <string name="journal_tx_signed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 서명됨</string>
+    <string name="journal_msg_signed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 메시지 서명됨</string>
+    <string name="journal_tx_approved_no_result"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 승인됨; 결과 미기록</string>
+    <string name="journal_tx_sign_failed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 서명 실패</string>
+    <string name="journal_tx_late"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 너무 늦게 승인됨</string>
+    <string name="journal_tx_device_fault">이 기기가 <xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 서명할 수 없음</string>
+    <string name="journal_tx_declined"><xliff:g id="network" example="Solana">%1$s</xliff:g>에서 거부됨</string>
+    <string name="journal_tx_declined_by_rule"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 시스템 규칙으로 거부됨</string>
+    <string name="journal_tx_timed_out"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 시간 초과</string>
+    <string name="journal_tx_expired_unopened"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 열리지 않고 만료됨</string>
+    <string name="journal_tx_withdrawn"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 컴퓨터가 철회함</string>
+    <string name="journal_tx_link_closed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 응답 전 연결 종료</string>
+    <string name="journal_tx_abandoned"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 응답 없이 종료됨</string>
+    <string name="journal_tx_app_locked"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 앱 잠금으로 종료됨</string>
+    <string name="journal_tx_journal_refused"><xliff:g id="network" example="Ethereum">%1$s</xliff:g>에서 서명되지 않음: 기록 불가</string>
+    <string name="journal_broadcast_reported">브로드캐스트됨 (컴퓨터 보고 기준)</string>
+    <string name="journal_paired">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ 페어링됨</string>
+    <string name="journal_pair_refused">페어링을 거부함</string>
+    <string name="journal_pair_refused_by_phone">이 휴대전화가 페어링을 거부함</string>
+    <string name="journal_unpaired">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ 페어링 해제됨</string>
+    <string name="journal_unpaired_by_desktop">‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ 컴퓨터가 이 휴대전화와의 페어링을 해제함</string>
+    <string name="journal_shared">‘<xliff:g id="wallet" example="Main">%1$s</xliff:g>’ 지갑을 ‘<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>’ 컴퓨터와 공유함</string>
+    <string name="journal_withdrawn">‘<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>’ 컴퓨터에서 ‘<xliff:g id="wallet" example="Main">%1$s</xliff:g>’ 지갑 공유 철회함</string>
+    <string name="journal_withdrawn_by_desktop">‘<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>’ 컴퓨터가 ‘<xliff:g id="wallet" example="Main">%1$s</xliff:g>’ 지갑 사용을 중지함</string>
+    <string name="journal_wallet_created">지갑 생성됨: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_imported">지갑 가져옴: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_deleted">지갑 삭제됨: <xliff:g id="wallet" example="Old">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_cold">콜드 지갑으로 표시됨: <xliff:g id="wallet" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_hot">핫 지갑으로 표시됨: <xliff:g id="wallet" example="Daily">%1$s</xliff:g></string>
+    <string name="journal_wallet_renamed">이름 변경됨: <xliff:g id="old" example="Main">%1$s</xliff:g> → <xliff:g id="new" example="Savings">%2$s</xliff:g></string>
+    <string name="journal_address_verified"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 주소 확인됨</string>
+    <string name="journal_address_not_confirmed"><xliff:g id="network" example="Ethereum">%1$s</xliff:g> 주소 확인되지 않음</string>
+    <plurals name="journal_lockout">
+        <item quantity="other">비밀번호 <xliff:g id="failures" example="5">%1$d</xliff:g>회 오류: <xliff:g id="wait" example="5:00">%2$s</xliff:g> 동안 잠김</item>
+    </plurals>
+    <plurals name="journal_storage_reset">
+        <item quantity="other">업데이트로 저장공간이 초기화되어 지갑 <xliff:g id="count" example="2">%1$d</xliff:g>개가 제거됨</item>
+    </plurals>
+    <plurals name="journal_gap">
+        <item quantity="other">작업 <xliff:g id="count" example="3">%1$d</xliff:g>개를 기록할 수 없었음</item>
+    </plurals>
+    <string name="journal_gap_key_lost">이전 항목이 유실되었습니다: 기록 키를 열 수 없었습니다</string>
+    <string name="journal_unknown">이 버전에서 설명할 수 없는 작업</string>
+    <string name="journal_wallet_deleted_mark"><xliff:g id="wallet" example="Old">%1$s</xliff:g> (삭제된 지갑)</string>
+    <string name="journal_line_pair"><xliff:g id="first" example="Main">%1$s</xliff:g> · <xliff:g id="second" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_over_ble">블루투스 연결</string>
+    <string name="journal_over_qr">QR 코드 연결</string>
+    <string name="journal_over_nfc">NFC 연결</string>
+    <string name="journal_line_amount"><xliff:g id="amount" example="0.25">%1$s</xliff:g> → <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_token"><xliff:g id="amount" example="0.25">%1$s</xliff:g> (토큰) → <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_to">받는 주소: <xliff:g id="to" example="0x71C765…B5f6d8">%1$s</xliff:g></string>
+    <string name="journal_empty_title">아직 기록이 없습니다</string>
+    <string name="journal_empty_text">서명, 페어링 및 지갑 변경 내역이 이 휴대전화에 암호화되어 여기에 표시됩니다.</string>
+    <string name="journal_empty_important">아직 중요한 기록이 없습니다</string>
+    <string name="journal_show_all">모두 보기</string>
+    <string name="journal_empty_filtered">이 필터와 일치하는 기록이 없습니다</string>
+    <string name="journal_clear_filters">필터 초기화</string>
+    <string name="journal_unreadable_some">오래된 일부 항목을 읽을 수 없습니다.</string>
+    <string name="journal_unreadable_all">기록을 읽을 수 없습니다. 새 작업은 계속 기록됩니다.</string>
+    <string name="journal_unreadable_locked">지금은 기록을 열 수 없습니다. 휴대전화 잠금을 해제하고 다시 시도하세요.</string>
+    <string name="journal_end_user">거부함</string>
+    <string name="journal_end_user_cancelled">취소함</string>
+    <string name="journal_end_window">확인 시간이 만료됨</string>
+    <string name="journal_end_withdrawn">컴퓨터가 철회함</string>
+    <string name="journal_end_link">연결이 종료됨</string>
+    <string name="journal_end_lock">앱이 잠기며 종료됨</string>
+    <string name="journal_end_abandoned">응답 없이 화면을 벗어남</string>
+    <string name="journal_end_rule">시스템 규칙으로 거부됨: <xliff:g id="rule" example="Unlimited approvals are blocked">%1$s</xliff:g></string>
+    <string name="journal_entry_heading">#<xliff:g id="number" example="148">%1$s</xliff:g>\u0020\u0020<xliff:g id="date" example="Oct 16, 2026">%2$s</xliff:g>, <xliff:g id="time" example="10:31">%3$s</xliff:g></string>
+    <string name="journal_field_desktop">컴퓨터: <xliff:g id="value" example="office-pc">%1$s</xliff:g></string>
+    <string name="journal_field_recorded_as">기록 당시 이름: <xliff:g id="value" example="AirNox Wallet">%1$s</xliff:g></string>
+    <string name="journal_field_transport">연결 방식: <xliff:g id="value" example="over Bluetooth">%1$s</xliff:g></string>
+    <string name="journal_field_outcome">종료 사유: <xliff:g id="value" example="You declined">%1$s</xliff:g></string>
+    <string name="journal_field_network">네트워크: <xliff:g id="value" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_field_address">주소: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_path">파생 경로: <xliff:g id="value" example="m/44\'/60\'/0\'/0/0">%1$s</xliff:g></string>
+    <string name="journal_field_contract_version">지갑 컨트랙트: <xliff:g id="value" example="v4r2">%1$s</xliff:g></string>
+    <string name="journal_field_message_kind">메시지 유형: <xliff:g id="value" example="personal_sign">%1$s</xliff:g></string>
+    <string name="journal_field_message_bytes">메시지 크기(바이트): <xliff:g id="value" example="64">%1$s</xliff:g></string>
+    <string name="journal_field_message_sha256">메시지 SHA-256: <xliff:g id="value" example="9f86d081">%1$s</xliff:g></string>
+    <string name="journal_field_message">메시지: <xliff:g id="value" example="Sign in to example">%1$s</xliff:g></string>
+    <string name="journal_field_old_name">이전 이름: <xliff:g id="value" example="Main">%1$s</xliff:g></string>
+    <string name="journal_field_new_name">새 이름: <xliff:g id="value" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_field_seed">시드: <xliff:g id="value" example="bip39">%1$s</xliff:g></string>
+    <string name="journal_field_failures">비밀번호 오류 횟수: <xliff:g id="value" example="5">%1$s</xliff:g></string>
+    <string name="journal_field_wait">잠금 시간: <xliff:g id="value" example="1:00">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_found">발견된 저장 형식: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_written">기록된 저장 형식: <xliff:g id="value" example="4">%1$s</xliff:g></string>
+    <string name="journal_field_count">개수: <xliff:g id="value" example="12">%1$s</xliff:g></string>
+    <string name="journal_field_to">받는 주소: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_amount">금액: <xliff:g id="value" example="0.25 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_contract">컨트랙트: <xliff:g id="value" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="journal_field_fee">최대 수수료: <xliff:g id="value" example="0.000021 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_from">보내는 주소: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_wallet">지갑: <xliff:g id="value" example="Vault">%1$s</xliff:g></string>
+    <string name="journal_field_digest">다이제스트: <xliff:g id="value" example="dd">%1$s</xliff:g></string>
+    <string name="journal_field_findings">검토 결과: <xliff:g id="value" example="none">%1$s</xliff:g></string>
+    <string name="journal_field_items_total">요청 항목 수: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_broadcast">브로드캐스트: <xliff:g id="value" example="Broadcast, as the desktop reports">%1$s</xliff:g></string>
+    <string name="journal_field_tx_hash">트랜잭션 해시: <xliff:g id="value" example="0x5c50">%1$s</xliff:g></string>
+    <string name="journal_field_fingerprint">키 지문: <xliff:g id="value" example="ab12cd34">%1$s</xliff:g></string>
+
+    <!-- ui/session: the address verification -->
+    <string name="session_verify_title">주소 확인</string>
+    <string name="session_verify_cancel">취소</string>
+    <string name="session_verify_acknowledge">비교 완료</string>
+    <string name="session_verify_hint">이 주소를 컴퓨터에 표시된 주소와 한 글자씩 비교하세요. 다르다면 컴퓨터의 주소를 사용하지 마세요.</string>
+    <string name="session_verify_caption">이 기기에서 파생됨</string>
+    <string name="session_verify_address_role">파생된 주소</string>
+    <string name="session_verify_urn">URN</string>
+    <string name="help_verify_address_title">주소 확인 방법</string>
+    <string name="help_verify_address_body">컴퓨터의 주소를 이 기기가 직접 파생한 아래 주소와 한 글자씩 비교하고, 그림도 일치하는지 확인하세요. 다르다면 컴퓨터가 해킹되었을 수 있으므로 해당 주소를 사용하지 마세요.\n\n확인하면 일치 여부가 아니라 주소를 살펴보았다는 사실만 컴퓨터에 알립니다. 취소하면 비교하지 않았음을 알리며 컴퓨터가 다시 요청할 수 있습니다.</string>
+    <string name="session_verify_what_it_tells">“<xliff:g id="button" example="I have compared it">%1$s</xliff:g>”를 누르면 일치 여부가 아니라 주소를 확인했다는 사실만 컴퓨터에 전달됩니다. 취소하면 컴퓨터가 다시 요청할 수 있습니다.</string>
+    <string name="session_verify_cannot_show_title">이 주소를 표시할 수 없음</string>
+    <string name="session_verify_cannot_show_body">컴퓨터가 이 기기에서 읽을 수 없는 주소 표시를 요청하고 있습니다: <xliff:g id="reason" example="an address request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <string name="session_fault_unreadable_verify">이 버전의 앱에서 표시할 수 없는 주소 요청</string>
+    <string name="session_verify_cannot_show_stop">중지하면 컴퓨터가 기다리지 않도록 즉시 알립니다. 문제가 계속되면 컴퓨터 앱과 이 앱을 모두 업데이트하세요.</string>
+    <string name="session_verify_outcome_role">확인 결과</string>
+    <string name="session_verify_outcome_acknowledged">주소가 컴퓨터로 다시 전송되고 있습니다. 직접 비교한 결과에 따라 진행하세요. 일치하면 컴퓨터에 표시된 주소가 실제 수신 주소입니다.</string>
+    <string name="session_verify_outcome_late">시간 초과 — 요청이 이미 만료되어 컴퓨터가 응답을 받지 못했습니다.</string>
+    <string name="session_verify_outcome_session_gone">응답을 보내기 전에 컴퓨터와의 연결이 끊겼습니다.</string>
+    <string name="session_verify_outcome_device_fault">이 기기가 해당 단계를 수행하지 못했으며 컴퓨터가 무엇을 받았는지 알 수 없습니다. 컴퓨터에서 다시 요청하세요.</string>
+
+    <!-- ui/session: the QR and BLE responder flows -->
+    <string name="session_opening">세션 여는 중…</string>
+    <string name="session_choose_desktop">동기화할 컴퓨터 선택</string>
+    <string name="session_scan_desktop_code">컴퓨터의 코드 스캔</string>
+    <string name="session_qr_title">컴퓨터와 동기화</string>
+    <string name="session_sign_another_hint">다른 트랜잭션이 있나요? 이 휴대전화에서 바로 카메라로 돌아갈 수 있습니다.</string>
+    <string name="session_pick_one_desktop">이 휴대전화에 여러 컴퓨터가 페어링되어 있습니다. 동기화할 컴퓨터를 선택하세요.</string>
+    <string name="session_paired_desktops_caption">페어링된 컴퓨터</string>
+    <string name="session_waiting_for_answer">응답 대기 중…</string>
+    <string name="session_hold_up_to_camera">컴퓨터 화면이 다음 단계로 넘어갈 때까지 이 화면을 컴퓨터 카메라에 비추세요.</string>
+    <string name="session_card_answered_next">다음 코드 스캔</string>
+    <string name="session_reply_shown_again">컴퓨터에서 새 응답이 오지 않아 이전 응답을 다시 표시합니다. 컴퓨터가 다음 단계로 넘어갈 때까지 비추세요.</string>
+    <string name="session_card_answered">코드 스캔</string>
+    <string name="session_cancel">취소</string>
+    <string name="session_card_answer_hint">컴퓨터가 이 휴대전화가 어느 기기인지 확인하고 있습니다. 이 응답을 컴퓨터 카메라에 보여 주고, 컴퓨터에 코드가 표시되면 스캔하세요.</string>
+    <string name="session_after_pairing_press_sync">페어링이 완료되었습니다. 컴퓨터에서 ‘동기화’를 누른 뒤 표시되는 코드에 이 휴대전화 카메라를 맞추세요.</string>
+    <string name="session_point_the_camera">컴퓨터의 코드에 카메라를 맞추세요. 이 화면에 응답이 표시되면 아래 버튼을 누르세요.</string>
+    <string name="session_scan_back_to_the_code">컴퓨터에 카메라가 표시되면 컴퓨터에서 ‘코드로 돌아가기’를 선택하세요.</string>
+    <string name="session_replies_sent">응답 전송됨</string>
+    <string name="session_done">완료</string>
+    <string name="session_reading_desktops">페어링된 컴퓨터를 읽는 중…</string>
+    <string name="session_could_not_read_desktops">페어링된 컴퓨터를 읽을 수 없습니다. 뒤로 가서 다시 시도하세요.</string>
+    <string name="session_could_not_open">세션을 열 수 없습니다. 뒤로 가서 다시 시도하세요.</string>
+    <string name="session_nfc_keep_on_reader">이 휴대전화를 컴퓨터 리더기 위에 그대로 두세요. 응답하는 즉시 컴퓨터로 전송됩니다.</string>
+    <string name="session_answer_not_sent">응답이 이 휴대전화에 기록되었지만 컴퓨터로 보내지 못했습니다. 유실된 정보는 없으니 다시 연결하면 컴퓨터가 재요청할 수 있습니다.</string>
+    <string name="session_rearming">잠시 후 이 휴대전화가 다시 검색 가능 상태가 됩니다. 컴퓨터를 기다리려면 이 화면을 열어 두세요.</string>
+    <string name="session_no_card_to_answer">응답할 컴퓨터 코드가 없어 검색 가능 상태로 전환할 수 없습니다. 뒤로 가서 컴퓨터 화면의 코드를 스캔하세요.</string>
+    <string name="session_identity_not_ready">이 휴대전화의 AirGap 식별 정보가 준비되지 않아 아직 검색 가능 상태가 될 수 없습니다. 앱을 다시 여세요.</string>
+    <string name="session_desktop_not_answering">컴퓨터가 응답하지 않습니다. 컴퓨터 목록에 이 휴대전화가 더 이상 없다면 다시 페어링하세요.</string>
+    <string name="session_pair_again">다시 페어링</string>
+    <string name="session_keep_waiting">계속 대기</string>
+    <string name="session_pair_again_hint">이 응답을 컴퓨터 카메라에 보여 주고, 인식되면 페어링을 계속하세요. 대조 코드 일치를 확인하기 전까지는 기존 페어링이 유지됩니다.</string>
+    <string name="session_stop_waiting">대기 중지</string>
+    <string name="session_link_lost_not_back">컴퓨터가 연결을 끊은 뒤 다시 연결되지 않았습니다. ‘대기 중지’를 눌러 이 휴대전화가 모든 페어링된 컴퓨터에 다시 검색 가능하도록 하세요.</string>
+
+    <!-- ui/session: the confirm screen's action card -->
+    <string name="signing_action_caption">작업</string>
+    <string name="signing_risk_low">낮음</string>
+    <string name="signing_risk_medium">보통</string>
+    <string name="signing_risk_unknown">알 수 없음</string>
+    <string name="signing_risk_high">높음</string>
+    <string name="signing_action_message">메시지 서명</string>
+    <string name="signing_action_transfer">전송</string>
+    <string name="signing_action_token_transfer">토큰 전송</string>
+    <string name="signing_action_asset_transfer">자산 전송</string>
+    <string name="signing_action_approval">토큰 지출 허용</string>
+    <string name="signing_action_revocation">지출 허용 취소</string>
+    <string name="signing_action_swap">스왑</string>
+    <string name="signing_action_deployment">컨트랙트 배포</string>
+    <string name="signing_action_text">텍스트 메시지</string>
+    <string name="signing_action_several">여러 작업</string>
+    <string name="signing_action_unknown">알 수 없는 작업</string>
+
+    <!-- ui/session: what the device DERIVED about a transaction, in the user's words -->
+    <string name="signing_derived_caption">서명할 데이터에서 읽은 내용</string>
+    <string name="signing_transaction_caption">서명할 데이터와 연결된 트랜잭션</string>
+    <string name="signing_op_native_transfer">전송</string>
+    <string name="signing_op_contract_creation">컨트랙트 배포</string>
+    <string name="signing_op_token_transfer">토큰 전송</string>
+    <string name="signing_op_asset_transfer">자산 전송</string>
+    <string name="signing_op_allowance">토큰 지출 허용</string>
+    <string name="signing_op_swap">스왑</string>
+    <string name="signing_op_unknown">이 기기가 인식하지 못하는 작업</string>
+    <string name="signing_op_message">메시지</string>
+    <string name="signing_row_message">메시지</string>
+    <string name="signing_row_memo">메모</string>
+    <string name="signing_row_memo_hex">메모 바이트 (16진수)</string>
+    <string name="signing_row_amount">금액</string>
+    <string name="signing_row_spender">지출 권한자</string>
+    <string name="signing_row_to">받는 주소</string>
+    <string name="signing_row_to_token_account">받는 주소 (토큰 계정)</string>
+    <string name="signing_row_token_mint">토큰 민트</string>
+    <string name="signing_row_package">패키지</string>
+    <string name="signing_row_contract">컨트랙트</string>
+    <string name="signing_row_also_sends">함께 전송</string>
+    <string name="signing_row_gas_limit">가스 한도</string>
+    <string name="signing_row_gas_budget">가스 예산</string>
+    <string name="signing_row_fee_limit">수수료 한도</string>
+    <string name="signing_row_fee_cap">네트워크 수수료 (최대)</string>
+    <string name="signing_row_nonce">논스</string>
+    <string name="signing_row_leaving">지갑에서 나가는 금액</string>
+    <string name="signing_row_back_to_you">내 지갑으로 돌아오는 금액</string>
+    <string name="signing_row_fee">수수료</string>
+    <string name="signing_unnameable_payee">이 기기가 식별할 수 없는 수취인</string>
+    <string name="signing_amount_wei"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000000000000">%2$s</xliff:g> wei)</string>
+    <string name="signing_amount_lamports"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> lamports)</string>
+    <string name="signing_amount_mist"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> MIST)</string>
+    <string name="signing_amount_native_all">네트워크 수수료를 제외한 이 주소의 전체 잔액</string>
+    <string name="signing_amount_sun"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> SUN)</string>
+    <string name="signing_amount_nanotons"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> nanotons)</string>
+    <string name="signing_amount_sat"><xliff:g id="amount" example="0.005">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> sat)</string>
+    <string name="signing_amount_token_scaled"><xliff:g id="amount" example="10">%1$s</xliff:g> (<xliff:g id="raw" example="10000000">%2$s</xliff:g> 최소 단위)</string>
+    <string name="signing_amount_token_unscaled"><xliff:g id="raw" example="250000">%1$s</xliff:g> 최소 단위 (이 기기가 알지 못하는 토큰)</string>
+    <string name="amount_named"><xliff:g id="amount" example="12.5">%1$s</xliff:g> <xliff:g id="name" example="USDC">%2$s</xliff:g></string>
+    <string name="amount_approx">≈<xliff:g id="amount" example="0.0000210001 ETH">%1$s</xliff:g></string>
+    <string name="amount_raw_wei"><xliff:g id="raw" example="120000000000000000">%1$s</xliff:g> wei</string>
+    <string name="amount_raw_lamports"><xliff:g id="raw" example="120000000">%1$s</xliff:g> lamports</string>
+    <string name="amount_raw_mist"><xliff:g id="raw" example="120000000">%1$s</xliff:g> MIST</string>
+    <string name="amount_raw_sun"><xliff:g id="raw" example="120000">%1$s</xliff:g> SUN</string>
+    <string name="amount_raw_nanotons"><xliff:g id="raw" example="120000000">%1$s</xliff:g> nanotons</string>
+    <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
+    <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> 최소 단위</string>
+    <string name="signing_item_unreadable_described_above">이 서명은 입력 하나에 적용됩니다. 전체 트랜잭션의 동작은 위에 표시되어 있습니다.</string>
+    <string name="signing_item_unreadable">이 기기는 아직 <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> 트랜잭션을 읽을 수 없습니다. 직접 컴퓨터에서 시작한 작업인 경우에만 승인하세요.</string>
+    <string name="signing_tx_checked">수취인, 금액 및 수수료를 트랜잭션에서 직접 읽었으며 모든 서명이 정확히 이 내용에 적용됩니다.</string>
+    <string name="signing_finding_known_good_contract">이 컨트랙트는 이 기기의 확인된 토큰 목록에 있습니다: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
+    <string name="signing_finding_known_good_coin_type">이 코인 유형은 이 기기의 확인된 토큰 목록에 있습니다: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
+    <string name="signing_finding_unverified_contract">컨트랙트 <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 주소는 이 기기의 알려진 토큰 목록에 없습니다. 그 자체로 경고는 아닙니다.</string>
+    <string name="signing_finding_unverified_coin_type">코인 유형 <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> 항목은 이 기기의 알려진 토큰 목록에 없습니다. 그 자체로 경고는 아닙니다.</string>
+    <string name="signing_finding_allowance">이 작업은 토큰을 바로 이동하지 않습니다. 대신 <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 주소에 사용자를 대신해 토큰을 이동할 수 있는 상시 지출 허용 권한을 부여하며, 취소할 때까지 효력이 유지됩니다.</string>
+    <string name="signing_finding_allowance_revoked">이 작업은 토큰을 이동하지 않습니다. <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 주소의 토큰 지출 허용 한도를 0으로 설정해 더 이상 대신 이동할 수 없게 합니다.</string>
+    <string name="signing_finding_allowance_zero">이 작업은 토큰을 이동하지 않습니다. <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 주소에 금액 0을 지정하지만, 이것으로 지출 허용이 완전히 종료되는지는 이 기기가 판단할 수 없습니다.</string>
+    <string name="signing_finding_unlimited_allowance">토큰 지출 허용 한도가 무제한입니다. <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 주소가 앞으로 보유하게 될 이 종류의 토큰 전부를 언제든 이동할 수 있습니다.</string>
+    <string name="signing_finding_allowance_additive">이 금액은 <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 주소에 이미 부여된 지출 허용 한도가 있으면 그 한도에 더해집니다. 기존 한도를 대체하지 않으며, 금액이 0이어도 취소되지 않습니다.</string>
+    <string name="signing_finding_implausible_gas">단순 전송으로 표시되지만 가스를 <xliff:g id="gas" example="250000">%1$s</xliff:g>만큼 배정했습니다. 일반 전송에 필요한 양보다 훨씬 많으며, 호출 이름에 드러나지 않는 다른 작업을 수행하고 있습니다.</string>
+    <string name="signing_finding_unrecognised_call">이 기기가 <xliff:g id="call" example="0xa9059cbb">%1$s</xliff:g> 호출을 인식하지 못합니다. 서명할 데이터는 보여 줄 수 있지만 실제로 어떤 동작을 하는지는 알 수 없습니다.</string>
+    <string name="signing_finding_unnamed_token_sui">이 작업이 무엇을 이동하는지 이 기기가 알 수 없습니다. 이 체인에서는 서명할 데이터에 객체 유형이 포함되지 않습니다.</string>
+    <string name="signing_finding_unnamed_token_ton">이 작업이 어느 토큰을 이동하는지 이 기기가 알 수 없습니다. 제튼 지갑의 토큰 정보는 메시지가 아닌 체인에 있습니다.</string>
+    <string name="signing_finding_unnamed_token">이 작업이 어느 토큰을 이동하는지 이 기기가 알 수 없습니다. 토큰 계정의 토큰 정보는 바이트가 아닌 체인에 있습니다.</string>
+    <string name="signing_finding_unresolved_account_sui"><xliff:g id="step" example="2">%1$s</xliff:g>단계의 주소가 표시되지 않습니다. 실행 시점에야 알 수 있는 이전 단계의 출력으로 전송됩니다.</string>
+    <string name="signing_finding_unresolved_account">명령 <xliff:g id="instruction" example="2">%1$s</xliff:g>에서 사용하는 계정의 주소가 표시되지 않습니다. 체인의 조회 테이블(lookup table)에서 가져오는 주소입니다.</string>
+    <plurals name="signing_finding_multiple_transfers">
+        <item quantity="other">이 트랜잭션은 <xliff:g id="count" example="3">%1$s</xliff:g>곳으로 자산을 나누어 이동하므로 단일 금액이나 수취인을 표시하지 않습니다.</item>
+    </plurals>
+    <string name="signing_finding_transaction_not_supplied">컴퓨터가 전체 트랜잭션이 아닌 서명할 부분만 보냈습니다. 직접 컴퓨터에서 시작한 작업인 경우에만 승인하세요.</string>
+    <string name="signing_finding_transaction_not_bound">전달된 트랜잭션이 서명 요청 대상과 일치하지 않습니다. 다른 이유를 정확히 알지 못한다면 거부하세요.</string>
+    <string name="signing_finding_text_may_call">위 텍스트를 해당 계정으로 전송합니다. 그 계정이 코드를 실행하는 경우 이 텍스트가 호출로 처리되며, 이 기기는 어떤 계정인지 확인할 수 없습니다.</string>
+    <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 주소는 시스템 주소입니다. 이곳으로 보낸 자산은 유실되거나 묶이거나 다른 곳으로 전달됩니다.</string>
+    <string name="signing_finding_signature_never_expires">이 서명은 만료되지 않습니다. 논스 계정 <xliff:g id="nonce_account" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> 주소가 갱신되기 전까지 이 서명을 가진 누구나 언제든 전송할 수 있습니다.</string>
+    <string name="signing_finding_signature_never_expires_unresolved">이 서명은 만료되지 않습니다. 논스 계정이 갱신되기 전까지 이 서명을 가진 누구나 언제든 전송할 수 있습니다.</string>
+    <string name="signing_finding_control_handed_over">계정의 제어권을 <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> 주소로 넘깁니다. 지금은 자산이 나가지 않지만, 이후부터는 <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> 주소가 계정의 자산을 이동할 수 있습니다.</string>
+    <string name="signing_finding_control_handed_over_none">계정 제어 권한을 변경하여 기존 권한자를 제거합니다. 지금은 자산이 나가지 않습니다.</string>
+    <string name="signing_finding_account_closed_to_other">토큰 계정을 닫고 잔액을 서명에 사용하는 계정이 아닌 <xliff:g id="recipient" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> 주소로 보냅니다.</string>
+    <string name="signing_finding_account_closed_to_other_unresolved">토큰 계정을 닫고 잔액을 여기 서명자가 아닌 조회 테이블의 계정으로 보냅니다.</string>
+
+    <!-- device/ -->
+    <string name="link_locked">동기화하려면 앱을 잠금 해제하세요.</string>
+    <string name="link_not_paired">먼저 컴퓨터를 페어링한 뒤 동기화하세요.</string>
+    <string name="link_busy">다른 연결이 사용 중입니다. 해당 연결을 닫고 다시 시도하세요.</string>
+    <string name="link_busy_pairing">이 휴대전화가 페어링을 진행 중입니다. 먼저 해당 페어링을 마치거나 취소하세요.</string>
+    <string name="link_busy_with">이 휴대전화가 ‘<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>’ 컴퓨터와의 작업을 마무리하는 중입니다. 잠시 기다리거나 해당 연결을 닫은 뒤 다시 시도하세요.</string>
+    <string name="link_busy_with_unnamed">이 휴대전화가 다른 컴퓨터와의 작업을 마무리하는 중입니다. 잠시 기다리거나 해당 연결을 닫은 뒤 다시 시도하세요.</string>
+    <string name="link_not_this_desktop">이 휴대전화는 해당 컴퓨터와 페어링되어 있지 않습니다. 먼저 페어링하거나 페어링된 컴퓨터 중 하나를 선택하세요.</string>
+
+    <!-- ui/onboarding -->
+    <string name="onboarding_welcome_title">AirNox Vault</string>
+    <string name="onboarding_get_started">시작하기</string>
+    <string name="onboarding_welcome_lead">AirNox Wallet용 오프라인 서명기입니다. 이 앱은 인터넷에 연결되지 않습니다.</string>
+    <string name="onboarding_role_seeds_title">시드는 이 휴대전화에 보관</string>
+    <string name="onboarding_role_seeds_body">여기서 생성하고 보관하며, 컴퓨터에는 절대 노출되지 않습니다.</string>
+    <string name="onboarding_role_desktop_title">컴퓨터에서 준비</string>
+    <string name="onboarding_role_desktop_body">컴퓨터의 AirNox Wallet이 트랜잭션을 구성합니다.</string>
+    <string name="onboarding_role_sign_title">이 휴대전화에서 서명</string>
+    <string name="onboarding_role_sign_body">여기서 세부 내용을 확인한 뒤 QR, 블루투스 또는 NFC로 서명합니다.</string>
+    <string name="onboarding_password_title">앱 비밀번호 설정</string>
+    <string name="onboarding_continue">계속</string>
+    <string name="onboarding_password_hint">이 휴대전화의 지갑을 암호화합니다. 누구도 복구하거나 재설정할 수 없습니다.</string>
+    <string name="onboarding_password">비밀번호</string>
+    <string name="onboarding_password_confirm">비밀번호 확인</string>
+    <string name="onboarding_password_advisory">계속할 수 있지만 더 강력한 비밀번호를 사용하는 것이 안전합니다.</string>
+    <string name="onboarding_password_refused_plain">비밀번호가 너무 약합니다. 더 길게 만들거나 다양한 문자 종류를 조합하세요.</string>
+    <string name="onboarding_password_refused">비밀번호가 너무 약합니다. 위의 조건부터 충족하세요.</string>
+    <string name="help_app_password_title">앱 비밀번호</string>
+    <string name="help_app_password_body">앱 비밀번호는 이 휴대전화의 지갑을 암호화하며, 하드웨어 키가 그 결과를 다시 감싸 보호합니다. 서버가 없으므로 누구도 비밀번호를 복구하거나 재설정할 수 없습니다.\n\n강력한 비밀번호는 두 종류 이상의 문자(소문자, 대문자, 숫자, 기호)로 12자 이상, 또는 세 종류 이상으로 8자 이상이어야 합니다. 20자 이상의 암호 문구는 조합이 필요 없으며, 같은 문자를 3번 이상 연속 사용하지 마세요.</string>
+    <string name="onboarding_password_mismatch">비밀번호가 일치하지 않습니다.</string>
+    <string name="onboarding_strength_role">비밀번호 강도</string>
+    <string name="onboarding_strength_weak">약함</string>
+    <string name="onboarding_strength_fair">보통</string>
+    <string name="onboarding_strength_good">좋음</string>
+    <string name="onboarding_strength_strong">강함</string>
+    <plurals name="onboarding_policy_min_length">
+        <item quantity="other"><xliff:g id="length" example="12">%1$d</xliff:g>자 이상 입력하세요.</item>
+    </plurals>
+    <string name="onboarding_policy_classes">소문자, 대문자, 숫자, 기호 중 <xliff:g id="classes" example="3">%1$d</xliff:g>종류 이상을 조합하세요.</string>
+    <plurals name="onboarding_policy_identical_run">
+        <item quantity="other">같은 문자를 <xliff:g id="run" example="4">%1$d</xliff:g>번 이상 연속으로 사용하지 마세요.</item>
+    </plurals>
+    <string name="onboarding_unlock_title">기기 잠금 해제</string>
+    <string name="onboarding_unlock_lead">잠금 해제할 때마다 두 가지 모두 확인하며 끌 수 없습니다.</string>
+    <string name="onboarding_unlock_row_password">앱 비밀번호</string>
+    <string name="onboarding_unlock_row_password_body">방금 설정한 비밀번호</string>
+    <string name="onboarding_unlock_row_device">지문 또는 화면 잠금</string>
+    <string name="onboarding_unlock_row_device_body">Android 11 이상에서는 화면 잠금도 인정됩니다.</string>
+    <string name="onboarding_unlock_final">‘계속’을 누른 후에는 비밀번호를 변경할 수 없습니다.</string>
+    <string name="onboarding_unlock_reenrol">나중에 추가한 지문으로도 앱 비밀번호와 함께 볼트를 열 수 있습니다. 화면 잠금을 타인과 공유하지 마세요.</string>
+    <string name="help_device_unlock_title">생체 인증</string>
+    <string name="help_device_unlock_body">잠금 해제 시 앱 비밀번호를 입력한 뒤 이 휴대전화의 본인 확인(생체 인증 또는 Android 11 이상의 화면 잠금)을 거칩니다. 한 번 확인하면 잠시 동안 하드웨어 키가 열려 콜드 지갑으로 표시되지 않은 모든 지갑이 함께 열립니다.\n\n나중에 등록한 지문을 포함해 이 휴대전화에 등록된 모든 지문과 보안 등급을 충족하는 얼굴 인식으로 앱 비밀번호와 함께 볼트를 열 수 있습니다. 다른 사람이 지문이나 얼굴을 등록하지 못하게 하고 화면 잠금과 앱 비밀번호를 철저히 비밀로 유지하세요.\n\n휴대전화를 분실하면 복구 구문으로만 지갑을 복원할 수 있습니다.</string>
+    <string name="onboarding_add_wallet_title">지갑 추가</string>
+    <string name="onboarding_add_wallet_lead">첫 번째 지갑입니다. 지갑 탭에서 나중에 더 추가할 수 있습니다.</string>
+    <string name="onboarding_add_wallet_local">어느 방식을 택하든 복구 구문은 이 휴대전화 밖으로 나가지 않습니다.</string>
+    <string name="onboarding_create_title">새 지갑 만들기</string>
+    <string name="onboarding_create_subtitle">이 휴대전화에서 새 복구 구문을 생성합니다.</string>
+    <string name="onboarding_import_title">기존 지갑 가져오기</string>
+    <string name="onboarding_import_subtitle">이미 가지고 있는 복구 구문으로 복원합니다.</string>
+    <string name="onboarding_length_title">복구 구문 길이</string>
+    <string name="onboarding_length_hint">모두 표준 BIP-39이며 나중에 길이를 변경할 수 없습니다.</string>
+    <plurals name="onboarding_length_words">
+        <item quantity="other"><xliff:g id="words" example="24">%1$d</xliff:g>단어</item>
+    </plurals>
+    <string name="onboarding_length_entropy"><xliff:g id="bits" example="256">%1$d</xliff:g>비트 엔트로피</string>
+    <string name="onboarding_entropy_refused">이 휴대전화의 난수 생성기가 자체 점검에 실패해 복구 구문을 만들지 않았습니다. 다시 시도하시고, 계속 실패하면 이 기기에 지갑을 보관하지 마세요.</string>
+    <string name="onboarding_generate_failed">복구 구문을 생성하지 못했습니다(<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>). 아무것도 생성되지 않았으니 다시 시도하세요.</string>
+    <string name="onboarding_phrase_title">복구 구문</string>
+    <string name="onboarding_phrase_written">적어 두었습니다</string>
+    <string name="onboarding_phrase_regenerate">다시 생성</string>
+    <string name="onboarding_try_again">다시 시도</string>
+    <string name="onboarding_checking_entropy">이 휴대전화의 난수 생성기 점검 중…</string>
+    <string name="onboarding_generating">복구 구문 생성 중…</string>
+    <string name="onboarding_phrase_warning">단어를 순서대로 적어 오프라인에 보관하고 절대 공유하지 마세요. 분실하면 누구도 복구할 수 없습니다.</string>
+    <string name="onboarding_confirm_title">복구 구문 확인</string>
+    <string name="onboarding_confirm">확인</string>
+    <string name="onboarding_confirm_hint">적어 둔 복구 구문에서 <xliff:g id="first" example="2">%1$d</xliff:g>번, <xliff:g id="second" example="5">%2$d</xliff:g>번, <xliff:g id="third" example="9">%3$d</xliff:g>번 단어를 입력하세요.</string>
+    <string name="onboarding_confirm_rule">세 단어가 모두 일치하면 ‘확인’ 버튼이 활성화됩니다.</string>
+    <string name="onboarding_word_n"><xliff:g id="position" example="7">%1$d</xliff:g>번 단어</string>
+    <string name="onboarding_import_title_screen">지갑 가져오기</string>
+    <string name="onboarding_import">가져오기</string>
+    <string name="onboarding_hex_seed">16진수 시드</string>
+    <string name="onboarding_recovery_phrase">복구 구문</string>
+    <string name="onboarding_passphrase">암호 문구 (선택)</string>
+    <string name="onboarding_import_local_only">이 휴대전화에만 입력됩니다. 컴퓨터에는 복구 구문이 절대 노출되지 않습니다.</string>
+    <string name="onboarding_name_title">지갑 이름 지정</string>
+    <string name="onboarding_finish">완료</string>
+    <string name="onboarding_wallet_name">지갑 이름</string>
+    <string name="onboarding_name_hint">최대 24자; 페어링된 컴퓨터에도 이 이름이 표시됩니다.</string>
+    <string name="onboarding_cold_wallet">콜드 지갑</string>
+    <string name="onboarding_cold_wallet_hint">직접 잠금 해제하기 전까지 잠긴 상태를 유지합니다.</string>
+    <string name="onboarding_default_wallet_name">지갑 <xliff:g id="ordinal" example="2">%1$d</xliff:g></string>
+    <string name="onboarding_done_title">지갑 준비 완료</string>
+    <string name="onboarding_pair_desktop">컴퓨터 페어링</string>
+    <string name="onboarding_later">나중에 페어링</string>
+    <string name="onboarding_done_sealed">‘<xliff:g id="name" example="Main">%1$s</xliff:g>’ 지갑이 준비되었습니다. 시드는 앱 비밀번호로 봉인되어 이 휴대전화에 보관됩니다.</string>
+    <string name="onboarding_done_next">다음 단계: 기기 탭에서 컴퓨터 앱을 페어링하고 공유할 지갑을 선택하세요.</string>
+    <string name="onboarding_sealing_title">지갑 보호 중</string>
+    <string name="onboarding_sealing_body">앱 비밀번호로 시드를 암호화하는 중입니다. 시드는 이 휴대전화 밖으로 나가지 않습니다.</string>
+    <string name="onboarding_exists_title">이미 추가된 지갑</string>
+    <string name="onboarding_ok">확인</string>
+    <string name="onboarding_exists_body">이 복구 구문은 이미 이 휴대전화에 있는 지갑과 일치합니다. 아무것도 변경되지 않았습니다.</string>
+    <string name="onboarding_seal_failed_title">지갑을 보호할 수 없음</string>
+    <string name="onboarding_seal_failed_body">하드웨어에 지갑을 안전하게 저장하지 못했습니다. 화면 잠금(구형 기기에서는 생체 인증 포함)이 설정되어 있는지 확인한 뒤 다시 시도하세요.</string>
+    <string name="onboarding_seal_failed_memory">지갑을 암호화하기에 여유 메모리가 부족합니다. 다른 앱을 닫고 다시 시도하세요. 아무것도 저장되지 않았습니다.</string>
+    <string name="onboarding_use_word"><xliff:g id="word" example="abandon">%1$s</xliff:g> 사용</string>
+    <plurals name="onboarding_word_count">
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g>단어</item>
+    </plurals>
+    <plurals name="onboarding_word_count_unknown">
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g>단어 · 단어 목록에 없음 <xliff:g id="unknown" example="2">%3$d</xliff:g>개</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length">
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g>단어</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length_unknown">
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g>단어 · 단어 목록에 없음 <xliff:g id="unknown" example="2">%2$d</xliff:g>개</item>
+    </plurals>
+    <string name="onboarding_seed_mode_bip39">BIP-39</string>
+    <string name="onboarding_seed_mode_bip39_detail">표준 니모닉 — BTC, EVM, TRON, Solana, Sui</string>
+    <string name="onboarding_seed_mode_ton">TON 니모닉</string>
+    <string name="onboarding_seed_mode_ton_detail">TON 24단어 니모닉</string>
+    <string name="onboarding_seed_mode_raw">원시 HD 시드</string>
+    <string name="onboarding_seed_mode_raw_detail">고급 — 원시 16진수 시드 가져오기</string>
+
+    <!-- transport: Bluetooth peripheral -->
+    <string name="ble_peripheral_unavailable">이 휴대전화의 블루투스는 컴퓨터에 검색 가능 모드를 지원하지 않습니다. 대신 QR 코드 연결을 사용하세요.</string>
+    <string name="ble_could_not_start">이 휴대전화에서 블루투스를 시작할 수 없습니다. 블루투스를 껐다가 다시 켠 뒤 시도하세요.</string>
+    <string name="ble_advertise_failed">블루투스로 검색 가능 상태를 시작하지 못했습니다. 블루투스를 껐다가 다시 켠 뒤 시도하세요.</string>
+    <string name="ble_could_not_send">블루투스로 컴퓨터에 데이터를 보낼 수 없습니다. 더 가까이 이동한 뒤 다시 시도하세요.</string>
+    <string name="ble_link_failed">컴퓨터와의 블루투스 연결에 실패하여 종료되었습니다. 컴퓨터에서 다시 시작하세요.</string>
+
+    <!-- transport: NFC service -->
+    <string name="nfc_service_description">AirNox Vault: NFC를 통한 컴퓨터 연결</string>
+</resources>

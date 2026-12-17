@@ -1,0 +1,1097 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">AirNox Vault</string>
+
+    <!-- ui/components -->
+    <string name="components_back">رجوع</string>
+    <string name="components_help">مساعدة</string>
+    <string name="components_help_about">حول هذا</string>
+    <string name="components_help_about_topic">حول <xliff:g id="topic" example="Code backing">%1$s</xliff:g></string>
+    <string name="components_close">إغلاق</string>
+    <string name="components_open_menu">فتح القائمة</string>
+    <string name="components_select">تحديد <xliff:g id="label" example="Bluetooth">%1$s</xliff:g></string>
+    <string name="components_show">إظهار</string>
+    <string name="components_copy_address">نسخ العنوان</string>
+    <string name="components_address_foreign_characters">تحذير: يحتوي هذا العنوان على محارف لا توجد في أي عنوان حقيقي، وهي معروضة كرموز</string>
+    <string name="components_hash_picture">صورة العنوان، <xliff:g id="tag" example="K7Q-M2X">%1$s</xliff:g></string>
+    <string name="components_step_chip"><xliff:g id="step" example="2">%1$d</xliff:g> / <xliff:g id="steps" example="5">%2$d</xliff:g></string>
+    <string name="components_frames">الإطارات</string>
+    <plurals name="components_frames_progress">
+        <item quantity="zero"><xliff:g id="read" example="40">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (المتبقي <xliff:g id="left" example="0">%3$d</xliff:g>، <xliff:g id="percent" example="100">%4$d</xliff:g>%%)</item>
+        <item quantity="one"><xliff:g id="read" example="39">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (بقي <xliff:g id="left" example="1">%3$d</xliff:g>، <xliff:g id="percent" example="97">%4$d</xliff:g>%%)</item>
+        <item quantity="two"><xliff:g id="read" example="38">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (بقي <xliff:g id="left" example="2">%3$d</xliff:g>، <xliff:g id="percent" example="95">%4$d</xliff:g>%%)</item>
+        <item quantity="few"><xliff:g id="read" example="35">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (المتبقي <xliff:g id="left" example="5">%3$d</xliff:g>، <xliff:g id="percent" example="87">%4$d</xliff:g>%%)</item>
+        <item quantity="many"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (المتبقي <xliff:g id="left" example="28">%3$d</xliff:g>، <xliff:g id="percent" example="30">%4$d</xliff:g>%%)</item>
+        <item quantity="other"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (المتبقي <xliff:g id="left" example="28">%3$d</xliff:g>، <xliff:g id="percent" example="30">%4$d</xliff:g>%%)</item>
+    </plurals>
+    <string name="components_frames_waiting">بانتظار الإطار الأول…</string>
+    <string name="components_codes_read">الرموز المقروءة</string>
+    <string name="components_foreign_symbol">رمز QR هذا ليس من AirNox. وجّه الكاميرا نحو نافذة AirNox Wallet.</string>
+    <string name="components_qr_backing_hint">إذا تعذّر على الحاسوب قراءته، خفّت خلفية الرمز:</string>
+    <string name="components_qr_code">رمز QR</string>
+    <string name="components_obscured_touch">يعرض تطبيق آخر طبقة فوق AirNox Vault. أغلقه للمتابعة.</string>
+
+    <!-- ui/camera -->
+    <string name="camera_rationale">يتطلب مسح رموز الحاسوب استخدام الكاميرا. لا يُسجَّل أو يُحفَظ أي شيء.</string>
+    <string name="camera_refused">الكاميرا متوقفة، لذا لا يمكن مسح الرموز. اسمح بها من إعدادات النظام.</string>
+    <string name="camera_allow">السماح بالكاميرا</string>
+    <string name="camera_could_not_start">تعذّر تشغيل الكاميرا: <xliff:g id="reason" example="Camera in use">%1$s</xliff:g></string>
+    <string name="camera_no_back_camera">لا يملك هذا الهاتف كاميرا خلفية صالحة للاستخدام (<xliff:g id="reason" example="no back-facing lens">%1$s</xliff:g>).</string>
+
+    <!-- ui/lock -->
+    <string name="lock_title">مقفول</string>
+    <string name="lock_unlock">فتح القفل</string>
+    <string name="lock_unlocking">جارٍ فتح القفل…</string>
+    <string name="lock_password">كلمة المرور</string>
+    <string name="lock_wrong_password">كلمة المرور خاطئة. تحقّق منها وحاول مرة أخرى.</string>
+    <string name="lock_vault_unavailable">تعذّر فتح محافظك على هذا الهاتف. أغلق التطبيق وأعد فتحه للمحاولة مجددًا.</string>
+    <string name="lock_vault_old_format">لا يستطيع هذا الإصدار فتح المحافظ المختومة بإصدار أقدم. امسح بيانات التطبيق، ثم استعد كل محفظة من عبارة الاسترداد الخاصة بها.</string>
+    <string name="lock_vault_key_lost">ربما فقد هذا الهاتف مفتاح محافظك. أعد تشغيله؛ وإذا تكرّر ذلك، امسح بيانات التطبيق واستعد كل محفظة من عبارة الاسترداد.</string>
+    <string name="lock_clear_storage">يمحو مسح البيانات كل محفظة وإقران وتسمية هنا. ستجده في الإعدادات &gt; التطبيقات &gt; AirNox Vault &gt; التخزين.</string>
+    <string name="lock_auth_error">المصادقة البيومترية غير متاحة الآن: قد تكون موقوفة مؤقتًا أو غير مُعدّة. افتح قفل هاتفك أو أعدِد المصادقة البيومترية ثم حاول مجددًا.</string>
+    <string name="lock_out_of_memory">لا توجد ذاكرة فارغة كافية للتحقق من كلمة المرور. أغلق التطبيقات الأخرى وحاول مرة أخرى. لم تُحتسَب هذه المحاولة.</string>
+    <string name="lock_vault_damaged">تعذّر فتح البذرة المختومة لهذه المحفظة: فهي تالفة أو خُتمت في مكان آخر. استعدها من عبارة الاسترداد.</string>
+    <plurals name="lock_wait_seconds">
+        <item quantity="zero">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد <xliff:g id="seconds" example="0">%1$d</xliff:g> ثوانٍ.</item>
+        <item quantity="one">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد ثانية واحدة (<xliff:g id="seconds" example="1">%1$d</xliff:g>).</item>
+        <item quantity="two">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد ثانيتين (<xliff:g id="seconds" example="2">%1$d</xliff:g>).</item>
+        <item quantity="few">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد <xliff:g id="seconds" example="5">%1$d</xliff:g> ثوانٍ.</item>
+        <item quantity="many">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد <xliff:g id="seconds" example="30">%1$d</xliff:g> ثانية.</item>
+        <item quantity="other">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد <xliff:g id="seconds" example="100">%1$d</xliff:g> ثانية.</item>
+    </plurals>
+    <plurals name="lock_wait_minutes">
+        <item quantity="zero">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد <xliff:g id="minutes" example="0">%1$d</xliff:g> دقائق.</item>
+        <item quantity="one">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد دقيقة واحدة (<xliff:g id="minutes" example="1">%1$d</xliff:g>).</item>
+        <item quantity="two">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد دقيقتين (<xliff:g id="minutes" example="2">%1$d</xliff:g>).</item>
+        <item quantity="few">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد <xliff:g id="minutes" example="4">%1$d</xliff:g> دقائق.</item>
+        <item quantity="many">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد <xliff:g id="minutes" example="15">%1$d</xliff:g> دقيقة.</item>
+        <item quantity="other">محاولات خاطئة كثيرة لكلمة المرور. حاول مرة أخرى بعد <xliff:g id="minutes" example="100">%1$d</xliff:g> دقيقة.</item>
+    </plurals>
+    <string name="lock_required_title">تعيين قفل الشاشة</string>
+    <string name="lock_required_open_settings">فتح الإعدادات</string>
+    <string name="lock_required_caption">مطلوب</string>
+    <string name="lock_required_body">عيّن قفل الشاشة (رمز PIN أو نقش أو كلمة مرور) في إعدادات النظام، ثم عُد إلى هنا.</string>
+    <string name="help_lock_required_title">لماذا قفل الشاشة مطلوب</string>
+    <string name="help_lock_required_body">يختم AirNox Vault بذور محافظك بمفتاح عتادي على هذا الهاتف. لا يسمح Android بعمل ذلك المفتاح إلا على هاتف مزوّد بقفل شاشة، وفقط أثناء فتح قفل الهاتف.\n\nمن دون قفل الشاشة لا يوجد مكان آمن لحفظ البذرة، لذا ينتظر التطبيق هنا. عيّن رمز PIN أو نقشًا أو كلمة مرور في إعدادات النظام ثم عُد: سيتحقق التطبيق مجددًا تلقائيًا.</string>
+
+    <!-- ui/shell -->
+    <string name="shell_tab_wallets">المحافظ</string>
+    <string name="shell_tab_scan">المسح</string>
+    <string name="shell_tab_devices">الأجهزة</string>
+    <string name="shell_device_status">حالة الجهاز</string>
+    <string name="shell_status_idle">خامل</string>
+    <string name="shell_status_findable">قابل للاكتشاف</string>
+    <string name="shell_status_connected">متصل</string>
+    <string name="shell_status_syncing">جارٍ المزامنة</string>
+    <string name="shell_status_pairing">جارٍ الإقران</string>
+    <string name="shell_status_bluetooth_off">Bluetooth متوقف</string>
+    <string name="shell_locked_not_sent">المحفظة «<xliff:g id="wallet" example="Main">%1$s</xliff:g>» مقفولة، لذا تعذّر على آخر مزامنة إرسال عناوينها. افتح قفلها في تبويب «المحافظ» ثم أعد المزامنة.</string>
+    <string name="nav_lock">قفل</string>
+    <string name="nav_drawer_title">القائمة</string>
+
+    <!-- ui/about -->
+    <string name="about_title">حول التطبيق</string>
+    <string name="about_version">الإصدار <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
+    <string name="about_body">موقِّع معزول عن الشبكة لا يتصل بالإنترنت أبدًا.</string>
+
+    <!-- ui/settings -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="settings_appearance">المظهر</string>
+    <string name="settings_theme">السمة</string>
+    <string name="settings_theme_hint">تتبع السمة التلقائية مظهر هاتفك</string>
+    <string name="settings_linked_hint">غير متاح أثناء اتصال الحاسوب.</string>
+    <string name="settings_language_section">اللغة</string>
+    <string name="settings_language">لغة التطبيق</string>
+    <string name="settings_language_system">لغة النظام الافتراضية</string>
+    <string name="settings_security">الأمان</string>
+    <string name="settings_autolock">القفل التلقائي</string>
+    <string name="settings_autolock_hint">بعد مغادرة التطبيق</string>
+    <string name="settings_journal_size">حجم السجل</string>
+    <string name="settings_journal_size_hint">تُحذف الإدخالات الأقدم أولًا عند امتلائه</string>
+    <plurals name="settings_journal_size_value">
+        <item quantity="zero"><xliff:g id="count" example="0">%1$d</xliff:g> إدخالات</item>
+        <item quantity="one">إدخال واحد (<xliff:g id="count" example="1">%1$d</xliff:g>)</item>
+        <item quantity="two">إدخالان (<xliff:g id="count" example="2">%1$d</xliff:g>)</item>
+        <item quantity="few"><xliff:g id="count" example="5">%1$d</xliff:g> إدخالات</item>
+        <item quantity="many"><xliff:g id="count" example="50">%1$d</xliff:g> إدخالًا</item>
+        <item quantity="other"><xliff:g id="count" example="1024">%1$d</xliff:g> إدخال</item>
+    </plurals>
+    <string name="settings_journal_shrink_title">إزالة الإدخالات القديمة؟</string>
+    <plurals name="settings_journal_shrink_body">
+        <item quantity="zero">سيُزال أقدم <xliff:g id="count" example="0">%1$d</xliff:g> إدخالات الآن. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="one">سيُزال أقدم إدخال واحد (<xliff:g id="count" example="1">%1$d</xliff:g>) الآن. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="two">سيُزال أقدم إدخالين (<xliff:g id="count" example="2">%1$d</xliff:g>) الآن. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="few">ستُزال أقدم <xliff:g id="count" example="5">%1$d</xliff:g> إدخالات الآن. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="many">سيُزال أقدم <xliff:g id="count" example="50">%1$d</xliff:g> إدخالًا الآن. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="other">سيُزال أقدم <xliff:g id="count" example="1024">%1$d</xliff:g> إدخال الآن. لا يمكن التراجع عن هذا الإجراء.</item>
+    </plurals>
+    <plurals name="settings_journal_shrink_unknown">
+        <item quantity="zero">ستُزال جميع الإدخالات الأقدم من أحدث <xliff:g id="count" example="0">%1$d</xliff:g> إدخالات. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="one">ستُزال جميع الإدخالات ما عدا أحدث إدخال واحد (<xliff:g id="count" example="1">%1$d</xliff:g>). لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="two">ستُزال جميع الإدخالات الأقدم من أحدث إدخالين (<xliff:g id="count" example="2">%1$d</xliff:g>). لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="few">ستُزال جميع الإدخالات الأقدم من أحدث <xliff:g id="count" example="5">%1$d</xliff:g> إدخالات. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="many">ستُزال جميع الإدخالات الأقدم من أحدث <xliff:g id="count" example="50">%1$d</xliff:g> إدخالًا. لا يمكن التراجع عن هذا الإجراء.</item>
+        <item quantity="other">ستُزال جميع الإدخالات الأقدم من أحدث <xliff:g id="count" example="1024">%1$d</xliff:g> إدخال. لا يمكن التراجع عن هذا الإجراء.</item>
+    </plurals>
+    <string name="settings_journal_shrink_confirm">إزالة الإدخالات</string>
+    <string name="settings_journal_shrink_cancel">إلغاء</string>
+    <string name="settings_unlock_caption">يطلب فتح المحفظة أيضًا تحققًا على هذا الهاتف لا يمكن إيقافه.</string>
+    <string name="help_unlock_title">كيف تُحمى محافظك</string>
+    <string name="help_unlock_body">يتطلب فتح المحفظة كلمة مرور التطبيق ثم تحقق هذا الهاتف نفسه: المصادقة البيومترية، أو قفل الشاشة على Android 11 والأحدث. هذا التحقق مرتبط بمفتاح عتادي، لذا لا يمكن تعطيله.\n\nتُختم بذورك بكلمة مرور التطبيق وتُغلَّف بذلك المفتاح العتادي، ولا تغادر هذا الهاتف أبدًا.</string>
+    <string name="settings_scanning">المسح</string>
+    <string name="settings_qr_backing">خلفية الرمز</string>
+    <string name="settings_qr_backing_hint">إذا تعذّر مسح الرموز</string>
+    <string name="help_qr_backing_title">خلفية الرمز</string>
+    <string name="help_qr_backing_body">خلفية الرمز هي المربع الفاتح خلف كل رمز يعرضه هذا الهاتف لكاميرا الحاسوب.\n\nعندما تقترب الكاميرا من شاشة ساطعة تضبط تعريضها على اللون الأبيض، فيطغى الأبيض على المربعات الداكنة ويتوقف الرمز عن القراءة.\n\nإذا تعذّر على الحاسوب قراءة رمز، فاختر «هادئة» أو «خافتة». الخلفية الأكثر خفوتًا تساعد في أغلب الأحيان أكثر من الساطعة.</string>
+    <string name="settings_qr_frame_time">مدة الإطار</string>
+    <string name="settings_qr_frame_time_hint">اجعلها أطول إذا فاتت الحاسوب بعض الإطارات.</string>
+    <string name="help_qr_frame_time_title">مدة الإطار</string>
+    <string name="help_qr_frame_time_body">مدة الإطار هي الفترة التي يبقى فيها كل إطار من الرمز المتحرك على هذه الشاشة.\n\nإذا استمر الحاسوب في تفويت الإطارات، فاجعل المدة أطول. أما الإطارات الأقصر فتُنهي النقل أسرع.\n\nوللحاسوب إعداد خاص به لشاشته.</string>
+    <string name="settings_qr_frame_time_value"><xliff:g id="millis" example="250">%1$d</xliff:g> مللي ثانية</string>
+    <string name="settings_theme_light">فاتحة</string>
+    <string name="settings_theme_dark">داكنة</string>
+    <string name="settings_theme_auto">تلقائية</string>
+    <string name="settings_autolock_immediately">فورًا</string>
+    <string name="settings_autolock_1_min">بعد دقيقة واحدة</string>
+    <string name="settings_autolock_5_min">بعد 5 دقائق</string>
+    <string name="settings_autolock_manual">يدويًا فقط</string>
+    <string name="settings_qr_backing_normal">عادية</string>
+    <string name="settings_qr_backing_soft">هادئة</string>
+    <string name="settings_qr_backing_dim">خافتة</string>
+
+    <!-- ui/wallets -->
+    <string name="wallets_title">المحافظ</string>
+    <string name="wallets_add">إضافة محفظة</string>
+    <string name="wallets_hint">لا تغادر البذور هذا الهاتف أبدًا؛ ولا يرى الحاسوب المقترن سوى أسماء المحافظ والعناوين.</string>
+    <string name="wallets_rename">إعادة تسمية</string>
+    <string name="wallets_info">معلومات المحفظة</string>
+    <string name="wallets_lock">قفل هذه المحفظة</string>
+    <string name="wallets_mark_cold">تمييز كباردة</string>
+    <string name="wallets_mark_hot">تمييز كنشطة</string>
+    <string name="wallets_open">فتح <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="wallets_actions_for">إجراءات <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="wallets_row_identity">بصمة المفتاح <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · <xliff:g id="seed_kind" example="BIP-39">%2$s</xliff:g></string>
+    <string name="wallets_locked_mark">مقفولة</string>
+    <string name="wallets_row_locked">مقفولة على هذا الهاتف. لا تحصل الحواسيب على أي من عناوينها حتى تفتح قفلها.</string>
+    <string name="wallets_row_asked_locked">طلبت آخر مزامنة عناوينها وهي مقفولة. افتح قفلها وأعد المزامنة.</string>
+    <string name="wallets_unlock">فتح القفل</string>
+    <string name="wallets_unlocking">جارٍ فتح القفل…</string>
+    <string name="wallets_rename_title">إعادة تسمية المحفظة</string>
+    <string name="wallets_rename_field">اسم المحفظة</string>
+    <string name="wallets_rename_hint">حتى 24 حرفًا؛ وترى الحواسيب المقترنة هذا الاسم أيضًا.</string>
+    <string name="wallet_name_taken">توجد محفظة أخرى بهذا الاسم بالفعل.</string>
+    <string name="wallets_cancel">إلغاء</string>
+    <string name="wallets_delete_title">حذف «<xliff:g id="wallet" example="Main">%1$s</xliff:g>»؟</string>
+    <string name="wallets_delete_body">يزيل هذا بذرتها من هذا الهاتف. ومن دون عبارة الاسترداد تُفقد الأموال.</string>
+    <string name="help_wallet_delete_title">حذف محفظة</string>
+    <string name="help_wallet_delete_body">يزيل الحذف بذرة المحفظة من هذا الهاتف. ولا يعيدها إلا عبارة الاسترداد الخاصة بها: ومن دون العبارة تُفقد الأموال.\n\nتتوقف نسخة الحاسوب للمشاهدة فقط من هذه المحفظة عن العمل.\n\nيحتفظ الهاتف بسجل يفيد بأن المحفظة حُذفت، ليعلم الحاسوب المقترن بذلك في المزامنة التالية.</string>
+    <string name="wallets_delete">حذف</string>
+    <string name="wallets_delete_waiting">حذف (<xliff:g id="seconds" example="5">%1$d</xliff:g>)</string>
+    <string name="wallets_keep">الاحتفاظ بالمحفظة</string>
+    <string name="wallets_identity">الهوية</string>
+    <string name="wallets_wallet_id">معرّف المحفظة (wi)</string>
+    <string name="wallets_fingerprint">بصمة المفتاح</string>
+    <string name="wallets_seed_mode">نوع البذرة</string>
+    <string name="wallets_device_meta">بيانات الجهاز</string>
+    <string name="wallets_meta_value">الحقبة <xliff:g id="epoch" example="3">%1$s</xliff:g> · الحزمة <xliff:g id="bundle" example="7">%2$s</xliff:g></string>
+    <string name="wallets_meta_value_unsynced">الحقبة <xliff:g id="epoch" example="0">%1$s</xliff:g> · الحزمة <xliff:g id="bundle" example="0">%2$s</xliff:g> (لم تُزامَن بعد)</string>
+    <string name="wallets_shared_with">مُشارَكة مع</string>
+    <string name="wallets_sharing_loading">جارٍ قراءة الحواسيب المقترنة…</string>
+    <string name="wallets_sharing_unavailable">تعذّر معرفة الحواسيب التي يحق لها رؤية هذه المحفظة: <xliff:g id="reason" example="the journal is damaged">%1$s</xliff:g></string>
+    <string name="wallets_sharing_unreadable">تعذّرت قراءة الحواسيب المقترنة</string>
+    <string name="wallets_sharing_none">غير مُشارَكة مع أي حاسوب. اسمح لحاسوب من تبويب «الأجهزة».</string>
+    <string name="wallets_desktop">الحاسوب</string>
+    <string name="wallets_unnamed_desktop">حاسوب بلا اسم</string>
+    <string name="wallets_manage">الإدارة</string>
+    <string name="wallets_delete_wallet">حذف المحفظة</string>
+    <string name="wallets_last_wallet">هذه محفظتك الوحيدة، ويجب أن يحتفظ الهاتف بمحفظة واحدة على الأقل.</string>
+    <string name="wallets_delete_refused_grants">لم تُحذف «<xliff:g id="wallet" example="Main">%1$s</xliff:g>»: تعذّر تحديث إعدادات مشاركتها. لم يُزَل شيء.</string>
+    <string name="wallets_delete_failed_files">لم تُحذف «<xliff:g id="wallet" example="Main">%1$s</xliff:g>»: سُحبت مشاركتها، لكن ملفاتها بقيت على هذا الهاتف. حاول مرة أخرى.</string>
+
+    <!-- ui/address -->
+    <string name="address_branch_external">استلام</string>
+    <string name="address_branch_change">باقي</string>
+    <string name="address_coordinate_index">#<xliff:g id="index" example="3">%1$s</xliff:g></string>
+    <string name="address_coordinate_account">حساب <xliff:g id="account" example="3">%1$s</xliff:g></string>
+    <string name="address_add_receiving">+ عنوان استلام</string>
+    <string name="address_add_account">+ حساب</string>
+    <string name="address_show_hidden">إظهار العناوين المخفية</string>
+    <string name="address_not_derivable">تعتمد عناوين <xliff:g id="chain" example="TON">%1$s</xliff:g> على إصدار عقد محفظة غير معروف هنا، لذا لا يُعرض أي عنوان بدلًا من عرض عنوان خاطئ.</string>
+    <string name="address_branch_caption"><xliff:g id="branch" example="RECEIVING">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'/0">%2$s</xliff:g></string>
+    <string name="address_accounts_caption">الحسابات · عنوان واحد لكل حساب</string>
+    <string name="address_all_hidden_addresses">جميع العناوين هنا مخفية. فعّل «إظهار العناوين المخفية» لرؤيتها.</string>
+    <string name="address_all_hidden_accounts">جميع الحسابات هنا مخفية. فعّل «إظهار العناوين المخفية» لرؤيتها.</string>
+    <string name="address_pages_footer">مُشتقّة على هذا الهاتف ومُشارَكة مع الحاسوب. لا تُحفَظ أي أرصدة هنا.</string>
+    <string name="address_master_key_title">المفتاح الرئيسي</string>
+    <string name="address_wallet">المحفظة</string>
+    <string name="address_fingerprint">بصمة المفتاح</string>
+    <string name="address_wallet_id">معرّف المحفظة (wi)</string>
+    <string name="address_master_key_hint">تُعرّف بصمة المفتاح ومعرّف المحفظة هذه المحفظة؛ لا شيء هنا يستطيع التوقيع.</string>
+    <string name="help_master_key_title">المفتاح الرئيسي</string>
+    <string name="help_master_key_body">تُعرّف بصمة المفتاح الرئيسي ومعرّف المحفظة هذه المحفظة.\n\nيشتق هذا الهاتف كل عنوان بنفسه ويشاركه مع الحاسوب المقترن واحدًا تلو الآخر. وهو لا يصدّر مفتاح الحساب أبدًا، لأن ذلك سيكشف شجرة عناوينك كاملة، ولا يصدّر بذرتك أبدًا.\n\nلا شيء على هذه الشاشة يستطيع التوقيع.</string>
+    <string name="address_chain_caption_pending"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="key" example="nt:ethereum:ci:mainnet">%2$s</xliff:g></string>
+    <string name="address_chain_caption_accounts"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'">%2$s</xliff:g> (الحسابات)</string>
+    <string name="address_chain_caption_account_level"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'">%2$s</xliff:g></string>
+    <string name="address_no_account_key">لا يُصدَّر أي مفتاح حساب لشبكة <xliff:g id="chain" example="Solana">%1$s</xliff:g>. تُشتق عناوينها هنا وتُشارَك واحدًا تلو الآخر.</string>
+    <string name="address_not_batched">لا تُشتق عناوين <xliff:g id="chain" example="Sui">%1$s</xliff:g> على دفعات على هذا الهاتف، لذا لا يُعرض أي منها.</string>
+    <string name="address_verify_title">التحقق من العنوان</string>
+    <string name="address_verify_hint">قارنه بما يظهر على الحاسوب؛ التطابق يثبت أن الحاسوب يعرض عنوانك الحقيقي.</string>
+    <string name="address_branch_row">الفرع</string>
+    <string name="address_index_row">فهرس العنوان</string>
+    <string name="address_account_row">الحساب</string>
+    <string name="address_path">مسار الاشتقاق</string>
+    <string name="address_address">العنوان</string>
+    <string name="address_public_key">المفتاح العام</string>
+    <string name="address_wallet_contract">عقد المحفظة</string>
+    <string name="address_label_row">التسمية</string>
+    <string name="address_cold_verify">موسوم كبارد: يحتفظ هذا الهاتف بالوسم، وأي توقيع يزيله.</string>
+    <string name="address_urn">URN</string>
+    <string name="address_detail_title">العنوان</string>
+    <string name="address_detail_branch_index"><xliff:g id="branch" example="Receiving">%1$s</xliff:g> · <xliff:g id="index" example="#3">%2$s</xliff:g></string>
+    <string name="address_cold_detail">موسوم كبارد: يحتفظ هذا الهاتف بالوسم، وتأكيد الحاسوب أو أي توقيع يزيله.</string>
+    <string name="address_label_caption">التسمية</string>
+    <string name="address_label_field">التسمية (تُحرَّر على هذا الجهاز)</string>
+    <string name="address_label_clear">مسح التسمية</string>
+    <string name="address_label_save">حفظ التسمية</string>
+    <string name="address_visibility_caption">الظهور على الحاسوب</string>
+    <string name="address_hidden">مخفي</string>
+    <string name="address_verify_on_device">التحقق على الجهاز</string>
+    <string name="address_show_qr">إظهار كرمز QR</string>
+    <string name="address_hide_qr">إخفاء رمز QR</string>
+    <string name="address_open_master_key">فتح المفتاح الرئيسي</string>
+    <string name="address_master_key_row">المفتاح الرئيسي · <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="address_master_key_identity">بصمة المفتاح <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · wi:<xliff:g id="wallet_id" example="9f86d081">%2$s</xliff:g></string>
+    <string name="address_badge_cold">بارد</string>
+    <string name="address_badge_web3">WEB3</string>
+    <string name="address_badge_hidden">مخفي</string>
+    <string name="address_open_row">فتح <xliff:g id="coordinate" example="#3">%1$s</xliff:g></string>
+    <string name="address_chains_locked">بذرة هذه المحفظة غير محمَّلة. افتح قفلها لعرض عناوينها واشتقاقها.</string>
+    <string name="address_chains_unlock">فتح قفل هذه المحفظة</string>
+    <string name="address_chains_unlocking">جارٍ فتح القفل…</string>
+    <string name="address_chains_open">فتح <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="address_chains_counting">جارٍ العد…</string>
+    <string name="address_chains_uncounted">تعذّر العد</string>
+    <plurals name="address_chains_count">
+        <item quantity="zero"><xliff:g id="count" example="0">%1$d</xliff:g> عناوين</item>
+        <item quantity="one">عنوان واحد (<xliff:g id="count" example="1">%1$d</xliff:g>)</item>
+        <item quantity="two">عنوانان (<xliff:g id="count" example="2">%1$d</xliff:g>)</item>
+        <item quantity="few"><xliff:g id="count" example="4">%1$d</xliff:g> عناوين</item>
+        <item quantity="many"><xliff:g id="count" example="12">%1$d</xliff:g> عنوانًا</item>
+        <item quantity="other"><xliff:g id="count" example="100">%1$d</xliff:g> عنوان</item>
+    </plurals>
+    <string name="address_chains_pending">غير قابل للاشتقاق على هذا الهاتف بعد</string>
+    <string name="address_home_addresses">العناوين</string>
+    <string name="address_home_findable">قابل للاكتشاف للحواسيب</string>
+    <string name="address_home_settings">الإعدادات</string>
+    <string name="address_declined_not_derivable">لا يمكن اشتقاق عناوين <xliff:g id="chain" example="TON">%1$s</xliff:g> هنا: يتطلب عنوانها مدخلات لا يحملها هذا الطلب.</string>
+    <string name="address_declined_no_change">لا تملك شبكة <xliff:g id="chain" example="Solana">%1$s</xliff:g> فرع باقي: جميع مستويات مسارها مُقسّاة.</string>
+    <string name="address_declined_no_account">تعدّ شبكة <xliff:g id="chain" example="TON">%1$s</xliff:g> الحسابات بنفسها، لذا ليس لها مستوى حساب ثانٍ.</string>
+    <string name="address_declined_other">يرفض هذا الهاتف هذا الإحداثي لشبكة <xliff:g id="chain" example="Sui">%1$s</xliff:g>.</string>
+
+    <!-- the BiometricPrompt: drawn by the system, but the words are ours -->
+    <string name="biometric_unlock_title">فتح قفل المحفظة</string>
+    <string name="biometric_unlock_subtitle">أكّد هويتك لفتح الخزنة</string>
+    <string name="biometric_seal_title">تأمين محفظتك</string>
+    <string name="biometric_seal_subtitle">أكّد هويتك لحماية هذه المحفظة</string>
+    <string name="biometric_cancel">إلغاء</string>
+
+    <!-- ui/scan -->
+    <string name="scan_title">مسح الحاسوب</string>
+    <string name="scan_aim">وجّه الكاميرا نحو الرمز المعروض على شاشة الحاسوب.</string>
+    <string name="scan_known_desktop">هذا الرمز من «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>»، المقترن بهذا الهاتف. اعرض هذا الرد لكاميراه؛ وعند قراءته، تابع إلى المزامنة.</string>
+    <string name="scan_unknown_desktop">هذا الحاسوب غير مقترن بهذا الهاتف. اعرض هذا الرد لكاميراه؛ وعند قراءته، تابع إلى الإقران.</string>
+    <string name="scan_continue_to_sync">المتابعة إلى المزامنة</string>
+    <string name="scan_continue_to_pairing">المتابعة إلى الإقران</string>
+    <string name="scan_again">المسح مجددًا</string>
+    <string name="scan_ble_known">هذا الرمز من «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>». جارٍ الاتصال عبر Bluetooth…</string>
+    <string name="scan_ble_unknown">يقترن هذا الحاسوب عبر Bluetooth. جارٍ المتابعة…</string>
+    <string name="scan_nfc_known">هذا الرمز من «<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>»، المقترن بهذا الهاتف. جارٍ إعادة الإقران عبر NFC…</string>
+    <string name="scan_nfc_unknown">يقترن هذا الحاسوب عبر NFC. جارٍ المتابعة…</string>
+    <string name="scan_not_the_connection_code">هذا ليس رمز الاتصال الخاص بهذا الحاسوب. ستجده في صفحة «الأجهزة» على الحاسوب؛ وإن كنت موجّهًا إليه، فثبّت الهاتف جيدًا.</string>
+    <string name="scan_past_the_connection_code">تجاوز الحاسوب رمز الاتصال. ألغِ هناك، ثم ابدأ مجددًا.</string>
+    <string name="scan_no_usable_link">لا يقدّم هذا الرمز أي وسيلة ربط يمكن لهذا الهاتف استخدامها. اختر طريقة اتصال أخرى على الحاسوب.</string>
+    <string name="scan_identity_not_ready">هوية AirGap لهذا الهاتف غير جاهزة. اقفل التطبيق وافتح قفله، ثم حاول مرة أخرى.</string>
+    <string name="scan_ble_absent">لا يقدّم هذا الرمز سوى Bluetooth، وهذا الهاتف لا يدعم Bluetooth. اختر الربط عبر رمز QR على الحاسوب.</string>
+    <string name="scan_ble_off">لا يقدّم هذا الرمز سوى Bluetooth، وBluetooth متوقف على هذا الهاتف. شغّله للمتابعة.</string>
+    <string name="scan_ble_no_advertiser">لا يقدّم هذا الرمز سوى Bluetooth، ولا يستطيع Bluetooth في هذا الهاتف جعله قابلًا للاكتشاف. اختر الربط عبر رمز QR على الحاسوب.</string>
+    <string name="scan_nfc_absent">لا يقدّم هذا الرمز سوى NFC، وهذا الهاتف لا يدعم NFC. اختر طريقة اتصال أخرى على الحاسوب.</string>
+    <string name="scan_nfc_off">لا يقدّم هذا الرمز سوى NFC، وNFC متوقف على هذا الهاتف. شغّله للمتابعة.</string>
+    <string name="scan_open_nfc_settings">فتح إعدادات NFC</string>
+    <string name="scan_could_not_read_desktops">تعذّرت قراءة الحواسيب المقترنة. ارجع وحاول مرة أخرى.</string>
+    <string name="scan_could_not_build_answer">تعذّر إنشاء رمز الرد. امسح رمز الحاسوب مرة أخرى.</string>
+    <string name="session_card_identity_not_ready">هوية AirGap لهذا الهاتف غير جاهزة. اقفل التطبيق وافتح قفله، ثم حاول مرة أخرى.</string>
+    <string name="session_card_ble_only">لا يقدّم هذا الرمز سوى Bluetooth. ابدأ المزامنة عبر Bluetooth من صفحة «الأجهزة» على الحاسوب.</string>
+
+    <!-- ui/pairing -->
+    <string name="pairing_devices_title">الأجهزة</string>
+    <string name="pairing_lock_ended">أنهى القفل الإقران. ابدأه مجددًا من الحاسوب.</string>
+    <string name="pairing_peers_loading">جارٍ قراءة الحواسيب المقترنة…</string>
+    <string name="pairing_peers_unavailable">تعذّرت قراءة الحواسيب المقترنة (<xliff:g id="reason" example="storage unavailable">%1$s</xliff:g>). قد يكون بعضها ما زال مقترنًا: افتح قفل التطبيق وحاول مرة أخرى.</string>
+    <string name="pairing_no_peers_title">لا توجد حواسيب مقترنة بعد</string>
+    <string name="pairing_no_peers_body">لإقران تطبيق AirNox Wallet على الحاسوب، افتح «المسح» واقرأ الرمز المعروض على شاشته.</string>
+    <string name="pairing_desktop_connected">يوجد حاسوب متصل الآن. تنتظر تغييرات المشاركة حتى ينتهي، أو أنهِ جلسته من هنا.</string>
+    <string name="pairing_end_the_link">إنهاء الجلسة</string>
+    <string name="pairing_this_device">هذا الهاتف</string>
+    <string name="pairing_identity">الهوية <xliff:g id="identity" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_identity_hint">يدرج الحاسوب المقترن هذا الهاتف تحت معرّف يبدأ بهذه المحارف.</string>
+    <string name="pairing_identity_unavailable">هوية AirGap غير متاحة: يحتاج هذا الهاتف إلى مخزن مفاتيح عتادي آمن (StrongBox أو TEE).</string>
+    <string name="pairing_discoverable_title">الإقران عبر Bluetooth</string>
+    <string name="pairing_cancel">إلغاء</string>
+    <string name="pairing_ble_refused">هذا الهاتف غير قابل للاكتشاف الآن. ألغِ وحاول مرة أخرى.</string>
+    <string name="pairing_ble_preparing">جارٍ تجهيز هوية AirGap…</string>
+    <string name="pairing_ble_failed">فشل الإقران. ألغِ وحاول مرة أخرى.</string>
+    <string name="pairing_ble_connected">اتصل الحاسوب. جارٍ إتمام المصافحة الآمنة…</string>
+    <string name="pairing_nfc_title">الإقران عبر NFC</string>
+    <string name="pairing_nfc_repair_hint">هذا الهاتف مقترن بالفعل مع «<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>». سيحل الإقران الجديد محله عند اكتماله، وستختار محافظه مجددًا.</string>
+    <string name="pairing_nfc_hint">ضع هذا الهاتف على قارئ NFC الخاص بالحاسوب وأبقه هناك حتى يكتمل الإقران.</string>
+    <string name="pairing_nfc_paired_hint">تم الإقران. للمزامنة، اختر «مزامنة» على الحاسوب وضع هذا الهاتف على قارئه مجددًا.</string>
+    <string name="pairing_ble_advertising">بانتظار AirNox Wallet. افتحه على الحاسوب واتصل بهذا الهاتف.</string>
+    <string name="pairing_ble_starting">جارٍ تشغيل Bluetooth…</string>
+    <string name="pairing_ble_peripheral_hint">يُعلن هذا الهاتف عن نفسه عبر Bluetooth، ويتصل الحاسوب به.</string>
+    <string name="pairing_ble_stopped_away">توقّف الإقران عند مغادرتك التطبيق. امسح رمز الحاسوب مجددًا للإقران.</string>
+    <string name="pairing_ble_stopped_timeout">لم يتصل أي حاسوب في الوقت المحدد، فتوقّف هذا الهاتف عن كونه قابلًا للاكتشاف. امسح رمز الحاسوب مجددًا.</string>
+    <string name="pairing_qr_stopped_timeout">توقّف الحاسوب عن الرد، فتوقّف الإقران. امسح رمز الحاسوب للمحاولة مجددًا.</string>
+    <string name="pairing_nfc_stopped_timeout">لم يستجب أي قارئ في الوقت المحدد، فتوقّف الإقران. ابدأه مجددًا من الحاسوب.</string>
+    <string name="pairing_qr_title">الإقران عبر QR</string>
+    <string name="pairing_qr_flip_to_scan">امسح رده</string>
+    <string name="pairing_qr_restart">ألغِ، ثم ابدأ مجددًا من رمز الحاسوب.</string>
+    <string name="pairing_qr_step1">الخطوة 1: وجّه الكاميرا نحو الرمز المتحرك على الحاسوب وأبقه كاملًا داخل الإطار.</string>
+    <string name="pairing_qr_step3">الخطوة 3: وجّه الكاميرا نحو رد الحاسوب. سيظهر رمز المطابقة هنا فور قراءته.</string>
+    <string name="pairing_qr_step2">الخطوة 2: اضغط على «جهازي يعرض رمزه — التالي» على الحاسوب وأرِه هذه الشاشة. لا تضغط على «امسح رده» إلا بعد أن يعرض رده.</string>
+    <string name="pairing_failed_mitm">قد يعترض أحدهم الرابط: فشل رد الحاسوب في الفحص. لم يُحفَظ شيء. توقّف؛ وتأكّد من عدم وجود أحد قرب الشاشتين.</string>
+    <string name="pairing_failed_malformed">أرسل الحاسوب رسالة تعذّرت قراءتها على هذا الهاتف. لم يُحفَظ شيء.</string>
+    <string name="pairing_failed_card">هذا ليس الحاسوب الذي مسحت رمزه. لم يُحفَظ شيء.</string>
+    <string name="pairing_failed_other">لم يكتمل الإقران. لم يُحفَظ شيء.</string>
+    <string name="pairing_qr_unavailable">تعذّر فتح الإقران عبر QR على هذا الهاتف. ارجع وامسح رمز الحاسوب مجددًا.</string>
+    <string name="pairing_sas_title">قارن رمز المطابقة</string>
+    <string name="pairing_sas_match">متطابقان — تأكيد</string>
+    <string name="pairing_sas_mismatch">غير متطابقين</string>
+    <string name="pairing_sas_hint">يجب أن يكون رمز المطابقة نفسه على الشاشتين. إذا اختلف، فقد يعترض أحدهم الرابط: ارفض وحاول مرة أخرى.</string>
+    <string name="pairing_sas_name_field">اسم هذا الحاسوب</string>
+    <string name="pairing_grant_title">مشاركة المحافظ</string>
+    <string name="pairing_grant_share_nothing">عدم مشاركة أي محفظة الآن</string>
+    <string name="pairing_grant_share_and_sync">مشاركة ومزامنة</string>
+    <string name="pairing_grant_paired_sees_nothing">الحاسوب «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>» مقترن ولا يستطيع رؤية أي من محافظك بعد.</string>
+    <string name="pairing_grant_hint">اختر المحافظ التي يحق له رؤيتها. سيحصل على أسمائها وعناوينها وتسميات العناوين، ولن يحصل على أي بذرة أبدًا.</string>
+    <string name="help_wallet_sharing_title">ما يراه الحاسوب</string>
+    <string name="help_wallet_sharing_body">لا يرى الحاسوب المقترن إلا المحافظ التي تشاركها معه: أسماءها وأنواع بذورها وعناوينها، مع ما ضبطته لكل عنوان هنا (التسمية واللون والإخفاء ووسم بارد ووسم web3). أما البذور والمفاتيح فلا تغادر هذا الهاتف أبدًا.\n\nكل توقيع يطلبه يتوقف هنا لانتظار موافقتك. وأي تغيير لما يحق له رؤيته يسري عند اتصاله التالي: فهذا الهاتف لا يتصل بالحاسوب من تلقاء نفسه أبدًا.</string>
+    <string name="pairing_grant_no_wallets_title">لا توجد محافظ على هذا الهاتف</string>
+    <string name="pairing_grant_no_wallets_body">أنشئ محفظة أو استوردها، ثم شاركها من قائمة «الأجهزة».</string>
+    <string name="pairing_grant_wallets_caption">المحافظ</string>
+    <string name="pairing_done_title">تم إقران الحاسوب</string>
+    <string name="pairing_done">تم</string>
+    <string name="pairing_done_recorded">تم إقران «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>» وحفظه على هذا الهاتف.</string>
+    <string name="pairing_done_no_access">لا يستطيع رؤية أي محفظة بعد. اختر المحافظ التي يحق له رؤيتها من قائمة «الأجهزة».</string>
+    <string name="pairing_forget_question">إلغاء إقران «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>»؟ سيفقد كل صلاحيات الوصول ويجب إقرانه مجددًا.</string>
+    <string name="pairing_forget_confirm">إلغاء إقران هذا الحاسوب</string>
+    <string name="pairing_forget_keep">الاحتفاظ به</string>
+    <string name="pairing_unpair">إلغاء إقران هذا الحاسوب</string>
+    <string name="pairing_peer_delete">إلغاء الإقران</string>
+    <string name="pairing_peer_delete_named">إلغاء إقران «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>»</string>
+    <string name="pairing_replace_caption">المقترنة سابقًا</string>
+    <string name="pairing_replace_hint">المس الحاسوب الذي يحل هذا محله لإلغاء إقرانه.</string>
+    <string name="pairing_replace_keep_all">الاحتفاظ بالكل</string>
+    <string name="pairing_replace_unpaired">أُلغي إقران الحاسوب «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>» ولم يعد يرى محافظك.</string>
+    <string name="pairing_fingerprint">بصمة المفتاح <xliff:g id="fingerprint" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_shared_wallets">المحافظ المُشارَكة</string>
+    <string name="pairing_shared_wallets_hint">المحافظ المحددة مُشارَكة مع هذا الحاسوب.</string>
+    <plurals name="pairing_unknown_grants">
+        <item quantity="zero">تشير <xliff:g id="count" example="0">%1$d</xliff:g> أذونات إلى محافظ غير موجودة على هذا الهاتف. تبقى سارية إذا عادت تلك المحافظ؛ ألغِ الإقران لمسحها.</item>
+        <item quantity="one">يشير إذن واحد (<xliff:g id="count" example="1">%1$d</xliff:g>) إلى محفظة غير موجودة على هذا الهاتف. يبقى ساريًا إذا عادت تلك المحفظة؛ ألغِ الإقران لمسحه.</item>
+        <item quantity="two">يشير إذنان (<xliff:g id="count" example="2">%1$d</xliff:g>) إلى محفظتين غير موجودتين على هذا الهاتف. يبقيان ساريين إذا عادت المحفظتان؛ ألغِ الإقران لمسحهما.</item>
+        <item quantity="few">تشير <xliff:g id="count" example="3">%1$d</xliff:g> أذونات إلى محافظ غير موجودة على هذا الهاتف. تبقى سارية إذا عادت تلك المحافظ؛ ألغِ الإقران لمسحها.</item>
+        <item quantity="many">يشير <xliff:g id="count" example="11">%1$d</xliff:g> إذنًا إلى محافظ غير موجودة على هذا الهاتف. تبقى سارية إذا عادت تلك المحافظ؛ ألغِ الإقران لمسحها.</item>
+        <item quantity="other">يشير <xliff:g id="count" example="100">%1$d</xliff:g> إذن إلى محافظ غير موجودة على هذا الهاتف. تبقى سارية إذا عادت تلك المحافظ؛ ألغِ الإقران لمسحها.</item>
+    </plurals>
+    <string name="pairing_grant_will_share">ستُشارَك «<xliff:g id="wallet" example="Main">%1$s</xliff:g>» مع «<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>» في المرة القادمة التي يتصل فيها.</string>
+    <string name="pairing_grant_will_remove">ستُزال «<xliff:g id="wallet" example="Main">%1$s</xliff:g>» من «<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>» في المرة القادمة التي يتصل فيها.</string>
+    <string name="pairing_pro_caption">PRO</string>
+    <string name="pairing_pro_toggle">السماح بالتحقق من مفتاح Pro</string>
+    <string name="pairing_could_not_save">تعذّر الحفظ: <xliff:g id="reason" example="storage unavailable">%1$s</xliff:g></string>
+    <string name="pairing_pro_hint">يسمح لهذا الحاسوب بالتحقق من استحقاقك لمزايا Pro. لا تفعّله إلا لحاسوب تثق به.</string>
+    <string name="pairing_bluetooth_rationale">يتيح Bluetooth لحاسوبك الاتصال بهذا الهاتف. لا يبحث التطبيق عن أجهزة أخرى أبدًا ولا يقرأ موقعك أبدًا.</string>
+    <string name="pairing_bluetooth_refused">إذن Bluetooth متوقف، لذا لا يمكن للحاسوب الاتصال. اسمح بخيار «الأجهزة القريبة» في إعدادات النظام.</string>
+    <string name="pairing_bluetooth_allow">السماح بـ Bluetooth</string>
+    <string name="bluetooth_enable">تشغيل Bluetooth</string>
+    <string name="pairing_identity_unreadable">تم الإقران، لكن تعذّر على هذا الهاتف استعادة هوية الحاسوب. شارك المحافظ من قائمة «الأجهزة».</string>
+    <string name="pairing_rejection_not_relayed">تعذّر وصول الرفض إلى الحاسوب. ألغِ الإقران هناك أيضًا.</string>
+    <string name="pairing_desktop_already_removed">تمت إزالة ذلك الحاسوب بالفعل.</string>
+    <string name="pairing_could_not_open">تعذّر فتح جلسة الإقران</string>
+    <string name="pairing_link_open_no_roster_edit">يوجد رابط مفتوح مع حاسوب. أنهِه أو ألغِه قبل تغيير ما يحق للحاسوب رؤيته.</string>
+    <string name="pairing_no_sas_readable">تعذّر على هذا الهاتف قراءة رمز المطابقة. ألغِ وأعد الإقران.</string>
+    <string name="pairing_step_failed">تعذّر على هذا الهاتف إتمام تلك الخطوة. ألغِ وأعد الإقران.</string>
+    <string name="pairing_step_dropped">تعذّر على هذا الهاتف تنفيذ تلك الخطوة. ارجع وابدأ الإقران مجددًا.</string>
+    <string name="pairing_outcome_paired">تم الإقران.</string>
+    <string name="pairing_outcome_rejected">رُفض الإقران: اختلف رمزا المطابقة.</string>
+    <string name="pairing_outcome_mitm">أُلغي الإقران: قد يعترض أحدهم الرابط. لم يُحفَظ شيء. لا تُعد المحاولة هنا؛ أقرِن عبر رمز QR أمام الحاسوب.</string>
+    <string name="pairing_outcome_malformed">فشل الإقران: أرسل الحاسوب رسالة تعذّرت قراءتها على هذا الهاتف.</string>
+    <string name="pairing_outcome_card">توقّف الإقران: الحاسوب الذي ردّ ليس هو الذي مسحت رمزه.</string>
+    <string name="pairing_outcome_nothing_to_confirm">لا يوجد ما يُؤكَّد.</string>
+    <string name="pairing_outcome_not_completed">لم يكتمل الإقران. امسح رمز الحاسوب مجددًا للإقران.</string>
+    <string name="session_could_not_open_session">تعذّر فتح الجلسة</string>
+    <string name="session_step_dropped">تعذّر على هذا الهاتف تنفيذ تلك الخطوة. ارجع وابدأ المزامنة مجددًا.</string>
+    <string name="pairing_no_link_slot">لا يحتوي هذا الإصدار على قناة ربط، لذا لا يمكن فتح إقران.</string>
+    <string name="pairing_nothing_to_confirm">لم تعد هناك مصافحة لتأكيدها. امسح رمز الحاسوب مجددًا.</string>
+    <string name="pairing_app_locked">التطبيق مقفول. افتح قفله للإقران.</string>
+    <string name="pairing_confirm_not_answered">لم يستجب هذا الهاتف في الوقت المحدد. ألغِ وأعد الإقران.</string>
+    <string name="pairing_confirm_still_saving">ما زال هذا الهاتف يحفظ الإقران. تحقّق من «الأجهزة» قبل الإقران مجددًا.</string>
+    <string name="pairing_retry_save">إعادة محاولة الحفظ</string>
+    <string name="pairing_retry_saved_desktop_left">تم الحفظ، لكن الحاسوب غادر الرابط أولًا. تحقّق من هذا الحاسوب ضمن «الأجهزة».</string>
+    <string name="pairing_no_card_window">لا يملك هذا الهاتف رمز حاسوب للرد عليه. ارجع واختر «مسح الحاسوب» ثم امسح الرمز على شاشة الحاسوب.</string>
+    <string name="pairing_failed_with">فشلت هذه الخطوة على هذا الهاتف (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>).</string>
+    <string name="pairing_no_wallet_access">بلا وصول إلى المحافظ</string>
+    <plurals name="pairing_wallet_count">
+        <item quantity="zero"><xliff:g id="count" example="0">%1$d</xliff:g> محافظ</item>
+        <item quantity="one">محفظة واحدة (<xliff:g id="count" example="1">%1$d</xliff:g>)</item>
+        <item quantity="two">محفظتان (<xliff:g id="count" example="2">%1$d</xliff:g>)</item>
+        <item quantity="few"><xliff:g id="count" example="3">%1$d</xliff:g> محافظ</item>
+        <item quantity="many"><xliff:g id="count" example="12">%1$d</xliff:g> محفظة</item>
+        <item quantity="other"><xliff:g id="count" example="100">%1$d</xliff:g> محفظة</item>
+    </plurals>
+    <string name="pairing_peer_summary"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g></string>
+    <string name="pairing_peer_summary_pro"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g> · Pro</string>
+    <string name="pairing_no_session_yet">لا توجد جلسة بعد</string>
+    <string name="pairing_unreadable_clock">آخر اتصال: ساعة غير مقروءة</string>
+    <string name="pairing_last_seen">آخر اتصال <xliff:g id="time" example="2026-10-16 10:31">%1$s</xliff:g></string>
+    <plurals name="pairing_not_seen_for_days">
+        <item quantity="zero">لا اتصال منذ أكثر من <xliff:g id="days" example="30">%1$d</xliff:g> يوم</item>
+        <item quantity="one">لا اتصال منذ أكثر من يوم واحد (<xliff:g id="days" example="30">%1$d</xliff:g>)</item>
+        <item quantity="two">لا اتصال منذ أكثر من يومين (<xliff:g id="days" example="30">%1$d</xliff:g>)</item>
+        <item quantity="few">لا اتصال منذ أكثر من <xliff:g id="days" example="30">%1$d</xliff:g> أيام</item>
+        <item quantity="many">لا اتصال منذ أكثر من <xliff:g id="days" example="30">%1$d</xliff:g> يومًا</item>
+        <item quantity="other">لا اتصال منذ أكثر من <xliff:g id="days" example="30">%1$d</xliff:g> يوم</item>
+    </plurals>
+    <string name="pairing_transport_ble">Bluetooth</string>
+    <string name="pairing_transport_ble_detail">يُعلن هذا الهاتف عن نفسه ويتصل الحاسوب به</string>
+    <string name="pairing_transport_qr">رمز QR</string>
+    <string name="pairing_transport_qr_detail">عرض ومسح رموز متحركة بين الشاشتين</string>
+    <string name="pairing_transport_loopback">داخل العملية</string>
+    <string name="pairing_transport_loopback_detail">رابط اختباري — ليس حاسوبًا حقيقيًا</string>
+    <string name="pairing_transport_nfc">NFC</string>
+    <string name="pairing_transport_nfc_detail">ضع الهاتف على قارئ NFC الخاص بالحاسوب</string>
+
+    <!-- ui/session: the two responder screens -->
+    <string name="session_ble_card_routed_title">المزامنة عبر Bluetooth</string>
+    <string name="session_ble_card_routed_hint">يعيد الحاسوب الاتصال عبر Bluetooth لقراءة عناوين محافظك. كل توقيع يتوقف هنا لانتظار موافقتك.</string>
+    <string name="session_ble_card_routed_waiting">بانتظار AirNox Wallet. سيعيد الاتصال عبر Bluetooth لإتمام الإعداد.</string>
+    <string name="session_ble_card_free_title">قابل للاكتشاف للحواسيب</string>
+    <string name="session_ble_card_free_hint">تستطيع الحواسيب المقترنة العثور على هذا الهاتف ما دام التطبيق مفتوحًا. كل توقيع يتوقف هنا لانتظار موافقتك.</string>
+    <string name="session_ble_card_free_waiting">بانتظار حاسوب. يمكن لأي حاسوب أقرنته إعادة الاتصال عبر Bluetooth.</string>
+    <string name="help_findable_title">كيف تعثر الحواسيب على هذا الهاتف</string>
+    <string name="help_findable_body">لا تحتاج إلى مسح أي شيء هنا، ولا إلى البقاء على هذه الشاشة. ما دام التطبيق مفتوحًا، تستطيع الحواسيب المقترنة بهذا الهاتف العثور عليه. وعند إغلاق التطبيق يتوقف عن كونه قابلًا للاكتشاف.\n\nيُعلن الهاتف عن نفسه باسم يتغيّر كل بضع دقائق، فلا يستطيع أحد تتبّعه. وكل توقيع يتوقف هنا لانتظار موافقتك.</string>
+
+    <!-- ui/session: the live status line -->
+    <string name="session_status_desktop_connected">اتصل الحاسوب. جارٍ تلبية طلباته…</string>
+    <string name="session_status_bluetooth_off">Bluetooth متوقف على هذا الهاتف. شغّله ليتمكن الحاسوب من إعادة الاتصال.</string>
+    <string name="session_status_starting">جارٍ تشغيل Bluetooth…</string>
+
+    <!-- ui/session: how a session ended, and the two exits -->
+    <string name="session_end_closed">أغلق الحاسوب الجلسة.</string>
+    <string name="session_end_sync_finished">أنهى الحاسوب المزامنة وأغلق الجلسة.</string>
+    <string name="session_end_unpaired">ألغى الحاسوب إقرانه مع هذا الهاتف ولم يعد بإمكانه طلب أي شيء منه.</string>
+    <string name="session_end_unexpected">انتهت الجلسة بشكل غير متوقع. لم يُترك شيء غير مكتمل؛ ابدأ مجددًا.</string>
+    <string name="session_end_bluetooth_off_here">أُوقف Bluetooth على هذا الهاتف، فتوقّفت الجلسة. لم يُترك شيء غير مكتمل؛ شغّل Bluetooth لإعادة الاتصال.</string>
+    <string name="session_end_signed_then_lost">انتهى الرابط بعد أن وقّع هذا الهاتف. تحقّق من الحاسوب قبل التوقيع مجددًا: ربما وصل إليه التوقيع بالفعل.</string>
+    <string name="session_end_desktop_unreachable">فُقد الاتصال بالحاسوب: قد يكون خارج النطاق، أو توقّف Bluetooth أو التطبيق لديه. لم يُترك شيء غير مكتمل؛ ابدأ مجددًا عند عودته.</string>
+    <string name="session_stall_ended">توقّف الحاسوب عن الرد، فأنهى الهاتف الجلسة. ابدأ مجددًا من الحاسوب.</string>
+    <string name="session_stall_sync_not_started">لم يبدأ الحاسوب المزامنة. اضغط على «مزامنة» على الحاسوب بينما هذا التطبيق مفتوح.</string>
+    <string name="session_lock_ended_qr_session">أنهى القفل جلسة QR. ابدأها مجددًا من الحاسوب.</string>
+    <string name="session_stall_card_unanswered">لم يتصل أي حاسوب في الوقت المحدد. امسح رمز الحاسوب مجددًا.</string>
+    <string name="session_stall_idle_ended">توقّف الحاسوب عن إرسال أي طلبات، فأنهى الهاتف الجلسة. ابدأ مجددًا من الحاسوب.</string>
+    <string name="session_end_sign_another">توقيع معاملة أخرى</string>
+    <string name="session_end_wait_for_another">انتظار معاملة أخرى</string>
+    <string name="session_end_finished">انتهيت</string>
+    <string name="session_end_advertise_again">لديك معاملة أخرى؟ اضغط على «انتظار معاملة أخرى»: يصبح هذا الهاتف قابلًا للاكتشاف مجددًا ويعيد الحاسوب الاتصال تلقائيًا.</string>
+
+    <!-- ui/session: a card-routed session's notifications: why they are asked for, and what their absence costs. -->
+    <string name="session_notifications_rationale">يُشعرك AirNox Vault عندما يطلب الحاسوب توقيعًا أثناء عمل التطبيق في الخلفية.</string>
+    <string name="session_notifications_off">الإشعارات متوقفة: أي طلب يصل في الخلفية يُرفض بعد دقيقة. اسمح بها في إعدادات النظام.</string>
+
+    <!-- ui/notify: the system notifications a held request and a desktop link raise. -->
+    <string name="notify_channel_requests">طلبات التوقيع</string>
+    <string name="notify_channel_requests_description">يطلب حاسوب ردًا أثناء وجود AirNox Vault في الخلفية.</string>
+    <string name="notify_channel_link">رابط الحاسوب</string>
+    <string name="notify_channel_link_description">يواصل AirNox Vault خدمة الحاسوب عبر Bluetooth أثناء وجوده في الخلفية.</string>
+    <string name="notify_request_sign_title">طلب توقيع</string>
+    <string name="notify_request_verify_title">التحقق من العنوان</string>
+    <string name="notify_request_body">افتح AirNox Vault لمراجعته قبل رفضه</string>
+    <string name="notify_request_public_body">حاسوب بانتظار رد</string>
+    <string name="notify_declined_sign_title">رُفض طلب التوقيع</string>
+    <string name="notify_declined_verify_title">أُلغي التحقق من العنوان</string>
+    <string name="notify_declined_body">لم يُرَد عليه في الوقت المحدد</string>
+    <string name="notify_locked_title">رُفض الطلب: التطبيق مقفول</string>
+    <string name="notify_locked_body">انقضت مهلة القفل التلقائي، فقُفل التطبيق وأُبلغ الحاسوب. افتح قفل التطبيق ثم أعد إرسال الطلب من الحاسوب.</string>
+    <string name="notify_declined_public_body">لم يُرَد على طلب حاسوب في الوقت المحدد</string>
+    <string name="notify_locked_public_body">قُفل AirNox Vault</string>
+    <string name="notify_link_title">مرتبط بحاسوب</string>
+    <string name="notify_link_body">يواصل AirNox Vault خدمته أثناء العمل في الخلفية</string>
+    <string name="notify_link_waiting_title">بانتظار الحاسوب</string>
+    <string name="notify_link_waiting_body">لا يوجد حاسوب مرتبط الآن. افتح AirNox Vault لمواصلة الانتظار أو الإيقاف.</string>
+
+    <!-- ui/session: the held-question countdown -->
+    <string name="session_auto_declines">يُرفض تلقائيًا</string>
+    <string name="session_auto_cancels">يُلغى تلقائيًا</string>
+    <string name="session_deadline_line"><xliff:g id="consequence" example="Auto-declines">%1$s</xliff:g> خلال <xliff:g id="minutes" example="0">%2$d</xliff:g>:<xliff:g id="seconds" example="20">%3$02d</xliff:g></string>
+    <string name="session_answer_sent">أُرسل الرد إلى الحاسوب.</string>
+
+    <!-- ui/session: the signing confirm -->
+    <string name="session_confirm_transaction_for">تأكيد المعاملة (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_sign_message_for">توقيع الرسالة (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_accept">قبول</string>
+    <string name="session_decline">رفض</string>
+    <string name="session_acknowledge">قرأت التحذيرات أعلاه وأرغب في توقيع هذا على أي حال.</string>
+    <string name="session_cannot_show_title">تعذّر عرض هذا الطلب</string>
+    <string name="session_will_not_sign">لن يوقّع هذا الجهاز ما لا يستطيع عرضه عليك: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
+    <string name="session_decline_it_here">ارفضه من هنا. وإذا تكرّر ذلك، فحدّث تطبيق الحاسوب وهذا التطبيق.</string>
+    <string name="session_wallet">المحفظة</string>
+    <string name="session_show_bytes">إظهار البايتات</string>
+    <string name="session_hide_bytes">إخفاء البايتات</string>
+    <string name="session_show_digest">إظهار الملخص التشفيري</string>
+    <string name="session_hide_digest">إخفاء الملخص التشفيري</string>
+    <string name="session_verified_caption">تم التحقق منه على هذا الجهاز</string>
+    <string name="session_item_caption">العنصر <xliff:g id="item" example="2">%1$d</xliff:g> من <xliff:g id="items" example="3">%2$d</xliff:g></string>
+    <string name="session_network">الشبكة</string>
+    <string name="session_testnet_mark">شبكة اختبارية: عملاتها بلا قيمة.</string>
+    <string name="session_wallet_contract">عقد المحفظة</string>
+    <string name="session_from">من</string>
+    <string name="session_filter_refused">لن يوقّع هذا الجهاز هذا الطلب. <xliff:g id="rule" example="Unlimited approvals are blocked.">%1$s</xliff:g></string>
+    <string name="session_path">المسار</string>
+    <string name="session_path_value"><xliff:g id="path" example="m/44'/60'/0'/0/0">%1$s</xliff:g> (<xliff:g id="scheme" example="bip32">%2$s</xliff:g>)</string>
+    <string name="session_digest">الملخص التشفيري</string>
+    <string name="session_digest_profile">ملف الملخص التشفيري</string>
+    <string name="session_item_header"><xliff:g id="operation" example="Send">%1$s</xliff:g> · <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_item_header_spoken"><xliff:g id="operation" example="Send">%1$s</xliff:g>، <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_message_caption">الرسالة (<xliff:g id="kind" example="personal_sign">%1$s</xliff:g>)</string>
+    <string name="session_message_unknown_domain">نطاق غير معروف</string>
+    <plurals name="session_message_bytes_caption">
+        <item quantity="zero">بايتات الرسالة · <xliff:g id="bytes" example="0">%1$d</xliff:g> بايت</item>
+        <item quantity="one">بايتات الرسالة · بايت واحد (<xliff:g id="bytes" example="1">%1$d</xliff:g>)</item>
+        <item quantity="two">بايتات الرسالة · بايتان (<xliff:g id="bytes" example="2">%1$d</xliff:g>)</item>
+        <item quantity="few">بايتات الرسالة · <xliff:g id="bytes" example="5">%1$d</xliff:g> بايتات</item>
+        <item quantity="many">بايتات الرسالة · <xliff:g id="bytes" example="50">%1$d</xliff:g> بايت</item>
+        <item quantity="other">بايتات الرسالة · <xliff:g id="bytes" example="110">%1$d</xliff:g> بايت</item>
+    </plurals>
+    <string name="session_message_not_text">هذه الرسالة ليست نصًا مقروءًا، لذا تُعرض بايتاتها فقط. لا توقّعها إلا إذا كنت تعرف ما أنشأها.</string>
+    <string name="help_signing_title">ما تعرضه هذه الشاشة</string>
+    <string name="help_signing_body">كل ما يظهر هنا استخرجه هذا الجهاز بنفسه من البايتات التي سيوقّعها: وهو لا يعرض أبدًا وصف الحاسوب نفسه للطلب.\n\nأي رمز مميز غير مدرج في القائمة المختصرة للرموز المميزة الموثوقة على الجهاز يُعرض على هذا النحو، وذلك وحده لا يُعد تحذيرًا. وحين لا توضّح البايتات تفصيلًا معينًا — مثل الرمز المميز الذي يحمله حساب — يذكر الجهاز ذلك بدلًا من التخمين، ويتجنّب عرض مستلم أو مبلغ قد يصف معاملة خاطئة.\n\nالتحذير الذي يجب قراءته يُبقي زر «قبول» معطّلًا حتى تحدّد مربع الاختيار تحته. والتوقيع الذي لا تنتهي صلاحيته يبقى ساريًا حتى يتقدّم حساب النونس الخاص به، لذا يمكن إرساله بعد أيام.</string>
+    <string name="help_request_unreadable_title">عندما يتعذّر عرض الطلب</string>
+    <string name="help_request_unreadable_body">لا يوقّع هذا الجهاز ولا يؤكّد إلا ما يستطيع عرضه عليك بالكامل. وأي طلب لا يستطيع قراءته، أو لا تتطابق أجزاؤه، لا يظهر له زر «قبول» أصلًا.\n\nالإيقاف يُبلغ الحاسوب فورًا، حتى لا ينتظر ردًا لن يصل.\n\nإذا تكرّر هذا، فمن المحتمل أن الحاسوب وهذا التطبيق على إصدارين غير متوافقين: حدّث كليهما.</string>
+    <string name="session_no_meta_transaction">كل ما ورد أعلاه استخرجه هذا الجهاز من البايتات التي سيوقّعها.</string>
+    <string name="session_no_meta_message">لا يستطيع هذا الجهاز إظهار سبب طلب الحاسوب. لا توافق إلا إذا كنت أنت من بدأ هذا الطلب على الحاسوب.</string>
+    <string name="session_cannot_read_title">تعذّرت قراءة هذا الطلب</string>
+    <string name="session_tell_and_stop">إبلاغ الحاسوب والإيقاف</string>
+    <string name="session_cannot_read_body">يطلب الحاسوب من هذا الجهاز توقيع شيء لا يستطيع قراءته: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <string name="session_fault_unreadable_request">نوع من الطلبات لا يعرف هذا الإصدار من التطبيق كيف يعرضه</string>
+    <string name="session_cannot_read_nothing_signed">لم يُوقَّع أي شيء. الإيقاف يُبلغ الحاسوب حتى لا يبقى منتظرًا.</string>
+    <string name="session_undisplayable_ragged">أجزاء الطلب غير متسقة، لذا لا يستطيع هذا الجهاز تحديد ما سيغطّيه كل توقيع</string>
+    <plurals name="session_undisplayable_oversized">
+        <item quantity="zero">حجم الرسالة <xliff:g id="bytes" example="0">%1$d</xliff:g> بايت، وهو أكبر مما يمكن لهذه الشاشة عرضه بالكامل — ولا يجوز منح توقيع على بايتات لم تُعرض عليك</item>
+        <item quantity="one">حجم الرسالة بايت واحد (<xliff:g id="bytes" example="1">%1$d</xliff:g>)، وهو أكبر مما يمكن لهذه الشاشة عرضه بالكامل — ولا يجوز منح توقيع على بايتات لم تُعرض عليك</item>
+        <item quantity="two">حجم الرسالة بايتان (<xliff:g id="bytes" example="2">%1$d</xliff:g>)، وهو أكبر مما يمكن لهذه الشاشة عرضه بالكامل — ولا يجوز منح توقيع على بايتات لم تُعرض عليك</item>
+        <item quantity="few">حجم الرسالة <xliff:g id="bytes" example="5">%1$d</xliff:g> بايتات، وهو أكبر مما يمكن لهذه الشاشة عرضه بالكامل — ولا يجوز منح توقيع على بايتات لم تُعرض عليك</item>
+        <item quantity="many">حجم الرسالة <xliff:g id="bytes" example="50">%1$d</xliff:g> بايت، وهو أكبر مما يمكن لهذه الشاشة عرضه بالكامل — ولا يجوز منح توقيع على بايتات لم تُعرض عليك</item>
+        <item quantity="other">حجم الرسالة <xliff:g id="bytes" example="5000">%1$d</xliff:g> بايت، وهو أكبر مما يمكن لهذه الشاشة عرضه بالكامل — ولا يجوز منح توقيع على بايتات لم تُعرض عليك</item>
+    </plurals>
+
+    <!-- ui/session: what happened to a decision -->
+    <string name="session_decision_role">قرار</string>
+    <string name="session_decision_about_line"><xliff:g id="line" example="0.12 ETH to 0x8b2E5f…41aF">%1$s</xliff:g> على <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_decision_about_tx">معاملة على <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="session_decision_about_msg">رسالة على <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="session_decision_signed">تم التوقيع والإرسال إلى الحاسوب. يظهر على الحاسوب ما إذا كانت قد وصلت إلى الشبكة.</string>
+    <string name="session_decision_signed_message">تم التوقيع والإرسال إلى الحاسوب.</string>
+    <string name="session_decision_signed_here">تم التوقيع على هذا الجهاز.</string>
+    <string name="session_decision_sent">أُرسلت. بثّ الحاسوب هذه المعاملة — <xliff:g id="hash" example="0x5c50…e1f2">%1$s</xliff:g></string>
+    <string name="session_decision_rejected">رُفضت. لم يُوقَّع شيء، وأُبلغ الحاسوب.</string>
+    <string name="session_decision_rejected_here">رُفضت. لم يُوقَّع شيء.</string>
+    <string name="session_decision_withdrawn">سحب الحاسوب هذا الطلب. لم يُوقَّع شيء.</string>
+    <string name="session_decision_timed_out">لم يُرَد عليه في الوقت المحدد. لم يُوقَّع شيء، وأُبلغ الحاسوب.</string>
+    <string name="session_decision_timed_out_here">لم يُرَد عليه في الوقت المحدد. لم يُوقَّع شيء.</string>
+    <string name="session_decision_sign_failed">تعذّر التوقيع على هذا الجهاز (المحفظة مقفولة أو محذوفة). أُبلغ الحاسوب ولم يُوقَّع شيء.</string>
+    <string name="session_decision_sign_failed_here">تعذّر التوقيع على هذا الجهاز (المحفظة مقفولة أو محذوفة). لم يُوقَّع شيء.</string>
+    <string name="session_decision_late">فات الأوان — لم يعد الطلب موجودًا، لذا لم يتلقّ الحاسوب أي رد. لم يُوقَّع شيء.</string>
+    <string name="session_decision_session_gone">انقطع الرابط مع الحاسوب قبل إرسال ردك. لم يُوقَّع شيء.</string>
+    <string name="session_decision_device_fault">تعذّر تنفيذ قرارك، وما وصله الحاسوب غير معروف. لم يُوقَّع شيء هنا؛ ابدأ مجددًا من الحاسوب.</string>
+    <!-- journal: an approval the action journal could not record is not signed; each says why and what to do -->
+    <string name="journal_refused_storage">لم يُوقَّع: تعذّر على السجل حفظ هذا التوقيع. فرّغ بعض المساحة على هذا الهاتف وحاول مرة أخرى.</string>
+    <string name="journal_refused_locked">لم يُوقَّع: تعذّر على السجل حفظ هذا التوقيع. افتح قفل الهاتف وحاول مرة أخرى.</string>
+    <string name="journal_refused_fault">لم يُوقَّع: تعذّر على السجل حفظ هذا التوقيع. حاول مرة أخرى؛ وإذا تكرّر ذلك، أعد تشغيل التطبيق.</string>
+    <!-- journal: the journal screen, its list, its filters and an entry's page -->
+    <string name="journal_menu">السجل</string>
+    <string name="journal_title">السجل</string>
+    <string name="journal_entry_title">إدخال السجل</string>
+    <string name="journal_filter_important">المهم</string>
+    <string name="journal_filter_everything">الكل</string>
+    <string name="journal_filter_all">الكل</string>
+    <string name="journal_filter_deleted_wallets">المحافظ المحذوفة</string>
+    <string name="journal_filter_wallet">المحفظة: <xliff:g id="wallet" example="All">%1$s</xliff:g></string>
+    <string name="journal_filter_kind">النوع: <xliff:g id="kind" example="All">%1$s</xliff:g></string>
+    <string name="journal_kind_signatures">التوقيعات</string>
+    <string name="journal_kind_requests">الطلبات</string>
+    <string name="journal_kind_addresses">العناوين</string>
+    <string name="journal_kind_devices">الأجهزة</string>
+    <string name="journal_kind_wallets">المحافظ</string>
+    <string name="journal_kind_security">الأمان</string>
+    <string name="journal_filter_title">تصفية السجل</string>
+    <string name="journal_filter_kind_caption">النوع</string>
+    <string name="journal_filter_wallet_caption">المحفظة</string>
+    <string name="journal_filter_done">تم</string>
+    <string name="journal_kind_all_hint">كل إجراء مُسجَّل</string>
+    <string name="journal_kind_signatures_hint">تم التوقيع، فشل التوقيع، تم البث</string>
+    <string name="journal_kind_requests_hint">مرفوض، انتهت مهلته، مسحوب، بلا رد</string>
+    <string name="journal_kind_addresses_hint">العناوين التي تم التحقق منها على هذا الهاتف</string>
+    <string name="journal_kind_devices_hint">الإقران، إلغاء الإقران، مشاركة محفظة</string>
+    <string name="journal_kind_wallets_hint">الإنشاء، الاستيراد، إعادة التسمية، التمييز، الحذف</string>
+    <string name="journal_kind_security_hint">حالات الحظر، كلمة مرور التطبيق، عبارة الاسترداد، إعادة الضبط، الإجراءات غير المسجّلة</string>
+    <string name="journal_day_today">اليوم</string>
+    <string name="journal_day_yesterday">أمس</string>
+    <string name="journal_reading">جارٍ قراءة السجل</string>
+    <string name="journal_copy">نسخ</string>
+    <string name="journal_tx_signed">تم التوقيع في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_msg_signed">تم توقيع رسالة في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_approved_no_result">تمت الموافقة في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g>؛ لم تُسجَّل النتيجة</string>
+    <string name="journal_tx_sign_failed">فشل التوقيع في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_late">تمت الموافقة بعد فوات الأوان في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_device_fault">تعذّر على هذا الجهاز التوقيع في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_declined">تم الرفض في شبكة <xliff:g id="network" example="Solana">%1$s</xliff:g></string>
+    <string name="journal_tx_declined_by_rule">رُفض بموجب قاعدة نظام في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_timed_out">انتهت المهلة في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_expired_unopened">انتهت الصلاحية دون فتح في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_withdrawn">سحبه الحاسوب في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_link_closed">أُغلق الرابط قبل الرد في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_abandoned">تُرك دون رد في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_app_locked">انتهى بسبب قفل التطبيق في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_journal_refused">لم يُوقَّع في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g>: تعذّر على السجل حفظه</string>
+    <string name="journal_broadcast_reported">تم البث، بحسب إفادة الحاسوب</string>
+    <string name="journal_paired">تم إقران <xliff:g id="desktop" example="Office desktop">%1$s</xliff:g></string>
+    <string name="journal_pair_refused">رفضتَ إقرانًا</string>
+    <string name="journal_pair_refused_by_phone">رفض هذا الهاتف إقرانًا</string>
+    <string name="journal_unpaired">أُلغي إقران <xliff:g id="desktop" example="Office desktop">%1$s</xliff:g></string>
+    <string name="journal_unpaired_by_desktop">ألغى <xliff:g id="desktop" example="Office desktop">%1$s</xliff:g> إقران هذا الهاتف</string>
+    <string name="journal_shared">تمت مشاركة <xliff:g id="wallet" example="Main">%1$s</xliff:g> مع <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_withdrawn">سُحبت <xliff:g id="wallet" example="Main">%1$s</xliff:g> من <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_withdrawn_by_desktop">توقّف <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g> عن استخدام <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_created">أُنشئت محفظة: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_imported">استُوردت محفظة: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_deleted">حُذفت محفظة: <xliff:g id="wallet" example="Old">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_cold">مُيّزت كباردة: <xliff:g id="wallet" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_hot">مُيّزت كنشطة: <xliff:g id="wallet" example="Daily">%1$s</xliff:g></string>
+    <string name="journal_wallet_renamed">أُعيدت تسمية <xliff:g id="old" example="Main">%1$s</xliff:g> إلى <xliff:g id="new" example="Savings">%2$s</xliff:g></string>
+    <string name="journal_address_verified">تم تأكيد العنوان في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_address_not_confirmed">لم يُؤكَّد العنوان في شبكة <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <plurals name="journal_lockout">
+        <item quantity="zero"><xliff:g id="failures" example="0">%1$d</xliff:g> محاولات خاطئة لكلمة المرور: قُفل لمدة <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="one">محاولة خاطئة واحدة (<xliff:g id="failures" example="1">%1$d</xliff:g>) لكلمة المرور: قُفل لمدة <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="two">محاولتان خاطئتان (<xliff:g id="failures" example="2">%1$d</xliff:g>) لكلمة المرور: قُفل لمدة <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="few"><xliff:g id="failures" example="5">%1$d</xliff:g> محاولات خاطئة لكلمة المرور: قُفل لمدة <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="failures" example="15">%1$d</xliff:g> محاولة خاطئة لكلمة المرور: قُفل لمدة <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="failures" example="100">%1$d</xliff:g> محاولة خاطئة لكلمة المرور: قُفل لمدة <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="journal_storage_reset">
+        <item quantity="zero">أعاد أحد التحديثات ضبط التخزين وأزال <xliff:g id="count" example="0">%1$d</xliff:g> محافظ</item>
+        <item quantity="one">أعاد أحد التحديثات ضبط التخزين وأزال محفظة واحدة (<xliff:g id="count" example="1">%1$d</xliff:g>)</item>
+        <item quantity="two">أعاد أحد التحديثات ضبط التخزين وأزال محفظتين (<xliff:g id="count" example="2">%1$d</xliff:g>)</item>
+        <item quantity="few">أعاد أحد التحديثات ضبط التخزين وأزال <xliff:g id="count" example="3">%1$d</xliff:g> محافظ</item>
+        <item quantity="many">أعاد أحد التحديثات ضبط التخزين وأزال <xliff:g id="count" example="12">%1$d</xliff:g> محفظة</item>
+        <item quantity="other">أعاد أحد التحديثات ضبط التخزين وأزال <xliff:g id="count" example="100">%1$d</xliff:g> محفظة</item>
+    </plurals>
+    <plurals name="journal_gap">
+        <item quantity="zero">تعذّر تسجيل <xliff:g id="count" example="0">%1$d</xliff:g> إجراءات</item>
+        <item quantity="one">تعذّر تسجيل إجراء واحد (<xliff:g id="count" example="1">%1$d</xliff:g>)</item>
+        <item quantity="two">تعذّر تسجيل إجراءين (<xliff:g id="count" example="2">%1$d</xliff:g>)</item>
+        <item quantity="few">تعذّر تسجيل <xliff:g id="count" example="3">%1$d</xliff:g> إجراءات</item>
+        <item quantity="many">تعذّر تسجيل <xliff:g id="count" example="12">%1$d</xliff:g> إجراءً</item>
+        <item quantity="other">تعذّر تسجيل <xliff:g id="count" example="100">%1$d</xliff:g> إجراء</item>
+    </plurals>
+    <string name="journal_gap_key_lost">فُقدت الإدخالات الأقدم: تعذّر فتح مفتاح السجل</string>
+    <string name="journal_unknown">إجراء لا يستطيع هذا الإصدار وصفه</string>
+    <string name="journal_wallet_deleted_mark"><xliff:g id="wallet" example="Old">%1$s</xliff:g> (محفظة محذوفة)</string>
+    <string name="journal_line_pair"><xliff:g id="first" example="Main">%1$s</xliff:g> · <xliff:g id="second" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_over_ble">عبر Bluetooth</string>
+    <string name="journal_over_qr">عبر رموز QR</string>
+    <string name="journal_over_nfc">عبر NFC</string>
+    <string name="journal_line_amount"><xliff:g id="amount" example="0.25">%1$s</xliff:g> إلى <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_token"><xliff:g id="amount" example="0.25">%1$s</xliff:g> (رمز مميز) إلى <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_to">إلى <xliff:g id="to" example="0x71C765…B5f6d8">%1$s</xliff:g></string>
+    <string name="journal_empty_title">لا توجد إجراءات بعد</string>
+    <string name="journal_empty_text">تظهر توقيعاتك وإقراناتك وتغييرات محافظك هنا، مشفّرة على هذا الهاتف.</string>
+    <string name="journal_empty_important">لا توجد إجراءات مهمة بعد</string>
+    <string name="journal_show_all">إظهار الكل</string>
+    <string name="journal_empty_filtered">لا شيء يطابق عوامل التصفية هذه</string>
+    <string name="journal_clear_filters">مسح التصفية</string>
+    <string name="journal_unreadable_some">تعذّرت قراءة بعض الإدخالات الأقدم.</string>
+    <string name="journal_unreadable_all">تعذّرت قراءة السجل. ولا تزال الإجراءات الجديدة تُسجَّل.</string>
+    <string name="journal_unreadable_locked">لا يمكن فتح السجل الآن. افتح قفل الهاتف وحاول مرة أخرى.</string>
+    <string name="journal_end_user">رفضتَ الطلب</string>
+    <string name="journal_end_user_cancelled">ألغيتَ الطلب</string>
+    <string name="journal_end_window">انتهت مهلة التأكيد</string>
+    <string name="journal_end_withdrawn">سحبه الحاسوب</string>
+    <string name="journal_end_link">أُغلق الرابط</string>
+    <string name="journal_end_lock">انتهى عند قفل التطبيق</string>
+    <string name="journal_end_abandoned">تُركت الشاشة دون رد</string>
+    <string name="journal_end_rule">رُفض بموجب قاعدة نظام: <xliff:g id="rule" example="Unlimited approvals are blocked">%1$s</xliff:g></string>
+    <string name="journal_entry_heading">#<xliff:g id="number" example="148">%1$s</xliff:g>\u0020\u0020<xliff:g id="date" example="Oct 16, 2026">%2$s</xliff:g>، <xliff:g id="time" example="10:31">%3$s</xliff:g></string>
+    <string name="journal_field_desktop">الحاسوب: <xliff:g id="value" example="office-pc">%1$s</xliff:g></string>
+    <string name="journal_field_recorded_as">مُسجَّل باسم: <xliff:g id="value" example="AirNox Wallet">%1$s</xliff:g></string>
+    <string name="journal_field_transport">طريقة الاتصال: <xliff:g id="value" example="over Bluetooth">%1$s</xliff:g></string>
+    <string name="journal_field_outcome">كيف انتهى: <xliff:g id="value" example="You declined">%1$s</xliff:g></string>
+    <string name="journal_field_network">الشبكة: <xliff:g id="value" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_field_address">العنوان: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_path">المسار: <xliff:g id="value" example="m/44\'/60\'/0\'/0/0">%1$s</xliff:g></string>
+    <string name="journal_field_contract_version">عقد المحفظة: <xliff:g id="value" example="v4r2">%1$s</xliff:g></string>
+    <string name="journal_field_message_kind">نوع الرسالة: <xliff:g id="value" example="personal_sign">%1$s</xliff:g></string>
+    <string name="journal_field_message_bytes">حجم الرسالة بالبايت: <xliff:g id="value" example="64">%1$s</xliff:g></string>
+    <string name="journal_field_message_sha256">SHA-256 للرسالة: <xliff:g id="value" example="9f86d081">%1$s</xliff:g></string>
+    <string name="journal_field_message">الرسالة: <xliff:g id="value" example="Sign in to example">%1$s</xliff:g></string>
+    <string name="journal_field_old_name">الاسم القديم: <xliff:g id="value" example="Main">%1$s</xliff:g></string>
+    <string name="journal_field_new_name">الاسم الجديد: <xliff:g id="value" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_field_seed">البذرة: <xliff:g id="value" example="bip39">%1$s</xliff:g></string>
+    <string name="journal_field_failures">كلمات المرور الخاطئة: <xliff:g id="value" example="5">%1$s</xliff:g></string>
+    <string name="journal_field_wait">قُفل لمدة: <xliff:g id="value" example="1:00">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_found">تنسيق التخزين الموجود: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_written">تنسيق التخزين المكتوب: <xliff:g id="value" example="4">%1$s</xliff:g></string>
+    <string name="journal_field_count">العدد: <xliff:g id="value" example="12">%1$s</xliff:g></string>
+    <string name="journal_field_to">إلى: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_amount">المبلغ: <xliff:g id="value" example="0.25 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_contract">العقد: <xliff:g id="value" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="journal_field_fee">سقف الرسوم: <xliff:g id="value" example="0.000021 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_from">من: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_wallet">المحفظة: <xliff:g id="value" example="Vault">%1$s</xliff:g></string>
+    <string name="journal_field_digest">الملخص التشفيري: <xliff:g id="value" example="dd">%1$s</xliff:g></string>
+    <string name="journal_field_findings">النتائج: <xliff:g id="value" example="none">%1$s</xliff:g></string>
+    <string name="journal_field_items_total">العناصر في الطلب: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_broadcast">البث: <xliff:g id="value" example="Broadcast, as the desktop reports">%1$s</xliff:g></string>
+    <string name="journal_field_tx_hash">تجزئة المعاملة: <xliff:g id="value" example="0x5c50">%1$s</xliff:g></string>
+    <string name="journal_field_fingerprint">بصمة المفتاح: <xliff:g id="value" example="ab12cd34">%1$s</xliff:g></string>
+
+    <!-- ui/session: the address verification -->
+    <string name="session_verify_title">التحقق من العنوان</string>
+    <string name="session_verify_cancel">إلغاء</string>
+    <string name="session_verify_acknowledge">لقد قارنته</string>
+    <string name="session_verify_hint">قارن هذا العنوان بما يظهر على الحاسوب حرفًا بحرف. إذا اختلفا، فلا تستخدم عنوان الحاسوب.</string>
+    <string name="session_verify_caption">مُشتقّ على هذا الجهاز</string>
+    <string name="session_verify_address_role">عنوان مُشتقّ</string>
+    <string name="session_verify_urn">URN</string>
+    <string name="help_verify_address_title">التحقق من عنوان</string>
+    <string name="help_verify_address_body">قارن عنوان الحاسوب بالعنوان أدناه — الذي اشتقّه هذا الجهاز بنفسه — حرفًا بحرف؛ كما ينبغي أن تتطابق الصورتان. إذا اختلفا، فقد يكون الحاسوب مخترقًا: لا تستخدم عنوانه.\n\nالتأكيد يخبر الحاسوب أنك نظرت، وليس ما إذا كانا متطابقين. أما الإلغاء فيخبره أنك لم تقارن، ويمكنه الطلب مجددًا.</string>
+    <string name="session_verify_what_it_tells">«<xliff:g id="button" example="I have compared it">%1$s</xliff:g>» يخبر الحاسوب أنك نظرت، وليس ما إذا كانا متطابقين. أما «إلغاء» فيتيح له الطلب مجددًا.</string>
+    <string name="session_verify_cannot_show_title">تعذّر عرض هذا العنوان</string>
+    <string name="session_verify_cannot_show_body">يطلب الحاسوب من هذا الجهاز عرض عنوان لا يستطيع قراءته: <xliff:g id="reason" example="an address request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <string name="session_fault_unreadable_verify">طلب عنوان لا يعرف هذا الإصدار من التطبيق كيف يعرضه</string>
+    <string name="session_verify_cannot_show_stop">الإيقاف يُبلغ الحاسوب حتى لا يبقى منتظرًا. وإذا تكرّر ذلك، فحدّث الحاسوب وهذا التطبيق.</string>
+    <string name="session_verify_outcome_role">نتيجة التحقق</string>
+    <string name="session_verify_outcome_acknowledged">يُعاد إرسال العنوان إلى الحاسوب. تصرّف بناءً على ما رأيته: التطابق يعني أن الحاسوب يعرض عنوان الاستلام الحقيقي لك.</string>
+    <string name="session_verify_outcome_late">فات الأوان — لم يعد الطلب موجودًا، لذا لم يتلقّ الحاسوب أي رد.</string>
+    <string name="session_verify_outcome_session_gone">انقطع الرابط مع الحاسوب قبل إرسال ردك.</string>
+    <string name="session_verify_outcome_device_fault">تعذّر على هذا الجهاز تنفيذ تلك الخطوة، ولا يمكنه معرفة ما وصله الحاسوب. اطلب مجددًا من الحاسوب.</string>
+
+    <!-- ui/session: the QR and BLE responder flows -->
+    <string name="session_opening">جارٍ فتح الجلسة…</string>
+    <string name="session_choose_desktop">اختر الحاسوب للمزامنة معه</string>
+    <string name="session_scan_desktop_code">امسح رمز الحاسوب</string>
+    <string name="session_qr_title">المزامنة مع الحاسوب</string>
+    <string name="session_sign_another_hint">لديك معاملة أخرى؟ يمكن لهذا الهاتف العودة فورًا إلى الكاميرا.</string>
+    <string name="session_pick_one_desktop">هناك أكثر من حاسوب مقترن بهذا الهاتف. اختر الحاسوب الذي تزامن معه.</string>
+    <string name="session_paired_desktops_caption">الحواسيب المقترنة</string>
+    <string name="session_waiting_for_answer">بانتظار ردك…</string>
+    <string name="session_hold_up_to_camera">وجّه هذه الشاشة نحو كاميرا الحاسوب حتى ينتقل الحاسوب إلى الخطوة التالية.</string>
+    <string name="session_card_answered_next">امسح رمزه التالي</string>
+    <string name="session_reply_shown_again">لم يصل رد من الحاسوب، لذا يُعرض الرد نفسه مجددًا. أبقِ الشاشة أمام الكاميرا حتى ينتقل الحاسوب.</string>
+    <string name="session_card_answered">امسح رمزه</string>
+    <string name="session_cancel">إلغاء</string>
+    <string name="session_card_answer_hint">يسأل الحاسوب أي هاتف هذا. اعرض هذا الرد لكاميراه، ثم امسح رمزه حالما يظهر.</string>
+    <string name="session_after_pairing_press_sync">تم الإقران. اضغط على «مزامنة» على الحاسوب، ثم وجّه كاميرا هذا الهاتف نحو الرمز الذي يعرضه.</string>
+    <string name="session_point_the_camera">وجّه الكاميرا نحو رمز الحاسوب. وعندما تعرض هذه الشاشة ردًا، اضغط على الزر أسفله.</string>
+    <string name="session_scan_back_to_the_code">إن كان الحاسوب يعرض كاميرته، فاختر هناك «العودة إلى الرمز».</string>
+    <string name="session_replies_sent">أُرسلت الردود</string>
+    <string name="session_done">تم</string>
+    <string name="session_reading_desktops">جارٍ قراءة الحواسيب المقترنة…</string>
+    <string name="session_could_not_read_desktops">تعذّرت قراءة الحواسيب المقترنة. ارجع وحاول مرة أخرى.</string>
+    <string name="session_could_not_open">تعذّر فتح الجلسة. ارجع وحاول مرة أخرى.</string>
+    <string name="session_nfc_keep_on_reader">أبقِ هذا الهاتف على قارئ الحاسوب: سيُرسل ردك إلى الحاسوب فور إعطائه.</string>
+    <string name="session_answer_not_sent">سُجّل ردك على هذا الهاتف لكن تعذّر إرساله إلى الحاسوب. لم يُفقد شيء — أعد الاتصال ويمكن للحاسوب الطلب مجددًا.</string>
+    <string name="session_rearming">سيصبح هذا الهاتف قابلًا للاكتشاف مجددًا بعد لحظة. أبقِ هذه الشاشة مفتوحة لانتظار الحاسوب.</string>
+    <string name="session_no_card_to_answer">لا يملك هذا الهاتف رمز حاسوب للرد عليه، لذا لا يمكنه أن يصبح قابلًا للاكتشاف. ارجع وامسح الرمز على شاشة الحاسوب.</string>
+    <string name="session_identity_not_ready">هوية AirGap لهذا الهاتف غير جاهزة، لذا لا يمكنه أن يصبح قابلًا للاكتشاف بعد. أعد فتح التطبيق.</string>
+    <string name="session_desktop_not_answering">لم يرد الحاسوب. إذا لم يعد يدرج هذا الهاتف، فأعد الإقران معه.</string>
+    <string name="session_pair_again">إعادة الإقران</string>
+    <string name="session_keep_waiting">مواصلة الانتظار</string>
+    <string name="session_pair_again_hint">اعرض هذا الرد لكاميرا الحاسوب؛ وعند قراءته، تابع إلى الإقران. يبقى الإقران القديم حتى تؤكّد تطابق رمزي المطابقة.</string>
+    <string name="session_stop_waiting">إيقاف الانتظار</string>
+    <string name="session_link_lost_not_back">قطع الحاسوب الرابط ولم يعُد. أوقف الانتظار لجعل هذا الهاتف قابلًا للاكتشاف لجميع الحواسيب المقترنة مجددًا.</string>
+
+    <!-- ui/session: the confirm screen's action card: the risk, what the request does, and its standard -->
+    <string name="signing_action_caption">الإجراء</string>
+    <string name="signing_risk_low">منخفض</string>
+    <string name="signing_risk_medium">متوسط</string>
+    <string name="signing_risk_unknown">غير معروف</string>
+    <string name="signing_risk_high">مرتفع</string>
+    <string name="signing_action_message">توقيع رسالة</string>
+    <string name="signing_action_transfer">تحويل</string>
+    <string name="signing_action_token_transfer">تحويل رمز مميز</string>
+    <string name="signing_action_asset_transfer">تحويل أصل</string>
+    <string name="signing_action_approval">تفويض إنفاق رمز مميز</string>
+    <string name="signing_action_revocation">إلغاء تفويض الإنفاق</string>
+    <string name="signing_action_swap">مبادلة</string>
+    <string name="signing_action_deployment">نشر عقد</string>
+    <string name="signing_action_text">رسالة نصية</string>
+    <string name="signing_action_several">عدة عمليات</string>
+    <string name="signing_action_unknown">عملية غير معروفة</string>
+
+    <!-- ui/session: what the device DERIVED about a transaction, in the user's words -->
+    <string name="signing_derived_caption">مقروء مما سيُوقَّع</string>
+    <string name="signing_transaction_caption">هذه المعاملة، مرتبطة بما سيُوقَّع</string>
+    <string name="signing_op_native_transfer">إرسال</string>
+    <string name="signing_op_contract_creation">نشر عقد</string>
+    <string name="signing_op_token_transfer">تحويل رمز مميز</string>
+    <string name="signing_op_asset_transfer">تحويل أصل</string>
+    <string name="signing_op_allowance">تفويض الإنفاق</string>
+    <string name="signing_op_swap">مبادلة</string>
+    <string name="signing_op_unknown">عملية لا يتعرّف عليها هذا الجهاز</string>
+    <string name="signing_op_message">رسالة</string>
+    <string name="signing_row_message">الرسالة</string>
+    <string name="signing_row_memo">مذكرة</string>
+    <string name="signing_row_memo_hex">بايتات المذكرة (hex)</string>
+    <string name="signing_row_amount">المبلغ</string>
+    <string name="signing_row_spender">المفوَّض</string>
+    <string name="signing_row_to">إلى</string>
+    <string name="signing_row_to_token_account">إلى (حساب الرمز المميز)</string>
+    <string name="signing_row_token_mint">إصدار الرمز المميز</string>
+    <string name="signing_row_package">الحزمة</string>
+    <string name="signing_row_contract">العقد</string>
+    <string name="signing_row_also_sends">يرسل أيضًا</string>
+    <string name="signing_row_gas_limit">حد الغاز</string>
+    <string name="signing_row_gas_budget">ميزانية الغاز</string>
+    <string name="signing_row_fee_limit">حد الرسوم</string>
+    <string name="signing_row_fee_cap">رسوم الشبكة، كحد أقصى</string>
+    <string name="signing_row_nonce">النونس</string>
+    <string name="signing_row_leaving">الخارج من محفظتك</string>
+    <string name="signing_row_back_to_you">العائد إليك</string>
+    <string name="signing_row_fee">الرسوم</string>
+    <string name="signing_unnameable_payee">مستلم لا يستطيع هذا الجهاز تسميته</string>
+    <string name="signing_amount_wei"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000000000000">%2$s</xliff:g> wei)</string>
+    <string name="signing_amount_lamports"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> lamports)</string>
+    <string name="signing_amount_mist"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> MIST)</string>
+    <string name="signing_amount_native_all">كل ما في هذا العنوان، مطروحًا منه رسوم الشبكة</string>
+    <string name="signing_amount_sun"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> SUN)</string>
+    <string name="signing_amount_nanotons"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> nanotons)</string>
+    <string name="signing_amount_sat"><xliff:g id="amount" example="0.005">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> sat)</string>
+    <string name="signing_amount_token_scaled"><xliff:g id="amount" example="10">%1$s</xliff:g> (<xliff:g id="raw" example="10000000">%2$s</xliff:g> من أصغر الوحدات)</string>
+    <string name="signing_amount_token_unscaled"><xliff:g id="raw" example="250000">%1$s</xliff:g> من أصغر الوحدات (رمز مميز لا يعرفه هذا الجهاز)</string>
+    <string name="amount_named"><xliff:g id="amount" example="12.5">%1$s</xliff:g> <xliff:g id="name" example="USDC">%2$s</xliff:g></string>
+    <string name="amount_approx">≈<xliff:g id="amount" example="0.0000210001 ETH">%1$s</xliff:g></string>
+    <string name="amount_raw_wei"><xliff:g id="raw" example="120000000000000000">%1$s</xliff:g> wei</string>
+    <string name="amount_raw_lamports"><xliff:g id="raw" example="120000000">%1$s</xliff:g> lamports</string>
+    <string name="amount_raw_mist"><xliff:g id="raw" example="120000000">%1$s</xliff:g> MIST</string>
+    <string name="amount_raw_sun"><xliff:g id="raw" example="120000">%1$s</xliff:g> SUN</string>
+    <string name="amount_raw_nanotons"><xliff:g id="raw" example="120000000">%1$s</xliff:g> nanotons</string>
+    <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
+    <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> من أصغر الوحدات</string>
+    <string name="signing_item_unreadable_described_above">يغطّي هذا التوقيع مدخلًا واحدًا. أما ما تفعله المعاملة بالكامل فموضّح أعلاه.</string>
+    <string name="signing_item_unreadable">لا يستطيع هذا الجهاز قراءة معاملات <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> بعد. لا توافق إلا إذا كنت أنت من بدأ هذا الطلب على الحاسوب.</string>
+    <string name="signing_tx_checked">قُرئ المستلمون والمبالغ والرسوم من المعاملة، وكل توقيع يغطّيها بالضبط.</string>
+    <string name="signing_finding_known_good_contract">هذا العقد مدرج في قائمة الرموز المميزة الموثوقة على هذا الجهاز: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
+    <string name="signing_finding_known_good_coin_type">نوع العملة هذا مدرج في قائمة الرموز المميزة الموثوقة على هذا الجهاز: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
+    <string name="signing_finding_unverified_contract">العقد <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> غير مدرج في القائمة المختصرة للرموز المميزة المعروفة على هذا الجهاز. ذلك وحده لا يُعد تحذيرًا.</string>
+    <string name="signing_finding_unverified_coin_type">نوع العملة <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> غير مدرج في القائمة المختصرة للرموز المميزة المعروفة على هذا الجهاز. ذلك وحده لا يُعد تحذيرًا.</string>
+    <string name="signing_finding_allowance">لا ينقل هذا أي رموز مميزة، بل يمنح <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> حقًا دائمًا في نقلها نيابة عنك، ويبقى هذا الحق ساريًا حتى تلغيه.</string>
+    <string name="signing_finding_allowance_revoked">لا ينقل هذا أي رموز مميزة، بل يضبط تفويض الإنفاق للمفوَّض <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> على الصفر، فلا يعود قادرًا على نقلها نيابة عنك.</string>
+    <string name="signing_finding_allowance_zero">لا ينقل هذا أي رموز مميزة، بل يحدّد مبلغًا قدره صفر للمفوَّض <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>، ولا يستطيع هذا الجهاز الجزم بما إذا كان ذلك يُنهي تفويض الإنفاق.</string>
+    <string name="signing_finding_unlimited_allowance">تفويض الإنفاق غير محدود: سيتمكّن <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> من نقل كل رمز مميز من هذا النوع ستمتلكه على الإطلاق وفي أي وقت.</string>
+    <string name="signing_finding_allowance_additive">يُضاف هذا المبلغ إلى أي تفويض إنفاق لدى <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> حاليًا. ولا يحلّ محلّه، والصفر لا يلغيه.</string>
+    <string name="signing_finding_implausible_gas">تصف هذه العملية نفسها بأنها تحويل، لكنها تخصّص <xliff:g id="gas" example="250000">%1$s</xliff:g> من الغاز — وهو أكثر بكثير مما يحتاجه التحويل. إنها تنفّذ شيئًا لا يذكره الاستدعاء.</string>
+    <string name="signing_finding_unrecognised_call">لا يتعرّف هذا الجهاز على <xliff:g id="call" example="0xa9059cbb">%1$s</xliff:g>. يمكنه إخبارك بما سيُوقَّع، لا بما سيفعله.</string>
+    <string name="signing_finding_unnamed_token_sui">لا يستطيع هذا الجهاز معرفة ما ينقله هذا الطلب: فعلى هذه الشبكة لا يظهر نوع الكائن فيما سيُوقَّع.</string>
+    <string name="signing_finding_unnamed_token_ton">لا يستطيع هذا الجهاز معرفة أي رمز مميز ينقله هذا الطلب: فالرمز المميز لمحفظة jetton الخاصة بك محفوظ على الشبكة لا في الرسالة.</string>
+    <string name="signing_finding_unnamed_token">لا يستطيع هذا الجهاز معرفة أي رمز مميز ينقله هذا الطلب: فالرمز المميز لحسابات الرموز المميزة محفوظ على الشبكة لا في البايتات.</string>
+    <string name="signing_finding_unresolved_account_sui">لا يظهر عنوان للخطوة <xliff:g id="step" example="2">%1$s</xliff:g>: فهي ترسل إلى مخرج خطوة سابقة لا يُعرف إلا عند التنفيذ.</string>
+    <string name="signing_finding_unresolved_account">لا يظهر عنوان لحساب تستخدمه التعليمة <xliff:g id="instruction" example="2">%1$s</xliff:g>: إذ يأتي من جدول بحث على الشبكة.</string>
+    <plurals name="signing_finding_multiple_transfers">
+        <item quantity="zero">ينقل هذا قيمة في <xliff:g id="count" example="0">%1$s</xliff:g> مواضع منفصلة، لذلك لا يُعرض مبلغ واحد أو مستلم واحد.</item>
+        <item quantity="one">ينقل هذا قيمة في موضع واحد منفصل (<xliff:g id="count" example="21">%1$s</xliff:g>)، لذلك لا يُعرض مبلغ واحد أو مستلم واحد.</item>
+        <item quantity="two">ينقل هذا قيمة في موضعين منفصلين (<xliff:g id="count" example="2">%1$s</xliff:g>)، لذلك لا يُعرض مبلغ واحد أو مستلم واحد.</item>
+        <item quantity="few">ينقل هذا قيمة في <xliff:g id="count" example="3">%1$s</xliff:g> مواضع منفصلة، لذلك لا يُعرض مبلغ واحد أو مستلم واحد.</item>
+        <item quantity="many">ينقل هذا قيمة في <xliff:g id="count" example="15">%1$s</xliff:g> موضعًا منفصلًا، لذلك لا يُعرض مبلغ واحد أو مستلم واحد.</item>
+        <item quantity="other">ينقل هذا قيمة في <xliff:g id="count" example="100">%1$s</xliff:g> موضع منفصل، لذلك لا يُعرض مبلغ واحد أو مستلم واحد.</item>
+    </plurals>
+    <string name="signing_finding_transaction_not_supplied">أرسل الحاسوب الأجزاء المطلوب توقيعها فقط، ولم يرسل المعاملة نفسها. لا توافق إلا إذا كنت أنت من بدأ هذا الطلب على الحاسوب.</string>
+    <string name="signing_finding_transaction_not_bound">المعاملة المرسلة ليست هي نفسها المعاملة المطلوب منك توقيعها. ارفض ما لم تعرف بدقة سبب اختلافهما.</string>
+    <string name="signing_finding_text_may_call">يرسل هذا النص أعلاه إلى الحساب. وإذا كان ذلك الحساب يشغّل شيفرة برمجية، يتحوّل النص إلى استدعاء لها — ولا يستطيع هذا الجهاز التحقق من ماهيته.</string>
+    <string name="signing_finding_system_address">العنوان <xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> هو عنوان نظام: أي قيمة تُرسل إليه تُفقد أو تُحتجز أو تُحوَّل لجهة أخرى.</string>
+    <string name="signing_finding_signature_never_expires">لا تنتهي صلاحية هذا التوقيع أبدًا: حتى يتقدّم حساب النونس <xliff:g id="nonce_account" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>، يمكن لمن يحمل هذا التوقيع إرساله في أي وقت.</string>
+    <string name="signing_finding_signature_never_expires_unresolved">لا تنتهي صلاحية هذا التوقيع أبدًا: حتى يتقدّم حساب النونس الخاص به، يمكن لمن يحمله إرساله في أي وقت.</string>
+    <string name="signing_finding_control_handed_over">يسلّم هذا السيطرة على حساب إلى <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>. لن يخرج شيء الآن، لكن منذ تلك اللحظة يستطيع <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> نقل كل ما في الحساب.</string>
+    <string name="signing_finding_control_handed_over_none">يغيّر هذا جهة السيطرة على حساب: تُزال إحدى الصلاحيات عليه. لن يخرج شيء الآن.</string>
+    <string name="signing_finding_account_closed_to_other">يغلق هذا حساب رمز مميز ويرسل رصيده إلى <xliff:g id="recipient" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>، وليس إلى الحساب الذي توقّع به.</string>
+    <string name="signing_finding_account_closed_to_other_unresolved">يغلق هذا حساب رمز مميز ويرسل رصيده إلى حساب من جدول بحث، وليس موقّعًا هنا.</string>
+
+    <!-- device/ -->
+    <string name="link_locked">افتح قفل التطبيق للمزامنة.</string>
+    <string name="link_not_paired">أقرِن حاسوبًا أولًا، ثم زامن.</string>
+    <string name="link_busy">رابط آخر مشغول — أغلقه وحاول مرة أخرى.</string>
+    <string name="link_busy_pairing">هذا الهاتف في منتصف عملية إقران. أتمّ ذلك الإقران أو ألغِه أولًا.</string>
+    <string name="link_busy_with">ما زال هذا الهاتف يُنهي العمل مع «<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>». انتظر لحظة، أو أغلق ذلك الرابط، ثم حاول مرة أخرى.</string>
+    <string name="link_busy_with_unnamed">ما زال هذا الهاتف يُنهي العمل مع حاسوب آخر. انتظر لحظة، أو أغلق ذلك الرابط، ثم حاول مرة أخرى.</string>
+    <string name="link_not_this_desktop">هذا الهاتف غير مقترن بذلك الحاسوب. أقرِنه أولًا، أو اختر أحد الحواسيب التي تعرفها.</string>
+
+    <!-- ui/onboarding -->
+    <string name="onboarding_welcome_title">AirNox Vault</string>
+    <string name="onboarding_get_started">البدء</string>
+    <string name="onboarding_welcome_lead">موقِّع معزول عن الشبكة لتطبيق AirNox Wallet: لا يتصل هذا التطبيق بالإنترنت أبدًا.</string>
+    <string name="onboarding_role_seeds_title">البذور تبقى على هذا الهاتف</string>
+    <string name="onboarding_role_seeds_body">تُنشأ وتُحفَظ هنا؛ ولا يراها الحاسوب أبدًا.</string>
+    <string name="onboarding_role_desktop_title">الحاسوب يُعدّ المعاملات</string>
+    <string name="onboarding_role_desktop_body">يبني تطبيق AirNox Wallet على حاسوبك المعاملات.</string>
+    <string name="onboarding_role_sign_title">هذا الهاتف يوقّع</string>
+    <string name="onboarding_role_sign_body">عبر QR أو Bluetooth أو NFC، بعد مراجعة التفاصيل هنا.</string>
+    <string name="onboarding_password_title">تعيين كلمة مرور التطبيق</string>
+    <string name="onboarding_continue">متابعة</string>
+    <string name="onboarding_password_hint">تُشفِّر محافظك على هذا الهاتف؛ ولا يستطيع أحد استعادة كلمة المرور هذه أو إعادة تعيينها.</string>
+    <string name="onboarding_password">كلمة المرور</string>
+    <string name="onboarding_password_confirm">تأكيد كلمة المرور</string>
+    <string name="onboarding_password_advisory">يمكنك المتابعة، لكن كلمة مرور أقوى تكون أكثر أمانًا.</string>
+    <string name="onboarding_password_refused_plain">كلمة المرور هذه ضعيفة جدًا. اجعلها أطول أو امزج أنواعًا أكثر من المحارف.</string>
+    <string name="onboarding_password_refused">كلمة المرور هذه ضعيفة جدًا. ابدأ بالنقاط أعلاه.</string>
+    <string name="help_app_password_title">كلمة مرور التطبيق</string>
+    <string name="help_app_password_body">تشفّر كلمة مرور التطبيق المحافظ على هذا الهاتف، ويغلّف مفتاح عتادي النتيجة. لا يوجد خادم، لذا لا يستطيع أحد استعادة كلمة المرور أو إعادة تعيينها.\n\nتتكوّن كلمة المرور القوية من 12 حرفًا على الأقل من نوعين (أحرف صغيرة، أحرف كبيرة، أرقام، رموز)، أو 8 أحرف من ثلاثة أنواع؛ أما عبارة المرور المؤلفة من 20 حرفًا أو أكثر فلا تحتاج إلى مزج. تجنّب تكرار الحرف نفسه ثلاث مرات متتالية.</string>
+    <string name="onboarding_password_mismatch">كلمتا المرور غير متطابقتين.</string>
+    <string name="onboarding_strength_role">قوة كلمة المرور</string>
+    <string name="onboarding_strength_weak">ضعيفة</string>
+    <string name="onboarding_strength_fair">مقبولة</string>
+    <string name="onboarding_strength_good">جيدة</string>
+    <string name="onboarding_strength_strong">قوية</string>
+    <plurals name="onboarding_policy_min_length">
+        <item quantity="zero">استخدم <xliff:g id="length" example="0">%1$d</xliff:g> أحرف على الأقل.</item>
+        <item quantity="one">استخدم حرفًا واحدًا (<xliff:g id="length" example="1">%1$d</xliff:g>) على الأقل.</item>
+        <item quantity="two">استخدم حرفين (<xliff:g id="length" example="2">%1$d</xliff:g>) على الأقل.</item>
+        <item quantity="few">استخدم <xliff:g id="length" example="8">%1$d</xliff:g> أحرف على الأقل.</item>
+        <item quantity="many">استخدم <xliff:g id="length" example="12">%1$d</xliff:g> حرفًا على الأقل.</item>
+        <item quantity="other">استخدم <xliff:g id="length" example="100">%1$d</xliff:g> حرف على الأقل.</item>
+    </plurals>
+    <string name="onboarding_policy_classes">امزج ما لا يقل عن <xliff:g id="classes" example="3">%1$d</xliff:g> من: أحرف صغيرة، أحرف كبيرة، أرقام، رموز.</string>
+    <plurals name="onboarding_policy_identical_run">
+        <item quantity="zero">تجنّب تكرار نفس الحرف <xliff:g id="run" example="0">%1$d</xliff:g> مرات أو أكثر على التوالي.</item>
+        <item quantity="one">تجنّب تكرار نفس الحرف مرة واحدة (<xliff:g id="run" example="1">%1$d</xliff:g>) أو أكثر على التوالي.</item>
+        <item quantity="two">تجنّب تكرار نفس الحرف مرتين (<xliff:g id="run" example="2">%1$d</xliff:g>) أو أكثر على التوالي.</item>
+        <item quantity="few">تجنّب تكرار نفس الحرف <xliff:g id="run" example="4">%1$d</xliff:g> مرات أو أكثر على التوالي.</item>
+        <item quantity="many">تجنّب تكرار نفس الحرف <xliff:g id="run" example="12">%1$d</xliff:g> مرة أو أكثر على التوالي.</item>
+        <item quantity="other">تجنّب تكرار نفس الحرف <xliff:g id="run" example="100">%1$d</xliff:g> مرة أو أكثر على التوالي.</item>
+    </plurals>
+    <string name="onboarding_unlock_title">فتح قفل الجهاز</string>
+    <string name="onboarding_unlock_lead">كل عملية فتح قفل تطلب كليهما، ولا يمكن تعطيل ذلك.</string>
+    <string name="onboarding_unlock_row_password">كلمة مرور التطبيق</string>
+    <string name="onboarding_unlock_row_password_body">التي عيّنتها للتو</string>
+    <string name="onboarding_unlock_row_device">بصمة الإصبع أو قفل الشاشة</string>
+    <string name="onboarding_unlock_row_device_body">يُحتسَب قفل الشاشة على Android 11 والأحدث.</string>
+    <string name="onboarding_unlock_final">بعد الضغط على «متابعة»، لا يمكن تغيير كلمة المرور.</string>
+    <string name="onboarding_unlock_reenrol">أي بصمة إصبع تُضاف لاحقًا تفتح الخزنة أيضًا مع كلمة مرورك. حافظ على خصوصية قفل الشاشة.</string>
+    <string name="help_device_unlock_title">المصادقة البيومترية</string>
+    <string name="help_device_unlock_body">يتطلب فتح القفل كلمة مرور التطبيق ثم تحقق هذا الهاتف نفسه: المصادقة البيومترية، أو قفل الشاشة أيضًا على Android 11 والأحدث. ويفتح تحقق واحد المفتاح العتادي لفترة وجيزة، لذا فإن فتح قفل واحد يفتح كل محفظة غير مميّزة كباردة.\n\nأي بصمة إصبع مسجّلة على هذا الهاتف — حتى لو أُضيفت لاحقًا — تفتح الخزنة مع كلمة مرور التطبيق، وكذلك فتح القفل بالوجه الذي يعدّه الهاتف آمنًا. لا تسمح لأحد بإضافة بصمة إصبع أو وجه، واحتفظ بقفل الشاشة وكلمة مرور التطبيق لنفسك.\n\nإذا فُقد الهاتف، فلا تستعيد المحافظ إلا عبارة الاسترداد.</string>
+    <string name="onboarding_add_wallet_title">إضافة محفظة</string>
+    <string name="onboarding_add_wallet_lead">محفظتك الأولى؛ ويمكنك إضافة المزيد من تبويب «المحافظ».</string>
+    <string name="onboarding_add_wallet_local">في الحالتين، لا تغادر عبارة الاسترداد هذا الهاتف أبدًا.</string>
+    <string name="onboarding_create_title">إنشاء محفظة جديدة</string>
+    <string name="onboarding_create_subtitle">توليد عبارة استرداد جديدة على هذا الهاتف.</string>
+    <string name="onboarding_import_title">استيراد محفظة حالية</string>
+    <string name="onboarding_import_subtitle">الاستعادة من عبارة استرداد لديك بالفعل.</string>
+    <string name="onboarding_length_title">طول العبارة</string>
+    <string name="onboarding_length_hint">جميعها وفق معيار BIP-39؛ ولا يمكنك تغيير الطول لاحقًا.</string>
+    <plurals name="onboarding_length_words">
+        <item quantity="zero"><xliff:g id="words" example="0">%1$d</xliff:g> كلمات</item>
+        <item quantity="one">كلمة واحدة (<xliff:g id="words" example="1">%1$d</xliff:g>)</item>
+        <item quantity="two">كلمتان (<xliff:g id="words" example="2">%1$d</xliff:g>)</item>
+        <item quantity="few"><xliff:g id="words" example="6">%1$d</xliff:g> كلمات</item>
+        <item quantity="many"><xliff:g id="words" example="24">%1$d</xliff:g> كلمة</item>
+        <item quantity="other"><xliff:g id="words" example="100">%1$d</xliff:g> كلمة</item>
+    </plurals>
+    <string name="onboarding_length_entropy">إنتروبيا <xliff:g id="bits" example="256">%1$d</xliff:g> بت</string>
+    <string name="onboarding_entropy_refused">فشل مصدر العشوائية في هذا الهاتف في اختباره الذاتي، لذا لم تُنشأ أي عبارة. حاول مرة أخرى؛ وإذا استمر الفشل، فلا تحفظ محفظة هنا.</string>
+    <string name="onboarding_generate_failed">تعذّر توليد العبارة (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>). لم يُنشأ شيء؛ حاول مرة أخرى.</string>
+    <string name="onboarding_phrase_title">عبارة الاسترداد الخاصة بك</string>
+    <string name="onboarding_phrase_written">لقد دوّنتها</string>
+    <string name="onboarding_phrase_regenerate">إعادة التوليد</string>
+    <string name="onboarding_try_again">حاول مرة أخرى</string>
+    <string name="onboarding_checking_entropy">جارٍ فحص مصدر العشوائية في هذا الهاتف…</string>
+    <string name="onboarding_generating">جارٍ توليد عبارتك…</string>
+    <string name="onboarding_phrase_warning">دوّن الكلمات بالترتيب واحفظها بعيدًا عن الإنترنت. لا تشاركها أبدًا. وإذا فُقدت، فلن يستطيع أحد استعادتها.</string>
+    <string name="onboarding_confirm_title">تأكيد عبارتك</string>
+    <string name="onboarding_confirm">تأكيد</string>
+    <string name="onboarding_confirm_hint">أدخل هذه الكلمات من عبارتك المكتوبة: #<xliff:g id="first" example="2">%1$d</xliff:g>، #<xliff:g id="second" example="5">%2$d</xliff:g>، #<xliff:g id="third" example="9">%3$d</xliff:g>.</string>
+    <string name="onboarding_confirm_rule">يتفعّل زر «تأكيد» عند تطابق الكلمات الثلاث جميعها.</string>
+    <string name="onboarding_word_n">الكلمة #<xliff:g id="position" example="7">%1$d</xliff:g></string>
+    <string name="onboarding_import_title_screen">استيراد محفظة</string>
+    <string name="onboarding_import">استيراد</string>
+    <string name="onboarding_hex_seed">بذرة ست عشرية (Hex)</string>
+    <string name="onboarding_recovery_phrase">عبارة الاسترداد</string>
+    <string name="onboarding_passphrase">عبارة المرور (اختيارية)</string>
+    <string name="onboarding_import_local_only">تُدخَل على هذا الهاتف فقط. لا يرى الحاسوب عبارتك أبدًا.</string>
+    <string name="onboarding_name_title">تسمية محفظتك</string>
+    <string name="onboarding_finish">إنهاء</string>
+    <string name="onboarding_wallet_name">اسم المحفظة</string>
+    <string name="onboarding_name_hint">حتى 24 حرفًا؛ وترى الحواسيب المقترنة هذا الاسم أيضًا.</string>
+    <string name="onboarding_cold_wallet">محفظة باردة</string>
+    <string name="onboarding_cold_wallet_hint">تبقى مقفولة حتى تفتح قفلها يدويًا.</string>
+    <string name="onboarding_default_wallet_name">محفظة <xliff:g id="ordinal" example="2">%1$d</xliff:g></string>
+    <string name="onboarding_done_title">المحفظة جاهزة</string>
+    <string name="onboarding_pair_desktop">إقران حاسوب</string>
+    <string name="onboarding_later">الإقران لاحقًا</string>
+    <string name="onboarding_done_sealed">المحفظة «<xliff:g id="name" example="Main">%1$s</xliff:g>» جاهزة. بذرتها مختومة بكلمة مرورك وتبقى على هذا الهاتف.</string>
+    <string name="onboarding_done_next">التالي: أقرِن تطبيق الحاسوب من تبويب «الأجهزة» واختر المحافظ التي يحق له رؤيتها.</string>
+    <string name="onboarding_sealing_title">تأمين محفظتك</string>
+    <string name="onboarding_sealing_body">جارٍ تشفير البذرة بكلمة مرور التطبيق. لن تغادر هذا الهاتف أبدًا.</string>
+    <string name="onboarding_exists_title">المحفظة مضافة بالفعل</string>
+    <string name="onboarding_ok">حسنًا</string>
+    <string name="onboarding_exists_body">تطابق عبارة الاسترداد هذه محفظة موجودة بالفعل على هذا الهاتف. لم يتغيّر شيء.</string>
+    <string name="onboarding_seal_failed_title">تعذّر تأمين المحفظة</string>
+    <string name="onboarding_seal_failed_body">تعذّر تأمين المحفظة عتاديًا. تأكّد من تعيين قفل الشاشة (وفي الهواتف الأقدم المصادقة البيومترية أيضًا)، ثم حاول مرة أخرى.</string>
+    <string name="onboarding_seal_failed_memory">لا توجد ذاكرة فارغة كافية لتشفير محفظتك. أغلق التطبيقات الأخرى وحاول مرة أخرى. لم يُحفَظ شيء.</string>
+    <string name="onboarding_use_word">استخدام <xliff:g id="word" example="abandon">%1$s</xliff:g></string>
+    <plurals name="onboarding_word_count">
+        <item quantity="zero"><xliff:g id="words" example="0">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمات</item>
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمة</item>
+        <item quantity="two"><xliff:g id="words" example="2">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمتان</item>
+        <item quantity="few"><xliff:g id="words" example="5">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمات</item>
+        <item quantity="many"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمة</item>
+        <item quantity="other"><xliff:g id="words" example="100">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمة</item>
+    </plurals>
+    <plurals name="onboarding_word_count_unknown">
+        <item quantity="zero"><xliff:g id="words" example="0">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمات · <xliff:g id="unknown" example="1">%3$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمة · <xliff:g id="unknown" example="1">%3$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+        <item quantity="two"><xliff:g id="words" example="2">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمتان · <xliff:g id="unknown" example="1">%3$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+        <item quantity="few"><xliff:g id="words" example="5">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمات · <xliff:g id="unknown" example="2">%3$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+        <item quantity="many"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمة · <xliff:g id="unknown" example="2">%3$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+        <item quantity="other"><xliff:g id="words" example="100">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> كلمة · <xliff:g id="unknown" example="2">%3$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length">
+        <item quantity="zero"><xliff:g id="words" example="0">%1$d</xliff:g> كلمات</item>
+        <item quantity="one">كلمة واحدة (<xliff:g id="words" example="1">%1$d</xliff:g>)</item>
+        <item quantity="two">كلمتان (<xliff:g id="words" example="2">%1$d</xliff:g>)</item>
+        <item quantity="few"><xliff:g id="words" example="5">%1$d</xliff:g> كلمات</item>
+        <item quantity="many"><xliff:g id="words" example="12">%1$d</xliff:g> كلمة</item>
+        <item quantity="other"><xliff:g id="words" example="100">%1$d</xliff:g> كلمة</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length_unknown">
+        <item quantity="zero"><xliff:g id="words" example="0">%1$d</xliff:g> كلمات · <xliff:g id="unknown" example="1">%2$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+        <item quantity="one">كلمة واحدة (<xliff:g id="words" example="1">%1$d</xliff:g>) · <xliff:g id="unknown" example="1">%2$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+        <item quantity="two">كلمتان (<xliff:g id="words" example="2">%1$d</xliff:g>) · <xliff:g id="unknown" example="1">%2$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+        <item quantity="few"><xliff:g id="words" example="5">%1$d</xliff:g> كلمات · <xliff:g id="unknown" example="2">%2$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+        <item quantity="many"><xliff:g id="words" example="12">%1$d</xliff:g> كلمة · <xliff:g id="unknown" example="2">%2$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+        <item quantity="other"><xliff:g id="words" example="100">%1$d</xliff:g> كلمة · <xliff:g id="unknown" example="2">%2$d</xliff:g> غير موجودة في قائمة الكلمات</item>
+    </plurals>
+    <string name="onboarding_seed_mode_bip39">BIP-39</string>
+    <string name="onboarding_seed_mode_bip39_detail">عبارة تذكيرية قياسية — BTC، EVM، TRON، Solana، Sui</string>
+    <string name="onboarding_seed_mode_ton">عبارة TON التذكيرية</string>
+    <string name="onboarding_seed_mode_ton_detail">عبارة TON التذكيرية من 24 كلمة</string>
+    <string name="onboarding_seed_mode_raw">بذرة HD خام</string>
+    <string name="onboarding_seed_mode_raw_detail">متقدّم — استيراد بذرة ست عشرية خام</string>
+
+    <!-- transport: what the Bluetooth peripheral tells the person; the stack's own words go to the log -->
+    <string name="ble_peripheral_unavailable">لا يستطيع Bluetooth في هذا الهاتف جعله قابلًا للاكتشاف للحاسوب. استخدم الربط عبر رمز QR بدلًا من ذلك.</string>
+    <string name="ble_could_not_start">تعذّر تشغيل Bluetooth على هذا الهاتف. أوقِف Bluetooth وأعد تشغيله، ثم حاول مرة أخرى.</string>
+    <string name="ble_advertise_failed">تعذّر جعل هذا الهاتف قابلًا للاكتشاف عبر Bluetooth. أوقِف Bluetooth وأعد تشغيله، ثم حاول مرة أخرى.</string>
+    <string name="ble_could_not_send">تعذّر الإرسال إلى الحاسوب عبر Bluetooth. اقترب أكثر وحاول مرة أخرى.</string>
+    <string name="ble_link_failed">فشل رابط Bluetooth مع الحاسوب وانقطع. ابدأ مجددًا من الحاسوب.</string>
+
+    <!-- transport: the NFC service, as Android's NFC settings list it -->
+    <string name="nfc_service_description">AirNox Vault: رابط الحاسوب عبر NFC</string>
+</resources>

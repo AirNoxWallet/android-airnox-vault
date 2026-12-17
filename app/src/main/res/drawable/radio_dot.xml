@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The mark of a single choice (RadioDot): a ring, and in the selected row an accent ring with its dot. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <layer-list>
+            <item>
+                <shape android:shape="oval">
+                    <stroke
+                        android:width="@dimen/radio_ring_stroke"
+                        android:color="?attr/anxColorAccent" />
+                </shape>
+            </item>
+            <item
+                android:width="@dimen/radio_dot"
+                android:height="@dimen/radio_dot"
+                android:gravity="center">
+                <shape android:shape="oval">
+                    <solid android:color="?attr/anxColorAccent" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <stroke
+                android:width="@dimen/radio_ring_stroke"
+                android:color="?attr/anxColorBorder" />
+        </shape>
+    </item>
+</selector>

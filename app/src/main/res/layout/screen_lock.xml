@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The relock gate (LockFragment): the logo, the password and Unlock, over everything once the app relocked, with
+     nothing that navigates away from the unlock. Each outcome has its own notice, its id named after it; the fragment
+     shows the last attempt's. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/lock_title"
+    app:centredChild="@+id/password">
+
+    <!-- The app's logo, as the welcome screen's hero draws it: its own size, centred, the hero's gap under it. -->
+    <ImageView
+        android:layout_width="@dimen/logo_size"
+        android:layout_height="@dimen/logo_size"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/space_l"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_logo" />
+
+    <app.airnox.vault.ui.components.PasswordFieldView
+        android:id="@+id/password"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/lock_password" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/notice_wrong_password"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/lock_wrong_password"
+        android:visibility="gone"
+        app:noticeTone="danger"
+        tools:visibility="visible" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/notice_vault_unavailable"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/lock_vault_unavailable"
+        android:visibility="gone"
+        app:noticeTone="danger" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/notice_vault_old_format"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/lock_vault_old_format"
+        android:visibility="gone"
+        app:noticeTone="danger" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/notice_vault_key_lost"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/lock_vault_key_lost"
+        android:visibility="gone"
+        app:noticeTone="danger" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/notice_clear_storage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/lock_clear_storage"
+        android:visibility="gone"
+        app:noticeTone="warning" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/notice_auth_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/lock_auth_error"
+        android:visibility="gone"
+        app:noticeTone="danger" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/notice_out_of_memory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/lock_out_of_memory"
+        android:visibility="gone"
+        app:noticeTone="danger" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/notice_vault_damaged"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/lock_vault_damaged"
+        android:visibility="gone"
+        app:noticeTone="danger" />
+
+    <!-- The wait's words count down, so a screen reader is not made to read every second of them. -->
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/wait"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:noticeTone="danger" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/unlock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:enabled="false"
+        android:text="@string/lock_unlock"
+        app:layout_slot="footer" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

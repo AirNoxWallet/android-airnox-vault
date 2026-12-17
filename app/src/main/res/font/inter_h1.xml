@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inter for TextAppearance.AirNox.H1: its one weight, in the cut of its size (opsz 24 on Inter's 14..32
+     axis, as a browser's automatic optical sizing sets it). The same face as H1FontFamily in ui/theme/Type.kt. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:font="@font/inter_variable"
+        android:fontStyle="normal"
+        android:fontVariationSettings="'wght' 300, 'opsz' 24"
+        android:fontWeight="300" />
+</font-family>

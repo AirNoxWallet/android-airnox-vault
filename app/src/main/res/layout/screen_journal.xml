@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The journal (JournalFragment): the list, and over it one entry's own page while one is open. Both pages live
+     as long as the screen's view, so going back from an entry finds the list where it was. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include
+        android:id="@+id/list"
+        layout="@layout/screen_journal_list" />
+
+    <include
+        android:id="@+id/entry"
+        layout="@layout/screen_journal_entry"
+        android:visibility="gone"
+        tools:visibility="gone" />
+</FrameLayout>

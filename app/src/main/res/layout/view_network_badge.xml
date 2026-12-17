@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NetworkBadgeView's parts: the chain's logo, or its ticker when no logo is bundled. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:background="@drawable/bg_network_badge"
+    tools:backgroundTint="@color/network_bnb"
+    tools:layout_height="@dimen/network_badge"
+    tools:layout_width="@dimen/network_badge"
+    tools:parentTag="android.widget.FrameLayout">
+
+    <!-- Named at run time by the chain's ticker. -->
+    <ImageView
+        android:id="@+id/network_logo"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitCenter"
+        android:visibility="gone"
+        tools:ignore="ContentDescription" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/network_ticker"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.AirNox.Micro.Figures.Strong"
+        android:visibility="gone"
+        tools:text="BNB"
+        tools:textColor="@color/network_bnb_on"
+        tools:visibility="visible" />
+</merge>

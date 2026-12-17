@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One chain's addresses: the hidden-address filter, offered only while a page holds a hidden address, above the
+     address tree, the screen's only scrolling container. The title is the chain's name, set at run time. -->
+<app.airnox.vault.ui.shell.WorkspaceScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/address_home_addresses"
+    app:showBack="true"
+    tools:title="Ethereum">
+
+    <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/show_hidden"
+        style="?attr/anxToggleRowStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/address_show_hidden"
+        android:visibility="gone"
+        app:layout_slot="list"
+        tools:visibility="visible" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/tree"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/content_gap"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_slot="list"
+        tools:itemCount="5"
+        tools:listitem="@layout/item_address_row" />
+</app.airnox.vault.ui.shell.WorkspaceScaffoldLayout>

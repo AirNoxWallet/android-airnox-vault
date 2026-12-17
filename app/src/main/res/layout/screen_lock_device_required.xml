@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The device-lock gate (DeviceLockRequiredFragment): a device with no secure screen lock cannot seal a wallet, so
+     onboarding waits here until one is set. A frame with no way out; its one action opens the system's security
+     settings, and the host reads the lock again when the app comes back. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/lock_required_title">
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/lock_required_caption" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/lock_required_body"
+        app:noticeTone="warning" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/open_security_settings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/lock_required_open_settings"
+        app:layout_slot="footer" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

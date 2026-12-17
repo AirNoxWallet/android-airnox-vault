@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A dropdown field's text and chevron (DropdownField): the accent when selected, else the primary text. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/anxColorAccent" android:state_selected="true" />
+    <item android:color="?attr/anxColorTextPrimary" />
+</selector>

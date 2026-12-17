@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How long a phrase to make: one row per length BIP-39 has. The length cannot be changed afterwards, so no row is
+     marked as the one to take. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/onboarding_length_title"
+    app:largeTitle="true"
+    app:lead="@string/onboarding_length_hint"
+    app:showBack="true"
+    app:stepIndex="1"
+    app:stepTotal="4">
+
+    <app.airnox.vault.ui.onboarding.ChoiceRowView
+        android:id="@+id/length_12"
+        style="@style/Widget.AirNox.ChoiceRow.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:leadsOn="true"
+        tools:subtitle="128-bit entropy"
+        tools:title="12 words" />
+
+    <app.airnox.vault.ui.onboarding.ChoiceRowView
+        android:id="@+id/length_15"
+        style="@style/Widget.AirNox.ChoiceRow.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:leadsOn="true"
+        tools:subtitle="160-bit entropy"
+        tools:title="15 words" />
+
+    <app.airnox.vault.ui.onboarding.ChoiceRowView
+        android:id="@+id/length_18"
+        style="@style/Widget.AirNox.ChoiceRow.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:leadsOn="true"
+        tools:subtitle="192-bit entropy"
+        tools:title="18 words" />
+
+    <app.airnox.vault.ui.onboarding.ChoiceRowView
+        android:id="@+id/length_21"
+        style="@style/Widget.AirNox.ChoiceRow.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:leadsOn="true"
+        tools:subtitle="224-bit entropy"
+        tools:title="21 words" />
+
+    <app.airnox.vault.ui.onboarding.ChoiceRowView
+        android:id="@+id/length_24"
+        style="@style/Widget.AirNox.ChoiceRow.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:leadsOn="true"
+        tools:subtitle="256-bit entropy"
+        tools:title="24 words" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

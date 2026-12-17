@@ -1,0 +1,1029 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_name">AirNox Vault</string>
+
+    <!-- ui/components -->
+    <string name="components_back">Retour</string>
+    <string name="components_help">Aide</string>
+    <string name="components_help_about">À propos</string>
+    <string name="components_help_about_topic">À propos de\u00A0: <xliff:g id="topic" example="Code backing">%1$s</xliff:g></string>
+    <string name="components_close">Fermer</string>
+    <string name="components_open_menu">Ouvrir le menu</string>
+    <string name="components_select">Sélectionner <xliff:g id="label" example="Bluetooth">%1$s</xliff:g></string>
+    <string name="components_show">Afficher</string>
+    <string name="components_copy_address">Copier l’adresse</string>
+    <string name="components_address_foreign_characters">Avertissement\u00A0: cette adresse contient des caractères qu’aucune adresse ne contient, affichés sous forme de codes</string>
+    <string name="components_hash_picture">Image de l’adresse, <xliff:g id="tag" example="K7Q-M2X">%1$s</xliff:g></string>
+    <string name="components_step_chip"><xliff:g id="step" example="2">%1$d</xliff:g> / <xliff:g id="steps" example="5">%2$d</xliff:g></string>
+    <string name="components_frames">Trames</string>
+    <plurals name="components_frames_progress">
+        <item quantity="one"><xliff:g id="read" example="39">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (<xliff:g id="left" example="1">%3$d</xliff:g> restante, <xliff:g id="percent" example="97">%4$d</xliff:g>\u00A0%%)</item>
+        <item quantity="many"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (<xliff:g id="left" example="28">%3$d</xliff:g> restantes, <xliff:g id="percent" example="30">%4$d</xliff:g>\u00A0%%)</item>
+        <item quantity="other"><xliff:g id="read" example="12">%1$d</xliff:g> / <xliff:g id="total" example="40">%2$d</xliff:g>  (<xliff:g id="left" example="28">%3$d</xliff:g> restantes, <xliff:g id="percent" example="30">%4$d</xliff:g>\u00A0%%)</item>
+    </plurals>
+    <string name="components_frames_waiting">En attente de la première trame…</string>
+    <string name="components_codes_read">Codes lus</string>
+    <string name="components_foreign_symbol">Ce code QR ne provient pas d’AirNox. Dirigez l’appareil photo vers la fenêtre d’AirNox Wallet.</string>
+    <string name="components_qr_backing_hint">Si l’ordinateur ne parvient pas à le lire, assombrissez le fond du code\u00A0:</string>
+    <string name="components_qr_code">Code QR</string>
+    <string name="components_obscured_touch">Une autre application s’affiche par-dessus AirNox Vault. Fermez-la pour continuer.</string>
+
+    <!-- ui/camera -->
+    <string name="camera_rationale">La numérisation des codes de l’ordinateur nécessite l’appareil photo. Rien n’est enregistré ni stocké.</string>
+    <string name="camera_refused">L’appareil photo est désactivé\u00A0; impossible de scanner les codes. Autorisez-le dans les paramètres système.</string>
+    <string name="camera_allow">Autoriser l’appareil photo</string>
+    <string name="camera_could_not_start">Impossible de démarrer l’appareil photo\u00A0: <xliff:g id="reason" example="Camera in use">%1$s</xliff:g></string>
+    <string name="camera_no_back_camera">Ce téléphone ne dispose d’aucun appareil photo arrière utilisable (<xliff:g id="reason" example="no back-facing lens">%1$s</xliff:g>).</string>
+
+    <!-- ui/lock -->
+    <string name="lock_title">Verrouillé</string>
+    <string name="lock_unlock">Déverrouiller</string>
+    <string name="lock_unlocking">Déverrouillage…</string>
+    <string name="lock_password">Mot de passe</string>
+    <string name="lock_wrong_password">Mot de passe incorrect. Vérifiez-le et réessayez.</string>
+    <string name="lock_vault_unavailable">Impossible d’ouvrir vos portefeuilles sur ce téléphone. Fermez l’application puis rouvrez-la pour réessayer.</string>
+    <string name="lock_vault_old_format">Cette version ne peut pas ouvrir les portefeuilles scellés par une version antérieure. Effacez le stockage de l’application, puis restaurez chaque portefeuille à l’aide de sa phrase de récupération.</string>
+    <string name="lock_vault_key_lost">Ce téléphone a peut-être perdu la clé de vos portefeuilles. Redémarrez-le\u00A0; si le problème persiste, effacez le stockage de l’application et restaurez chaque portefeuille à l’aide de sa phrase de récupération.</string>
+    <string name="lock_clear_storage">Effacer le stockage supprime tous les portefeuilles, associations et libellés présents ici. Accédez à Paramètres > Applications > AirNox Vault > Stockage.</string>
+    <string name="lock_auth_error">La biométrie n’est pas disponible actuellement\u00A0: elle est peut-être bloquée ou non configurée. Déverrouillez votre téléphone ou configurez la biométrie, puis réessayez.</string>
+    <string name="lock_out_of_memory">Mémoire libre insuffisante pour vérifier votre mot de passe. Fermez d’autres applications et réessayez. Cette tentative n’a pas été comptabilisée.</string>
+    <string name="lock_vault_damaged">Impossible d’ouvrir la graine scellée de ce portefeuille\u00A0: elle est endommagée ou a été scellée ailleurs. Restaurez-la à partir de la phrase de récupération.</string>
+    <plurals name="lock_wait_seconds">
+        <item quantity="one">Trop de mots de passe incorrects. Réessayez dans <xliff:g id="seconds" example="1">%1$d</xliff:g> seconde.</item>
+        <item quantity="many">Trop de mots de passe incorrects. Réessayez dans <xliff:g id="seconds" example="30">%1$d</xliff:g> secondes.</item>
+        <item quantity="other">Trop de mots de passe incorrects. Réessayez dans <xliff:g id="seconds" example="30">%1$d</xliff:g> secondes.</item>
+    </plurals>
+    <plurals name="lock_wait_minutes">
+        <item quantity="one">Trop de mots de passe incorrects. Réessayez dans <xliff:g id="minutes" example="1">%1$d</xliff:g> minute.</item>
+        <item quantity="many">Trop de mots de passe incorrects. Réessayez dans <xliff:g id="minutes" example="4">%1$d</xliff:g> minutes.</item>
+        <item quantity="other">Trop de mots de passe incorrects. Réessayez dans <xliff:g id="minutes" example="4">%1$d</xliff:g> minutes.</item>
+    </plurals>
+    <string name="lock_required_title">Définir un verrouillage de l’écran</string>
+    <string name="lock_required_open_settings">Ouvrir les paramètres</string>
+    <string name="lock_required_caption">REQUIS</string>
+    <string name="lock_required_body">Définissez un verrouillage de l’écran (code PIN, schéma ou mot de passe) dans les paramètres système, puis revenez ici.</string>
+    <string name="help_lock_required_title">Pourquoi un verrouillage de l’écran</string>
+    <string name="help_lock_required_body">AirNox Vault scelle les graines de vos portefeuilles à l’aide d’une clé matérielle sur ce téléphone. Android n’autorise l’utilisation de cette clé que sur un téléphone doté d’un verrouillage de l’écran, et uniquement lorsque le téléphone est déverrouillé.\n\nSans verrouillage de l’écran, il n’existe aucun endroit sûr où conserver une graine\u00A0; l’application reste donc en attente ici. Définissez un code PIN, un schéma ou un mot de passe dans les paramètres système, puis revenez\u00A0: l’application effectuera une nouvelle vérification automatiquement.</string>
+
+    <!-- ui/shell -->
+    <string name="shell_tab_wallets">Portefeuilles</string>
+    <string name="shell_tab_scan">Scanner</string>
+    <string name="shell_tab_devices">Appareils</string>
+    <string name="shell_device_status">état de l’appareil</string>
+    <string name="shell_status_idle">inactif</string>
+    <string name="shell_status_findable">détectable</string>
+    <string name="shell_status_connected">connecté</string>
+    <string name="shell_status_syncing">synchronisation</string>
+    <string name="shell_status_pairing">association</string>
+    <string name="shell_status_bluetooth_off">Bluetooth désactivé</string>
+    <string name="shell_locked_not_sent">«\u00A0<xliff:g id="wallet" example="Main">%1$s</xliff:g>\u00A0» est verrouillé\u00A0; la dernière synchronisation n’a donc pas pu envoyer ses adresses. Déverrouillez-le dans l’onglet Portefeuilles et synchronisez de nouveau.</string>
+    <string name="nav_lock">Verrouiller</string>
+    <string name="nav_drawer_title">Menu</string>
+
+    <!-- ui/about -->
+    <string name="about_title">À propos</string>
+    <string name="about_version">Version <xliff:g id="version" example="1.0.0">%1$s</xliff:g></string>
+    <string name="about_body">Un signataire hors ligne et isolé (AirGap) qui n’accède jamais au réseau.</string>
+
+    <!-- ui/settings -->
+    <string name="settings_title">Paramètres</string>
+    <string name="settings_appearance">APPARENCE</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_theme_hint">Auto suit le thème de votre téléphone</string>
+    <string name="settings_linked_hint">Indisponible lorsqu’un ordinateur est connecté.</string>
+    <string name="settings_language_section">LANGUE</string>
+    <string name="settings_language">Langue de l’application</string>
+    <string name="settings_language_system">Langue du système</string>
+    <string name="settings_security">SÉCURITÉ</string>
+    <string name="settings_autolock">Verrouillage automatique</string>
+    <string name="settings_autolock_hint">Après avoir quitté l’application</string>
+    <string name="settings_journal_size">Taille du journal</string>
+    <string name="settings_journal_size_hint">Les entrées les plus anciennes disparaissent en premier lorsqu’il est plein</string>
+    <plurals name="settings_journal_size_value">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> entrée</item>
+        <item quantity="many"><xliff:g id="count" example="1024">%1$d</xliff:g> entrées</item>
+        <item quantity="other"><xliff:g id="count" example="1024">%1$d</xliff:g> entrées</item>
+    </plurals>
+    <string name="settings_journal_shrink_title">Supprimer les anciennes entrées\u00A0?</string>
+    <plurals name="settings_journal_shrink_body">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> entrée, la plus ancienne, est supprimée immédiatement. Cette action est irréversible.</item>
+        <item quantity="many">Les <xliff:g id="count" example="1024">%1$d</xliff:g> plus anciennes entrées sont supprimées immédiatement. Cette action est irréversible.</item>
+        <item quantity="other">Les <xliff:g id="count" example="1024">%1$d</xliff:g> plus anciennes entrées sont supprimées immédiatement. Cette action est irréversible.</item>
+    </plurals>
+    <plurals name="settings_journal_shrink_unknown">
+        <item quantity="one">Toutes les entrées sauf la plus récente (<xliff:g id="count" example="1">%1$d</xliff:g>) sont supprimées. Cette action est irréversible.</item>
+        <item quantity="many">Les entrées plus anciennes que les <xliff:g id="count" example="1024">%1$d</xliff:g> plus récentes sont supprimées. Cette action est irréversible.</item>
+        <item quantity="other">Les entrées plus anciennes que les <xliff:g id="count" example="1024">%1$d</xliff:g> plus récentes sont supprimées. Cette action est irréversible.</item>
+    </plurals>
+    <string name="settings_journal_shrink_confirm">Supprimer les entrées</string>
+    <string name="settings_journal_shrink_cancel">Annuler</string>
+    <string name="settings_unlock_caption">L’ouverture d’un portefeuille demande aussi un contrôle sur ce téléphone, qui ne peut pas être désactivé.</string>
+    <string name="help_unlock_title">Protection de vos portefeuilles</string>
+    <string name="help_unlock_body">L’ouverture d’un portefeuille nécessite le mot de passe de l’application, suivi du contrôle propre à ce téléphone\u00A0: la biométrie, ou à partir d’Android 11 le verrouillage de l’écran. Ce contrôle est lié à une clé matérielle et ne peut donc pas être désactivé.\n\nVos graines sont scellées par le mot de passe de l’application et protégées par cette clé matérielle. Elles ne quittent jamais ce téléphone.</string>
+    <string name="settings_scanning">NUMÉRISATION</string>
+    <string name="settings_qr_backing">Fond du code</string>
+    <string name="settings_qr_backing_hint">Si les codes ne se scannent pas</string>
+    <string name="help_qr_backing_title">Fond du code</string>
+    <string name="help_qr_backing_body">Le fond du code est le carré clair situé derrière chaque code que ce téléphone affiche pour la caméra de l’ordinateur.\n\nUne caméra placée près d’un écran lumineux règle son exposition sur le blanc. Le blanc déborde alors sur les carrés sombres et le code ne peut plus être scanné.\n\nSi l’ordinateur ne parvient pas à lire un code, choisissez Doux ou Sombre. Un fond plus sombre est plus souvent efficace qu’un fond plus lumineux.</string>
+    <string name="settings_qr_frame_time">Durée de trame</string>
+    <string name="settings_qr_frame_time_hint">Plus longue si l’ordinateur manque des trames.</string>
+    <string name="help_qr_frame_time_title">Durée de trame</string>
+    <string name="help_qr_frame_time_body">La durée de trame correspond au temps pendant lequel chaque trame d’un code animé reste affichée sur cet écran.\n\nSi l’ordinateur continue de manquer des trames, allongez cette durée. Des trames plus courtes terminent le transfert plus vite.\n\nL’ordinateur dispose de son propre réglage pour son écran.</string>
+    <string name="settings_qr_frame_time_value"><xliff:g id="millis" example="250">%1$d</xliff:g> ms</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_theme_auto">Auto</string>
+    <string name="settings_autolock_immediately">Immédiatement</string>
+    <string name="settings_autolock_1_min">Après 1 minute</string>
+    <string name="settings_autolock_5_min">Après 5 minutes</string>
+    <string name="settings_autolock_manual">Manuel uniquement</string>
+    <string name="settings_qr_backing_normal">Normal</string>
+    <string name="settings_qr_backing_soft">Doux</string>
+    <string name="settings_qr_backing_dim">Sombre</string>
+
+    <!-- ui/wallets -->
+    <string name="wallets_title">Portefeuilles</string>
+    <string name="wallets_add">Ajouter un portefeuille</string>
+    <string name="wallets_hint">Les graines ne quittent jamais ce téléphone\u00A0; un ordinateur associé voit uniquement les noms de portefeuilles et les adresses.</string>
+    <string name="wallets_rename">Renommer</string>
+    <string name="wallets_info">Infos du portefeuille</string>
+    <string name="wallets_lock">Verrouiller ce portefeuille</string>
+    <string name="wallets_mark_cold">Marquer comme froid</string>
+    <string name="wallets_mark_hot">Marquer comme actif</string>
+    <string name="wallets_open">Ouvrir <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="wallets_actions_for">Actions pour <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="wallets_row_identity">empreinte de la clé <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · <xliff:g id="seed_kind" example="BIP-39">%2$s</xliff:g></string>
+    <string name="wallets_locked_mark">Verrouillé</string>
+    <string name="wallets_row_locked">Verrouillé sur ce téléphone. Les ordinateurs ne reçoivent aucune de ses adresses tant que vous ne le déverrouillez pas.</string>
+    <string name="wallets_row_asked_locked">La dernière synchronisation a demandé ses adresses alors qu’il était verrouillé. Déverrouillez-le et synchronisez de nouveau.</string>
+    <string name="wallets_unlock">Déverrouiller</string>
+    <string name="wallets_unlocking">Déverrouillage…</string>
+    <string name="wallets_rename_title">Renommer le portefeuille</string>
+    <string name="wallets_rename_field">Nom du portefeuille</string>
+    <string name="wallets_rename_hint">Jusqu’à 24 caractères\u00A0; les ordinateurs associés voient aussi ce nom.</string>
+    <string name="wallet_name_taken">Un autre portefeuille porte déjà ce nom.</string>
+    <string name="wallets_cancel">Annuler</string>
+    <string name="wallets_delete_title">Supprimer «\u00A0<xliff:g id="wallet" example="Main">%1$s</xliff:g>\u00A0»\u00A0?</string>
+    <string name="wallets_delete_body">Cette action supprime sa graine de ce téléphone. Sans la phrase de récupération, les fonds sont perdus.</string>
+    <string name="help_wallet_delete_title">Supprimer un portefeuille</string>
+    <string name="help_wallet_delete_body">La suppression efface la graine du portefeuille de ce téléphone. Seule sa phrase de récupération permet de le restaurer\u00A0: sans elle, les fonds sont perdus.\n\nLa copie en lecture seule de ce portefeuille sur un ordinateur cesse de fonctionner.\n\nLe téléphone conserve une trace de la suppression afin qu’un ordinateur associé en soit informé lors de sa prochaine synchronisation.</string>
+    <string name="wallets_delete">Supprimer</string>
+    <string name="wallets_delete_waiting">Supprimer (<xliff:g id="seconds" example="5">%1$d</xliff:g>)</string>
+    <string name="wallets_keep">Conserver le portefeuille</string>
+    <string name="wallets_identity">IDENTITÉ</string>
+    <string name="wallets_wallet_id">ID du portefeuille (wi)</string>
+    <string name="wallets_fingerprint">Empreinte de la clé</string>
+    <string name="wallets_seed_mode">Mode de graine</string>
+    <string name="wallets_device_meta">Métadonnées de l’appareil</string>
+    <string name="wallets_meta_value">époque <xliff:g id="epoch" example="3">%1$s</xliff:g> · lot <xliff:g id="bundle" example="7">%2$s</xliff:g></string>
+    <string name="wallets_meta_value_unsynced">époque <xliff:g id="epoch" example="0">%1$s</xliff:g> · lot <xliff:g id="bundle" example="0">%2$s</xliff:g> (pas encore synchronisé)</string>
+    <string name="wallets_shared_with">PARTAGÉ AVEC</string>
+    <string name="wallets_sharing_loading">Lecture des ordinateurs associés…</string>
+    <string name="wallets_sharing_unavailable">Impossible de déterminer quels ordinateurs peuvent voir ce portefeuille\u00A0: <xliff:g id="reason" example="the journal is damaged">%1$s</xliff:g></string>
+    <string name="wallets_sharing_unreadable">impossible de lire les ordinateurs associés</string>
+    <string name="wallets_sharing_none">Partagé avec aucun ordinateur. Autorisez un ordinateur dans l’onglet Appareils.</string>
+    <string name="wallets_desktop">Ordinateur</string>
+    <string name="wallets_unnamed_desktop">Ordinateur sans nom</string>
+    <string name="wallets_manage">GÉRER</string>
+    <string name="wallets_delete_wallet">Supprimer le portefeuille</string>
+    <string name="wallets_last_wallet">Il s’agit de votre seul portefeuille, et un téléphone doit en conserver au moins un.</string>
+    <string name="wallets_delete_refused_grants">«\u00A0<xliff:g id="wallet" example="Main">%1$s</xliff:g>\u00A0» n’a pas été supprimé\u00A0: impossible de mettre à jour son partage. Rien n’a été retiré.</string>
+    <string name="wallets_delete_failed_files">«\u00A0<xliff:g id="wallet" example="Main">%1$s</xliff:g>\u00A0» n’a pas été supprimé\u00A0: son partage a été retiré, mais ses fichiers sont restés sur ce téléphone. Réessayez.</string>
+
+    <!-- ui/address -->
+    <string name="address_branch_external">Réception</string>
+    <string name="address_branch_change">Rendu</string>
+    <string name="address_coordinate_index">#<xliff:g id="index" example="3">%1$s</xliff:g></string>
+    <string name="address_coordinate_account">compte <xliff:g id="account" example="3">%1$s</xliff:g></string>
+    <string name="address_add_receiving">+ Adresse de réception</string>
+    <string name="address_add_account">+ Compte</string>
+    <string name="address_show_hidden">Afficher les adresses masquées</string>
+    <string name="address_not_derivable">Les adresses <xliff:g id="chain" example="TON">%1$s</xliff:g> dépendent d’une version de contrat de portefeuille inconnue ici\u00A0; aucune n’est donc affichée plutôt qu’une adresse erronée.</string>
+    <string name="address_branch_caption"><xliff:g id="branch" example="RECEIVING">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'/0">%2$s</xliff:g></string>
+    <string name="address_accounts_caption">COMPTES · une adresse chacun</string>
+    <string name="address_all_hidden_addresses">Toutes les adresses ici sont masquées. Activez «\u00A0Afficher les adresses masquées\u00A0» pour les voir.</string>
+    <string name="address_all_hidden_accounts">Tous les comptes ici sont masqués. Activez «\u00A0Afficher les adresses masquées\u00A0» pour les voir.</string>
+    <string name="address_pages_footer">Dérivées sur ce téléphone et partagées avec l’ordinateur. Aucun solde n’est conservé ici.</string>
+    <string name="address_master_key_title">Clé maîtresse</string>
+    <string name="address_wallet">Portefeuille</string>
+    <string name="address_fingerprint">Empreinte de la clé</string>
+    <string name="address_wallet_id">ID du portefeuille (wi)</string>
+    <string name="address_master_key_hint">L’empreinte de la clé et l’ID du portefeuille identifient ce portefeuille\u00A0; rien ici ne peut signer.</string>
+    <string name="help_master_key_title">La clé maîtresse</string>
+    <string name="help_master_key_body">L’empreinte de la clé maîtresse et l’ID du portefeuille identifient ce portefeuille.\n\nCe téléphone dérive lui-même chaque adresse et les partage une à une avec un ordinateur associé. Il n’exporte jamais de clé de compte, ce qui révélerait l’ensemble de votre arborescence d’adresses, ni votre graine.\n\nRien sur cet écran ne peut signer.</string>
+    <string name="address_chain_caption_pending"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="key" example="nt:ethereum:ci:mainnet">%2$s</xliff:g></string>
+    <string name="address_chain_caption_accounts"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'">%2$s</xliff:g> (comptes)</string>
+    <string name="address_chain_caption_account_level"><xliff:g id="chain" example="Ethereum">%1$s</xliff:g> · <xliff:g id="path" example="m/44'/60'/0'">%2$s</xliff:g></string>
+    <string name="address_no_account_key">Aucune clé de compte n’est exportée pour <xliff:g id="chain" example="Solana">%1$s</xliff:g>. Ses adresses sont dérivées ici et partagées une par une.</string>
+    <string name="address_not_batched">Les adresses <xliff:g id="chain" example="Sui">%1$s</xliff:g> ne sont pas dérivées par lots sur ce téléphone\u00A0; aucune n’est donc affichée.</string>
+    <string name="address_verify_title">Vérifier l’adresse</string>
+    <string name="address_verify_hint">Comparez-la avec l’ordinateur\u00A0; une correspondance prouve que l’ordinateur affiche votre véritable adresse.</string>
+    <string name="address_branch_row">Branche</string>
+    <string name="address_index_row">Index de l’adresse</string>
+    <string name="address_account_row">Compte</string>
+    <string name="address_path">Chemin de dérivation</string>
+    <string name="address_address">Adresse</string>
+    <string name="address_public_key">Clé publique</string>
+    <string name="address_wallet_contract">Contrat de portefeuille</string>
+    <string name="address_label_row">Libellé</string>
+    <string name="address_cold_verify">Marquée froide\u00A0: ce téléphone conserve le marqueur. Toute signature le retire.</string>
+    <string name="address_urn">URN</string>
+    <string name="address_detail_title">Adresse</string>
+    <string name="address_detail_branch_index"><xliff:g id="branch" example="Receiving">%1$s</xliff:g> · <xliff:g id="index" example="#3">%2$s</xliff:g></string>
+    <string name="address_cold_detail">Marquée froide\u00A0: ce téléphone conserve le marqueur. Une confirmation sur ordinateur ou toute signature le retire.</string>
+    <string name="address_label_caption">LIBELLÉ</string>
+    <string name="address_label_field">Libellé (modifié sur cet appareil)</string>
+    <string name="address_label_clear">Effacer le libellé</string>
+    <string name="address_label_save">Enregistrer le libellé</string>
+    <string name="address_visibility_caption">VISIBILITÉ SUR ORDINATEUR</string>
+    <string name="address_hidden">Masquée</string>
+    <string name="address_verify_on_device">Vérifier sur l’appareil</string>
+    <string name="address_show_qr">Afficher en code QR</string>
+    <string name="address_hide_qr">Masquer le code QR</string>
+    <string name="address_open_master_key">Ouvrir la clé maîtresse</string>
+    <string name="address_master_key_row">Clé maîtresse · <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="address_master_key_identity">empreinte de la clé <xliff:g id="fingerprint" example="ab12cd34">%1$s</xliff:g> · wi:<xliff:g id="wallet_id" example="9f86d081">%2$s</xliff:g></string>
+    <string name="address_badge_cold">FROID</string>
+    <string name="address_badge_web3">WEB3</string>
+    <string name="address_badge_hidden">MASQUÉE</string>
+    <string name="address_open_row">Ouvrir <xliff:g id="coordinate" example="#3">%1$s</xliff:g></string>
+    <string name="address_chains_locked">La graine de ce portefeuille n’est pas chargée. Déverrouillez-le pour voir et dériver ses adresses.</string>
+    <string name="address_chains_unlock">Déverrouiller ce portefeuille</string>
+    <string name="address_chains_unlocking">Déverrouillage…</string>
+    <string name="address_chains_open">Ouvrir <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="address_chains_counting">comptage…</string>
+    <string name="address_chains_uncounted">impossible à compter</string>
+    <plurals name="address_chains_count">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> adresse</item>
+        <item quantity="many"><xliff:g id="count" example="4">%1$d</xliff:g> adresses</item>
+        <item quantity="other"><xliff:g id="count" example="4">%1$d</xliff:g> adresses</item>
+    </plurals>
+    <string name="address_chains_pending">pas encore dérivable sur ce téléphone</string>
+    <string name="address_home_addresses">Adresses</string>
+    <string name="address_home_findable">Détectable par les ordinateurs</string>
+    <string name="address_home_settings">Paramètres</string>
+    <string name="address_declined_not_derivable"><xliff:g id="chain" example="TON">%1$s</xliff:g> n’est pas dérivable ici\u00A0: son adresse nécessite des données absentes de cette demande.</string>
+    <string name="address_declined_no_change"><xliff:g id="chain" example="Solana">%1$s</xliff:g> ne dispose pas de branche de rendu\u00A0: chaque niveau de son chemin de dérivation est durci.</string>
+    <string name="address_declined_no_account"><xliff:g id="chain" example="TON">%1$s</xliff:g> compte lui-même les comptes et n’a donc pas de second niveau de compte.</string>
+    <string name="address_declined_other">Ce téléphone refuse cette coordonnée pour <xliff:g id="chain" example="Sui">%1$s</xliff:g>.</string>
+
+    <!-- the BiometricPrompt: drawn by the system, but the words are ours -->
+    <string name="biometric_unlock_title">Déverrouiller le portefeuille</string>
+    <string name="biometric_unlock_subtitle">Confirmez votre identité pour ouvrir le coffre</string>
+    <string name="biometric_seal_title">Sécuriser votre portefeuille</string>
+    <string name="biometric_seal_subtitle">Confirmez votre identité pour protéger ce portefeuille</string>
+    <string name="biometric_cancel">Annuler</string>
+
+    <!-- ui/scan -->
+    <string name="scan_title">Scanner l’ordinateur</string>
+    <string name="scan_aim">Dirigez l’appareil photo vers le code affiché sur l’écran de l’ordinateur.</string>
+    <string name="scan_known_desktop">Ce code provient de «\u00A0<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>\u00A0», associé à ce téléphone. Montrez cette réponse à sa caméra\u00A0; une fois lue, continuez vers la synchronisation.</string>
+    <string name="scan_unknown_desktop">Cet ordinateur n’est pas associé à ce téléphone. Montrez cette réponse à sa caméra\u00A0; une fois lue, continuez vers l’association.</string>
+    <string name="scan_continue_to_sync">Continuer vers la synchronisation</string>
+    <string name="scan_continue_to_pairing">Continuer vers l’association</string>
+    <string name="scan_again">Scanner de nouveau</string>
+    <string name="scan_ble_known">Ce code provient de «\u00A0<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>\u00A0». Connexion via Bluetooth…</string>
+    <string name="scan_ble_unknown">Cet ordinateur s’associe via Bluetooth. Poursuite…</string>
+    <string name="scan_nfc_known">Ce code provient de «\u00A0<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>\u00A0», associé à ce téléphone. Nouvelle association via NFC…</string>
+    <string name="scan_nfc_unknown">Cet ordinateur s’associe via NFC. Poursuite…</string>
+    <string name="scan_not_the_connection_code">Ce n’est pas le code de connexion de cet ordinateur. Ouvrez la page Appareils sur l’ordinateur\u00A0; si vous le visez déjà, maintenez le téléphone immobile.</string>
+    <string name="scan_past_the_connection_code">L’ordinateur a dépassé son code de connexion. Annulez sur l’ordinateur, puis recommencez.</string>
+    <string name="scan_no_usable_link">Ce code ne propose aucune liaison utilisable par ce téléphone. Choisissez un autre mode de connexion sur l’ordinateur.</string>
+    <string name="scan_identity_not_ready">L’identité AirGap de ce téléphone n’est pas prête. Verrouillez puis déverrouillez l’application et réessayez.</string>
+    <string name="scan_ble_absent">Ce code ne propose que Bluetooth, mais ce téléphone ne dispose pas de Bluetooth. Choisissez la liaison par code QR sur l’ordinateur.</string>
+    <string name="scan_ble_off">Ce code ne propose que Bluetooth, mais Bluetooth est désactivé sur ce téléphone. Activez-le pour continuer.</string>
+    <string name="scan_ble_no_advertiser">Ce code ne propose que Bluetooth, mais le Bluetooth de ce téléphone ne peut pas le rendre détectable. Choisissez la liaison par code QR sur l’ordinateur.</string>
+    <string name="scan_nfc_absent">Ce code ne propose que NFC, mais ce téléphone ne dispose pas de NFC. Choisissez un autre mode de connexion sur l’ordinateur.</string>
+    <string name="scan_nfc_off">Ce code ne propose que NFC, mais NFC est désactivé sur ce téléphone. Activez-le pour continuer.</string>
+    <string name="scan_open_nfc_settings">Ouvrir les paramètres NFC</string>
+    <string name="scan_could_not_read_desktops">Impossible de lire les ordinateurs associés. Revenez en arrière et réessayez.</string>
+    <string name="scan_could_not_build_answer">Impossible de générer le code de réponse. Scannez de nouveau le code de l’ordinateur.</string>
+    <string name="session_card_identity_not_ready">L’identité AirGap de ce téléphone n’est pas prête. Verrouillez puis déverrouillez l’application et réessayez.</string>
+    <string name="session_card_ble_only">Ce code ne propose que Bluetooth. Lancez la synchronisation via Bluetooth depuis la page Appareils de l’ordinateur.</string>
+
+    <!-- ui/pairing -->
+    <string name="pairing_devices_title">Appareils</string>
+    <string name="pairing_lock_ended">Le verrouillage a interrompu l’association. Relancez-la depuis l’ordinateur.</string>
+    <string name="pairing_peers_loading">Lecture des ordinateurs associés…</string>
+    <string name="pairing_peers_unavailable">Impossible de lire les ordinateurs associés (<xliff:g id="reason" example="storage unavailable">%1$s</xliff:g>). Certains sont peut-être toujours associés\u00A0: déverrouillez l’application et réessayez.</string>
+    <string name="pairing_no_peers_title">Aucun ordinateur associé</string>
+    <string name="pairing_no_peers_body">Pour associer l’application AirNox Wallet sur ordinateur, ouvrez Scanner et lisez le code sur son écran.</string>
+    <string name="pairing_desktop_connected">Un ordinateur est actuellement connecté. Le partage attend la fin de sa session\u00A0; vous pouvez aussi y mettre fin ici.</string>
+    <string name="pairing_end_the_link">Terminer la session</string>
+    <string name="pairing_this_device">Ce téléphone</string>
+    <string name="pairing_identity">identité <xliff:g id="identity" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_identity_hint">Un ordinateur associé répertorie ce téléphone sous un identifiant commençant par ces caractères.</string>
+    <string name="pairing_identity_unavailable">Identité AirGap indisponible\u00A0: ce téléphone nécessite un magasin de clés matériel sécurisé (StrongBox ou TEE).</string>
+    <string name="pairing_discoverable_title">Associer via Bluetooth</string>
+    <string name="pairing_cancel">Annuler</string>
+    <string name="pairing_ble_refused">Ce téléphone n’est pas détectable actuellement. Annulez et réessayez.</string>
+    <string name="pairing_ble_preparing">Préparation de l’identité AirGap…</string>
+    <string name="pairing_ble_failed">Échec de l’association. Annulez et réessayez.</string>
+    <string name="pairing_ble_connected">Ordinateur connecté. Finalisation de l’échange sécurisé…</string>
+    <string name="pairing_nfc_title">Associer via NFC</string>
+    <string name="pairing_nfc_repair_hint">Ce téléphone est déjà associé à «\u00A0<xliff:g id="desktop" example="study desktop">%1$s</xliff:g>\u00A0». La nouvelle association le remplacera une fois terminée, et vous choisirez de nouveau ses portefeuilles.</string>
+    <string name="pairing_nfc_hint">Posez ce téléphone sur le lecteur NFC de l’ordinateur et laissez-le en place jusqu’à la fin de l’association.</string>
+    <string name="pairing_nfc_paired_hint">Associé. Pour synchroniser, choisissez Synchroniser sur l’ordinateur et reposez ce téléphone sur son lecteur.</string>
+    <string name="pairing_ble_advertising">En attente d’AirNox Wallet. Ouvrez-le sur l’ordinateur et connectez-vous à ce téléphone.</string>
+    <string name="pairing_ble_starting">Démarrage de Bluetooth…</string>
+    <string name="pairing_ble_peripheral_hint">Ce téléphone diffuse sa présence via Bluetooth et l’ordinateur s’y connecte.</string>
+    <string name="pairing_ble_stopped_away">L’association s’est arrêtée lorsque vous avez quitté l’application. Scannez de nouveau le code de l’ordinateur pour associer.</string>
+    <string name="pairing_ble_stopped_timeout">Aucun ordinateur ne s’est connecté à temps\u00A0; ce téléphone n’est plus détectable. Scannez de nouveau le code de l’ordinateur.</string>
+    <string name="pairing_qr_stopped_timeout">L’ordinateur ne répond plus\u00A0; l’association s’est arrêtée. Scannez le code de l’ordinateur pour réessayer.</string>
+    <string name="pairing_nfc_stopped_timeout">Aucun lecteur n’a répondu à temps\u00A0; l’association s’est arrêtée. Relancez-la depuis l’ordinateur.</string>
+    <string name="pairing_qr_title">Association par code QR</string>
+    <string name="pairing_qr_flip_to_scan">Scanner sa réponse</string>
+    <string name="pairing_qr_restart">Annulez, puis recommencez depuis le code de l’ordinateur.</string>
+    <string name="pairing_qr_step1">Étape 1\u00A0: dirigez l’appareil photo vers le code animé de l’ordinateur et gardez-le entièrement dans le cadre.</string>
+    <string name="pairing_qr_step3">Étape 3\u00A0: dirigez l’appareil photo vers la réponse de l’ordinateur. Le code de comparaison apparaîtra ici une fois lu.</string>
+    <string name="pairing_qr_step2">Étape 2\u00A0: cliquez sur «\u00A0Mon appareil affiche son code — suivant\u00A0» sur l’ordinateur et montrez-lui cet écran. Appuyez sur Scanner sa réponse uniquement lorsqu’il affiche sa réponse.</string>
+    <string name="pairing_failed_mitm">Quelqu’un intercepte peut-être la liaison\u00A0: le contrôle de la réponse de l’ordinateur a échoué. Rien n’a été enregistré. Arrêtez et vérifiez que personne ne se trouve près des écrans.</string>
+    <string name="pairing_failed_malformed">L’ordinateur a envoyé un message que ce téléphone n’a pas pu lire. Rien n’a été enregistré.</string>
+    <string name="pairing_failed_card">Cet ordinateur n’est pas celui dont vous avez scanné le code. Rien n’a été enregistré.</string>
+    <string name="pairing_failed_other">L’association n’a pas abouti. Rien n’a été enregistré.</string>
+    <string name="pairing_qr_unavailable">Impossible d’ouvrir l’association par code QR sur ce téléphone. Revenez en arrière et scannez de nouveau le code de l’ordinateur.</string>
+    <string name="pairing_sas_title">Comparer le code</string>
+    <string name="pairing_sas_match">Identiques — confirmer</string>
+    <string name="pairing_sas_mismatch">Ils diffèrent</string>
+    <string name="pairing_sas_hint">Le code de comparaison doit être identique sur les deux écrans. S’il diffère, quelqu’un intercepte peut-être la liaison\u00A0: refusez et réessayez.</string>
+    <string name="pairing_sas_name_field">Nom de cet ordinateur</string>
+    <string name="pairing_grant_title">Partager des portefeuilles</string>
+    <string name="pairing_grant_share_nothing">Ne rien partager pour l’instant</string>
+    <string name="pairing_grant_share_and_sync">Partager et synchroniser</string>
+    <string name="pairing_grant_paired_sees_nothing">«\u00A0<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>\u00A0» est associé et ne peut encore voir aucun de vos portefeuilles.</string>
+    <string name="pairing_grant_hint">Choisissez les portefeuilles qu’il peut voir. Il reçoit leurs noms, leurs adresses et leurs libellés, jamais de graine.</string>
+    <string name="help_wallet_sharing_title">Ce que voit un ordinateur</string>
+    <string name="help_wallet_sharing_body">Un ordinateur associé ne voit que les portefeuilles que vous partagez avec lui\u00A0: leurs noms, types de graine et adresses, ainsi que les réglages définis ici sur chaque adresse (libellé, couleur, masquée, froid, web3). Les graines et les clés ne quittent jamais ce téléphone.\n\nChaque signature demandée s’arrête toujours ici pour votre approbation. Toute modification de ce qu’il peut voir prend effet lors de sa prochaine connexion\u00A0: ce téléphone ne contacte jamais un ordinateur de lui-même.</string>
+    <string name="pairing_grant_no_wallets_title">Aucun portefeuille sur ce téléphone</string>
+    <string name="pairing_grant_no_wallets_body">Créez ou importez un portefeuille, puis partagez-le depuis la liste des appareils.</string>
+    <string name="pairing_grant_wallets_caption">PORTEFEUILLES</string>
+    <string name="pairing_done_title">Ordinateur associé</string>
+    <string name="pairing_done">Terminé</string>
+    <string name="pairing_done_recorded">«\u00A0<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>\u00A0» est associé et enregistré sur ce téléphone.</string>
+    <string name="pairing_done_no_access">Il ne peut encore voir aucun portefeuille. Choisissez ceux qu’il peut voir dans la liste des appareils.</string>
+    <string name="pairing_forget_question">Dissocier «\u00A0<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>\u00A0»\u00A0? Il perdra tout accès et devra être associé de nouveau.</string>
+    <string name="pairing_forget_confirm">Dissocier cet ordinateur</string>
+    <string name="pairing_forget_keep">Le conserver</string>
+    <string name="pairing_unpair">Dissocier cet ordinateur</string>
+    <string name="pairing_peer_delete">Dissocier</string>
+    <string name="pairing_peer_delete_named">Dissocier «\u00A0<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>\u00A0»</string>
+    <string name="pairing_replace_caption">ASSOCIÉS AVANT</string>
+    <string name="pairing_replace_hint">Touchez l’ordinateur que celui-ci remplace pour le dissocier.</string>
+    <string name="pairing_replace_keep_all">Tout conserver</string>
+    <string name="pairing_replace_unpaired">«\u00A0<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>\u00A0» est dissocié et ne voit plus vos portefeuilles.</string>
+    <string name="pairing_fingerprint">empreinte de la clé <xliff:g id="fingerprint" example="3f9a1c07d2…e41f0a6c55">%1$s</xliff:g></string>
+    <string name="pairing_shared_wallets">PORTEFEUILLES PARTAGÉS</string>
+    <string name="pairing_shared_wallets_hint">Les portefeuilles cochés sont partagés avec cet ordinateur.</string>
+    <plurals name="pairing_unknown_grants">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> autorisation désigne un portefeuille absent de ce téléphone. Elle reste active si ce portefeuille revient\u00A0; dissociez l’ordinateur pour l’effacer.</item>
+        <item quantity="many"><xliff:g id="count" example="2">%1$d</xliff:g> autorisations désignent des portefeuilles absents de ce téléphone. Elles restent actives si ces portefeuilles reviennent\u00A0; dissociez l’ordinateur pour les effacer.</item>
+        <item quantity="other"><xliff:g id="count" example="2">%1$d</xliff:g> autorisations désignent des portefeuilles absents de ce téléphone. Elles restent actives si ces portefeuilles reviennent\u00A0; dissociez l’ordinateur pour les effacer.</item>
+    </plurals>
+    <string name="pairing_grant_will_share">«\u00A0<xliff:g id="wallet" example="Main">%1$s</xliff:g>\u00A0» sera partagé avec «\u00A0<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>\u00A0» lors de sa prochaine connexion.</string>
+    <string name="pairing_grant_will_remove">«\u00A0<xliff:g id="wallet" example="Main">%1$s</xliff:g>\u00A0» sera retiré de «\u00A0<xliff:g id="desktop" example="Office desktop">%2$s</xliff:g>\u00A0» lors de sa prochaine connexion.</string>
+    <string name="pairing_pro_caption">PRO</string>
+    <string name="pairing_pro_toggle">Autoriser la validation de clé Pro</string>
+    <string name="pairing_could_not_save">Impossible d’enregistrer\u00A0: <xliff:g id="reason" example="storage unavailable">%1$s</xliff:g></string>
+    <string name="pairing_pro_hint">Permet à cet ordinateur de vérifier votre licence Pro. N’activez cette option que pour un ordinateur de confiance.</string>
+    <string name="pairing_bluetooth_rationale">Bluetooth permet à votre ordinateur de se connecter à ce téléphone. L’application ne recherche jamais d’autres appareils et ne lit jamais votre position.</string>
+    <string name="pairing_bluetooth_refused">L’autorisation Bluetooth est désactivée\u00A0; l’ordinateur ne peut donc pas se connecter. Autorisez Appareils à proximité dans les paramètres système.</string>
+    <string name="pairing_bluetooth_allow">Autoriser Bluetooth</string>
+    <string name="bluetooth_enable">Activer Bluetooth</string>
+    <string name="pairing_identity_unreadable">Associé, mais ce téléphone n’a pas pu relire l’identité de l’ordinateur. Partagez les portefeuilles depuis la liste des appareils.</string>
+    <string name="pairing_rejection_not_relayed">Le refus n’a pas pu atteindre l’ordinateur. Annulez aussi l’association sur celui-ci.</string>
+    <string name="pairing_desktop_already_removed">Cet ordinateur a déjà été supprimé.</string>
+    <string name="pairing_could_not_open">impossible d’ouvrir la session d’association</string>
+    <string name="pairing_link_open_no_roster_edit">Une liaison avec un ordinateur est ouverte. Terminez-la ou annulez-la avant de modifier ce qu’un ordinateur peut voir.</string>
+    <string name="pairing_no_sas_readable">Ce téléphone n’a pas pu lire le code de comparaison. Annulez et associez de nouveau.</string>
+    <string name="pairing_step_failed">Ce téléphone n’a pas pu effectuer cette étape. Annulez et associez de nouveau.</string>
+    <string name="pairing_step_dropped">Ce téléphone n’a pas pu exécuter cette étape. Revenez en arrière et relancez l’association.</string>
+    <string name="pairing_outcome_paired">Associé.</string>
+    <string name="pairing_outcome_rejected">Association refusée\u00A0: les codes de comparaison différaient.</string>
+    <string name="pairing_outcome_mitm">Association interrompue\u00A0: quelqu’un intercepte peut-être la liaison. Rien n’a été enregistré. Ne réessayez pas ici\u00A0; associez par code QR devant l’ordinateur.</string>
+    <string name="pairing_outcome_malformed">Échec de l’association\u00A0: l’ordinateur a envoyé un message illisible par ce téléphone.</string>
+    <string name="pairing_outcome_card">Association arrêtée\u00A0: l’ordinateur qui a répondu n’est pas celui dont vous avez scanné le code.</string>
+    <string name="pairing_outcome_nothing_to_confirm">Rien à confirmer.</string>
+    <string name="pairing_outcome_not_completed">L’association n’a pas abouti. Scannez de nouveau le code de l’ordinateur pour associer.</string>
+    <string name="session_could_not_open_session">impossible d’ouvrir la session</string>
+    <string name="session_step_dropped">Ce téléphone n’a pas pu exécuter cette étape. Revenez en arrière et relancez la synchronisation.</string>
+    <string name="pairing_no_link_slot">Cette version ne dispose d’aucun canal de liaison\u00A0; aucune association ne peut être ouverte.</string>
+    <string name="pairing_nothing_to_confirm">Il n’y a plus aucun échange à confirmer. Scannez de nouveau le code de l’ordinateur.</string>
+    <string name="pairing_app_locked">L’application est verrouillée. Déverrouillez-la pour associer.</string>
+    <string name="pairing_confirm_not_answered">Ce téléphone n’a pas répondu à temps. Annulez et associez de nouveau.</string>
+    <string name="pairing_confirm_still_saving">Ce téléphone est encore en train d’enregistrer l’association. Vérifiez dans Appareils avant d’associer de nouveau.</string>
+    <string name="pairing_retry_save">Réessayer l’enregistrement</string>
+    <string name="pairing_retry_saved_desktop_left">Enregistré, mais l’ordinateur a quitté la liaison avant la fin. Vérifiez cet ordinateur dans Appareils.</string>
+    <string name="pairing_no_card_window">Ce téléphone n’a aucun code d’ordinateur auquel répondre. Revenez en arrière, choisissez Scanner l’ordinateur et scannez le code affiché sur son écran.</string>
+    <string name="pairing_failed_with">Cette étape a échoué sur ce téléphone (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>).</string>
+    <string name="pairing_no_wallet_access">aucun accès aux portefeuilles</string>
+    <plurals name="pairing_wallet_count">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> portefeuille</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> portefeuilles</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> portefeuilles</item>
+    </plurals>
+    <string name="pairing_peer_summary"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g></string>
+    <string name="pairing_peer_summary_pro"><xliff:g id="transport" example="Bluetooth">%1$s</xliff:g> · <xliff:g id="access" example="3 wallets">%2$s</xliff:g> · Pro</string>
+    <string name="pairing_no_session_yet">aucune session pour l’instant</string>
+    <string name="pairing_unreadable_clock">dernière connexion\u00A0: horloge illisible</string>
+    <string name="pairing_last_seen">dernière connexion <xliff:g id="time" example="2026-10-16 10:31">%1$s</xliff:g></string>
+    <plurals name="pairing_not_seen_for_days">
+        <item quantity="one">aucune connexion depuis plus de <xliff:g id="days" example="30">%1$d</xliff:g> jour</item>
+        <item quantity="many">aucune connexion depuis plus de <xliff:g id="days" example="30">%1$d</xliff:g> jours</item>
+        <item quantity="other">aucune connexion depuis plus de <xliff:g id="days" example="30">%1$d</xliff:g> jours</item>
+    </plurals>
+    <string name="pairing_transport_ble">Bluetooth</string>
+    <string name="pairing_transport_ble_detail">Ce téléphone diffuse sa présence\u00A0; l’ordinateur s’y connecte</string>
+    <string name="pairing_transport_qr">Code QR</string>
+    <string name="pairing_transport_qr_detail">Afficher et scanner des codes animés entre les écrans</string>
+    <string name="pairing_transport_loopback">Interne</string>
+    <string name="pairing_transport_loopback_detail">Liaison de test — pas un véritable ordinateur</string>
+    <string name="pairing_transport_nfc">NFC</string>
+    <string name="pairing_transport_nfc_detail">Posez le téléphone sur le lecteur NFC de l’ordinateur</string>
+
+    <!-- ui/session: the two responder screens -->
+    <string name="session_ble_card_routed_title">Synchroniser via Bluetooth</string>
+    <string name="session_ble_card_routed_hint">L’ordinateur se reconnecte via Bluetooth pour lire les adresses de vos portefeuilles. Chaque signature s’arrête ici pour votre approbation.</string>
+    <string name="session_ble_card_routed_waiting">En attente d’AirNox Wallet. Il se reconnecte via Bluetooth pour terminer la configuration.</string>
+    <string name="session_ble_card_free_title">Détectable par les ordinateurs</string>
+    <string name="session_ble_card_free_hint">Les ordinateurs associés peuvent détecter ce téléphone tant que l’application est ouverte. Chaque signature s’arrête ici pour votre approbation.</string>
+    <string name="session_ble_card_free_waiting">En attente d’un ordinateur. Tout ordinateur que vous avez associé peut se reconnecter via Bluetooth.</string>
+    <string name="help_findable_title">Comment les ordinateurs détectent ce téléphone</string>
+    <string name="help_findable_body">Vous n’avez rien à scanner ici et vous n’avez pas besoin de rester sur cet écran. Tant que l’application est ouverte, les ordinateurs associés à ce téléphone peuvent le détecter. Fermez l’application et il cesse d’être détectable.\n\nIl diffuse un nom qui change toutes les quelques minutes afin que rien ne puisse le suivre. Chaque signature s’arrête ici pour votre approbation.</string>
+
+    <!-- ui/session: the live status line -->
+    <string name="session_status_desktop_connected">Ordinateur connecté. Traitement de ses demandes…</string>
+    <string name="session_status_bluetooth_off">Bluetooth est désactivé sur ce téléphone. Activez-le pour que l’ordinateur puisse se reconnecter.</string>
+    <string name="session_status_starting">Démarrage de Bluetooth…</string>
+
+    <!-- ui/session: how a session ended, and the two exits -->
+    <string name="session_end_closed">L’ordinateur a fermé la session.</string>
+    <string name="session_end_sync_finished">L’ordinateur a terminé sa synchronisation et fermé la session.</string>
+    <string name="session_end_unpaired">L’ordinateur s’est dissocié de ce téléphone et ne peut plus rien lui demander.</string>
+    <string name="session_end_unexpected">La session s’est terminée de manière inattendue. Rien n’a été laissé à moitié fait\u00A0; relancez-la.</string>
+    <string name="session_end_bluetooth_off_here">Bluetooth a été désactivé sur ce téléphone\u00A0; la session s’est donc arrêtée. Rien n’a été laissé à moitié fait\u00A0; réactivez Bluetooth pour vous reconnecter.</string>
+    <string name="session_end_signed_then_lost">La liaison s’est coupée après la signature de ce téléphone. Vérifiez sur l’ordinateur avant de signer de nouveau\u00A0: il a peut-être déjà reçu la signature.</string>
+    <string name="session_end_desktop_unreachable">Connexion perdue avec l’ordinateur\u00A0: il est peut-être hors de portée, ou son Bluetooth ou son application s’est arrêté. Rien n’a été laissé à moitié fait\u00A0; recommencez lorsqu’il sera de retour.</string>
+    <string name="session_stall_ended">L’ordinateur a cessé de répondre\u00A0; le téléphone a donc mis fin à la session. Recommencez depuis l’ordinateur.</string>
+    <string name="session_stall_sync_not_started">L’ordinateur n’a pas lancé la synchronisation. Cliquez sur Synchroniser sur l’ordinateur pendant que cette application est ouverte.</string>
+    <string name="session_lock_ended_qr_session">Le verrouillage a interrompu la session QR. Relancez-la depuis l’ordinateur.</string>
+    <string name="session_stall_card_unanswered">Aucun ordinateur ne s’est connecté à temps. Scannez de nouveau le code de l’ordinateur.</string>
+    <string name="session_stall_idle_ended">L’ordinateur a cessé d’envoyer des demandes\u00A0; le téléphone a donc mis fin à la session. Recommencez depuis l’ordinateur.</string>
+    <string name="session_end_sign_another">En signer une autre</string>
+    <string name="session_end_wait_for_another">Attendre la suivante</string>
+    <string name="session_end_finished">Terminé</string>
+    <string name="session_end_advertise_again">Une autre transaction\u00A0? Appuyez sur Attendre la suivante\u00A0: ce téléphone redevient détectable et l’ordinateur se reconnecte tout seul.</string>
+
+    <!-- ui/session: a card-routed session's notifications: why they are asked for, and what their absence costs. -->
+    <string name="session_notifications_rationale">AirNox Vault vous avertit lorsqu’un ordinateur demande une signature pendant que l’application est en arrière-plan.</string>
+    <string name="session_notifications_off">Les notifications sont désactivées\u00A0: une demande reçue en arrière-plan est refusée au bout d’une minute. Autorisez-les dans les paramètres système.</string>
+
+    <!-- ui/notify: the system notifications a held request and a desktop link raise. They never carry a transaction's
+         detail: the review happens in the app. -->
+    <string name="notify_channel_requests">Demandes de signature</string>
+    <string name="notify_channel_requests_description">Un ordinateur demande une réponse pendant qu’AirNox Vault est en arrière-plan.</string>
+    <string name="notify_channel_link">Liaison ordinateur</string>
+    <string name="notify_channel_link_description">AirNox Vault continue de servir un ordinateur via Bluetooth en arrière-plan.</string>
+    <string name="notify_request_sign_title">Demande de signature</string>
+    <string name="notify_request_verify_title">Vérification d’adresse</string>
+    <string name="notify_request_body">Ouvrez AirNox Vault pour l’examiner avant son refus</string>
+    <string name="notify_request_public_body">Un ordinateur attend une réponse</string>
+    <string name="notify_declined_sign_title">Demande de signature refusée</string>
+    <string name="notify_declined_verify_title">Vérification d’adresse annulée</string>
+    <string name="notify_declined_body">Pas de réponse à temps</string>
+    <string name="notify_locked_title">Demande refusée\u00A0: application verrouillée</string>
+    <string name="notify_locked_body">Le délai de verrouillage automatique est écoulé\u00A0; l’application s’est verrouillée et l’ordinateur en a été informé. Déverrouillez-la, puis renvoyez la demande depuis l’ordinateur.</string>
+    <string name="notify_declined_public_body">Une demande d’ordinateur est restée sans réponse à temps</string>
+    <string name="notify_locked_public_body">AirNox Vault verrouillé</string>
+    <string name="notify_link_title">Lié à un ordinateur</string>
+    <string name="notify_link_body">AirNox Vault continue de le servir en arrière-plan</string>
+    <string name="notify_link_waiting_title">En attente de l’ordinateur</string>
+    <string name="notify_link_waiting_body">Aucun ordinateur n’est lié actuellement. Ouvrez AirNox Vault pour continuer d’attendre ou arrêter.</string>
+
+    <!-- ui/session: the held-question countdown -->
+    <string name="session_auto_declines">Refus automatique</string>
+    <string name="session_auto_cancels">Annulation automatique</string>
+    <string name="session_deadline_line"><xliff:g id="consequence" example="Auto-declines">%1$s</xliff:g> dans <xliff:g id="minutes" example="0">%2$d</xliff:g>:<xliff:g id="seconds" example="20">%3$02d</xliff:g></string>
+    <string name="session_answer_sent">Réponse envoyée à l’ordinateur.</string>
+
+    <!-- ui/session: the signing confirm -->
+    <string name="session_confirm_transaction_for">Confirmer la transaction (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_sign_message_for">Signer le message (<xliff:g id="wallet" example="Main">%1$s</xliff:g>)</string>
+    <string name="session_accept">Approuver</string>
+    <string name="session_decline">Refuser</string>
+    <string name="session_acknowledge">J’ai lu les avertissements ci-dessus et je souhaite tout de même signer.</string>
+    <string name="session_cannot_show_title">Impossible d’afficher cette demande</string>
+    <string name="session_will_not_sign">Cet appareil ne signera pas ce qu’il ne peut pas vous montrer\u00A0: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
+    <string name="session_decline_it_here">Refusez-la ici. Si cela se reproduit, mettez à jour l’ordinateur et cette application.</string>
+    <string name="session_wallet">Portefeuille</string>
+    <string name="session_show_bytes">Afficher les octets</string>
+    <string name="session_hide_bytes">Masquer les octets</string>
+    <string name="session_show_digest">Afficher l’empreinte numérique</string>
+    <string name="session_hide_digest">Masquer l’empreinte numérique</string>
+    <string name="session_verified_caption">VÉRIFIÉ SUR CET APPAREIL</string>
+    <string name="session_item_caption">ÉLÉMENT <xliff:g id="item" example="2">%1$d</xliff:g> SUR <xliff:g id="items" example="3">%2$d</xliff:g></string>
+    <string name="session_network">Réseau</string>
+    <string name="session_testnet_mark">Testnet\u00A0: réseau de test dont les pièces n’ont aucune valeur.</string>
+    <string name="session_wallet_contract">Contrat de portefeuille</string>
+    <string name="session_from">De</string>
+    <string name="session_filter_refused">Cet appareil refuse de signer ceci. <xliff:g id="rule" example="Unlimited approvals are blocked.">%1$s</xliff:g></string>
+    <string name="session_path">Chemin</string>
+    <string name="session_path_value"><xliff:g id="path" example="m/44'/60'/0'/0/0">%1$s</xliff:g> (<xliff:g id="scheme" example="bip32">%2$s</xliff:g>)</string>
+    <string name="session_digest">Empreinte numérique</string>
+    <string name="session_digest_profile">Profil d’empreinte numérique</string>
+    <string name="session_item_header"><xliff:g id="operation" example="Send">%1$s</xliff:g> · <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_item_header_spoken"><xliff:g id="operation" example="Send">%1$s</xliff:g>, <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_message_caption">MESSAGE · <xliff:g id="kind" example="personal_sign">%1$s</xliff:g></string>
+    <string name="session_message_unknown_domain">domaine inconnu</string>
+    <plurals name="session_message_bytes_caption">
+        <item quantity="one">OCTETS DU MESSAGE · <xliff:g id="bytes" example="1">%1$d</xliff:g> OCTET</item>
+        <item quantity="many">OCTETS DU MESSAGE · <xliff:g id="bytes" example="110">%1$d</xliff:g> OCTETS</item>
+        <item quantity="other">OCTETS DU MESSAGE · <xliff:g id="bytes" example="110">%1$d</xliff:g> OCTETS</item>
+    </plurals>
+    <string name="session_message_not_text">Ce message n’est pas du texte lisible\u00A0; seuls ses octets sont donc affichés. Ne le signez que si vous savez ce qui l’a produit.</string>
+    <string name="help_signing_title">Ce qu’affiche cet écran</string>
+    <string name="help_signing_body">Tout ce qui figure ici a été calculé sur cet appareil à partir des octets qu’il signe\u00A0: il n’affiche jamais la description de la demande fournie par l’ordinateur.\n\nUn jeton qui ne figure pas sur la courte liste des jetons reconnus fiables de l’appareil est indiqué comme tel, et cela seul ne constitue pas un avertissement. Lorsque les octets n’indiquent pas un élément, comme le jeton détenu par un compte, l’appareil le précise plutôt que de deviner, et il omet tout bénéficiaire ou montant qui décrirait la mauvaise transaction.\n\nUn avertissement à lire obligatoirement désactive le bouton Approuver tant que vous n’avez pas coché la case située dessous. Une signature qui n’expire jamais reste valide tant que son compte de nonce n’avance pas\u00A0; elle peut donc être envoyée plusieurs jours plus tard.</string>
+    <string name="help_request_unreadable_title">Lorsqu’une demande ne peut pas être affichée</string>
+    <string name="help_request_unreadable_body">Cet appareil ne signe ou ne confirme que ce qu’il peut vous afficher intégralement. Une demande qu’il ne peut pas lire, ou dont les éléments ne concordent pas, n’offre aucun bouton Approuver.\n\nArrêter informe immédiatement l’ordinateur afin qu’il n’attende pas une réponse qui ne viendra pas.\n\nSi cela se reproduit, l’ordinateur et cette application utilisent probablement des versions incompatibles\u00A0: mettez-les tous les deux à jour.</string>
+    <string name="session_no_meta_transaction">Tout ce qui précède a été calculé sur cet appareil à partir des octets qui seront signés.</string>
+    <string name="session_no_meta_message">Cet appareil ne peut pas indiquer pourquoi l’ordinateur a fait cette demande. N’approuvez que si vous êtes à l’origine de cette action sur l’ordinateur.</string>
+    <string name="session_cannot_read_title">Impossible de lire cette demande</string>
+    <string name="session_tell_and_stop">Prévenir l’ordinateur et arrêter</string>
+    <string name="session_cannot_read_body">L’ordinateur demande à cet appareil de signer quelque chose qu’il ne peut pas lire\u00A0: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <string name="session_fault_unreadable_request">un type de demande que cette version de l’application ne sait pas afficher</string>
+    <string name="session_cannot_read_nothing_signed">Rien n’a été signé. Arrêter prévient l’ordinateur afin qu’il n’attende pas.</string>
+    <string name="session_undisplayable_ragged">les éléments de la demande ne concordent pas\u00A0; cet appareil ne peut donc pas indiquer ce que chaque signature couvrirait</string>
+    <plurals name="session_undisplayable_oversized">
+        <item quantity="one">le message fait <xliff:g id="bytes" example="5001">%1$d</xliff:g> octet, ce qui dépasse ce que cet écran peut afficher en entier — et aucune signature ne doit être donnée pour des octets non affichés</item>
+        <item quantity="many">le message fait <xliff:g id="bytes" example="5000">%1$d</xliff:g> octets, ce qui dépasse ce que cet écran peut afficher en entier — et aucune signature ne doit être donnée pour des octets non affichés</item>
+        <item quantity="other">le message fait <xliff:g id="bytes" example="5000">%1$d</xliff:g> octets, ce qui dépasse ce que cet écran peut afficher en entier — et aucune signature ne doit être donnée pour des octets non affichés</item>
+    </plurals>
+
+    <!-- ui/session: what happened to a decision -->
+    <string name="session_decision_role">décision</string>
+    <string name="session_decision_about_line"><xliff:g id="line" example="0.12 ETH to 0x8b2E5f…41aF">%1$s</xliff:g> sur <xliff:g id="network" example="Ethereum">%2$s</xliff:g></string>
+    <string name="session_decision_about_tx">Une transaction sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="session_decision_about_msg">Un message sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="session_decision_signed">Signé et envoyé à l’ordinateur. L’ordinateur indique si la transaction a atteint le réseau.</string>
+    <string name="session_decision_signed_message">Signé et envoyé à l’ordinateur.</string>
+    <string name="session_decision_signed_here">Signé sur cet appareil.</string>
+    <string name="session_decision_sent">Envoyé. L’ordinateur a diffusé cette transaction — <xliff:g id="hash" example="0x5c50…e1f2">%1$s</xliff:g></string>
+    <string name="session_decision_rejected">Refusé. Rien n’a été signé et l’ordinateur a été informé.</string>
+    <string name="session_decision_rejected_here">Refusé. Rien n’a été signé.</string>
+    <string name="session_decision_withdrawn">L’ordinateur a retiré cette demande. Rien n’a été signé.</string>
+    <string name="session_decision_timed_out">Pas de réponse à temps. Rien n’a été signé et l’ordinateur a été informé.</string>
+    <string name="session_decision_timed_out_here">Pas de réponse à temps. Rien n’a été signé.</string>
+    <string name="session_decision_sign_failed">Cet appareil n’a pas pu signer (le portefeuille est verrouillé ou absent). L’ordinateur a été informé\u00A0; rien n’a été signé.</string>
+    <string name="session_decision_sign_failed_here">Cet appareil n’a pas pu signer (le portefeuille est verrouillé ou absent). Rien n’a été signé.</string>
+    <string name="session_decision_late">Trop tard — la demande avait déjà expiré\u00A0; l’ordinateur n’a donc reçu aucune réponse. Rien n’a été signé.</string>
+    <string name="session_decision_session_gone">La liaison avec l’ordinateur s’est coupée avant que votre réponse puisse être envoyée. Rien n’a été signé.</string>
+    <string name="session_decision_device_fault">Votre décision n’a pas pu être exécutée et l’on ignore ce que l’ordinateur a reçu. Rien n’a été signé ici\u00A0; recommencez sur l’ordinateur.</string>
+    <!-- journal: an approval the action journal could not record is not signed; each says why and what to do -->
+    <string name="journal_refused_storage">Non signé\u00A0: le journal n’a pas pu enregistrer cette signature. Libérez de l’espace de stockage sur ce téléphone et réessayez.</string>
+    <string name="journal_refused_locked">Non signé\u00A0: le journal n’a pas pu enregistrer cette signature. Déverrouillez le téléphone et réessayez.</string>
+    <string name="journal_refused_fault">Non signé\u00A0: le journal n’a pas pu enregistrer cette signature. Réessayez\u00A0; si cela se reproduit, redémarrez l’application.</string>
+    <!-- journal: the journal screen, its list, its filters and an entry's page -->
+    <string name="journal_menu">Journal</string>
+    <string name="journal_title">Journal</string>
+    <string name="journal_entry_title">Entrée du journal</string>
+    <string name="journal_filter_important">Importantes</string>
+    <string name="journal_filter_everything">Tout</string>
+    <string name="journal_filter_all">Tous</string>
+    <string name="journal_filter_deleted_wallets">Portefeuilles supprimés</string>
+    <string name="journal_filter_wallet">Portefeuille\u00A0: <xliff:g id="wallet" example="All">%1$s</xliff:g></string>
+    <string name="journal_filter_kind">Type\u00A0: <xliff:g id="kind" example="All">%1$s</xliff:g></string>
+    <string name="journal_kind_signatures">Signatures</string>
+    <string name="journal_kind_requests">Demandes</string>
+    <string name="journal_kind_addresses">Adresses</string>
+    <string name="journal_kind_devices">Appareils</string>
+    <string name="journal_kind_wallets">Portefeuilles</string>
+    <string name="journal_kind_security">Sécurité</string>
+    <string name="journal_filter_title">Filtrer le journal</string>
+    <string name="journal_filter_kind_caption">Type</string>
+    <string name="journal_filter_wallet_caption">Portefeuille</string>
+    <string name="journal_filter_done">Terminé</string>
+    <string name="journal_kind_all_hint">Chaque action enregistrée</string>
+    <string name="journal_kind_signatures_hint">Signée, échec de signature, diffusée</string>
+    <string name="journal_kind_requests_hint">Refusée, expirée, retirée, laissée sans réponse</string>
+    <string name="journal_kind_addresses_hint">Adresses vérifiées sur ce téléphone</string>
+    <string name="journal_kind_devices_hint">Association, dissociation, partage de portefeuille</string>
+    <string name="journal_kind_wallets_hint">Créé, importé, renommé, marqué, supprimé</string>
+    <string name="journal_kind_security_hint">Blocages, mot de passe de l’application, phrase de récupération, réinitialisations, actions non enregistrées</string>
+    <string name="journal_day_today">Aujourd’hui</string>
+    <string name="journal_day_yesterday">Hier</string>
+    <string name="journal_reading">Lecture du journal</string>
+    <string name="journal_copy">Copier</string>
+    <string name="journal_tx_signed">Signé sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_msg_signed">Message signé sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_approved_no_result">Approuvé sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g>\u00A0; le résultat n’a pas été enregistré</string>
+    <string name="journal_tx_sign_failed">Échec de la signature sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_late">Approuvé trop tard sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_device_fault">Cet appareil n’a pas pu signer sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_declined">Refusé sur <xliff:g id="network" example="Solana">%1$s</xliff:g></string>
+    <string name="journal_tx_declined_by_rule">Refusé par une règle système sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_timed_out">Délai dépassé sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_expired_unopened">Expiré sans être ouvert sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_withdrawn">Retiré par l’ordinateur sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_link_closed">La liaison s’est fermée avant une réponse sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_abandoned">Laissé sans réponse sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_app_locked">Interrompu par le verrouillage de l’application sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_tx_journal_refused">Non signé sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g>\u00A0: le journal n’a pas pu l’enregistrer</string>
+    <string name="journal_broadcast_reported">Diffusée, d’après l’ordinateur</string>
+    <string name="journal_paired">Associé\u00A0: <xliff:g id="desktop" example="Office desktop">%1$s</xliff:g></string>
+    <string name="journal_pair_refused">Vous avez refusé une association</string>
+    <string name="journal_pair_refused_by_phone">Ce téléphone a refusé une association</string>
+    <string name="journal_unpaired">Dissocié\u00A0: <xliff:g id="desktop" example="Office desktop">%1$s</xliff:g></string>
+    <string name="journal_unpaired_by_desktop"><xliff:g id="desktop" example="Office desktop">%1$s</xliff:g> a dissocié ce téléphone</string>
+    <string name="journal_shared">Partagé <xliff:g id="wallet" example="Main">%1$s</xliff:g> avec <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_withdrawn">Retiré <xliff:g id="wallet" example="Main">%1$s</xliff:g> de <xliff:g id="desktop" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_withdrawn_by_desktop"><xliff:g id="desktop" example="Office desktop">%2$s</xliff:g> a cessé d’utiliser <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_created">Portefeuille créé\u00A0: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_imported">Portefeuille importé\u00A0: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="journal_wallet_deleted">Portefeuille supprimé\u00A0: <xliff:g id="wallet" example="Old">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_cold">Marqué froid\u00A0: <xliff:g id="wallet" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_wallet_marked_hot">Marqué actif\u00A0: <xliff:g id="wallet" example="Daily">%1$s</xliff:g></string>
+    <string name="journal_wallet_renamed"><xliff:g id="old" example="Main">%1$s</xliff:g> renommé en <xliff:g id="new" example="Savings">%2$s</xliff:g></string>
+    <string name="journal_address_verified">Adresse confirmée sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_address_not_confirmed">Adresse non confirmée sur <xliff:g id="network" example="Ethereum">%1$s</xliff:g></string>
+    <plurals name="journal_lockout">
+        <item quantity="one"><xliff:g id="failures" example="1">%1$d</xliff:g> mot de passe incorrect\u00A0: verrouillé pendant <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="many"><xliff:g id="failures" example="5">%1$d</xliff:g> mots de passe incorrects\u00A0: verrouillé pendant <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+        <item quantity="other"><xliff:g id="failures" example="5">%1$d</xliff:g> mots de passe incorrects\u00A0: verrouillé pendant <xliff:g id="wait" example="5:00">%2$s</xliff:g></item>
+    </plurals>
+    <plurals name="journal_storage_reset">
+        <item quantity="one">Une mise à jour a réinitialisé le stockage et supprimé <xliff:g id="count" example="1">%1$d</xliff:g> portefeuille</item>
+        <item quantity="many">Une mise à jour a réinitialisé le stockage et supprimé <xliff:g id="count" example="2">%1$d</xliff:g> portefeuilles</item>
+        <item quantity="other">Une mise à jour a réinitialisé le stockage et supprimé <xliff:g id="count" example="2">%1$d</xliff:g> portefeuilles</item>
+    </plurals>
+    <plurals name="journal_gap">
+        <item quantity="one"><xliff:g id="count" example="1">%1$d</xliff:g> action n’a pas pu être enregistrée</item>
+        <item quantity="many"><xliff:g id="count" example="3">%1$d</xliff:g> actions n’ont pas pu être enregistrées</item>
+        <item quantity="other"><xliff:g id="count" example="3">%1$d</xliff:g> actions n’ont pas pu être enregistrées</item>
+    </plurals>
+    <string name="journal_gap_key_lost">Des entrées plus anciennes ont été perdues\u00A0: impossible d’ouvrir la clé du journal</string>
+    <string name="journal_unknown">Une action que cette version ne sait pas décrire</string>
+    <string name="journal_wallet_deleted_mark"><xliff:g id="wallet" example="Old">%1$s</xliff:g> (portefeuille supprimé)</string>
+    <string name="journal_line_pair"><xliff:g id="first" example="Main">%1$s</xliff:g> · <xliff:g id="second" example="Office desktop">%2$s</xliff:g></string>
+    <string name="journal_over_ble">via Bluetooth</string>
+    <string name="journal_over_qr">via codes QR</string>
+    <string name="journal_over_nfc">via NFC</string>
+    <string name="journal_line_amount"><xliff:g id="amount" example="0.25">%1$s</xliff:g> vers <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_token"><xliff:g id="amount" example="0.25">%1$s</xliff:g> (jeton) vers <xliff:g id="to" example="0x71C765…B5f6d8">%2$s</xliff:g></string>
+    <string name="journal_line_to">Vers <xliff:g id="to" example="0x71C765…B5f6d8">%1$s</xliff:g></string>
+    <string name="journal_empty_title">Aucune action pour l’instant</string>
+    <string name="journal_empty_text">Vos signatures, associations et modifications de portefeuilles apparaissent ici, chiffrées sur ce téléphone.</string>
+    <string name="journal_empty_important">Aucune action importante pour l’instant</string>
+    <string name="journal_show_all">Tout afficher</string>
+    <string name="journal_empty_filtered">Aucun élément ne correspond à ces filtres</string>
+    <string name="journal_clear_filters">Effacer les filtres</string>
+    <string name="journal_unreadable_some">Certaines entrées plus anciennes n’ont pas pu être lues.</string>
+    <string name="journal_unreadable_all">Impossible de lire le journal. Les nouvelles actions continuent d’être enregistrées.</string>
+    <string name="journal_unreadable_locked">Impossible d’ouvrir le journal pour l’instant. Déverrouillez le téléphone et réessayez.</string>
+    <string name="journal_end_user">Vous avez refusé</string>
+    <string name="journal_end_user_cancelled">Vous avez annulé</string>
+    <string name="journal_end_window">Le délai de confirmation a expiré</string>
+    <string name="journal_end_withdrawn">L’ordinateur l’a retirée</string>
+    <string name="journal_end_link">La liaison s’est fermée</string>
+    <string name="journal_end_lock">Interrompue lors du verrouillage de l’application</string>
+    <string name="journal_end_abandoned">L’écran a été quitté sans réponse</string>
+    <string name="journal_end_rule">Refusé par une règle système\u00A0: <xliff:g id="rule" example="Unlimited approvals are blocked">%1$s</xliff:g></string>
+    <string name="journal_entry_heading">#<xliff:g id="number" example="148">%1$s</xliff:g>\u0020\u0020<xliff:g id="date" example="Oct 16, 2026">%2$s</xliff:g>, <xliff:g id="time" example="10:31">%3$s</xliff:g></string>
+    <string name="journal_field_desktop">Ordinateur\u00A0: <xliff:g id="value" example="office-pc">%1$s</xliff:g></string>
+    <string name="journal_field_recorded_as">Enregistré sous\u00A0: <xliff:g id="value" example="AirNox Wallet">%1$s</xliff:g></string>
+    <string name="journal_field_transport">Connexion\u00A0: <xliff:g id="value" example="over Bluetooth">%1$s</xliff:g></string>
+    <string name="journal_field_outcome">Résultat\u00A0: <xliff:g id="value" example="You declined">%1$s</xliff:g></string>
+    <string name="journal_field_network">Réseau\u00A0: <xliff:g id="value" example="Ethereum">%1$s</xliff:g></string>
+    <string name="journal_field_address">Adresse\u00A0: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_path">Chemin\u00A0: <xliff:g id="value" example="m/44\'/60\'/0\'/0/0">%1$s</xliff:g></string>
+    <string name="journal_field_contract_version">Contrat de portefeuille\u00A0: <xliff:g id="value" example="v4r2">%1$s</xliff:g></string>
+    <string name="journal_field_message_kind">Type de message\u00A0: <xliff:g id="value" example="personal_sign">%1$s</xliff:g></string>
+    <string name="journal_field_message_bytes">Taille du message (octets)\u00A0: <xliff:g id="value" example="64">%1$s</xliff:g></string>
+    <string name="journal_field_message_sha256">SHA-256 du message\u00A0: <xliff:g id="value" example="9f86d081">%1$s</xliff:g></string>
+    <string name="journal_field_message">Message\u00A0: <xliff:g id="value" example="Sign in to example">%1$s</xliff:g></string>
+    <string name="journal_field_old_name">Ancien nom\u00A0: <xliff:g id="value" example="Main">%1$s</xliff:g></string>
+    <string name="journal_field_new_name">Nouveau nom\u00A0: <xliff:g id="value" example="Savings">%1$s</xliff:g></string>
+    <string name="journal_field_seed">Graine\u00A0: <xliff:g id="value" example="bip39">%1$s</xliff:g></string>
+    <string name="journal_field_failures">Mots de passe incorrects\u00A0: <xliff:g id="value" example="5">%1$s</xliff:g></string>
+    <string name="journal_field_wait">Verrouillé pendant\u00A0: <xliff:g id="value" example="1:00">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_found">Format de stockage trouvé\u00A0: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_epoch_written">Format de stockage écrit\u00A0: <xliff:g id="value" example="4">%1$s</xliff:g></string>
+    <string name="journal_field_count">Nombre\u00A0: <xliff:g id="value" example="12">%1$s</xliff:g></string>
+    <string name="journal_field_to">Vers\u00A0: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_amount">Montant\u00A0: <xliff:g id="value" example="0.25 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_contract">Contrat\u00A0: <xliff:g id="value" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="journal_field_fee">Plafond de frais\u00A0: <xliff:g id="value" example="0.000021 ETH">%1$s</xliff:g></string>
+    <string name="journal_field_from">De\u00A0: <xliff:g id="value" example="0x71C7656EC7ab88b098defB751B7401B5f6d8976F">%1$s</xliff:g></string>
+    <string name="journal_field_wallet">Portefeuille\u00A0: <xliff:g id="value" example="Vault">%1$s</xliff:g></string>
+    <string name="journal_field_digest">Empreinte numérique\u00A0: <xliff:g id="value" example="dd">%1$s</xliff:g></string>
+    <string name="journal_field_findings">Constats\u00A0: <xliff:g id="value" example="none">%1$s</xliff:g></string>
+    <string name="journal_field_items_total">Éléments dans la demande\u00A0: <xliff:g id="value" example="3">%1$s</xliff:g></string>
+    <string name="journal_field_broadcast">Diffusion\u00A0: <xliff:g id="value" example="Broadcast, as the desktop reports">%1$s</xliff:g></string>
+    <string name="journal_field_tx_hash">Hachage de transaction\u00A0: <xliff:g id="value" example="0x5c50">%1$s</xliff:g></string>
+    <string name="journal_field_fingerprint">Empreinte de la clé\u00A0: <xliff:g id="value" example="ab12cd34">%1$s</xliff:g></string>
+
+    <!-- ui/session: the address verification -->
+    <string name="session_verify_title">Vérifier l’adresse</string>
+    <string name="session_verify_cancel">Annuler</string>
+    <string name="session_verify_acknowledge">Je l’ai comparée</string>
+    <string name="session_verify_hint">Comparez cette adresse avec celle de l’ordinateur, caractère par caractère. Si elles diffèrent, n’utilisez pas l’adresse de l’ordinateur.</string>
+    <string name="session_verify_caption">DÉRIVÉE SUR CET APPAREIL</string>
+    <string name="session_verify_address_role">adresse dérivée</string>
+    <string name="session_verify_urn">URN</string>
+    <string name="help_verify_address_title">Vérifier une adresse</string>
+    <string name="help_verify_address_body">Comparez l’adresse de l’ordinateur avec celle ci-dessous, dérivée par cet appareil lui-même, caractère par caractère\u00A0; les images doivent aussi correspondre. Si elles diffèrent, l’ordinateur est peut-être compromis\u00A0: n’utilisez pas son adresse.\n\nConfirmer indique à l’ordinateur que vous avez regardé, pas si elles correspondaient. Annuler lui indique que vous n’avez pas comparé et qu’il peut redemander.</string>
+    <string name="session_verify_what_it_tells">«\u00A0<xliff:g id="button" example="I have compared it">%1$s</xliff:g>\u00A0» indique à l’ordinateur que vous avez regardé, pas si elles correspondaient. Annuler lui permet de demander de nouveau.</string>
+    <string name="session_verify_cannot_show_title">Impossible d’afficher cette adresse</string>
+    <string name="session_verify_cannot_show_body">L’ordinateur demande à cet appareil d’afficher une adresse qu’il ne peut pas lire\u00A0: <xliff:g id="reason" example="an address request this version of the app does not know how to show">%1$s</xliff:g>.</string>
+    <string name="session_fault_unreadable_verify">une demande d’adresse que cette version de l’application ne sait pas afficher</string>
+    <string name="session_verify_cannot_show_stop">Arrêter prévient l’ordinateur afin qu’il n’attende pas. Si cela se reproduit, mettez à jour l’ordinateur et cette application.</string>
+    <string name="session_verify_outcome_role">résultat de la vérification</string>
+    <string name="session_verify_outcome_acknowledged">L’adresse est renvoyée à l’ordinateur. Agissez selon ce que vous avez vu\u00A0: une correspondance signifie que l’ordinateur affiche votre véritable adresse de réception.</string>
+    <string name="session_verify_outcome_late">Trop tard — la demande avait déjà expiré\u00A0; l’ordinateur n’a donc reçu aucune réponse.</string>
+    <string name="session_verify_outcome_session_gone">La liaison avec l’ordinateur s’est coupée avant que votre réponse puisse être envoyée.</string>
+    <string name="session_verify_outcome_device_fault">Cet appareil n’a pas pu effectuer cette étape et ne peut pas dire ce que l’ordinateur a reçu. Redemandez depuis l’ordinateur.</string>
+
+    <!-- ui/session: the QR and BLE responder flows -->
+    <string name="session_opening">Ouverture de la session…</string>
+    <string name="session_choose_desktop">Choisissez l’ordinateur à synchroniser</string>
+    <string name="session_scan_desktop_code">Scanner le code de l’ordinateur</string>
+    <string name="session_qr_title">Synchroniser avec l’ordinateur</string>
+    <string name="session_sign_another_hint">Une autre transaction\u00A0? Ce téléphone peut revenir directement à l’appareil photo.</string>
+    <string name="session_pick_one_desktop">Plusieurs ordinateurs sont associés à ce téléphone. Choisissez celui que vous synchronisez.</string>
+    <string name="session_paired_desktops_caption">ORDINATEURS ASSOCIÉS</string>
+    <string name="session_waiting_for_answer">En attente de votre réponse…</string>
+    <string name="session_hold_up_to_camera">Présentez cet écran devant la caméra de l’ordinateur jusqu’à ce que celui-ci passe à l’étape suivante.</string>
+    <string name="session_card_answered_next">Scanner le code suivant</string>
+    <string name="session_reply_shown_again">Rien n’est revenu de l’ordinateur\u00A0; voici donc la même réponse. Maintenez-la devant sa caméra jusqu’à ce qu’il poursuive.</string>
+    <string name="session_card_answered">Scanner son code</string>
+    <string name="session_cancel">Annuler</string>
+    <string name="session_card_answer_hint">L’ordinateur demande quel est ce téléphone. Montrez cette réponse à sa caméra, puis scannez son code dès qu’il s’affiche.</string>
+    <string name="session_after_pairing_press_sync">L’association est terminée. Cliquez sur Synchroniser sur l’ordinateur, puis dirigez l’appareil photo de ce téléphone vers le code affiché.</string>
+    <string name="session_point_the_camera">Dirigez l’appareil photo vers le code de l’ordinateur. Lorsque cet écran affiche une réponse, appuyez sur le bouton dessous.</string>
+    <string name="session_scan_back_to_the_code">Si l’ordinateur affiche sa caméra, choisissez-y Retour au code.</string>
+    <string name="session_replies_sent">Réponses envoyées</string>
+    <string name="session_done">Terminé</string>
+    <string name="session_reading_desktops">Lecture des ordinateurs associés…</string>
+    <string name="session_could_not_read_desktops">Impossible de lire les ordinateurs associés. Revenez en arrière et réessayez.</string>
+    <string name="session_could_not_open">Impossible d’ouvrir la session. Revenez en arrière et réessayez.</string>
+    <string name="session_nfc_keep_on_reader">Gardez ce téléphone posé sur le lecteur de l’ordinateur\u00A0: votre réponse est transmise à l’ordinateur dès que vous la donnez.</string>
+    <string name="session_answer_not_sent">Votre réponse a été enregistrée sur ce téléphone, mais n’a pas pu être envoyée à l’ordinateur. Rien n’est perdu — reconnectez-vous et l’ordinateur pourra demander de nouveau.</string>
+    <string name="session_rearming">Ce téléphone redevient détectable dans un instant. Gardez cet écran ouvert pour attendre l’ordinateur.</string>
+    <string name="session_no_card_to_answer">Ce téléphone n’a aucun code d’ordinateur auquel répondre et ne peut donc pas devenir détectable. Revenez en arrière et scannez le code sur l’écran de l’ordinateur.</string>
+    <string name="session_identity_not_ready">L’identité AirGap de ce téléphone n’est pas prête\u00A0; il ne peut donc pas encore devenir détectable. Rouvrez l’application.</string>
+    <string name="session_desktop_not_answering">L’ordinateur n’a pas répondu. S’il ne répertorie plus ce téléphone, associez-le de nouveau.</string>
+    <string name="session_pair_again">Associer de nouveau</string>
+    <string name="session_keep_waiting">Continuer d’attendre</string>
+    <string name="session_pair_again_hint">Montrez cette réponse à la caméra de l’ordinateur\u00A0; une fois lue, continuez vers l’association. L’ancienne association reste active tant que vous ne confirmez pas que les codes correspondent.</string>
+    <string name="session_stop_waiting">Arrêter d’attendre</string>
+    <string name="session_link_lost_not_back">L’ordinateur a coupé la liaison et n’est pas revenu. Arrêtez d’attendre pour rendre de nouveau ce téléphone détectable par tous les ordinateurs associés.</string>
+
+    <!-- ui/session: the confirm screen's action card: the risk, what the request does, and its standard -->
+    <string name="signing_action_caption">ACTION</string>
+    <string name="signing_risk_low">FAIBLE</string>
+    <string name="signing_risk_medium">MOYEN</string>
+    <string name="signing_risk_unknown">INCONNU</string>
+    <string name="signing_risk_high">ÉLEVÉ</string>
+    <string name="signing_action_message">SIGNATURE DE MESSAGE</string>
+    <string name="signing_action_transfer">TRANSFERT</string>
+    <string name="signing_action_token_transfer">TRANSFERT DE JETONS</string>
+    <string name="signing_action_asset_transfer">TRANSFERT D’ACTIFS</string>
+    <string name="signing_action_approval">AUTORISATION DE DÉPENSE</string>
+    <string name="signing_action_revocation">RÉVOCATION D’AUTORISATION</string>
+    <string name="signing_action_swap">ÉCHANGE</string>
+    <string name="signing_action_deployment">DÉPLOIEMENT DE CONTRAT</string>
+    <string name="signing_action_text">MESSAGE TEXTE</string>
+    <string name="signing_action_several">PLUSIEURS OPÉRATIONS</string>
+    <string name="signing_action_unknown">OPÉRATION INCONNUE</string>
+
+    <!-- ui/session: what the device DERIVED about a transaction, in the user's words -->
+    <string name="signing_derived_caption">LU DEPUIS CE QUI SERA SIGNÉ</string>
+    <string name="signing_transaction_caption">CETTE TRANSACTION, LIÉE À CE QUI SERA SIGNÉ</string>
+    <string name="signing_op_native_transfer">Envoyer</string>
+    <string name="signing_op_contract_creation">Déployer un contrat</string>
+    <string name="signing_op_token_transfer">Transfert de jetons</string>
+    <string name="signing_op_asset_transfer">Transfert d’actifs</string>
+    <string name="signing_op_allowance">Autorisation de dépense</string>
+    <string name="signing_op_swap">Échange</string>
+    <string name="signing_op_unknown">Une opération que cet appareil ne reconnaît pas</string>
+    <string name="signing_op_message">Message</string>
+    <string name="signing_row_message">Message</string>
+    <string name="signing_row_memo">Mémo</string>
+    <string name="signing_row_memo_hex">Octets du mémo (hex)</string>
+    <string name="signing_row_amount">Montant</string>
+    <string name="signing_row_spender">Bénéficiaire autorisé</string>
+    <string name="signing_row_to">Vers</string>
+    <string name="signing_row_to_token_account">Vers (compte de jetons)</string>
+    <string name="signing_row_token_mint">Mint du jeton</string>
+    <string name="signing_row_package">Paquet</string>
+    <string name="signing_row_contract">Contrat</string>
+    <string name="signing_row_also_sends">Envoie aussi</string>
+    <string name="signing_row_gas_limit">Limite de gaz</string>
+    <string name="signing_row_gas_budget">Budget de gaz</string>
+    <string name="signing_row_fee_limit">Limite de frais</string>
+    <string name="signing_row_fee_cap">Frais réseau, au maximum</string>
+    <string name="signing_row_nonce">Nonce</string>
+    <string name="signing_row_leaving">Quittant votre portefeuille</string>
+    <string name="signing_row_back_to_you">De retour vers vous</string>
+    <string name="signing_row_fee">Frais</string>
+    <string name="signing_unnameable_payee">un bénéficiaire que cet appareil ne peut pas nommer</string>
+    <string name="signing_amount_wei"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000000000000">%2$s</xliff:g> wei)</string>
+    <string name="signing_amount_lamports"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> lamports)</string>
+    <string name="signing_amount_mist"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> MIST)</string>
+    <string name="signing_amount_native_all">Tout ce qui se trouve sur cette adresse, moins les frais réseau</string>
+    <string name="signing_amount_sun"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> SUN)</string>
+    <string name="signing_amount_nanotons"><xliff:g id="amount" example="0.5">%1$s</xliff:g> (<xliff:g id="raw" example="500000000">%2$s</xliff:g> nanotons)</string>
+    <string name="signing_amount_sat"><xliff:g id="amount" example="0.005">%1$s</xliff:g> (<xliff:g id="raw" example="500000">%2$s</xliff:g> sat)</string>
+    <string name="signing_amount_token_scaled"><xliff:g id="amount" example="10">%1$s</xliff:g> (<xliff:g id="raw" example="10000000">%2$s</xliff:g> plus petites unités)</string>
+    <string name="signing_amount_token_unscaled"><xliff:g id="raw" example="250000">%1$s</xliff:g> plus petites unités (un jeton que cet appareil ne connaît pas)</string>
+    <string name="amount_named"><xliff:g id="amount" example="12.5">%1$s</xliff:g> <xliff:g id="name" example="USDC">%2$s</xliff:g></string>
+    <string name="amount_approx">≈<xliff:g id="amount" example="0.0000210001 ETH">%1$s</xliff:g></string>
+    <string name="amount_raw_wei"><xliff:g id="raw" example="120000000000000000">%1$s</xliff:g> wei</string>
+    <string name="amount_raw_lamports"><xliff:g id="raw" example="120000000">%1$s</xliff:g> lamports</string>
+    <string name="amount_raw_mist"><xliff:g id="raw" example="120000000">%1$s</xliff:g> MIST</string>
+    <string name="amount_raw_sun"><xliff:g id="raw" example="120000">%1$s</xliff:g> SUN</string>
+    <string name="amount_raw_nanotons"><xliff:g id="raw" example="120000000">%1$s</xliff:g> nanotons</string>
+    <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
+    <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> plus petites unités</string>
+    <string name="signing_item_unreadable_described_above">Cette signature couvre une entrée. Ce que fait l’ensemble de la transaction est indiqué ci-dessus.</string>
+    <string name="signing_item_unreadable">Cet appareil ne sait pas encore lire les transactions <xliff:g id="network" example="Bitcoin">%1$s</xliff:g>. N’approuvez que si vous êtes à l’origine de cette action sur l’ordinateur.</string>
+    <string name="signing_tx_checked">Les bénéficiaires, les montants et les frais ont été lus depuis la transaction, et chaque signature la couvre exactement.</string>
+    <string name="signing_finding_known_good_contract">Ce contrat figure sur la liste des jetons reconnus fiables de cet appareil\u00A0: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
+    <string name="signing_finding_known_good_coin_type">Ce type de pièce figure sur la liste des jetons reconnus fiables de cet appareil\u00A0: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
+    <string name="signing_finding_unverified_contract">Le contrat <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> ne figure pas sur la courte liste des jetons connus de cet appareil. Cela seul n’est pas un avertissement.</string>
+    <string name="signing_finding_unverified_coin_type">Le type de pièce <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> ne figure pas sur la courte liste des jetons connus de cet appareil. Cela seul n’est pas un avertissement.</string>
+    <string name="signing_finding_allowance">Cette opération ne déplace aucun jeton. Elle accorde à <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> le droit permanent de les déplacer pour vous, et ce droit reste actif jusqu’à ce que vous le révoquiez.</string>
+    <string name="signing_finding_allowance_revoked">Cette opération ne déplace aucun jeton. Elle fixe à zéro l’autorisation de dépense de <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, qui ne pourra donc plus les déplacer pour vous.</string>
+    <string name="signing_finding_allowance_zero">Cette opération ne déplace aucun jeton. Elle indique un montant de zéro pour <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, mais cet appareil ne peut pas déterminer si cela met fin à son autorisation de dépense.</string>
+    <string name="signing_finding_unlimited_allowance">L’autorisation de dépense est illimitée\u00A0: <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> pourra déplacer à tout moment tous les jetons de ce type que vous détenez ou détiendrez à l’avenir.</string>
+    <string name="signing_finding_allowance_additive">Ce montant s’ajoute à l’autorisation de dépense que <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> possède éventuellement déjà. Il ne la remplace pas, et un montant de zéro ne la révoque pas.</string>
+    <string name="signing_finding_implausible_gas">Cette opération se présente comme un transfert mais prévoit <xliff:g id="gas" example="250000">%1$s</xliff:g> de gaz — bien plus qu’un transfert ne peut en consommer. Elle effectue une action que l’appel ne nomme pas.</string>
+    <string name="signing_finding_unrecognised_call">Cet appareil ne reconnaît pas <xliff:g id="call" example="0xa9059cbb">%1$s</xliff:g>. Il peut vous montrer ce qui sera signé, mais pas ce que cela fait.</string>
+    <string name="signing_finding_unnamed_token_sui">Cet appareil ne peut pas déterminer ce que cela déplace\u00A0: sur ce réseau, le type d’un objet ne figure pas dans ce qui sera signé.</string>
+    <string name="signing_finding_unnamed_token_ton">Cet appareil ne peut pas déterminer quel jeton cela déplace\u00A0: le jeton de votre portefeuille jetton figure sur la chaîne, pas dans le message.</string>
+    <string name="signing_finding_unnamed_token">Cet appareil ne peut pas déterminer quel jeton cela déplace\u00A0: le jeton des comptes de jetons figure sur la chaîne, pas dans les octets.</string>
+    <string name="signing_finding_unresolved_account_sui">Aucune adresse n’est affichée pour l’étape <xliff:g id="step" example="2">%1$s</xliff:g>\u00A0: elle envoie vers la sortie d’une étape antérieure, connue uniquement à l’exécution.</string>
+    <string name="signing_finding_unresolved_account">Aucune adresse n’est affichée pour un compte utilisé par l’instruction <xliff:g id="instruction" example="2">%1$s</xliff:g>\u00A0: il provient d’une table de correspondance sur la chaîne.</string>
+    <plurals name="signing_finding_multiple_transfers">
+        <item quantity="one">Cette opération déplace des fonds à <xliff:g id="count" example="21">%1$s</xliff:g> endroit distinct\u00A0; aucun montant ni destinataire unique n’est donc affiché.</item>
+        <item quantity="many">Cette opération déplace des fonds à <xliff:g id="count" example="3">%1$s</xliff:g> endroits distincts\u00A0; aucun montant ni destinataire unique n’est donc affiché.</item>
+        <item quantity="other">Cette opération déplace des fonds à <xliff:g id="count" example="3">%1$s</xliff:g> endroits distincts\u00A0; aucun montant ni destinataire unique n’est donc affiché.</item>
+    </plurals>
+    <string name="signing_finding_transaction_not_supplied">L’ordinateur a envoyé uniquement les éléments à signer, pas la transaction. N’approuvez que si vous êtes à l’origine de cette action sur l’ordinateur.</string>
+    <string name="signing_finding_transaction_not_bound">La transaction envoyée n’est pas celle qu’on vous demande de signer. Refusez, sauf si vous savez exactement pourquoi elles diffèrent.</string>
+    <string name="signing_finding_text_may_call">Cette opération envoie le texte ci-dessus au compte. Si ce compte exécute du code, le texte devient un appel vers lui — cet appareil ne peut pas vérifier lequel.</string>
+    <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> est une adresse système\u00A0: tout fonds envoyé à cette adresse est perdu, bloqué ou détourné.</string>
+    <string name="signing_finding_signature_never_expires">Cette signature n’expire jamais\u00A0: tant que le compte de nonce <xliff:g id="nonce_account" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> n’avance pas, quiconque la détient peut l’envoyer à tout moment.</string>
+    <string name="signing_finding_signature_never_expires_unresolved">Cette signature n’expire jamais\u00A0: tant que son compte de nonce n’avance pas, quiconque la détient peut l’envoyer à tout moment.</string>
+    <string name="signing_finding_control_handed_over">Cette opération transfère le contrôle d’un compte à <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>. Rien ne part maintenant, mais dès lors <xliff:g id="authority" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g> pourra déplacer tout ce que ce compte détient.</string>
+    <string name="signing_finding_control_handed_over_none">Cette opération modifie le contrôle d’un compte\u00A0: une autorité sur ce compte est retirée. Rien ne part maintenant.</string>
+    <string name="signing_finding_account_closed_to_other">Cette opération ferme un compte de jetons et envoie son solde à <xliff:g id="recipient" example="4Nd1mBQtrMJVYVfKf2PJy9NZUZdTAsp7D4xWLs4gDB4T">%1$s</xliff:g>, et non au compte avec lequel vous signez.</string>
+    <string name="signing_finding_account_closed_to_other_unresolved">Cette opération ferme un compte de jetons et envoie son solde à un compte issu d’une table de correspondance, qui n’est pas signataire ici.</string>
+
+    <!-- device/ — the refusals every link surface shares -->
+    <string name="link_locked">Déverrouillez l’application pour synchroniser.</string>
+    <string name="link_not_paired">Associez d’abord un ordinateur, puis synchronisez.</string>
+    <string name="link_busy">Une autre liaison est occupée — fermez-la et réessayez.</string>
+    <string name="link_busy_pairing">Ce téléphone est en cours d’association. Terminez ou annulez d’abord cette association.</string>
+    <string name="link_busy_with">Ce téléphone termine encore son échange avec «\u00A0<xliff:g id="desktop" example="Office desktop">%1$s</xliff:g>\u00A0». Patientez un instant ou fermez cette liaison, puis réessayez.</string>
+    <string name="link_busy_with_unnamed">Ce téléphone termine encore son échange avec un autre ordinateur. Patientez un instant ou fermez cette liaison, puis réessayez.</string>
+    <string name="link_not_this_desktop">Ce téléphone n’est pas associé à cet ordinateur. Associez-le d’abord ou choisissez l’un des ordinateurs que vous connaissez.</string>
+
+    <!-- ui/onboarding -->
+    <string name="onboarding_welcome_title">AirNox Vault</string>
+    <string name="onboarding_get_started">Commencer</string>
+    <string name="onboarding_welcome_lead">Un signataire hors ligne pour AirNox Wallet\u00A0: cette application ne se connecte jamais à Internet.</string>
+    <string name="onboarding_role_seeds_title">Les graines restent sur ce téléphone</string>
+    <string name="onboarding_role_seeds_body">Créées et conservées ici\u00A0; l’ordinateur ne les voit jamais.</string>
+    <string name="onboarding_role_desktop_title">L’ordinateur prépare</string>
+    <string name="onboarding_role_desktop_body">AirNox Wallet sur votre ordinateur prépare les transactions.</string>
+    <string name="onboarding_role_sign_title">Ce téléphone signe</string>
+    <string name="onboarding_role_sign_body">Via code QR, Bluetooth ou NFC, après vérification des détails ici.</string>
+    <string name="onboarding_password_title">Définir le mot de passe</string>
+    <string name="onboarding_continue">Continuer</string>
+    <string name="onboarding_password_hint">Il chiffre vos portefeuilles sur ce téléphone\u00A0; personne ne peut le récupérer ni le réinitialiser.</string>
+    <string name="onboarding_password">Mot de passe</string>
+    <string name="onboarding_password_confirm">Confirmer le mot de passe</string>
+    <string name="onboarding_password_advisory">Vous pouvez continuer, mais un mot de passe plus robuste est plus sûr.</string>
+    <string name="onboarding_password_refused_plain">Ce mot de passe est trop faible. Allongez-le ou combinez davantage de types de caractères.</string>
+    <string name="onboarding_password_refused">Ce mot de passe est trop faible. Commencez par les points ci-dessus.</string>
+    <string name="help_app_password_title">Votre mot de passe de l’application</string>
+    <string name="help_app_password_body">Le mot de passe de l’application chiffre les portefeuilles sur ce téléphone, et une clé matérielle protège le résultat. Il n’y a aucun serveur\u00A0; personne ne peut donc le récupérer ni le réinitialiser.\n\nUn mot de passe robuste comporte au moins 12 caractères de deux types (minuscules, majuscules, chiffres, symboles), ou 8 de trois types\u00A0; une phrase secrète de 20 caractères ou plus n’exige aucun mélange. Évitez trois caractères identiques consécutifs.</string>
+    <string name="onboarding_password_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="onboarding_strength_role">robustesse du mot de passe</string>
+    <string name="onboarding_strength_weak">Faible</string>
+    <string name="onboarding_strength_fair">Moyen</string>
+    <string name="onboarding_strength_good">Bon</string>
+    <string name="onboarding_strength_strong">Robuste</string>
+    <plurals name="onboarding_policy_min_length">
+        <item quantity="one">Utilisez au moins <xliff:g id="length" example="1">%1$d</xliff:g> caractère.</item>
+        <item quantity="many">Utilisez au moins <xliff:g id="length" example="12">%1$d</xliff:g> caractères.</item>
+        <item quantity="other">Utilisez au moins <xliff:g id="length" example="12">%1$d</xliff:g> caractères.</item>
+    </plurals>
+    <string name="onboarding_policy_classes">Combinez au moins <xliff:g id="classes" example="3">%1$d</xliff:g> types parmi\u00A0: minuscules, majuscules, chiffres, symboles.</string>
+    <plurals name="onboarding_policy_identical_run">
+        <item quantity="one">Évitez <xliff:g id="run" example="1">%1$d</xliff:g> caractère identique ou plus à la suite.</item>
+        <item quantity="many">Évitez <xliff:g id="run" example="4">%1$d</xliff:g> caractères identiques ou plus à la suite.</item>
+        <item quantity="other">Évitez <xliff:g id="run" example="4">%1$d</xliff:g> caractères identiques ou plus à la suite.</item>
+    </plurals>
+    <string name="onboarding_unlock_title">Déverrouillage de l’appareil</string>
+    <string name="onboarding_unlock_lead">Chaque déverrouillage demande les deux et ne peut pas être désactivé.</string>
+    <string name="onboarding_unlock_row_password">Mot de passe de l’application</string>
+    <string name="onboarding_unlock_row_password_body">Celui que vous venez de définir</string>
+    <string name="onboarding_unlock_row_device">Empreinte digitale ou verrouillage de l’écran</string>
+    <string name="onboarding_unlock_row_device_body">Le verrouillage de l’écran est pris en charge à partir d’Android 11.</string>
+    <string name="onboarding_unlock_final">Après Continuer, le mot de passe ne pourra plus être modifié.</string>
+    <string name="onboarding_unlock_reenrol">Une empreinte digitale ajoutée ultérieurement ouvre aussi le coffre, avec votre mot de passe. Gardez votre verrouillage de l’écran privé.</string>
+    <string name="help_device_unlock_title">Biométrie</string>
+    <string name="help_device_unlock_body">Le déverrouillage demande le mot de passe de l’application, puis le contrôle propre à ce téléphone\u00A0: la biométrie, ou à partir d’Android 11 le verrouillage de l’écran. Un contrôle ouvre la clé matérielle pendant un court instant, ce qui déverrouille chaque portefeuille non marqué froid.\n\nToute empreinte digitale enregistrée sur ce téléphone, même ajoutée ultérieurement, ouvre le coffre avec le mot de passe de l’application, tout comme une reconnaissance faciale jugée sûre par le téléphone. Ne laissez personne ajouter une empreinte digitale ou un visage, et gardez votre verrouillage de l’écran et votre mot de passe de l’application pour vous.\n\nEn cas de perte du téléphone, seule votre phrase de récupération permet de restaurer les portefeuilles.</string>
+    <string name="onboarding_add_wallet_title">Ajouter un portefeuille</string>
+    <string name="onboarding_add_wallet_lead">Votre premier portefeuille\u00A0; vous pourrez en ajouter d’autres dans l’onglet Portefeuilles.</string>
+    <string name="onboarding_add_wallet_local">Dans les deux cas, la phrase de récupération ne quitte jamais ce téléphone.</string>
+    <string name="onboarding_create_title">Créer un nouveau portefeuille</string>
+    <string name="onboarding_create_subtitle">Générer une nouvelle phrase de récupération sur ce téléphone.</string>
+    <string name="onboarding_import_title">Importer un portefeuille</string>
+    <string name="onboarding_import_subtitle">Restaurer depuis une phrase de récupération que vous possédez déjà.</string>
+    <string name="onboarding_length_title">Longueur de la phrase</string>
+    <string name="onboarding_length_hint">Toutes sont conformes à BIP-39\u00A0; vous ne pourrez pas modifier la longueur plus tard.</string>
+    <plurals name="onboarding_length_words">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> mot</item>
+        <item quantity="many"><xliff:g id="words" example="24">%1$d</xliff:g> mots</item>
+        <item quantity="other"><xliff:g id="words" example="24">%1$d</xliff:g> mots</item>
+    </plurals>
+    <string name="onboarding_length_entropy">Entropie de <xliff:g id="bits" example="256">%1$d</xliff:g> bits</string>
+    <string name="onboarding_entropy_refused">La source aléatoire de ce téléphone a échoué à son autotest\u00A0; aucune phrase n’a donc été générée. Réessayez\u00A0; si l’échec persiste, ne conservez aucun portefeuille sur ce téléphone.</string>
+    <string name="onboarding_generate_failed">Impossible de générer une phrase (<xliff:g id="error" example="IllegalStateException">%1$s</xliff:g>). Rien n’a été créé\u00A0; réessayez.</string>
+    <string name="onboarding_phrase_title">Votre phrase de récupération</string>
+    <string name="onboarding_phrase_written">Je l’ai notée</string>
+    <string name="onboarding_phrase_regenerate">Régénérer</string>
+    <string name="onboarding_try_again">Réessayer</string>
+    <string name="onboarding_checking_entropy">Vérification de la source aléatoire de ce téléphone…</string>
+    <string name="onboarding_generating">Génération de votre phrase…</string>
+    <string name="onboarding_phrase_warning">Notez les mots dans l’ordre et conservez-les hors ligne. Ne les partagez jamais. S’ils sont perdus, personne ne pourra les récupérer.</string>
+    <string name="onboarding_confirm_title">Confirmer votre phrase</string>
+    <string name="onboarding_confirm">Confirmer</string>
+    <string name="onboarding_confirm_hint">Saisissez ces mots depuis votre phrase notée\u00A0: n°\u00A0<xliff:g id="first" example="2">%1$d</xliff:g>, n°\u00A0<xliff:g id="second" example="5">%2$d</xliff:g>, n°\u00A0<xliff:g id="third" example="9">%3$d</xliff:g>.</string>
+    <string name="onboarding_confirm_rule">Confirmer s’active lorsque les trois mots correspondent.</string>
+    <string name="onboarding_word_n">Mot n°\u00A0<xliff:g id="position" example="7">%1$d</xliff:g></string>
+    <string name="onboarding_import_title_screen">Importer un portefeuille</string>
+    <string name="onboarding_import">Importer</string>
+    <string name="onboarding_hex_seed">Graine hexadécimale</string>
+    <string name="onboarding_recovery_phrase">Phrase de récupération</string>
+    <string name="onboarding_passphrase">Phrase secrète (facultatif)</string>
+    <string name="onboarding_import_local_only">Saisie uniquement sur ce téléphone. L’ordinateur ne voit jamais votre phrase de récupération.</string>
+    <string name="onboarding_name_title">Nommer votre portefeuille</string>
+    <string name="onboarding_finish">Terminer</string>
+    <string name="onboarding_wallet_name">Nom du portefeuille</string>
+    <string name="onboarding_name_hint">Jusqu’à 24 caractères\u00A0; les ordinateurs associés voient aussi ce nom.</string>
+    <string name="onboarding_cold_wallet">Portefeuille froid</string>
+    <string name="onboarding_cold_wallet_hint">Reste verrouillé jusqu’à ce que vous le déverrouilliez manuellement.</string>
+    <string name="onboarding_default_wallet_name">Portefeuille <xliff:g id="ordinal" example="2">%1$d</xliff:g></string>
+    <string name="onboarding_done_title">Portefeuille prêt</string>
+    <string name="onboarding_pair_desktop">Associer un ordinateur</string>
+    <string name="onboarding_later">Associer plus tard</string>
+    <string name="onboarding_done_sealed">«\u00A0<xliff:g id="name" example="Main">%1$s</xliff:g>\u00A0» est prêt. Sa graine est scellée par votre mot de passe et reste sur ce téléphone.</string>
+    <string name="onboarding_done_next">Ensuite\u00A0: associez l’application sur ordinateur depuis l’onglet Appareils et choisissez les portefeuilles qu’elle peut voir.</string>
+    <string name="onboarding_sealing_title">Sécurisation du portefeuille</string>
+    <string name="onboarding_sealing_body">Chiffrement de la graine avec le mot de passe de l’application. Elle ne quitte jamais ce téléphone.</string>
+    <string name="onboarding_exists_title">Portefeuille déjà ajouté</string>
+    <string name="onboarding_ok">OK</string>
+    <string name="onboarding_exists_body">Cette phrase de récupération correspond à un portefeuille déjà présent sur ce téléphone. Rien n’a été modifié.</string>
+    <string name="onboarding_seal_failed_title">Impossible de sécuriser le portefeuille</string>
+    <string name="onboarding_seal_failed_body">Le portefeuille n’a pas pu être sécurisé au niveau matériel. Vérifiez qu’un verrouillage de l’écran est configuré (ainsi que la biométrie sur les téléphones plus anciens), puis réessayez.</string>
+    <string name="onboarding_seal_failed_memory">Mémoire libre insuffisante pour chiffrer votre portefeuille. Fermez d’autres applications et réessayez. Rien n’a été enregistré.</string>
+    <string name="onboarding_use_word">Utiliser <xliff:g id="word" example="abandon">%1$s</xliff:g></string>
+    <plurals name="onboarding_word_count">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> mot</item>
+        <item quantity="many"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> mots</item>
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> mots</item>
+    </plurals>
+    <plurals name="onboarding_word_count_unknown">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> mot · <xliff:g id="unknown" example="1">%3$d</xliff:g> absent de la liste</item>
+        <item quantity="many"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> mots · <xliff:g id="unknown" example="2">%3$d</xliff:g> absents de la liste</item>
+        <item quantity="other"><xliff:g id="words" example="11">%1$d</xliff:g> / <xliff:g id="expected" example="12">%2$d</xliff:g> mots · <xliff:g id="unknown" example="2">%3$d</xliff:g> absents de la liste</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> mot</item>
+        <item quantity="many"><xliff:g id="words" example="12">%1$d</xliff:g> mots</item>
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> mots</item>
+    </plurals>
+    <plurals name="onboarding_word_count_any_length_unknown">
+        <item quantity="one"><xliff:g id="words" example="1">%1$d</xliff:g> mot · <xliff:g id="unknown" example="1">%2$d</xliff:g> absent de la liste</item>
+        <item quantity="many"><xliff:g id="words" example="12">%1$d</xliff:g> mots · <xliff:g id="unknown" example="2">%2$d</xliff:g> absents de la liste</item>
+        <item quantity="other"><xliff:g id="words" example="12">%1$d</xliff:g> mots · <xliff:g id="unknown" example="2">%2$d</xliff:g> absents de la liste</item>
+    </plurals>
+    <string name="onboarding_seed_mode_bip39">BIP-39</string>
+    <string name="onboarding_seed_mode_bip39_detail">Mnémonique standard — BTC, EVM, TRON, Solana, Sui</string>
+    <string name="onboarding_seed_mode_ton">Mnémonique TON</string>
+    <string name="onboarding_seed_mode_ton_detail">Mnémonique TON de 24 mots</string>
+    <string name="onboarding_seed_mode_raw">Graine HD brute</string>
+    <string name="onboarding_seed_mode_raw_detail">Avancé — importer une graine hexadécimale brute</string>
+
+    <!-- transport: what the Bluetooth peripheral tells the person; the stack's own words go to the log -->
+    <string name="ble_peripheral_unavailable">Le Bluetooth de ce téléphone ne peut pas le rendre détectable par un ordinateur. Utilisez plutôt la liaison par code QR.</string>
+    <string name="ble_could_not_start">Bluetooth n’a pas pu démarrer sur ce téléphone. Désactivez puis réactivez Bluetooth et réessayez.</string>
+    <string name="ble_advertise_failed">Ce téléphone n’a pas pu se rendre détectable via Bluetooth. Désactivez puis réactivez Bluetooth et réessayez.</string>
+    <string name="ble_could_not_send">Ce téléphone n’a pas pu envoyer de données à l’ordinateur via Bluetooth. Rapprochez-vous et réessayez.</string>
+    <string name="ble_link_failed">La liaison Bluetooth avec l’ordinateur a échoué et a été coupée. Recommencez sur l’ordinateur.</string>
+
+    <!-- transport: the NFC service, as Android's NFC settings list it -->
+    <string name="nfc_service_description">AirNox Vault\u00A0: liaison avec l’ordinateur via NFC</string>
+</resources>

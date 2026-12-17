@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The primary button's fill (PrimaryButton): accentSelected, and Material's disabled container when
+     disabled, as the Compose button draws it. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="@dimen/disabled_container" android:color="?attr/colorOnSurface" android:state_enabled="false" />
+    <item android:color="?attr/anxColorAccentSelected" />
+</selector>

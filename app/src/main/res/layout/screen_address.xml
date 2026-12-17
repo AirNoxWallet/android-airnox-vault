@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The address section (AddressFragment): a wallet's chains, one chain's addresses, the master key, an address's
+     detail and its local verify, one frame each, one shown at a time. All live as long as the screen's view, so going
+     back finds a step as it was left. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include
+        android:id="@+id/chains"
+        layout="@layout/screen_address_chains" />
+
+    <include
+        android:id="@+id/addresses"
+        layout="@layout/screen_address_list"
+        android:visibility="gone"
+        tools:visibility="gone" />
+
+    <include
+        android:id="@+id/master_key"
+        layout="@layout/screen_address_master_key"
+        android:visibility="gone"
+        tools:visibility="gone" />
+
+    <include
+        android:id="@+id/detail"
+        layout="@layout/screen_address_detail"
+        android:visibility="gone"
+        tools:visibility="gone" />
+
+    <include
+        android:id="@+id/verify"
+        layout="@layout/screen_address_verify"
+        android:visibility="gone"
+        tools:visibility="gone" />
+</FrameLayout>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The rail beside a desktop-claimed value (FieldRow). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/anx_rail" />
+    <corners android:radius="@dimen/radius_rail" />
+</shape>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A wallet card's long-press menu: the swipe's two actions, the wallet's info, which the swipe has no
+     room for, and its lock and cold or hot mark, each shown only when it applies. Delete stays in the menu, not
+     offered, for the last wallet. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/wallet_rename"
+        android:title="@string/wallets_rename" />
+    <item
+        android:id="@+id/wallet_delete"
+        android:title="@string/wallets_delete" />
+    <item
+        android:id="@+id/wallet_info"
+        android:title="@string/wallets_info" />
+    <item
+        android:id="@+id/wallet_lock"
+        android:title="@string/wallets_lock" />
+    <item
+        android:id="@+id/wallet_mark_cold"
+        android:title="@string/wallets_mark_cold" />
+    <item
+        android:id="@+id/wallet_mark_hot"
+        android:title="@string/wallets_mark_hot" />
+</menu>

@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The colour roles of Theme.AirNox. A layout, a style or a colour state list reads a role through
+         ?attr/anxColor…, never a palette name; each role is the same one AirNoxColors names for Compose. -->
+    <attr name="anxColorScreen" format="color" />
+    <attr name="anxColorSurface" format="color" />
+    <attr name="anxColorSurfaceAlt" format="color" />
+    <attr name="anxColorBorder" format="color" />
+    <attr name="anxColorDivider" format="color" />
+    <attr name="anxColorTextPrimary" format="color" />
+    <attr name="anxColorTextSecondary" format="color" />
+    <attr name="anxColorTextTertiary" format="color" />
+    <attr name="anxColorAccent" format="color" />
+    <attr name="anxColorAccentSelected" format="color" />
+    <attr name="anxColorAccentTextSoft" format="color" />
+    <attr name="anxColorOnAccent" format="color" />
+    <attr name="anxColorSuccess" format="color" />
+    <attr name="anxColorWarning" format="color" />
+    <attr name="anxColorDanger" format="color" />
+    <!-- A role of the XML views alone, with no Compose twin: the ink of an address's highlighted ends. -->
+    <attr name="anxColorAccentHighlight" format="color" />
+
+    <!-- The theme's style for each component that takes it from the theme: the views whose base class reads a
+         default style only through a theme attribute, and the rows a layout styles with ?attr/…. -->
+    <attr name="anxPasswordFieldStyle" format="reference" />
+    <attr name="anxTintBadgeStyle" format="reference" />
+    <attr name="anxSelectableChipStyle" format="reference" />
+    <attr name="anxAddressSegmentsStyle" format="reference" />
+    <attr name="anxToggleRowStyle" format="reference" />
+    <attr name="anxAcknowledgeRowStyle" format="reference" />
+
+    <!-- Where a scaffold puts a child of its own: the scrolling body (the default), the pinned footer, the
+         header's actions beside the title, the control floating bottom-end over the body (the workspace's), or a
+         list that scrolls itself, in the body's place (the workspace's). -->
+    <declare-styleable name="ScaffoldSlot">
+        <attr name="layout_slot" format="enum">
+            <enum name="body" value="0" />
+            <enum name="footer" value="1" />
+            <enum name="actions" value="2" />
+            <enum name="fab" value="3" />
+            <enum name="list" value="4" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="ScreenScaffoldLayout">
+        <!-- The header's one line. -->
+        <attr name="android:title" />
+        <!-- The back control on the title's row. -->
+        <attr name="showBack" format="boolean" />
+        <!-- The step chip, "stepIndex / stepTotal"; absent while stepTotal is 0. -->
+        <attr name="stepIndex" format="integer" />
+        <attr name="stepTotal" format="integer" />
+        <!-- The body child whose vertical centre sits at the centre of the body's visible area, as far as the body
+             still fits there; unset, the body starts at the top. -->
+        <attr name="centredChild" format="reference" />
+        <!-- The title opens the body, wrapped, instead of sharing the header row. -->
+        <attr name="largeTitle" format="boolean" />
+        <!-- The sentence under a large title. -->
+        <attr name="lead" format="string" />
+        <!-- The picture over a large title: a line icon on a tile in its heroTone, or, with no heroTone, drawn as it
+             is (the brand's logo). Decorative. -->
+        <attr name="hero" format="reference" />
+        <attr name="heroTone" format="enum">
+            <enum name="info" value="0" />
+            <enum name="warning" value="1" />
+            <enum name="danger" value="2" />
+            <enum name="success" value="3" />
+        </attr>
+        <!-- One centred line over the footer. -->
+        <attr name="footerCaption" format="string" />
+    </declare-styleable>
+
+    <declare-styleable name="WorkspaceScaffoldLayout">
+        <attr name="android:title" />
+        <attr name="showBack" />
+    </declare-styleable>
+
+    <declare-styleable name="NoticeView">
+        <attr name="android:text" />
+        <!-- The notice's picture above the words, in the tone's colour; decorative. -->
+        <attr name="android:icon" />
+        <!-- A small mark before the words, in the tone's colour; decorative. -->
+        <attr name="leadingIcon" format="reference" />
+        <attr name="noticeTone" format="enum">
+            <enum name="info" value="0" />
+            <enum name="warning" value="1" />
+            <enum name="danger" value="2" />
+            <enum name="success" value="3" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="IconTileView">
+        <!-- The icon's colour, and a wash of it behind. -->
+        <attr name="noticeTone" />
+    </declare-styleable>
+
+    <declare-styleable name="ChoiceRowView">
+        <attr name="android:title" />
+        <!-- The line under the title. -->
+        <attr name="android:subtitle" />
+        <!-- The picture on the tile at the start; none without one. Decorative. -->
+        <attr name="android:icon" />
+        <!-- A tap leads to the next screen: a chevron at the end, and the row is a touch target. -->
+        <attr name="leadsOn" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="SeedModeRowView">
+        <attr name="android:title" />
+        <!-- The line under the title. -->
+        <attr name="android:subtitle" />
+    </declare-styleable>
+
+    <declare-styleable name="PasswordFieldView">
+        <!-- The text is part of a seed (a passphrase): the input is a SecretEditText. -->
+        <attr name="secretInput" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="MnemonicFieldView">
+        <!-- The field's label. -->
+        <attr name="android:hint" />
+        <!-- One word on one line, instead of a phrase. -->
+        <attr name="android:singleLine" />
+        <attr name="android:minLines" />
+        <!-- How many words the phrase must have; 0, the default, for any length a phrase can have. -->
+        <attr name="expectedWords" format="integer" />
+        <!-- The count under the field; true by default. -->
+        <attr name="showCounter" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="FieldRowView">
+        <!-- The label above the value. -->
+        <attr name="android:title" />
+        <!-- The value. -->
+        <attr name="android:text" />
+        <!-- The value set in figures (an address, an amount, a path). -->
+        <attr name="mono" format="boolean" />
+        <!-- The value is the desktop's claim: the rail marks it. -->
+        <attr name="attested" format="boolean" />
+        <!-- The label and the value on one line, the value wrapping under itself. -->
+        <attr name="inline" format="boolean" />
+        <!-- A line under the value (an amount's raw figure); it wraps, never cut. -->
+        <attr name="secondary" format="string" />
+    </declare-styleable>
+
+    <declare-styleable name="SettingRowView">
+        <!-- What the row sets. -->
+        <attr name="android:title" />
+        <!-- One line under the title. -->
+        <attr name="android:subtitle" />
+        <!-- The current value, at the end. -->
+        <attr name="android:text" />
+        <!-- A tap opens the list of choices: the value in the accent, a chevron at the end. -->
+        <attr name="opensList" format="boolean" />
+        <!-- The row is an action, not a value: its title in the accent. -->
+        <attr name="actionRow" format="boolean" />
+        <!-- The value set in figures (a duration). -->
+        <attr name="mono" />
+    </declare-styleable>
+
+    <declare-styleable name="EmptyStateView">
+        <attr name="android:title" />
+        <!-- The sentence under the title. -->
+        <attr name="android:text" />
+    </declare-styleable>
+
+    <declare-styleable name="TintBadgeView">
+        <!-- The tag's colour: the words in it, and a wash of it behind them. -->
+        <attr name="badgeTint" format="color" />
+    </declare-styleable>
+
+    <declare-styleable name="AddressBlockView">
+        <!-- The address, exactly as it arrived. -->
+        <attr name="android:text" />
+        <!-- A label over the picture and the address ("To:"); none when empty. -->
+        <attr name="android:title" />
+        <!-- A tap copies the address too, not only a long press. -->
+        <attr name="copyOnTap" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="AddressSegmentsView">
+        <!-- The space between two groups on a line. -->
+        <attr name="groupGap" format="dimension" />
+        <!-- The space between two lines, over the text appearance's line height. -->
+        <attr name="lineGap" format="dimension" />
+        <!-- The colour of a character's escape, drawn where an address holds a character no address has. -->
+        <attr name="escapeColor" format="color" />
+        <!-- The colour of an EVM or Sui address's "0x", a cell of its own. -->
+        <attr name="prefixColor" format="color" />
+        <!-- The colour of the first and the last eight characters after the prefix, the ends a person compares. -->
+        <attr name="highlightColor" format="color" />
+        <!-- Their font weight; 0 keeps the text's own. -->
+        <attr name="highlightWeight" format="integer" />
+    </declare-styleable>
+
+    <!-- The theme's style for every BrandedQrView. -->
+    <attr name="anxBrandedQrStyle" format="reference" />
+
+    <declare-styleable name="BrandedQrView">
+        <!-- The modules and finders. -->
+        <attr name="qrInk" format="color" />
+        <!-- The light field of each brightness level. -->
+        <attr name="qrFieldNormal" format="color" />
+        <attr name="qrFieldSoft" format="color" />
+        <attr name="qrFieldDim" format="color" />
+        <!-- The product mark drawn in the centre; absent, the symbol is plain. -->
+        <attr name="qrLogo" format="reference" />
+        <!-- The card's corner radius. -->
+        <attr name="qrCornerRadius" format="dimension" />
+        <!-- The light field shown first; the screen switches it with BrandedQrView.level. -->
+        <attr name="qrLevel" format="enum">
+            <enum name="normal" value="0" />
+            <enum name="soft" value="1" />
+            <enum name="dim" value="2" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="QrSymbolView">
+        <!-- The light modules around the symbol, in modules. -->
+        <attr name="qrQuietZone" format="integer" />
+        <!-- How bright the light field is painted (QrBacking). -->
+        <attr name="qrBacking" format="enum">
+            <enum name="white" value="0" />
+            <enum name="soft" value="1" />
+            <enum name="dim" value="2" />
+        </attr>
+    </declare-styleable>
+
+    <declare-styleable name="SasBlockView">
+        <!-- The SAS, one cell per character. -->
+        <attr name="android:text" />
+    </declare-styleable>
+
+    <declare-styleable name="WordGridView">
+        <!-- The words, in order. -->
+        <attr name="android:entries" />
+        <!-- Cells per row. -->
+        <attr name="wordColumns" format="integer" />
+    </declare-styleable>
+
+    <declare-styleable name="SwipeRevealLayout">
+        <!-- The edge the actions sit at; the content slides away from it to reveal them. -->
+        <attr name="revealEdge" format="enum">
+            <enum name="start" value="0" />
+            <enum name="end" value="1" />
+        </attr>
+        <!-- How far the content slides, which is also the actions' width. -->
+        <attr name="revealDistance" format="dimension" />
+    </declare-styleable>
+</resources>

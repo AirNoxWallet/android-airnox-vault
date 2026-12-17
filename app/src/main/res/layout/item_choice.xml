@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One choice in a ChoiceSheet: its radio and its words, the whole row the touch target. -->
+<com.google.android.material.radiobutton.MaterialRadioButton xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/min_touch"
+    android:paddingStart="@dimen/space_m"
+    android:paddingEnd="@dimen/space_m"
+    android:textAlignment="viewStart"
+    android:textAppearance="@style/TextAppearance.AirNox.Body"
+    android:textColor="?attr/anxColorTextPrimary"
+    tools:text="@string/settings_language_system" />

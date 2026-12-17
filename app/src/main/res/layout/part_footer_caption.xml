@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One centred line over a screen's footer, saying what its button does. -->
+<com.google.android.material.textview.MaterialTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/footer_caption"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_m"
+    android:gravity="center_horizontal"
+    android:textAppearance="@style/TextAppearance.AirNox.Label"
+    android:textColor="?attr/anxColorTextTertiary"
+    tools:text="@string/onboarding_import_local_only" />

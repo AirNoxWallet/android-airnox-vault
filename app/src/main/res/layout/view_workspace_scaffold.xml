@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WorkspaceScaffoldLayout's frame: the header row with the burger and the device's status, the locked-wallets
+     notices, the scrolling body with its floating control, the pinned footer and the bottom bar. The burger, status,
+     notices and bar show only while the host gives the scaffold its chrome. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:background="?attr/anxColorScreen"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <LinearLayout
+        android:id="@+id/workspace_column"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingEnd="@dimen/screen_padding">
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_l" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <include
+                layout="@layout/part_title_row"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <androidx.appcompat.widget.AppCompatImageButton
+                android:id="@+id/top_bar_menu"
+                style="@style/Widget.AirNox.TopBarMenu"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/top_bar_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="end"
+            android:textAppearance="@style/TextAppearance.AirNox.Micro"
+            android:textColor="?attr/anxColorTextSecondary"
+            android:visibility="gone"
+            tools:text="@string/shell_status_findable"
+            tools:visibility="visible" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/space_ml" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.core.widget.NestedScrollView
+                android:id="@+id/scaffold_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:divider="@drawable/gap_content"
+                    android:orientation="vertical"
+                    android:showDividers="middle">
+
+                    <!-- The wallets the last sync could not send, one notice each, above the body. -->
+                    <LinearLayout
+                        android:id="@+id/workspace_notices"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/gap_content"
+                        android:orientation="vertical"
+                        android:showDividers="middle"
+                        android:visibility="gone" />
+
+                    <LinearLayout
+                        android:id="@+id/scaffold_body"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/gap_content"
+                        android:orientation="vertical"
+                        android:showDividers="middle" />
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+
+            <!-- A list that can outgrow the screen, in the scroll's place: the list's own scroll is the only one. -->
+            <LinearLayout
+                android:id="@+id/scaffold_list"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:divider="@drawable/gap_content"
+                android:orientation="vertical"
+                android:showDividers="middle"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/scaffold_fab"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom|end"
+                android:layout_marginBottom="@dimen/fab_inset"
+                android:orientation="vertical" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:id="@+id/scaffold_footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingTop="@dimen/footer_padding_top"
+            android:paddingBottom="@dimen/footer_padding_bottom"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <View
+        android:id="@+id/bottom_bar_divider"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/divider_thickness"
+        android:background="?attr/anxColorDivider"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_bar"
+        style="@style/Widget.AirNox.BottomNavigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:menu="@menu/workspace_tabs"
+        tools:visibility="visible" />
+</merge>

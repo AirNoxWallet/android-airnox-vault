@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The first run's first step: what the app is, and the three parts it plays. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/onboarding_welcome_title"
+    app:hero="@drawable/ic_logo"
+    app:largeTitle="true"
+    app:lead="@string/onboarding_welcome_lead">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.AirNox.Card.Rows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/divider_hairline"
+            android:orientation="vertical"
+            android:showDividers="middle">
+
+            <app.airnox.vault.ui.onboarding.ChoiceRowView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:icon="@drawable/ic_shield"
+                android:subtitle="@string/onboarding_role_seeds_body"
+                android:title="@string/onboarding_role_seeds_title" />
+
+            <app.airnox.vault.ui.onboarding.ChoiceRowView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:icon="@drawable/ic_desktop"
+                android:subtitle="@string/onboarding_role_desktop_body"
+                android:title="@string/onboarding_role_desktop_title" />
+
+            <app.airnox.vault.ui.onboarding.ChoiceRowView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:icon="@drawable/ic_edit"
+                android:subtitle="@string/onboarding_role_sign_body"
+                android:title="@string/onboarding_role_sign_title" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/get_started"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_get_started"
+        app:layout_slot="footer" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A dropdown field's outline (DropdownField): the surface in the input radius, a hairline border, the accent's
+     while selected; the ripple of a tap over it. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="?attr/anxColorDivider">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="?attr/anxColorSurfaceAlt" />
+                    <stroke android:width="@dimen/border_hairline" android:color="?attr/anxColorAccent" />
+                    <corners android:radius="@dimen/radius_input" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="?attr/anxColorSurface" />
+                    <stroke android:width="@dimen/border_hairline" android:color="?attr/anxColorBorder" />
+                    <corners android:radius="@dimen/radius_input" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>

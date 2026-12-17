@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One character's cell of the SAS block. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/anxColorSurfaceAlt" />
+    <stroke
+        android:width="@dimen/border_hairline"
+        android:color="?attr/anxColorBorder" />
+    <corners android:radius="@dimen/radius_input" />
+</shape>

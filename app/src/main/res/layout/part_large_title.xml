@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What opens the body of a screen with a large title: the picture, as a tile in its tone or the brand's logo drawn as
+     it is, the title, which wraps and is never cut, and the lead under it. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/large_title_block"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:divider="@drawable/gap_s"
+    android:orientation="vertical"
+    android:showDividers="middle">
+
+    <app.airnox.vault.ui.components.IconTileView
+        android:id="@+id/large_title_tile"
+        style="@style/Widget.AirNox.IconTile.Large"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/space_l"
+        android:visibility="gone"
+        tools:src="@drawable/ic_lock"
+        tools:visibility="visible" />
+
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/large_title_logo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="@dimen/space_l"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/large_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:textAlignment="viewStart"
+        android:textAppearance="@style/TextAppearance.AirNox.H1"
+        android:textColor="?attr/anxColorTextPrimary"
+        tools:text="@string/onboarding_sealing_title" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/large_title_lead"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAlignment="viewStart"
+        android:textAppearance="@style/TextAppearance.AirNox.Body"
+        android:textColor="?attr/anxColorTextSecondary"
+        android:visibility="gone"
+        tools:text="@string/onboarding_sealing_body"
+        tools:visibility="visible" />
+</LinearLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The role colours of the dark half, the twins of the role colours in values/colors.xml. Each is the
+         resource darkAirNoxColors gives the same role. -->
+    <color name="role_screen">@color/dark_bg_screen</color>
+    <color name="role_surface">@color/dark_surface</color>
+    <color name="role_surface_alt">@color/dark_surface_2</color>
+    <color name="role_border">@color/dark_border_card</color>
+    <color name="role_divider">@color/dark_divider</color>
+    <color name="role_text_primary">@color/dark_text_primary</color>
+    <color name="role_text_secondary">@color/dark_text_secondary</color>
+    <color name="role_text_tertiary">@color/dark_text_tertiary</color>
+    <color name="role_accent_text_soft">@color/dark_accent_text_soft</color>
+    <color name="role_success">@color/dark_success</color>
+    <color name="role_warning">@color/dark_warning</color>
+    <color name="role_danger">@color/dark_danger</color>
+    <color name="role_accent_highlight">@color/dark_accent_text_soft</color>
+</resources>

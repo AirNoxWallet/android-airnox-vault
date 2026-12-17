@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A first run's last step: the wallet that is stored, and where to go next. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/onboarding_done_title"
+    app:hero="@drawable/ic_check_circle"
+    app:heroTone="success"
+    app:largeTitle="true"
+    tools:lead="@string/onboarding_done_sealed">
+
+    <app.airnox.vault.ui.onboarding.ChoiceRowView
+        android:id="@+id/wallet"
+        style="@style/Widget.AirNox.ChoiceRow.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:icon="@drawable/ic_wallet"
+        tools:subtitle="@string/onboarding_seed_mode_bip39"
+        tools:title="@string/onboarding_default_wallet_name" />
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Widget.AirNox.TextView.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_done_next" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/pair_desktop"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_pair_desktop"
+        app:layout_slot="footer" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/later"
+        style="@style/Widget.AirNox.Button.LowEmphasis"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/space_m"
+        android:text="@string/onboarding_later"
+        app:layout_slot="footer" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

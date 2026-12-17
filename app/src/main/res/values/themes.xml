@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The launcher theme. The splash follows the system's light or dark setting, not the theme chosen in Settings,
+         which the system cannot read before the app starts, so the two can differ for a moment. -->
+    <style name="Theme.AirNox.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/light_bg_screen</item>
+        <item name="postSplashScreenTheme">@style/Theme.AirNox</item>
+    </style>
+
+    <!-- The app's theme and the window's. The half comes from the role colours in values/ and values-night/, so it
+         follows the configuration's night mode, which the host sets from ThemeMode (ThemeModeHolder); the Compose
+         screens read the same choice through AirNoxVaultTheme. -->
+    <style name="Theme.AirNox" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- The window under the content: the screen role, edge to edge, bar icons legible on the half. -->
+        <item name="android:windowBackground">@color/role_screen</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/anx_light_system_bars</item>
+        <item name="android:backgroundDimAmount">@dimen/dialog_dim</item>
+        <!-- The roles, as AirNoxColors names them. -->
+        <item name="anxColorScreen">@color/role_screen</item>
+        <item name="anxColorSurface">@color/role_surface</item>
+        <item name="anxColorSurfaceAlt">@color/role_surface_alt</item>
+        <item name="anxColorBorder">@color/role_border</item>
+        <item name="anxColorDivider">@color/role_divider</item>
+        <item name="anxColorTextPrimary">@color/role_text_primary</item>
+        <item name="anxColorTextSecondary">@color/role_text_secondary</item>
+        <item name="anxColorTextTertiary">@color/role_text_tertiary</item>
+        <item name="anxColorAccent">@color/accent</item>
+        <item name="anxColorAccentSelected">@color/accent_selected</item>
+        <item name="anxColorAccentTextSoft">@color/role_accent_text_soft</item>
+        <item name="anxColorOnAccent">@color/white</item>
+        <item name="anxColorSuccess">@color/role_success</item>
+        <item name="anxColorWarning">@color/role_warning</item>
+        <item name="anxColorDanger">@color/role_danger</item>
+        <item name="anxColorAccentHighlight">@color/role_accent_highlight</item>
+        <!-- Material's slots: the projection materialSchemeOf makes in Theme.kt. -->
+        <item name="colorPrimary">@color/accent</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:colorBackground">@color/role_screen</item>
+        <item name="colorOnBackground">@color/role_text_primary</item>
+        <item name="colorSurface">@color/role_surface</item>
+        <item name="colorOnSurface">@color/role_text_primary</item>
+        <item name="colorSurfaceVariant">@color/role_surface_alt</item>
+        <item name="colorOnSurfaceVariant">@color/role_text_secondary</item>
+        <item name="colorOutline">@color/role_border</item>
+        <item name="colorOutlineVariant">@color/role_divider</item>
+        <item name="colorError">@color/role_danger</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="android:textColorPrimary">@color/role_text_primary</item>
+        <item name="android:textColorSecondary">@color/role_text_secondary</item>
+        <item name="android:textColorTertiary">@color/role_text_tertiary</item>
+        <!-- The type scale in Material's slots, as airnoxTypography() installs it. -->
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.AirNox.H1</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.AirNox.H2</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.AirNox.Title</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.AirNox.TitleS</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.AirNox.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.AirNox.BodyS</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.AirNox.Button</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.AirNox.Label</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.AirNox.Micro</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.AirNox.Material.DisplayLarge</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.AirNox.Material.DisplayMedium</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.AirNox.Material.DisplaySmall</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.AirNox.Material.HeadlineLarge</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.AirNox.Material.TitleSmall</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.AirNox.Material.BodySmall</item>
+        <!-- The shape ladder in Material's slots, as airnoxShapes() installs it. -->
+        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.AirNox.ExtraSmall</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.AirNox.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.AirNox.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.AirNox.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.AirNox.ExtraLarge</item>
+        <item name="android:textViewStyle">@style/Widget.AirNox.TextView</item>
+        <item name="materialButtonStyle">@style/Widget.AirNox.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.AirNox.Card</item>
+        <item name="anxBrandedQrStyle">@style/Widget.AirNox.BrandedQr</item>
+        <item name="anxPasswordFieldStyle">@style/Widget.AirNox.TextInputLayout.Password</item>
+        <item name="anxTintBadgeStyle">@style/Widget.AirNox.TintBadge</item>
+        <item name="anxSelectableChipStyle">@style/Widget.AirNox.SelectableChip</item>
+        <item name="anxAddressSegmentsStyle">@style/Widget.AirNox.TextView.AddressSegments</item>
+        <item name="anxToggleRowStyle">@style/Widget.AirNox.ToggleRow</item>
+        <item name="anxAcknowledgeRowStyle">@style/Widget.AirNox.AcknowledgeRow</item>
+    </style>
+</resources>

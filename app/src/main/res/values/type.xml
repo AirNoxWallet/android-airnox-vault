@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The type scale for the XML views: the same sizes, line heights, tracking and weights as
+         airnoxTypography() in ui/theme/Type.kt, read from the same tokens in dimens.xml. Colour is not part
+         of a TextAppearance: the view's style or the theme's textColor roles give it. -->
+    <style name="TextAppearance.AirNox" parent="">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:letterSpacing">@dimen/tracking_none</item>
+    </style>
+
+    <!-- Screen H1, light and pulled together, in the cut of its size; Compose headlineMedium. -->
+    <style name="TextAppearance.AirNox.H1">
+        <item name="fontFamily">@font/inter_h1</item>
+        <item name="android:fontFamily">@font/inter_h1</item>
+        <item name="android:textSize">@dimen/text_h1</item>
+        <item name="android:lineHeight">@dimen/line_h1</item>
+        <item name="android:letterSpacing">@dimen/tracking_tight</item>
+        <item name="android:textFontWeight">300</item>
+    </style>
+
+    <!-- A dialog's title, light, in the cut of its size; Compose headlineSmall. -->
+    <style name="TextAppearance.AirNox.H2">
+        <item name="fontFamily">@font/inter_h2</item>
+        <item name="android:fontFamily">@font/inter_h2</item>
+        <item name="android:textSize">@dimen/text_h2</item>
+        <item name="android:lineHeight">@dimen/line_h2</item>
+        <item name="android:letterSpacing">@dimen/tracking_close</item>
+        <item name="android:textFontWeight">300</item>
+    </style>
+
+    <!-- A sheet's or a card's title, regular, in the cut of its size; Compose titleLarge. -->
+    <style name="TextAppearance.AirNox.Title">
+        <item name="fontFamily">@font/inter_title</item>
+        <item name="android:fontFamily">@font/inter_title</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:lineHeight">@dimen/line_title</item>
+        <item name="android:letterSpacing">@dimen/tracking_snug</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <!-- A row's title (a wallet's, a chain's); Compose titleMedium. -->
+    <style name="TextAppearance.AirNox.TitleS">
+        <item name="android:textSize">@dimen/text_title_s</item>
+        <item name="android:lineHeight">@dimen/line_title_s</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <!-- TitleS in medium: the header over a signing or verify item's rows, set apart from a value by weight and
+         not only by a size step (Compose Typography.itemHeader). -->
+    <style name="TextAppearance.AirNox.TitleS.Strong">
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <!-- Body text, and a bare TextView (the theme's textViewStyle); Compose bodyLarge. -->
+    <style name="TextAppearance.AirNox.Body">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:lineHeight">@dimen/line_body</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <!-- Compose bodyMedium. -->
+    <style name="TextAppearance.AirNox.BodyS">
+        <item name="android:textSize">@dimen/text_body_s</item>
+        <item name="android:lineHeight">@dimen/line_body_s</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <!-- A button's label, medium; Compose labelLarge. -->
+    <style name="TextAppearance.AirNox.Button">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:lineHeight">@dimen/line_body_s</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <!-- A text action that is not the accent (LowEmphasisButton without danger, a dialog's Cancel): regular. -->
+    <style name="TextAppearance.AirNox.Button.Quiet">
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <!-- Captions and labels; Compose labelMedium. -->
+    <style name="TextAppearance.AirNox.Label">
+        <item name="android:textSize">@dimen/text_label</item>
+        <item name="android:lineHeight">@dimen/line_label</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <!-- Label in medium: a chip's word. -->
+    <style name="TextAppearance.AirNox.Label.Strong">
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <!-- Metadata under a row's title, and a bottom-bar label; Compose labelSmall. -->
+    <style name="TextAppearance.AirNox.Micro">
+        <item name="android:textSize">@dimen/text_micro</item>
+        <item name="android:lineHeight">@dimen/line_micro</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+
+    <!-- Micro in medium: the bottom bar's current tab. -->
+    <style name="TextAppearance.AirNox.Micro.Selected">
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <!-- The figure style (TextStyle.figures() in Type.kt): the same appearance with Inter's tabular figures
+         and slashed zero, for the values a person compares character by character. Only the appearances a
+         Compose call site sets in figures have one. -->
+    <style name="TextAppearance.AirNox.H1.Figures">
+        <item name="android:fontFeatureSettings">tnum, zero</item>
+    </style>
+    <!-- The SAS: H2 in figures and in medium, so the four characters compared against a spoofed peer are not
+         thin at 20sp (Compose Typography.sasDigits). -->
+    <style name="TextAppearance.AirNox.H2.Figures">
+        <item name="android:fontFeatureSettings">tnum, zero</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.AirNox.Body.Figures">
+        <item name="android:fontFeatureSettings">tnum, zero</item>
+    </style>
+    <style name="TextAppearance.AirNox.BodyS.Figures">
+        <item name="android:fontFeatureSettings">tnum, zero</item>
+    </style>
+    <!-- An address read on its own detail: a step over the address block's figures. -->
+    <style name="TextAppearance.AirNox.TitleS.Figures">
+        <item name="android:fontFeatureSettings">tnum, zero</item>
+    </style>
+    <style name="TextAppearance.AirNox.Button.Figures">
+        <item name="android:fontFeatureSettings">tnum, zero</item>
+    </style>
+    <!-- Micro in medium, tracked open for capitals: a section caption (labelSmall Medium with tracking_caps in
+         Compose). -->
+    <style name="TextAppearance.AirNox.Micro.Strong">
+        <item name="android:letterSpacing">@dimen/tracking_caps</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <!-- Micro in medium, opened a little: a status tag (labelSmall Medium with tracking_tag in Compose). -->
+    <style name="TextAppearance.AirNox.Micro.Tag">
+        <item name="android:letterSpacing">@dimen/tracking_tag</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.AirNox.Micro.Figures">
+        <item name="android:fontFeatureSettings">tnum, zero</item>
+    </style>
+    <!-- Micro figures in medium: a network badge's ticker. -->
+    <style name="TextAppearance.AirNox.Micro.Figures.Strong">
+        <item name="android:textFontWeight">500</item>
+    </style>
+
+    <!-- The Material slots the scale leaves out, read by Material's own widgets (a text field's floating label
+         is BodySmall): Material's sizes in Inter, as inInterThroughout() in Type.kt sets them. -->
+    <style name="TextAppearance.AirNox.Material.DisplayLarge" parent="TextAppearance.Material3.DisplayLarge">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.AirNox.Material.DisplayMedium" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.AirNox.Material.DisplaySmall" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.AirNox.Material.HeadlineLarge" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+    <style name="TextAppearance.AirNox.Material.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textFontWeight">500</item>
+    </style>
+    <style name="TextAppearance.AirNox.Material.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="fontFamily">@font/inter</item>
+        <item name="android:fontFamily">@font/inter</item>
+        <item name="android:textFontWeight">400</item>
+    </style>
+</resources>

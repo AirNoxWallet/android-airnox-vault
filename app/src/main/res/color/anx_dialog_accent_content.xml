@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A dialog's answer: the accent, and the tertiary text while it is not offered. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/anxColorTextTertiary" android:state_enabled="false" />
+    <item android:color="?attr/anxColorAccent" />
+</selector>

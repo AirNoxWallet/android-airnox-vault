@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nothing was stored. Which of the two notices shows says whether the phone had no memory for the seal. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/onboarding_seal_failed_title"
+    app:hero="@drawable/ic_exclamation_circle"
+    app:heroTone="danger"
+    app:largeTitle="true">
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/failed_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_seal_failed_body"
+        app:noticeTone="danger" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/failed_memory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_seal_failed_memory"
+        android:visibility="gone"
+        app:noticeTone="danger" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/try_again"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_try_again"
+        app:layout_slot="footer" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

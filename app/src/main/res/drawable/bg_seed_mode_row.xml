@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A seed mode's card (SeedModeSelector): the accent's wash in an accent border when selected, else the surface in a
+     hairline border; the ripple kept in its corners. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="?attr/colorControlHighlight">
+    <item>
+        <selector>
+            <item android:state_selected="true">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/anx_wash_selected" />
+                    <stroke
+                        android:width="@dimen/border_hairline"
+                        android:color="?attr/anxColorAccent" />
+                    <corners android:radius="@dimen/radius_card" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="?attr/anxColorSurface" />
+                    <stroke
+                        android:width="@dimen/border_hairline"
+                        android:color="?attr/anxColorBorder" />
+                    <corners android:radius="@dimen/radius_card" />
+                </shape>
+            </item>
+        </selector>
+    </item>
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/anxColorTextPrimary" />
+            <corners android:radius="@dimen/radius_card" />
+        </shape>
+    </item>
+</ripple>

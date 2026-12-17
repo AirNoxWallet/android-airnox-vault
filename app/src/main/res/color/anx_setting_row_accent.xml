@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A setting row's action title and the value it opens a list for (SettingRowView): the accent, and Material's
+     disabled content when disabled. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="@dimen/disabled_content" android:color="?attr/colorOnSurface" android:state_enabled="false" />
+    <item android:color="?attr/anxColorAccent" />
+</selector>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One word of the recovery phrase: its number, then the word, both in figures. One stop for a screen reader, and
+     kept in the tree a screen reader is handed, so the number and the word are read together there. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:background="@drawable/bg_word_cell"
+    android:gravity="center_vertical"
+    android:importantForAccessibility="yes"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/word_cell_padding_h"
+    android:paddingTop="@dimen/word_cell_padding_v"
+    android:paddingEnd="@dimen/word_cell_padding_h"
+    android:paddingBottom="@dimen/word_cell_padding_v"
+    android:screenReaderFocusable="true">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/word_number"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.AirNox.Micro.Figures"
+        android:textColor="?attr/anxColorTextTertiary"
+        android:textDirection="ltr"
+        tools:text="@tools:sample/us_zipcodes" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/word_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_m"
+        android:textAppearance="@style/TextAppearance.AirNox.BodyS.Figures"
+        android:textColor="?attr/anxColorTextPrimary"
+        android:textDirection="ltr"
+        tools:text="@tools:sample/lorem" />
+</LinearLayout>

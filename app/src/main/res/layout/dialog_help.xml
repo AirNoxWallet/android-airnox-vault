@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A help topic in its sheet (HelpSheet): the topic's title, its body in paragraphs and one way out, scrolling as
+     one when they outgrow the sheet. -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/help_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/screen_padding"
+        android:paddingTop="@dimen/space_xl"
+        android:paddingEnd="@dimen/screen_padding"
+        android:paddingBottom="@dimen/space_l">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/help_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:textAppearance="@style/TextAppearance.AirNox.H2"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="@string/help_qr_backing_title" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/help_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_l"
+            android:textAppearance="@style/TextAppearance.AirNox.Body"
+            android:textColor="?attr/anxColorTextSecondary"
+            tools:text="@string/help_qr_backing_body" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/help_close"
+            style="@style/Widget.AirNox.Button.LowEmphasis"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/space_l"
+            android:text="@string/components_close" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

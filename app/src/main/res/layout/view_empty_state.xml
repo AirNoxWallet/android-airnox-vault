@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EmptyStateView's parts: the neutral icon slot, the title and the sentence under it, centred. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:gravity="center_horizontal"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <View
+        android:layout_width="@dimen/empty_state_icon"
+        android:layout_height="@dimen/empty_state_icon"
+        android:background="@drawable/bg_empty_state_icon" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/empty_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_lg"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.AirNox.TitleS"
+        android:textColor="?attr/anxColorTextSecondary"
+        tools:text="@string/components_frames" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/empty_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_xs"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.AirNox.BodyS"
+        android:textColor="?attr/anxColorTextTertiary"
+        tools:text="@string/components_frames_waiting" />
+</merge>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ChoiceRowView's parts: the icon on its tile, the title over the subtitle, and the chevron of a row that leads on. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:gravity="center_vertical"
+    tools:orientation="horizontal"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <app.airnox.vault.ui.components.IconTileView
+        android:id="@+id/choice_icon"
+        style="@style/Widget.AirNox.IconTile"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/space_l"
+        android:visibility="gone"
+        tools:src="@drawable/ic_add"
+        tools:visibility="visible" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/choice_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/TextAppearance.AirNox.TitleS"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="@string/onboarding_create_title" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/choice_subtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xxs"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/TextAppearance.AirNox.BodyS"
+            android:textColor="?attr/anxColorTextSecondary"
+            tools:text="@string/onboarding_create_subtitle" />
+    </LinearLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/choice_chevron"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:text="@string/glyph_chevron_right"
+        android:textAppearance="@style/TextAppearance.AirNox.Title"
+        android:textColor="?attr/anxColorTextTertiary"
+        android:visibility="gone"
+        tools:visibility="visible" />
+</merge>

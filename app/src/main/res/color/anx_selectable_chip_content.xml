@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A selectable chip's label (SelectableChip): Material's disabled content when disabled, else onAccent when
+     selected, else the secondary text. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="@dimen/disabled_content" android:color="?attr/colorOnSurface" android:state_enabled="false" />
+    <item android:color="?attr/anxColorOnAccent" android:state_selected="true" />
+    <item android:color="?attr/anxColorTextSecondary" />
+</selector>

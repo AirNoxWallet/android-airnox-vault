@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A scaffold's header row: back, the one-line title, the step chip, the help control (shown only for a screen
+     that names a help topic) and the screen's own actions. The title is cut with an ellipsis rather than wrapped;
+     its text, which a screen reader and a test read, stays whole. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/top_bar_back"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/space_xs"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/components_back"
+        android:minWidth="@dimen/min_touch"
+        android:minHeight="@dimen/min_touch"
+        android:src="@drawable/ic_angle_left"
+        android:visibility="gone"
+        app:tint="?attr/anxColorTextPrimary"
+        tools:visibility="visible" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/top_bar_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.AirNox.H1"
+        android:textColor="?attr/anxColorTextPrimary"
+        tools:text="@string/settings_title" />
+
+    <!-- The title's place, held while a large title opens the body instead. -->
+    <Space
+        android:id="@+id/top_bar_title_gap"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/top_bar_step"
+        style="@style/Widget.AirNox.TextView.StepChip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:text="@string/components_step_chip" />
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/top_bar_help"
+        style="@style/Widget.AirNox.HelpButton"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <LinearLayout
+        android:id="@+id/top_bar_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal" />
+</LinearLayout>

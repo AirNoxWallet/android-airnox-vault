@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A bottom-bar tab's icon and label (ShellBottomBar): the accent when it is the tab shown, else tertiary. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/anxColorAccent" android:state_checked="true" />
+    <item android:color="?attr/anxColorTextTertiary" />
+</selector>

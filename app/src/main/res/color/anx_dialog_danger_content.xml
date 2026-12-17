@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A destructive text action, in a dialog or on a screen: danger, and the tertiary text while it is disabled
+     (a dialog's answer that still waits, a delete that is not offered). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/anxColorTextTertiary" android:state_enabled="false" />
+    <item android:color="?attr/anxColorDanger" />
+</selector>

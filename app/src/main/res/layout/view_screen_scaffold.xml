@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ScreenScaffoldLayout's frame: the header row, the scrolling body and the pinned footer, and nothing that
+     navigates away. A screen's own children land in the slots by app:layout_slot. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:background="?attr/anxColorScreen"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/space_l" />
+
+    <include
+        android:id="@+id/scaffold_top_row"
+        layout="@layout/part_title_row" />
+
+    <Space
+        android:id="@+id/scaffold_row_gap"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/space_ml" />
+
+    <!-- In the row's place and its gap's, where a large title leaves the row nothing to hold. -->
+    <Space
+        android:id="@+id/scaffold_no_row_gap"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/space_xxxl"
+        android:visibility="gone" />
+
+    <!-- It takes the focus on a screen with no control of its own in it, to scroll by keys, and marks no control then:
+         the platform's highlight would grey the whole body. -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scaffold_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:defaultFocusHighlightEnabled="false">
+
+        <LinearLayout
+            android:id="@+id/scaffold_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:divider="@drawable/gap_content"
+            android:orientation="vertical"
+            android:showDividers="middle" />
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:id="@+id/scaffold_footer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingTop="@dimen/footer_padding_top"
+        android:paddingBottom="@dimen/footer_padding_bottom"
+        android:visibility="gone" />
+</merge>

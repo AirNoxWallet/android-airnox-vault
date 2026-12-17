@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The help control beside a section caption or a field's label: an include gives it its id, and the screen opens
+     its topic with HelpSheet. -->
+<androidx.appcompat.widget.AppCompatImageButton xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Widget.AirNox.HelpButton"
+    android:contentDescription="@string/components_help_about" />

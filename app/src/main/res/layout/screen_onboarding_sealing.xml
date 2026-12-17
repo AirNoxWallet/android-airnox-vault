@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The seed is being sealed: nothing to press, and back does nothing. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/onboarding_sealing_title"
+    app:hero="@drawable/ic_lock"
+    app:heroTone="info"
+    app:largeTitle="true"
+    app:lead="@string/onboarding_sealing_body">
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/space_xxl" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:indeterminate="true"
+        app:indicatorColor="?attr/anxColorAccent" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

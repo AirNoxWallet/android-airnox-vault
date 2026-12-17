@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One line on a journal entry's page: its label and its value on one line, the value wrapping under itself; a
+     protocol value is monospaced; an amount's raw figure on the line under it. -->
+<app.airnox.vault.ui.components.FieldRowView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:inline="true"
+    tools:secondary="21000000000000 wei"
+    tools:text="0.000021 ETH"
+    tools:title="Fee cap:" />

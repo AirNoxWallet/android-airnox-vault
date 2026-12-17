@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The recovery phrase: what the phone is doing while there is none, why there is none, or the words. "I've written it
+     down" is gone, not disabled, until a phrase is shown. -->
+<app.airnox.vault.ui.components.ScreenScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/onboarding_phrase_title"
+    app:largeTitle="true"
+    app:showBack="true"
+    app:stepIndex="2"
+    app:stepTotal="4">
+
+    <LinearLayout
+        android:id="@+id/progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        tools:visibility="gone">
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            app:indicatorColor="?attr/anxColorAccent"
+            app:indicatorSize="@dimen/progress_inline"
+            app:trackThickness="@dimen/progress_stroke" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/progress_words"
+            style="@style/Widget.AirNox.TextView.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_l"
+            android:layout_weight="1"
+            android:text="@string/onboarding_checking_entropy" />
+    </LinearLayout>
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/failed"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        app:noticeTone="danger" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/warning"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_phrase_warning"
+        android:visibility="gone"
+        app:leadingIcon="@drawable/ic_exclamation_circle"
+        app:noticeTone="warning"
+        tools:visibility="visible" />
+
+    <app.airnox.vault.ui.onboarding.WordGridView
+        android:id="@+id/words"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/written"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:text="@string/onboarding_phrase_written"
+        app:layout_slot="footer"
+        tools:visibility="visible" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/regenerate"
+        style="@style/Widget.AirNox.Button.LowEmphasis"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/space_m"
+        android:text="@string/onboarding_phrase_regenerate"
+        android:visibility="gone"
+        app:layout_slot="footer"
+        tools:visibility="visible" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/try_again"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/onboarding_try_again"
+        android:visibility="gone"
+        app:layout_slot="footer" />
+</app.airnox.vault.ui.components.ScreenScaffoldLayout>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One network on a wallet's chains: its badge, its name, and how many addresses the wallet holds there, or
+     "counting" while the store has not answered (never zero), or, for a family this device cannot derive, that it
+     cannot. No path and no family: they belong to an address, not to a network. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="@dimen/space_ml">
+
+    <app.airnox.vault.ui.components.NetworkBadgeView
+        android:id="@+id/badge"
+        android:layout_width="@dimen/network_badge_row"
+        android:layout_height="@dimen/network_badge_row" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_l"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.TitleS"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="Ethereum" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AirNox.Micro"
+            android:textColor="?attr/anxColorTextSecondary"
+            tools:text="@string/address_chains_counting" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/pending"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/address_chains_pending"
+            android:textAppearance="@style/TextAppearance.AirNox.Micro"
+            android:textColor="?attr/anxColorWarning"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="no"
+        android:text="@string/glyph_chevron_right"
+        android:textAppearance="@style/TextAppearance.AirNox.Title"
+        android:textColor="?attr/anxColorTextTertiary" />
+</LinearLayout>

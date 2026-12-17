@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding and adding a wallet (OnboardingFragment): the place of the one step shown. Each step is a screen of its
+     own (screen_onboarding_*), inflated when it opens and removed when it goes. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/onboarding_step"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/anxColorScreen" />
