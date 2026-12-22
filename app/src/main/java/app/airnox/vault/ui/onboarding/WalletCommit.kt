@@ -6,6 +6,8 @@ import app.airnox.vault.wallet.BiometricAuthException
 import app.airnox.vault.wallet.VaultSession
 import app.airnox.vault.wallet.isUserCancel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
 /** What a commit ended in, for the flow to show. A cancelled commit ends in none: it throws. */
 internal sealed interface CommitOutcome {
@@ -41,7 +43,7 @@ interface CommitDevice {
 }
 
 /** The onboarding's commit: derives the wallet id, refuses one the device holds, seals the seed and stores the
- * record. The password is wiped unless the vault session takes it over. */
+ * record. Nothing is stored after a cancellation. The password is wiped unless the vault session takes it over. */
 internal suspend fun commitWallet(
     draft: OnboardingDraft,
     device: CommitDevice,
@@ -69,6 +71,7 @@ internal suspend fun commitWallet(
         if (device.holds(walletId)) return CommitOutcome.Duplicate
         val sealed = device.seal(password, draft)
         frame = sealed
+        currentCoroutineContext().ensureActive()
         device.store(walletId, draft, sealed)
         if (owned != null) {
             VaultSession.open(owned)

@@ -37,7 +37,8 @@ this repository does not let you check or rebuild that part.
 - It signs transactions and messages on Ethereum and other EVM networks,
   Bitcoin, TRON, Solana, Sui and TON. For each request it decodes the bytes it
   is about to sign and shows what it found; what it cannot decode it says it
-  cannot. Of EIP-712 messages it signs only Permit and one-token Permit2.
+  cannot. A transaction it cannot decode is signed only after you tick a box
+  that says so. Of EIP-712 messages it signs only Permit and one-token Permit2.
 - It shows an address it derived itself, to compare with the one on the desktop.
 - It keeps a journal of what was signed, refused, paired and changed.
 
@@ -103,8 +104,8 @@ Releases page.
 
 | File | For |
 | --- | --- |
-| `airnox-vault-0.9.2.apk` | Android 9 and newer, 64-bit |
-| `airnox-vault-0.9.2-arm32.apk` | Android 9 and newer, 32-bit. We have not run this file on a phone yet. |
+| `airnox-vault-0.9.3.apk` | Android 9 and newer, 64-bit |
+| `airnox-vault-0.9.3-arm32.apk` | Android 9 and newer, 32-bit. We have not run this file on a device yet. |
 
 Both are signed with one certificate. Its SHA-256 is
 
@@ -112,21 +113,20 @@ Both are signed with one certificate. Its SHA-256 is
 B2:92:AF:D1:01:7E:C4:96:05:0E:28:2B:A7:0C:BC:84:41:CC:5A:7C:1F:12:62:56:28:13:60:E9:B6:91:4C:5F
 ```
 
-and `apksigner verify --print-certs airnox-vault-0.9.2.apk` prints it.
+and `apksigner verify --print-certs airnox-vault-0.9.3.apk` prints it.
 
 ### Comparing with our APK
 
 The native library in our APK is the file in this repository:
 
 ```sh
-unzip -p airnox-vault-0.9.2.apk lib/arm64-v8a/libairnox_vault.so | sha256sum
+unzip -p airnox-vault-0.9.3.apk lib/arm64-v8a/libairnox_vault.so | sha256sum
 sha256sum app/src/main/jniLibs/arm64-v8a/libairnox_vault.so
 ```
 
 `classes.dex` and some compiled XML files of your own build will differ from
-ours. This code was tidied for publication (shorter comments, one empty build
-variant less), and the compiler writes names, line numbers and keys that depend
-on that into its output.
+ours. The comments were shortened for publication, and the compiler writes line
+numbers, and keys that follow from them, into its output.
 
 ## Security
 

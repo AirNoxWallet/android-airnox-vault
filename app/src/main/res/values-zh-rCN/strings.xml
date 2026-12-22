@@ -376,6 +376,7 @@
     <string name="pairing_identity_unreadable">已配对，但本手机无法读回电脑身份信息。请在“设备”列表中共享钱包。</string>
     <string name="pairing_rejection_not_relayed">拒绝结果未能送达电脑，请在电脑端也取消本次配对。</string>
     <string name="pairing_desktop_already_removed">该电脑已被移除。</string>
+    <string name="pairing_wallet_already_removed">该钱包已被移除。</string>
     <string name="pairing_could_not_open">无法打开配对会话</string>
     <string name="pairing_link_open_no_roster_edit">当前存在已打开的电脑连接。请先结束或取消连接，再修改电脑的访问权限。</string>
     <string name="pairing_no_sas_readable">本手机无法读取核对码。请取消并重新配对。</string>
@@ -491,6 +492,7 @@
     <string name="session_accept">批准</string>
     <string name="session_decline">拒绝</string>
     <string name="session_acknowledge">我已阅读上述警告，仍要对此进行签名。</string>
+    <string name="session_acknowledge_unreadable">我已阅读上述警告，并了解本设备无法显示此请求的作用。</string>
     <string name="session_cannot_show_title">无法展示此请求</string>
     <string name="session_will_not_sign">本设备不会为无法完整展示的内容签名：<xliff:g id="reason" example="本设备未知的网络">%1$s</xliff:g>。</string>
     <string name="session_decline_it_here">请在此拒绝。若问题反复出现，请更新电脑端与本应用。</string>
@@ -519,9 +521,9 @@
     </plurals>
     <string name="session_message_not_text">此消息不是可读文本，因此仅显示其原始字节。仅在确认其来源时再签名。</string>
     <string name="help_signing_title">此页面显示的内容</string>
-    <string name="help_signing_body">此处所有内容均由本设备直接从待签名字节解析得出，绝不采信电脑端自行提供的描述。\n\n未收录在本设备已知可信代币精简列表中的代币会如实标注，这本身不构成警告。对于字节中未体现的信息（例如账户持有的代币种类），本设备会明确告知而非猜测，并避免显示可能误导交易含义的收款方或金额。\n\n出现必读警告时，“批准”按钮会保持禁用，直到您勾选下方确认框。永不过期的签名在其 nonce 账户状态推进前始终有效，数日后仍可被广播。</string>
+    <string name="help_signing_body">此处所有内容均由本设备直接从待签名字节解析得出，绝不采信电脑端自行提供的描述。\n\n未收录在本设备已验证代币精简列表中的代币会如实标注，这本身不构成警告。对于字节中未体现的信息（例如账户持有的代币种类），本设备会明确告知而非猜测，并避免显示可能误导交易含义的收款方或金额。\n\n出现必读警告时，“批准”按钮会保持禁用，直到您勾选下方确认框。永不过期的签名在其 nonce 账户状态推进前始终有效，数日后仍可被广播。</string>
     <string name="help_request_unreadable_title">无法展示请求时</string>
-    <string name="help_request_unreadable_body">本设备仅签名或确认能够为您完整展示的内容。对于无法解析或各部分不一致的请求，绝不提供“批准”选项。\n\n停止操作会立即通知电脑，避免电脑一直等待不会发出的回复。\n\n若反复出现此情况，很可能是电脑端与本应用版本不匹配，请同时更新两端。</string>
+    <string name="help_request_unreadable_body">对于无法为您展示的请求，或无法将各部分与每个签名对应的请求，本设备绝不签名或确认，也不提供“批准”选项。如果本设备暂无法解析某笔交易，或发送的交易并非正在签名的交易，会明确告知您，并且只有在您勾选确认后，“批准”才可用。能够展示但无法识别的调用，会连同相应警告一并显示。\n\n停止操作会立即通知电脑，避免电脑一直等待不会发出的回复。\n\n若反复出现此情况，很可能是电脑端与本应用版本不匹配，请同时更新两端。</string>
     <string name="session_no_meta_transaction">以上所有信息均由本设备直接从待签名字节解析得出。</string>
     <string name="session_no_meta_message">本设备无法获知电脑为何发起此请求。仅在确认是您本人在电脑端发起时才批准。</string>
     <string name="session_cannot_read_title">无法解析此请求</string>
@@ -779,6 +781,9 @@
     <string name="signing_row_memo">备注</string>
     <string name="signing_row_memo_hex">备注字节（十六进制）</string>
     <string name="signing_row_amount">金额</string>
+    <string name="signing_amount_unlimited">不设上限</string>
+    <string name="signing_amount_unlimited_named"><xliff:g id="token" example="USDC">%1$s</xliff:g> 不设上限</string>
+    <string name="signing_row_exact_amount">精确金额</string>
     <string name="signing_row_spender">被授权方</string>
     <string name="signing_row_to">收款方</string>
     <string name="signing_row_to_token_account">收款方（代币账户）</string>
@@ -816,10 +821,10 @@
     <string name="signing_item_unreadable_described_above">此签名涵盖其中一项输入。整笔交易的详情见上方。</string>
     <string name="signing_item_unreadable">本设备暂无法解析 <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> 交易。仅在确认是您本人在电脑端发起时才批准。</string>
     <string name="signing_tx_checked">收款方、金额与手续费均直接读取自该交易，且每一份签名都精确对应此交易。</string>
-    <string name="signing_finding_known_good_contract">此合约位于本设备的已知可信代币列表中：<xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>。</string>
-    <string name="signing_finding_known_good_coin_type">此代币类型位于本设备的已知可信代币列表中：<xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>。</string>
-    <string name="signing_finding_unverified_contract">合约 <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 不在本设备的已知代币精简列表中。这本身不构成警告。</string>
-    <string name="signing_finding_unverified_coin_type">代币类型 <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> 不在本设备的已知代币精简列表中。这本身不构成警告。</string>
+    <string name="signing_finding_known_good_contract">此合约位于本设备的已验证代币列表中：<xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="signing_finding_known_good_coin_type">此代币类型位于本设备的已验证代币列表中：<xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g></string>
+    <string name="signing_finding_unverified_contract">合约 <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 不在本设备的已验证代币精简列表中。这本身不构成警告。</string>
+    <string name="signing_finding_unverified_coin_type">代币类型 <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> 不在本设备的已验证代币精简列表中。这本身不构成警告。</string>
     <string name="signing_finding_allowance">此操作不会立即转移代币，而是授予 <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 持续代您转出代币的权限，直至您主动撤销。</string>
     <string name="signing_finding_allowance_revoked">此操作不会转移代币，而是将 <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 的代币授权额度归零，使其不再能代您转出代币。</string>
     <string name="signing_finding_allowance_zero">此操作不会转移代币。它将 <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> 的额度设为 0，本设备无法判断这是否会终止其授权。</string>

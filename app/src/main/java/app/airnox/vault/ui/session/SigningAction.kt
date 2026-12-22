@@ -184,7 +184,7 @@ enum class ZeroAllowance { NONE, REVOKES, UNSURE }
 // An allowance item of exactly zero, unbounded by no finding, that moves no base coin: it only takes a right away.
 internal fun ScreenedOperation.zeroAllowance(chainKey: String): ZeroAllowance {
     val zero = kind == OperationKind.ALLOWANCE && amountUnit == AmountUnit.TOKEN && isDigits(amount) && amount.all { it == '0' } &&
-        !unbounded(this) && isDigits(nativeValue) && nativeValue.all { it == '0' }
+        !unlimited(this) && isDigits(nativeValue) && nativeValue.all { it == '0' }
     return when {
         !zero -> ZeroAllowance.NONE
         // Solana's approve sets the delegated amount, so zero leaves the delegate nothing. An EVM or TRON zero
@@ -201,7 +201,7 @@ internal fun ScreenedOperation.zeroAllowanceOf(finding: Finding, chainKey: Strin
 // An unbounded allowance, or one of a stated amount above zero. With neither, the bytes do not say (a
 // setApprovalForAll that withdraws names no amount, like some grants).
 private fun grants(op: ScreenedOperation): Boolean =
-    unbounded(op) || (op.amountUnit == AmountUnit.TOKEN && isDigits(op.amount) && op.amount.any { it != '0' })
+    unlimited(op) || (op.amountUnit == AmountUnit.TOKEN && isDigits(op.amount) && op.amount.any { it != '0' })
 
 /** How far one finding lifts the risk: not at all for a code that a plain send or a revocation carries; to HIGH
  * for one that drains with nothing leaving at signing time; to UNKNOWN for every other, a code added later
@@ -213,7 +213,9 @@ internal fun liftOf(finding: Finding): SigningRisk = when (finding.code) {
     else -> SigningRisk.UNKNOWN
 }
 
-private fun unbounded(op: ScreenedOperation): Boolean = op.findings.any { it.code == Code.UNLIMITED_ALLOWANCE }
+/** Whether the device found [op] an allowance with no upper limit. The finding is the one rule: the threshold is the
+ * core's, per standard, and no screen compares the figure itself. */
+internal fun unlimited(op: ScreenedOperation): Boolean = op.findings.any { it.code == Code.UNLIMITED_ALLOWANCE }
 
 private fun isDigits(s: String): Boolean = s.isNotEmpty() && s.all { it in '0'..'9' }
 
@@ -228,7 +230,7 @@ private fun tokenStandardOf(chainKey: String): Int? = when {
 private const val EIP191_KIND = "eip191"
 private const val EIP1559_TYPE = 0x02
 private const val EIP2930_TYPE = 0x01
-private const val EVM_PREFIX = "nt:evm:"
+internal const val EVM_PREFIX = "nt:evm:"
 private const val TRON_PREFIX = "nt:tron:"
 private const val SOLANA_PREFIX = "nt:solana:"
 private const val TON_PREFIX = "nt:ton:"

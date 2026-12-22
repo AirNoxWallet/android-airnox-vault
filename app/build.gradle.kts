@@ -1,4 +1,5 @@
 import groovy.json.JsonSlurper
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     alias(libs.plugins.android.application)
@@ -135,8 +136,8 @@ android {
         minSdk = 28
         targetSdk = 35
         // major * 10000 + minor * 100 + patch of versionName
-        versionCode = 902
-        versionName = "0.9.2"
+        versionCode = 903
+        versionName = "0.9.3"
         vectorDrawables { useSupportLibrary = true }
 
         // Two APKs: arm64-v8a with x86_64 by default, the 32-bit one with -PvaultAbi=armeabi-v7a.
@@ -174,6 +175,12 @@ android {
     packaging {
         jniLibs.keepDebugSymbols += "**/*.so"
     }
+}
+
+// Kotlin writes the module's name into the names of internal functions: one name, "vault", for every variant. The test
+// compilations keep their own.
+tasks.withType<KotlinCompile>().matching { "Test" !in it.name }.configureEach {
+    compilerOptions.moduleName.set("vault")
 }
 
 dependencies {

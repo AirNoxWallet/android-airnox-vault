@@ -82,7 +82,7 @@ class OnboardingDraft {
         password = typed
     }
 
-    /** Wipe the password, drop the phrase and the passphrase: the wallet is sealed, and the draft holds none of them. */
+    /** Wipe the password, drop the phrase and the passphrase: the wallet is sealed, or the flow was left. */
     fun wipeSecrets() {
         passwordTyped(CharArray(0))
         mnemonic = emptyList()

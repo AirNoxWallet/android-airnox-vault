@@ -2,6 +2,7 @@ package app.airnox.vault.ui.session
 
 import androidx.annotation.StringRes
 import app.airnox.vault.R
+import app.airnox.vault.chain.TokenName
 import app.airnox.vault.chain.TokenNames
 import app.airnox.vault.text.ProtocolText
 import app.airnox.vault.text.UiMessage
@@ -38,15 +39,16 @@ internal data class AmountReading(
     val approx: Boolean = false,
 )
 
-/** Reads [raw], an amount of [unit] (NATIVE or TOKEN; null for any other) on [chainKey]'s network.
- * [statedDecimals] is the scale the signed bytes state, -1 for none; [token] the contract or mint the amount is
- * counted in ([amountTokenOf]), null for none. */
+/** Reads [raw], an amount of [unit] (NATIVE or TOKEN; null for any other) on [chainKey]'s network. [statedDecimals] is
+ * the scale the signed bytes state, -1 for none; [token] the contract or mint the amount is counted in
+ * ([amountTokenOf]), null for none, and never named when it is a Permit2 contract. [nameOf] is the verified list. */
 internal fun readAmount(
     chainKey: String,
     unit: AmountUnit,
     raw: String,
     statedDecimals: Int = -1,
     token: String? = null,
+    nameOf: (String, String) -> TokenName? = TokenNames::of,
 ): AmountReading? {
     if (unit != AmountUnit.NATIVE && unit != AmountUnit.TOKEN) return null
     if (raw.isEmpty() || !raw.all { it in '0'..'9' }) return AmountReading(raw, null, null, null)
@@ -54,7 +56,8 @@ internal fun readAmount(
         val coin = coinUnitOf(chainKey) ?: return AmountReading(raw, null, null, null)
         return AmountReading(raw, scaled(raw, coin.first), DeviceChains.tickerOf(chainKey), coin.second)
     }
-    val verified = token?.let { TokenNames.of(chainKey, it) }?.takeIf { statedDecimals < 0 || statedDecimals == it.decimals }
+    val verified = token?.takeUnless { isPermit2(it) }?.let { nameOf(chainKey, it) }
+        ?.takeIf { statedDecimals < 0 || statedDecimals == it.decimals }
     return when {
         verified != null -> AmountReading(raw, scaled(raw, verified.decimals), verified.symbol, RawUnit.SMALLEST)
         statedDecimals >= 0 -> AmountReading(raw, scaled(raw, statedDecimals), null, RawUnit.SMALLEST)
@@ -62,8 +65,18 @@ internal fun readAmount(
     }
 }
 
+/** The Permit2 contracts the core names, in lower case: the canonical one, PancakeSwap's and Mantle's. */
+private val PERMIT2_CONTRACTS = setOf(
+    "0x000000000022d473030f116ddee9f6b43ac78ba3",
+    "0x31c2f6fcff4f8759b3bd5bf0e1084a055615c768",
+    "0x5d6b0f5335ec95cd2ab7e52f2a0750dd86502435",
+)
+
+/** Whether [contract] is a Permit2 contract, in any case. */
+private fun isPermit2(contract: String): Boolean = contract.lowercase() in PERMIT2_CONTRACTS
+
 /** Whether a token amount of [kind] is counted in the operation's counterparty: true for a token transfer and an
- * allowance. */
+ * allowance. A Permit2 call counts its token argument instead, so [readAmount] never names its amount. */
 internal fun countsInCounterparty(kind: OperationKind): Boolean =
     kind == OperationKind.TOKEN_TRANSFER || kind == OperationKind.ALLOWANCE
 
@@ -103,6 +116,28 @@ internal fun AmountReading.line(): UiMessage = when {
     figure != null && unit != null -> UiMessage.of(unit.line, head(), ProtocolText.of(raw))
     unit == RawUnit.SMALLEST -> UiMessage.of(R.string.signing_amount_token_unscaled, ProtocolText.of(raw))
     else -> head()
+}
+
+/** What an Amount row says ([amount]), and the raw figure under it when the row does not carry it ([exact]), else null. */
+internal data class AmountRows(val amount: UiMessage, val exact: UiMessage? = null)
+
+/** The Amount of [op] on [chainKey]'s network, as [readAmount] reads it, with the raw figure beside every scaled one but
+ * an EVM coin's. An [unlimited] allowance says that instead of a figure, with the token's verified name if it has one,
+ * and its raw figure goes whole to [AmountRows.exact]. Null with no amount. */
+internal fun amountRows(op: ScreenedOperation, chainKey: String): AmountRows? {
+    // A send of everything: the transaction names no figure, the chain takes the fee out of what goes.
+    if (op.amountUnit == AmountUnit.NATIVE_ALL) return AmountRows(UiMessage.of(R.string.signing_amount_native_all))
+    val reading = readAmount(chainKey, op.amountUnit, op.amount, op.amountDecimals, amountTokenOf(op)) ?: return null
+    if (op.kind == OperationKind.ALLOWANCE && op.amountUnit == AmountUnit.TOKEN && unlimited(op)) {
+        val amount = if (reading.name == null) {
+            UiMessage.of(R.string.signing_amount_unlimited)
+        } else {
+            UiMessage.of(R.string.signing_amount_unlimited_named, ProtocolText.of(reading.name))
+        }
+        return AmountRows(amount, reading.rawLine() ?: reading.line())
+    }
+    val wei = op.amountUnit == AmountUnit.NATIVE && chainKey.startsWith(EVM_PREFIX) && reading.figure != null
+    return AmountRows(if (wei) reading.head() else reading.line())
 }
 
 /** The raw figure with its unit ("12500000 smallest units"), under a scaled [head]; null when [head] is the raw figure. */

@@ -384,6 +384,7 @@
     <string name="pairing_identity_unreadable">Eşleştirildi ancak bu telefon bilgisayarın kimliğini geri okuyamadı. Cüzdanları Cihazlar listesinden paylaşın.</string>
     <string name="pairing_rejection_not_relayed">Reddetme bilgisi bilgisayara ulaşamadı. Eşleştirmeyi bilgisayarda da iptal edin.</string>
     <string name="pairing_desktop_already_removed">Bu bilgisayar zaten kaldırılmış.</string>
+    <string name="pairing_wallet_already_removed">Bu cüzdan zaten kaldırılmış.</string>
     <string name="pairing_could_not_open">eşleştirme oturumu açılamadı</string>
     <string name="pairing_link_open_no_roster_edit">Bir bilgisayarla bağlantı açık. Bir bilgisayarın görebileceği cüzdanları değiştirmeden önce oturumu tamamlayın veya iptal edin.</string>
     <string name="pairing_no_sas_readable">Bu telefon karşılaştırma kodunu okuyamadı. İptal edip yeniden eşleştirin.</string>
@@ -500,6 +501,7 @@
     <string name="session_accept">Kabul et</string>
     <string name="session_decline">Reddet</string>
     <string name="session_acknowledge">Yukarıdaki uyarıları okudum ve yine de bunu imzalamak istiyorum.</string>
+    <string name="session_acknowledge_unreadable">Yukarıdaki uyarıları okudum ve bu cihazın bu isteğin ne yaptığını gösteremediğini anlıyorum.</string>
     <string name="session_cannot_show_title">Bu istek gösterilemiyor</string>
     <string name="session_will_not_sign">Bu cihaz size gösteremediği bir şeyi imzalamaz: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
     <string name="session_decline_it_here">Buradan reddedin. Sorun sürerse bilgisayarı ve bu uygulamayı güncelleyin.</string>
@@ -529,11 +531,11 @@
     </plurals>
     <string name="session_message_not_text">Bu mesaj okunabilir metin değil; bu nedenle yalnızca baytları gösteriliyor. Yalnızca onu neyin ürettiğini biliyorsanız imzalayın.</string>
     <string name="help_signing_title">Bu ekran neyi gösterir</string>
-    <string name="help_signing_body">Buradaki her şey, bu cihazın imzalayacağı baytlardan doğrudan kendi içinde çıkarılmıştır: bilgisayarın istek için gönderdiği açıklama asla gösterilmez.\n\nCihazın bilinen güvenli token’lar kısa listesinde yer almayan bir token bu şekilde belirtilir; bu durum tek başına bir uyarı değildir. Baytların göstermediği bir bilgi olduğunda (örneğin bir hesabın tuttuğu token) cihaz tahmin yürütmek yerine bunu açıkça belirtir ve yanlış bir işlemi anlatabilecek bir alıcıyı ya da tutarı göstermez.\n\nOkumanız gereken bir uyarı, altındaki kutuyu işaretleyene kadar “Kabul et” düğmesini kapalı tutar. Süresi hiç dolmayan bir imza, nonce hesabı ilerleyene kadar geçerli kalır; bu yüzden günler sonra bile gönderilebilir.</string>
+    <string name="help_signing_body">Buradaki her şey, bu cihazın imzalayacağı baytlardan doğrudan kendi içinde çıkarılmıştır: bilgisayarın istek için gönderdiği açıklama asla gösterilmez.\n\nCihazın doğrulanmış token’lar kısa listesinde yer almayan bir token bu şekilde belirtilir; bu durum tek başına bir uyarı değildir. Baytların göstermediği bir bilgi olduğunda (örneğin bir hesabın tuttuğu token) cihaz tahmin yürütmek yerine bunu açıkça belirtir ve yanlış bir işlemi anlatabilecek bir alıcıyı ya da tutarı göstermez.\n\nOkumanız gereken bir uyarı, altındaki kutuyu işaretleyene kadar “Kabul et” düğmesini kapalı tutar. Süresi hiç dolmayan bir imza, nonce hesabı ilerleyene kadar geçerli kalır; bu yüzden günler sonra bile gönderilebilir.</string>
     <string name="help_request_unreadable_title">Bir istek gösterilemediğinde</string>
-    <string name="help_request_unreadable_body">Bu cihaz yalnızca size eksiksiz gösterebildiği istekleri imzalar veya onaylar. Okuyamadığı ya da parçaları birbiriyle uyuşmayan bir istekte “Kabul et” seçeneği hiç sunulmaz.\n\nDurdurmak bilgisayara anında haber verir; böylece gelmeyecek bir yanıtı beklemez.\n\nBu durum tekrarlanıyorsa bilgisayar ve bu uygulama büyük olasılıkla birbiriyle uyumsuz sürümlerdedir: her ikisini de güncelleyin.</string>
+    <string name="help_request_unreadable_body">Bu cihaz, size gösteremediği ya da parçalarını her imzayla eşleştiremediği bir isteği asla imzalamaz veya onaylamaz: böyle bir istekte “Kabul et” seçeneği hiç sunulmaz. Bir işlemi henüz okuyamıyorsa ya da gönderilen işlem imzalanan işlem değilse bunu size söyler ve “Kabul et”, kutuyu işaretleyene kadar etkin olmaz. Gösterebildiği ama tanımadığı bir çağrı, uyarısıyla birlikte gösterilir.\n\nDurdurmak bilgisayara anında haber verir; böylece gelmeyecek bir yanıtı beklemez.\n\nBu durum tekrarlanıyorsa bilgisayar ve bu uygulama büyük olasılıkla birbiriyle uyumsuz sürümlerdedir: her ikisini de güncelleyin.</string>
     <string name="session_no_meta_transaction">Yukarıdaki her şey, bu cihazın imzalayacağı baytlardan doğrudan kendi içinde çıkarıldı.</string>
-    <string name="session_no_meta_message">Bu cihaz bilgisayarın bunu neden istediğini gösteremiyor. Yalnızca bu işlemi bilgisayarda siz başlattıysanız onaylayın.</string>
+    <string name="session_no_meta_message">Bu cihaz bilgisayarın bunu neden istediğini gösteremiyor. Yalnızca bu işlemi bilgisayarda siz başlattıysanız kabul edin.</string>
     <string name="session_cannot_read_title">Bu istek okunamıyor</string>
     <string name="session_tell_and_stop">Bilgisayara bildir ve durdur</string>
     <string name="session_cannot_read_body">Bilgisayar, bu cihazdan okuyamadığı bir şeyi imzalamasını istiyor: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>.</string>
@@ -793,6 +795,9 @@
     <string name="signing_row_memo">Not</string>
     <string name="signing_row_memo_hex">Not baytları (hex)</string>
     <string name="signing_row_amount">Tutar</string>
+    <string name="signing_amount_unlimited">Sınırsız</string>
+    <string name="signing_amount_unlimited_named">Sınırsız <xliff:g id="token" example="USDC">%1$s</xliff:g></string>
+    <string name="signing_row_exact_amount">Tam tutar</string>
     <string name="signing_row_spender">Yetkili adres</string>
     <string name="signing_row_to">Alıcı</string>
     <string name="signing_row_to_token_account">Alıcı (token hesabı)</string>
@@ -828,12 +833,12 @@
     <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
     <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> en küçük birim</string>
     <string name="signing_item_unreadable_described_above">Bu imza tek bir girdiyi kapsar. İşlemin tamamının ne yaptığı yukarıda gösterilmiştir.</string>
-    <string name="signing_item_unreadable">Bu cihaz henüz <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> işlemlerini okuyamıyor. Yalnızca bunu bilgisayarda siz başlattıysanız onaylayın.</string>
+    <string name="signing_item_unreadable">Bu cihaz henüz <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> işlemlerini okuyamıyor. Yalnızca bunu bilgisayarda siz başlattıysanız kabul edin.</string>
     <string name="signing_tx_checked">Alıcılar, tutarlar ve işlem ücreti işlemden okundu ve her imza tam olarak bunu kapsıyor.</string>
-    <string name="signing_finding_known_good_contract">Bu sözleşme, bu cihazın bilinen güvenli token’lar listesinde yer alıyor: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
-    <string name="signing_finding_known_good_coin_type">Bu coin türü, bu cihazın bilinen güvenli token’lar listesinde yer alıyor: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
-    <string name="signing_finding_unverified_contract"><xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> sözleşmesi, bu cihazın bilinen token’lar kısa listesinde yer almıyor. Bu durum tek başına bir uyarı değildir.</string>
-    <string name="signing_finding_unverified_coin_type"><xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> coin türü, bu cihazın bilinen token’lar kısa listesinde yer almıyor. Bu durum tek başına bir uyarı değildir.</string>
+    <string name="signing_finding_known_good_contract">Bu sözleşme, bu cihazın doğrulanmış token’lar listesinde yer alıyor: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="signing_finding_known_good_coin_type">Bu coin türü, bu cihazın doğrulanmış token’lar listesinde yer alıyor: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g></string>
+    <string name="signing_finding_unverified_contract"><xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> sözleşmesi, bu cihazın doğrulanmış token’lar kısa listesinde yer almıyor. Bu durum tek başına bir uyarı değildir.</string>
+    <string name="signing_finding_unverified_coin_type"><xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> coin türü, bu cihazın doğrulanmış token’lar kısa listesinde yer almıyor. Bu durum tek başına bir uyarı değildir.</string>
     <string name="signing_finding_allowance">Bu işlem token taşımaz. <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> adresine token’larınızı sizin adınıza taşıma konusunda süresiz yetki verir; siz iptal edene kadar bu yetki geçerli kalır.</string>
     <string name="signing_finding_allowance_revoked">Bu işlem token taşımaz. <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> adresinin harcama iznini sıfırlar; böylece artık token’larınızı sizin adınıza taşıyamaz.</string>
     <string name="signing_finding_allowance_zero">Bu işlem token taşımaz. <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> adresi için sıfır tutar belirtir ve bu cihaz bunun harcama iznini sonlandırıp sonlandırmadığını bilemez.</string>
@@ -850,7 +855,7 @@
         <item quantity="one">Bu işlem <xliff:g id="count" example="21">%1$s</xliff:g> ayrı noktada değer taşıyor; bu nedenle tek bir tutar veya alıcı gösterilmiyor.</item>
         <item quantity="other">Bu işlem <xliff:g id="count" example="3">%1$s</xliff:g> ayrı noktada değer taşıyor; bu nedenle tek bir tutar veya alıcı gösterilmiyor.</item>
     </plurals>
-    <string name="signing_finding_transaction_not_supplied">Bilgisayar yalnızca imzalanacak parçaları gönderdi, işlemin kendisini göndermedi. Yalnızca bunu bilgisayarda siz başlattıysanız onaylayın.</string>
+    <string name="signing_finding_transaction_not_supplied">Bilgisayar yalnızca imzalanacak parçaları gönderdi, işlemin kendisini göndermedi. Yalnızca bunu bilgisayarda siz başlattıysanız kabul edin.</string>
     <string name="signing_finding_transaction_not_bound">Gönderilen işlem, imzalamanız istenen işlem değil. Neden farklı olduklarını tam olarak bilmiyorsanız reddedin.</string>
     <string name="signing_finding_text_may_call">Bu işlem yukarıdaki metni hesaba gönderir. O hesap kod çalıştırıyorsa metin bir çağrıya dönüşür — bu cihaz hangisi olduğunu kontrol edemez.</string>
     <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> bir sistem adresidir: oraya gönderilen değer kaybolur, mahsur kalır veya yönlendirilir.</string>

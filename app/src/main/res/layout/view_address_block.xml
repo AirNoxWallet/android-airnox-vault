@@ -2,6 +2,7 @@
 <!-- AddressBlockView's parts: the label, when there is one, then the hh picture at the start and the address in groups,
      both from the top. -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     tools:orientation="vertical"
     tools:parentTag="android.widget.LinearLayout">
@@ -27,7 +28,8 @@
             android:id="@+id/address_picture"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="top" />
+            android:layout_gravity="top"
+            app:picturePlate="@drawable/bg_hash_plate" />
 
         <app.airnox.vault.ui.components.AddressSegmentsView
             android:id="@+id/address_segments"

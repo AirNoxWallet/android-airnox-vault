@@ -10,18 +10,18 @@
     <color name="accent_selected">#FF2A5FD0</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- The light half. -->
+    <!-- The light half. PaletteContrastTest measures its text and icon colours against what they stand on. -->
     <color name="light_bg_screen">#FFF5F6F9</color>
     <color name="light_surface">#FFFFFFFF</color>
     <color name="light_border">#FFE3E6EE</color>
     <color name="light_divider">#FFEEF0F5</color>
     <color name="light_text_primary">#FF14161C</color>
     <color name="light_text_secondary">#FF5A6273</color>
-    <color name="light_text_tertiary">#FF9097A6</color>
-    <color name="light_success">#FF12A572</color>
-    <color name="light_warning">#FFB26A00</color>
-    <color name="light_danger">#FFE23B30</color>
-    <color name="light_accent_text">#FF2F6FE8</color>
+    <color name="light_text_tertiary">#FF697183</color>
+    <color name="light_success">#FF0E8159</color>
+    <color name="light_warning">#FF8E5400</color>
+    <color name="light_danger">#FFD92A1E</color>
+    <color name="light_accent_text">#FF195EE0</color>
 
     <!-- The dark half. -->
     <color name="dark_bg_screen">#FF0D0E12</color>
@@ -62,6 +62,9 @@
     <color name="role_surface">@color/light_surface</color>
     <!-- The light half has no second surface tone, as in lightAirNoxColors. -->
     <color name="role_surface_alt">@color/light_surface</color>
+    <!-- What an address's picture stands on: nothing in the light half; in the dark half the screen's own tone, where the
+         picture's darkest inks still read on a card. -->
+    <color name="role_hash_plate">@android:color/transparent</color>
     <color name="role_border">@color/light_border</color>
     <color name="role_divider">@color/light_divider</color>
     <color name="role_text_primary">@color/light_text_primary</color>

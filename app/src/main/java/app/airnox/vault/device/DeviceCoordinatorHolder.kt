@@ -31,13 +31,17 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
     private val mutex = Mutex()
 
     /** Where a landed write that changed who may ask this phone, or for which wallet, is recorded with who made
-     * it: the person ([forgetPeer], [setPeerBindings]) or the desktop ([removePeer], [unbindWallet]). */
+     * it: the person ([forgetPeer], [changeGrant]) or the desktop ([removePeer], [unbindWallet]). */
     @Volatile
     internal var journal: () -> JournalSink? = { ActionJournals.journal }
 
     /** A wallet's name now, for an entry that names it; a test puts its own here. */
     @Volatile
     internal var walletName: (String) -> String? = { id -> WalletStore.walletsState.value.find { it.id == id }?.name }
+
+    /** The wallets a grant may name now; a test puts its own here. */
+    @Volatile
+    internal var heldWallets: () -> Set<String> = WalletStore::staying
 
     // The record holding [static] before a write changes it, or null when the roster cannot say.
     private fun peerBefore(c: DeviceCoordinator, static: ByteArray): NativePeerStore.Peer? =
@@ -224,11 +228,10 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
         require().pairedPeers() // throws when unattached or locked — never an empty stand-in
     }
 
-    override suspend fun setPeerBindings(
+    override suspend fun changeGrant(
         connectedStatic: ByteArray,
-        boundWallets: Set<String>,
-        proAllowed: Boolean,
-    ): Boolean = withContext(NonCancellable) {
+        change: GrantChange,
+    ): Set<String>? = withContext(NonCancellable) {
         // NON-CANCELLABLE, wait included, for the reason [recordPairedPeer] states: a Compose scope cancelling here
         // would unwind as an ordinary CancellationException — no throw the caller reports, no log — and the user
         // would be left looking at a grant that never reached disk.
@@ -236,21 +239,33 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
             withContext(Dispatchers.Default) {
                 val c = require()
                 val before = peerBefore(c, connectedStatic)
-                c.setPeerBindings(connectedStatic, boundWallets, proAllowed).also { landed ->
-                    if (!landed) return@also
+                // Read under [mutex], which a delete's grant drop takes too: a wallet on its way out is refused here or
+                // dropped by that drop, so no order of the two leaves it shared.
+                c.changeGrant(connectedStatic, change, heldWallets()).also { now ->
+                    if (now == null) return@also
                     rosterWritten()
                     // The grant's diff, one entry per wallet; a grant that could not be read before records nothing.
                     val was = before ?: return@also
                     runCatching {
                         ActionRecords.bindingsChanged(
                             System.currentTimeMillis(), SapFingerprint.of(connectedStatic), was.name, was.boundWallets,
-                            boundWallets, walletName,
+                            now, walletName,
                         )
                     }.getOrDefault(emptyList()).forEach { r -> recordQuietly(journal) { r } }
                 }
             }
         }
     }
+
+    override suspend fun setProAllowed(connectedStatic: ByteArray, allowed: Boolean): Boolean =
+        withContext(NonCancellable) {
+            // Non-cancellable, wait included, like a grant.
+            mutex.withLock {
+                withContext(Dispatchers.Default) {
+                    require().setProAllowed(connectedStatic, allowed).also { landed -> if (landed) rosterWritten() }
+                }
+            }
+        }
 
     override suspend fun forgetPeer(connectedStatic: ByteArray): Boolean = withContext(NonCancellable) {
         // Non-cancellable, wait included, for the same reason as a grant, and more so: a half-dropped revocation

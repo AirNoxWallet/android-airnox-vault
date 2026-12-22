@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Paint
+import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.view.View
 import androidx.annotation.VisibleForTesting
@@ -17,8 +18,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
-/** An address's picture, rendered off the main thread. A null [input] draws nothing, and a picture from a previous
- * input never shows, not even for a frame. */
+/** An address's picture, rendered off the main thread, over the `app:picturePlate` when one is set. A null [input]
+ * draws nothing, and a picture from a previous input never shows, not even for a frame. */
 class HashImageView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
@@ -29,6 +30,7 @@ class HashImageView @JvmOverloads constructor(
 
     private val sidePx = resources.getDimensionPixelSize(R.dimen.hash_side)
         .coerceIn(HumanHashPicture.MIN_SIZE_PX, HumanHashPicture.MAX_SIZE_PX)
+    private val plate: Drawable?
     private val paint = Paint().apply { isFilterBitmap = false }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private var rendering: Job? = null
@@ -51,6 +53,12 @@ class HashImageView @JvmOverloads constructor(
     val shownTag: String? get() = rendered?.tag
 
     init {
+        val a = context.obtainStyledAttributes(attrs, R.styleable.HashImageView)
+        try {
+            plate = a.getDrawable(R.styleable.HashImageView_picturePlate)
+        } finally {
+            a.recycle()
+        }
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_YES
     }
 
@@ -79,6 +87,10 @@ class HashImageView @JvmOverloads constructor(
         val shown = rendered?.bitmap ?: return
         val left = maxOf(0, (width - shown.width) / 2)
         val top = maxOf(0, (height - shown.height) / 2)
+        plate?.run {
+            setBounds(left, top, left + shown.width, top + shown.height)
+            draw(canvas)
+        }
         canvas.drawBitmap(shown, left.toFloat(), top.toFloat(), paint)
     }
 

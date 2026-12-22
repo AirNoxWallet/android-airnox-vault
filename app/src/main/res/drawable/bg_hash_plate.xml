@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The plate an address's picture stands on, drawn in the dark half only; its corners stay under the picture's frame. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/role_hash_plate" />
+    <corners android:radius="@dimen/radius_card" />
+</shape>

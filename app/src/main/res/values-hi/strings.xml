@@ -384,6 +384,7 @@
     <string name="pairing_identity_unreadable">पेयर हो गया, लेकिन यह फ़ोन कंप्यूटर की पहचान वापस नहीं पढ़ सका। ‘डिवाइस’ सूची से वॉलेट साझा करें।</string>
     <string name="pairing_rejection_not_relayed">अस्वीकृति कंप्यूटर तक नहीं पहुँच सकी। वहाँ भी पेयरिंग रद्द कर दें।</string>
     <string name="pairing_desktop_already_removed">वह कंप्यूटर पहले ही हटाया जा चुका है।</string>
+    <string name="pairing_wallet_already_removed">वह वॉलेट पहले ही हटाया जा चुका है।</string>
     <string name="pairing_could_not_open">पेयरिंग सत्र नहीं खोला जा सका</string>
     <string name="pairing_link_open_no_roster_edit">किसी कंप्यूटर के साथ लिंक खुला है। कोई कंप्यूटर क्या देख सकता है, यह बदलने से पहले उसे पूरा करें या रद्द करें।</string>
     <string name="pairing_no_sas_readable">यह फ़ोन मिलान कोड नहीं पढ़ सका। रद्द करें और फिर से पेयर करें।</string>
@@ -500,6 +501,7 @@
     <string name="session_accept">स्वीकार करें</string>
     <string name="session_decline">अस्वीकार करें</string>
     <string name="session_acknowledge">मैंने ऊपर दी गई चेतावनियाँ पढ़ ली हैं और मैं फिर भी इस पर हस्ताक्षर करना चाहता हूँ।</string>
+    <string name="session_acknowledge_unreadable">मैंने ऊपर दी गई चेतावनियाँ पढ़ ली हैं और मैं समझता हूँ कि यह डिवाइस नहीं दिखा सकता कि यह अनुरोध क्या करता है।</string>
     <string name="session_cannot_show_title">यह अनुरोध नहीं दिखाया जा सकता</string>
     <string name="session_will_not_sign">यह डिवाइस उस चीज़ पर हस्ताक्षर नहीं करेगा जिसे वह आपको दिखा नहीं सकता: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>।</string>
     <string name="session_decline_it_here">इसे यहीं अस्वीकार करें। यदि यह बार-बार होता है, तो कंप्यूटर और इस ऐप दोनों को अपडेट करें।</string>
@@ -529,11 +531,11 @@
     </plurals>
     <string name="session_message_not_text">यह संदेश पढ़ने योग्य टेक्स्ट नहीं है, इसलिए केवल इसके बाइट्स दिखाए गए हैं। तभी हस्ताक्षर करें जब आप जानते हों कि इसे किसने बनाया है।</string>
     <string name="help_signing_title">यह स्क्रीन क्या दिखाती है</string>
-    <string name="help_signing_body">यहाँ दिखाई गई हर जानकारी इस डिवाइस ने स्वयं उन बाइट्स से निकाली है जिन पर यह हस्ताक्षर करेगा: यह कभी भी अनुरोध का कंप्यूटर द्वारा भेजा गया विवरण नहीं दिखाता।\n\nजो टोकन इस डिवाइस की ज्ञात-विश्वसनीय टोकन सूची में नहीं है, उसे वैसा ही दिखाया जाता है, और केवल इतना होना कोई चेतावनी नहीं है। जहाँ बाइट्स में कोई जानकारी न हो—जैसे किसी खाते में कौन-सा टोकन है—वहाँ डिवाइस अनुमान लगाने के बजाय साफ़ बताता है, और ऐसा प्राप्तकर्ता या राशि नहीं दिखाता जो गलत लेन-देन दर्शाए।\n\nजिसे पढ़ना ज़रूरी हो, ऐसी चेतावनी के नीचे बॉक्स पर टिक करने तक ‘स्वीकार करें’ बंद रहता है। जो हस्ताक्षर कभी समाप्त नहीं होता, वह तब तक मान्य रहता है जब तक उसका नॉन्स खाता आगे न बढ़ जाए, इसलिए इसे कई दिन बाद भी भेजा जा सकता है।</string>
+    <string name="help_signing_body">यहाँ दिखाई गई हर जानकारी इस डिवाइस ने स्वयं उन बाइट्स से निकाली है जिन पर यह हस्ताक्षर करेगा: यह कभी भी अनुरोध का कंप्यूटर द्वारा भेजा गया विवरण नहीं दिखाता।\n\nजो टोकन इस डिवाइस की सत्यापित टोकन सूची में नहीं है, उसे वैसा ही दिखाया जाता है, और केवल इतना होना कोई चेतावनी नहीं है। जहाँ बाइट्स में कोई जानकारी न हो—जैसे किसी खाते में कौन-सा टोकन है—वहाँ डिवाइस अनुमान लगाने के बजाय साफ़ बताता है, और ऐसा प्राप्तकर्ता या राशि नहीं दिखाता जो गलत लेन-देन दर्शाए।\n\nजिसे पढ़ना ज़रूरी हो, ऐसी चेतावनी के नीचे बॉक्स पर टिक करने तक ‘स्वीकार करें’ बंद रहता है। जो हस्ताक्षर कभी समाप्त नहीं होता, वह तब तक मान्य रहता है जब तक उसका नॉन्स खाता आगे न बढ़ जाए, इसलिए इसे कई दिन बाद भी भेजा जा सकता है।</string>
     <string name="help_request_unreadable_title">जब कोई अनुरोध नहीं दिखाया जा सकता</string>
-    <string name="help_request_unreadable_body">यह डिवाइस केवल उसी पर हस्ताक्षर या पुष्टि करता है जिसे वह आपको पूरी तरह दिखा सके। जिस अनुरोध को यह पढ़ नहीं सकता या जिसके हिस्से मेल नहीं खाते, उस पर ‘स्वीकार करें’ का विकल्प बिल्कुल नहीं मिलता।\n\nरोकने पर कंप्यूटर को तुरंत पता चल जाता है, ताकि वह ऐसे जवाब की प्रतीक्षा न करे जो नहीं आएगा।\n\nयदि यह बार-बार होता है, तो संभवतः कंप्यूटर और इस ऐप के संस्करण मेल नहीं खा रहे हैं: दोनों को अपडेट करें।</string>
+    <string name="help_request_unreadable_body">यह डिवाइस ऐसे किसी अनुरोध पर कभी हस्ताक्षर या पुष्टि नहीं करता जिसे वह आपको दिखा न सके या जिसके हिस्सों को वह हर हस्ताक्षर से मिला न सके: ऐसे अनुरोध पर ‘स्वीकार करें’ का विकल्प बिल्कुल नहीं मिलता। यदि यह अभी किसी लेन-देन को नहीं पढ़ सकता, या भेजा गया लेन-देन वह नहीं है जिस पर हस्ताक्षर हो रहा है, तो यह आपको बता देता है, और ‘स्वीकार करें’ तभी उपलब्ध होता है जब आप बॉक्स पर टिक करें। जिस कॉल को यह दिखा सकता है पर पहचानता नहीं, वह अपनी चेतावनी के साथ दिखाई जाती है।\n\nरोकने पर कंप्यूटर को तुरंत पता चल जाता है, ताकि वह ऐसे जवाब की प्रतीक्षा न करे जो नहीं आएगा।\n\nयदि यह बार-बार होता है, तो संभवतः कंप्यूटर और इस ऐप के संस्करण मेल नहीं खा रहे हैं: दोनों को अपडेट करें।</string>
     <string name="session_no_meta_transaction">ऊपर दी गई हर जानकारी इस डिवाइस ने स्वयं उन बाइट्स से निकाली है जिन पर यह हस्ताक्षर करेगा।</string>
-    <string name="session_no_meta_message">यह डिवाइस यह नहीं दिखा सकता कि कंप्यूटर ने यह क्यों माँगा। तभी स्वीकृत करें जब आपने इसे कंप्यूटर पर शुरू किया हो।</string>
+    <string name="session_no_meta_message">यह डिवाइस यह नहीं दिखा सकता कि कंप्यूटर ने यह क्यों माँगा। तभी स्वीकार करें जब आपने इसे कंप्यूटर पर शुरू किया हो।</string>
     <string name="session_cannot_read_title">यह अनुरोध पढ़ा नहीं जा सकता</string>
     <string name="session_tell_and_stop">कंप्यूटर को बताएँ और रोकें</string>
     <string name="session_cannot_read_body">कंप्यूटर इस डिवाइस से किसी ऐसी चीज़ पर हस्ताक्षर करने को कह रहा है जिसे यह पढ़ नहीं सकता: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>।</string>
@@ -793,6 +795,9 @@
     <string name="signing_row_memo">मेमो</string>
     <string name="signing_row_memo_hex">मेमो बाइट्स (हेक्स)</string>
     <string name="signing_row_amount">राशि</string>
+    <string name="signing_amount_unlimited">असीमित</string>
+    <string name="signing_amount_unlimited_named">असीमित <xliff:g id="token" example="USDC">%1$s</xliff:g></string>
+    <string name="signing_row_exact_amount">सटीक राशि</string>
     <string name="signing_row_spender">अधिकृत पता</string>
     <string name="signing_row_to">प्राप्तकर्ता</string>
     <string name="signing_row_to_token_account">प्राप्तकर्ता (टोकन खाता)</string>
@@ -828,12 +833,12 @@
     <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
     <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> सबसे छोटी इकाइयाँ</string>
     <string name="signing_item_unreadable_described_above">यह हस्ताक्षर एक इनपुट को कवर करता है। पूरा लेन-देन क्या करता है, यह ऊपर दिखाया गया है।</string>
-    <string name="signing_item_unreadable">यह डिवाइस अभी <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> लेन-देन नहीं पढ़ सकता। तभी स्वीकृत करें जब आपने इसे कंप्यूटर पर शुरू किया हो।</string>
+    <string name="signing_item_unreadable">यह डिवाइस अभी <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> लेन-देन नहीं पढ़ सकता। तभी स्वीकार करें जब आपने इसे कंप्यूटर पर शुरू किया हो।</string>
     <string name="signing_tx_checked">प्राप्तकर्ता, राशियाँ और शुल्क लेन-देन से पढ़े गए हैं, और प्रत्येक हस्ताक्षर ठीक उसी को कवर करता है।</string>
-    <string name="signing_finding_known_good_contract">यह कॉन्ट्रैक्ट इस डिवाइस के ज्ञात-विश्वसनीय टोकनों की सूची में है: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>।</string>
-    <string name="signing_finding_known_good_coin_type">यह कॉइन प्रकार इस डिवाइस के ज्ञात-विश्वसनीय टोकनों की सूची में है: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>।</string>
-    <string name="signing_finding_unverified_contract">कॉन्ट्रैक्ट <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> इस डिवाइस के ज्ञात टोकनों की संक्षिप्त सूची में नहीं है। केवल इतना होना कोई चेतावनी नहीं है।</string>
-    <string name="signing_finding_unverified_coin_type">कॉइन प्रकार <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> इस डिवाइस के ज्ञात टोकनों की संक्षिप्त सूची में नहीं है। केवल इतना होना कोई चेतावनी नहीं है।</string>
+    <string name="signing_finding_known_good_contract">यह कॉन्ट्रैक्ट इस डिवाइस के सत्यापित टोकनों की सूची में है: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="signing_finding_known_good_coin_type">यह कॉइन प्रकार इस डिवाइस के सत्यापित टोकनों की सूची में है: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g></string>
+    <string name="signing_finding_unverified_contract">कॉन्ट्रैक्ट <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> इस डिवाइस के सत्यापित टोकनों की संक्षिप्त सूची में नहीं है। केवल इतना होना कोई चेतावनी नहीं है।</string>
+    <string name="signing_finding_unverified_coin_type">कॉइन प्रकार <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> इस डिवाइस के सत्यापित टोकनों की संक्षिप्त सूची में नहीं है। केवल इतना होना कोई चेतावनी नहीं है।</string>
     <string name="signing_finding_allowance">यह टोकन स्थानांतरित नहीं करता। यह <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> को आपकी ओर से टोकन खर्च करने की स्थायी खर्च अनुमति देता है, जो आपके निरस्त करने तक लागू रहती है।</string>
     <string name="signing_finding_allowance_revoked">यह टोकन स्थानांतरित नहीं करता। यह <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> की खर्च अनुमति को शून्य कर देता है, ताकि वह आपकी ओर से टोकन न निकाल सके।</string>
     <string name="signing_finding_allowance_zero">यह टोकन स्थानांतरित नहीं करता। यह <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> के लिए शून्य राशि दर्शाता है, और यह डिवाइस यह नहीं बता सकता कि इससे उसकी खर्च अनुमति समाप्त होती है या नहीं।</string>
@@ -850,7 +855,7 @@
         <item quantity="one">यह <xliff:g id="count" example="21">%1$s</xliff:g> अलग स्थान पर राशि स्थानांतरित करता है, इसलिए कोई एकल राशि या प्राप्तकर्ता नहीं दिखाया गया है।</item>
         <item quantity="other">यह <xliff:g id="count" example="3">%1$s</xliff:g> अलग स्थानों पर राशि स्थानांतरित करता है, इसलिए कोई एकल राशि या प्राप्तकर्ता नहीं दिखाया गया है।</item>
     </plurals>
-    <string name="signing_finding_transaction_not_supplied">कंप्यूटर ने केवल हस्ताक्षर करने वाले भाग भेजे, पूरा लेन-देन नहीं। तभी स्वीकृत करें जब आपने इसे कंप्यूटर पर शुरू किया हो।</string>
+    <string name="signing_finding_transaction_not_supplied">कंप्यूटर ने केवल हस्ताक्षर करने वाले भाग भेजे, पूरा लेन-देन नहीं। तभी स्वीकार करें जब आपने इसे कंप्यूटर पर शुरू किया हो।</string>
     <string name="signing_finding_transaction_not_bound">भेजा गया लेन-देन वह नहीं है जिस पर आपसे हस्ताक्षर करने को कहा जा रहा है। जब तक आप ठीक-ठीक कारण न जानते हों, अस्वीकार करें।</string>
     <string name="signing_finding_text_may_call">यह ऊपर दिया गया टेक्स्ट खाते को भेजता है। यदि वह खाता कोड चलाता है, तो यह टेक्स्ट उसके लिए एक कॉल बन जाता है — यह डिवाइस जाँच नहीं सकता कि वह क्या है।</string>
     <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> एक सिस्टम पता है: वहाँ भेजी गई राशि खो जाती है, फँस जाती है या अन्यत्र चली जाती है।</string>

@@ -416,6 +416,7 @@
     <string name="pairing_identity_unreadable">تم الإقران، لكن تعذّر على هذا الهاتف استعادة هوية الحاسوب. شارك المحافظ من قائمة «الأجهزة».</string>
     <string name="pairing_rejection_not_relayed">تعذّر وصول الرفض إلى الحاسوب. ألغِ الإقران هناك أيضًا.</string>
     <string name="pairing_desktop_already_removed">تمت إزالة ذلك الحاسوب بالفعل.</string>
+    <string name="pairing_wallet_already_removed">تمت إزالة تلك المحفظة بالفعل.</string>
     <string name="pairing_could_not_open">تعذّر فتح جلسة الإقران</string>
     <string name="pairing_link_open_no_roster_edit">يوجد رابط مفتوح مع حاسوب. أنهِه أو ألغِه قبل تغيير ما يحق للحاسوب رؤيته.</string>
     <string name="pairing_no_sas_readable">تعذّر على هذا الهاتف قراءة رمز المطابقة. ألغِ وأعد الإقران.</string>
@@ -540,6 +541,7 @@
     <string name="session_accept">قبول</string>
     <string name="session_decline">رفض</string>
     <string name="session_acknowledge">قرأت التحذيرات أعلاه وأرغب في توقيع هذا على أي حال.</string>
+    <string name="session_acknowledge_unreadable">قرأت التحذيرات أعلاه وأفهم أن هذا الجهاز لا يستطيع عرض ما يفعله هذا الطلب.</string>
     <string name="session_cannot_show_title">تعذّر عرض هذا الطلب</string>
     <string name="session_will_not_sign">لن يوقّع هذا الجهاز ما لا يستطيع عرضه عليك: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
     <string name="session_decline_it_here">ارفضه من هنا. وإذا تكرّر ذلك، فحدّث تطبيق الحاسوب وهذا التطبيق.</string>
@@ -573,11 +575,11 @@
     </plurals>
     <string name="session_message_not_text">هذه الرسالة ليست نصًا مقروءًا، لذا تُعرض بايتاتها فقط. لا توقّعها إلا إذا كنت تعرف ما أنشأها.</string>
     <string name="help_signing_title">ما تعرضه هذه الشاشة</string>
-    <string name="help_signing_body">كل ما يظهر هنا استخرجه هذا الجهاز بنفسه من البايتات التي سيوقّعها: وهو لا يعرض أبدًا وصف الحاسوب نفسه للطلب.\n\nأي رمز مميز غير مدرج في القائمة المختصرة للرموز المميزة الموثوقة على الجهاز يُعرض على هذا النحو، وذلك وحده لا يُعد تحذيرًا. وحين لا توضّح البايتات تفصيلًا معينًا — مثل الرمز المميز الذي يحمله حساب — يذكر الجهاز ذلك بدلًا من التخمين، ويتجنّب عرض مستلم أو مبلغ قد يصف معاملة خاطئة.\n\nالتحذير الذي يجب قراءته يُبقي زر «قبول» معطّلًا حتى تحدّد مربع الاختيار تحته. والتوقيع الذي لا تنتهي صلاحيته يبقى ساريًا حتى يتقدّم حساب النونس الخاص به، لذا يمكن إرساله بعد أيام.</string>
+    <string name="help_signing_body">كل ما يظهر هنا استخرجه هذا الجهاز بنفسه من البايتات التي سيوقّعها: وهو لا يعرض أبدًا وصف الحاسوب نفسه للطلب.\n\nأي رمز مميز غير مدرج في القائمة المختصرة للرموز المميزة المتحقَّق منها على الجهاز يُعرض على هذا النحو، وذلك وحده لا يُعد تحذيرًا. وحين لا توضّح البايتات تفصيلًا معينًا — مثل الرمز المميز الذي يحمله حساب — يذكر الجهاز ذلك بدلًا من التخمين، ويتجنّب عرض مستلم أو مبلغ قد يصف معاملة خاطئة.\n\nالتحذير الذي يجب قراءته يُبقي زر «قبول» معطّلًا حتى تحدّد مربع الاختيار تحته. والتوقيع الذي لا تنتهي صلاحيته يبقى ساريًا حتى يتقدّم حساب النونس الخاص به، لذا يمكن إرساله بعد أيام.</string>
     <string name="help_request_unreadable_title">عندما يتعذّر عرض الطلب</string>
-    <string name="help_request_unreadable_body">لا يوقّع هذا الجهاز ولا يؤكّد إلا ما يستطيع عرضه عليك بالكامل. وأي طلب لا يستطيع قراءته، أو لا تتطابق أجزاؤه، لا يظهر له زر «قبول» أصلًا.\n\nالإيقاف يُبلغ الحاسوب فورًا، حتى لا ينتظر ردًا لن يصل.\n\nإذا تكرّر هذا، فمن المحتمل أن الحاسوب وهذا التطبيق على إصدارين غير متوافقين: حدّث كليهما.</string>
+    <string name="help_request_unreadable_body">لا يوقّع هذا الجهاز ولا يؤكّد أبدًا طلبًا لا يستطيع عرضه عليك، أو طلبًا لا يستطيع مطابقة أجزائه مع كل توقيع، ولا يظهر لمثل هذا الطلب زر «قبول» أصلًا. وإذا لم يستطع قراءة المعاملة بعد، أو لم تكن المعاملة المرسلة هي التي يجري توقيعها، فإنه يخبرك بذلك، ولا يصبح زر «قبول» متاحًا إلا بعد أن تؤشّر على المربع. أما الاستدعاء الذي يستطيع عرضه لكنه لا يتعرّف عليه، فيُعرض مع تحذيره.\n\nالإيقاف يُبلغ الحاسوب فورًا، حتى لا ينتظر ردًا لن يصل.\n\nإذا تكرّر هذا، فمن المحتمل أن الحاسوب وهذا التطبيق على إصدارين غير متوافقين: حدّث كليهما.</string>
     <string name="session_no_meta_transaction">كل ما ورد أعلاه استخرجه هذا الجهاز من البايتات التي سيوقّعها.</string>
-    <string name="session_no_meta_message">لا يستطيع هذا الجهاز إظهار سبب طلب الحاسوب. لا توافق إلا إذا كنت أنت من بدأ هذا الطلب على الحاسوب.</string>
+    <string name="session_no_meta_message">لا يستطيع هذا الجهاز إظهار سبب طلب الحاسوب. لا تقبل إلا إذا كنت أنت من بدأ هذا الطلب على الحاسوب.</string>
     <string name="session_cannot_read_title">تعذّرت قراءة هذا الطلب</string>
     <string name="session_tell_and_stop">إبلاغ الحاسوب والإيقاف</string>
     <string name="session_cannot_read_body">يطلب الحاسوب من هذا الجهاز توقيع شيء لا يستطيع قراءته: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>.</string>
@@ -853,6 +855,9 @@
     <string name="signing_row_memo">مذكرة</string>
     <string name="signing_row_memo_hex">بايتات المذكرة (hex)</string>
     <string name="signing_row_amount">المبلغ</string>
+    <string name="signing_amount_unlimited">غير محدود</string>
+    <string name="signing_amount_unlimited_named">غير محدود من <xliff:g id="token" example="USDC">%1$s</xliff:g></string>
+    <string name="signing_row_exact_amount">المبلغ الدقيق</string>
     <string name="signing_row_spender">المفوَّض</string>
     <string name="signing_row_to">إلى</string>
     <string name="signing_row_to_token_account">إلى (حساب الرمز المميز)</string>
@@ -888,12 +893,12 @@
     <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
     <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> من أصغر الوحدات</string>
     <string name="signing_item_unreadable_described_above">يغطّي هذا التوقيع مدخلًا واحدًا. أما ما تفعله المعاملة بالكامل فموضّح أعلاه.</string>
-    <string name="signing_item_unreadable">لا يستطيع هذا الجهاز قراءة معاملات <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> بعد. لا توافق إلا إذا كنت أنت من بدأ هذا الطلب على الحاسوب.</string>
+    <string name="signing_item_unreadable">لا يستطيع هذا الجهاز قراءة معاملات <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> بعد. لا تقبل إلا إذا كنت أنت من بدأ هذا الطلب على الحاسوب.</string>
     <string name="signing_tx_checked">قُرئ المستلمون والمبالغ والرسوم من المعاملة، وكل توقيع يغطّيها بالضبط.</string>
-    <string name="signing_finding_known_good_contract">هذا العقد مدرج في قائمة الرموز المميزة الموثوقة على هذا الجهاز: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
-    <string name="signing_finding_known_good_coin_type">نوع العملة هذا مدرج في قائمة الرموز المميزة الموثوقة على هذا الجهاز: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
-    <string name="signing_finding_unverified_contract">العقد <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> غير مدرج في القائمة المختصرة للرموز المميزة المعروفة على هذا الجهاز. ذلك وحده لا يُعد تحذيرًا.</string>
-    <string name="signing_finding_unverified_coin_type">نوع العملة <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> غير مدرج في القائمة المختصرة للرموز المميزة المعروفة على هذا الجهاز. ذلك وحده لا يُعد تحذيرًا.</string>
+    <string name="signing_finding_known_good_contract">هذا العقد مدرج في قائمة الرموز المميزة المتحقَّق منها على هذا الجهاز: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="signing_finding_known_good_coin_type">نوع العملة هذا مدرج في قائمة الرموز المميزة المتحقَّق منها على هذا الجهاز: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g></string>
+    <string name="signing_finding_unverified_contract">العقد <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> غير مدرج في القائمة المختصرة للرموز المميزة المتحقَّق منها على هذا الجهاز. ذلك وحده لا يُعد تحذيرًا.</string>
+    <string name="signing_finding_unverified_coin_type">نوع العملة <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> غير مدرج في القائمة المختصرة للرموز المميزة المتحقَّق منها على هذا الجهاز. ذلك وحده لا يُعد تحذيرًا.</string>
     <string name="signing_finding_allowance">لا ينقل هذا أي رموز مميزة، بل يمنح <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> حقًا دائمًا في نقلها نيابة عنك، ويبقى هذا الحق ساريًا حتى تلغيه.</string>
     <string name="signing_finding_allowance_revoked">لا ينقل هذا أي رموز مميزة، بل يضبط تفويض الإنفاق للمفوَّض <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> على الصفر، فلا يعود قادرًا على نقلها نيابة عنك.</string>
     <string name="signing_finding_allowance_zero">لا ينقل هذا أي رموز مميزة، بل يحدّد مبلغًا قدره صفر للمفوَّض <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>، ولا يستطيع هذا الجهاز الجزم بما إذا كان ذلك يُنهي تفويض الإنفاق.</string>
@@ -914,7 +919,7 @@
         <item quantity="many">ينقل هذا قيمة في <xliff:g id="count" example="15">%1$s</xliff:g> موضعًا منفصلًا، لذلك لا يُعرض مبلغ واحد أو مستلم واحد.</item>
         <item quantity="other">ينقل هذا قيمة في <xliff:g id="count" example="100">%1$s</xliff:g> موضع منفصل، لذلك لا يُعرض مبلغ واحد أو مستلم واحد.</item>
     </plurals>
-    <string name="signing_finding_transaction_not_supplied">أرسل الحاسوب الأجزاء المطلوب توقيعها فقط، ولم يرسل المعاملة نفسها. لا توافق إلا إذا كنت أنت من بدأ هذا الطلب على الحاسوب.</string>
+    <string name="signing_finding_transaction_not_supplied">أرسل الحاسوب الأجزاء المطلوب توقيعها فقط، ولم يرسل المعاملة نفسها. لا تقبل إلا إذا كنت أنت من بدأ هذا الطلب على الحاسوب.</string>
     <string name="signing_finding_transaction_not_bound">المعاملة المرسلة ليست هي نفسها المعاملة المطلوب منك توقيعها. ارفض ما لم تعرف بدقة سبب اختلافهما.</string>
     <string name="signing_finding_text_may_call">يرسل هذا النص أعلاه إلى الحساب. وإذا كان ذلك الحساب يشغّل شيفرة برمجية، يتحوّل النص إلى استدعاء لها — ولا يستطيع هذا الجهاز التحقق من ماهيته.</string>
     <string name="signing_finding_system_address">العنوان <xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> هو عنوان نظام: أي قيمة تُرسل إليه تُفقد أو تُحتجز أو تُحوَّل لجهة أخرى.</string>

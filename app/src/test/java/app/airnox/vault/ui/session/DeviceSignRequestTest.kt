@@ -1,5 +1,7 @@
 package app.airnox.vault.ui.session
 
+import app.airnox.vault.chain.PINNED_CHAIN_TICKERS
+import app.airnox.vault.chain.PINNED_TEST_NETWORKS
 import app.airnox.vault.R
 import app.airnox.vault.text.ProtocolText
 import app.airnox.vault.text.UiMessage
@@ -91,6 +93,36 @@ class DeviceSignRequestTest {
         assertEquals("Bitcoin", r.items[1].chainTitle)
         assertEquals("bb".repeat(32), r.items[1].digestHex)
         assertEquals("bip84", r.items[1].derivationType)
+    }
+
+    // Every network of the pinned core's manifest, through the request a desktop would send for it.
+    @Test
+    fun everyTestNetworkOfTheManifestMarksItsRequestAndNoOtherNetworkDoes() {
+        val marked = PINNED_CHAIN_TICKERS.keys.filter { key ->
+            DeviceSignRequest.of(pending(urns = arrayOf("urn:mhda:$key:dt:bip44:dp:m/0"), chainKeys = arrayOf(key))).onTestNetwork
+        }
+        assertEquals(PINNED_TEST_NETWORKS, marked.toSet())
+        val families = setOf("evm", "bitcoin", "tron", "solana", "sui", "ton")
+        assertEquals("each family has a test network, marked", families, marked.map { it.split(':')[1] }.toSet())
+        assertTrue("nt:bitcoin:ci:bitcoin_testnet" in marked)
+    }
+
+    @Test
+    fun aRequestIsMarkedATestOnlyWhenEveryItemIs() {
+        fun over(vararg keys: String) = DeviceSignRequest.of(
+            pending(
+                urns = Array(keys.size) { "urn:mhda:${keys[it]}:dt:bip84:dp:m/0" },
+                chainKeys = arrayOf(*keys),
+                digests = Array(keys.size) { ByteArray(32) },
+                profiles = Array(keys.size) { "p" },
+            ),
+        )
+        val test = "nt:bitcoin:ci:bitcoin_testnet"
+        assertTrue(over(test, test).onTestNetwork)
+        val mixed = over(test, "nt:bitcoin:ci:bitcoin")
+        assertFalse("a real network never stands under the mark", mixed.onTestNetwork)
+        assertEquals(listOf(true, false), mixed.items.map { it.testnet })
+        assertFalse("a request that cannot be shown marks nothing", DeviceSignRequest.of(pending(urns = emptyArray())).onTestNetwork)
     }
 
     @Test
@@ -350,7 +382,7 @@ class DeviceSignRequestTest {
     fun `a transaction that does not bind gates Accept, and describes nothing`() {
         // THE ONE THAT MATTERS. Not one payee may reach the screen, and the user must not be able to accept
         // past it without saying so — even though every ITEM is unremarkable.
-        val r = DeviceSignRequest.of(pending(transaction = unboundTransaction()))
+        val r = DeviceSignRequest.of(pending(screening = arrayOf(screened(kind = 1)), transaction = unboundTransaction()))
         assertTrue(r.undisplayable == null)
         assertTrue(r.items.all { it.screening?.requiresAcknowledgement != true })
         assertTrue(r.requiresAcknowledgement)
@@ -364,7 +396,7 @@ class DeviceSignRequestTest {
     @Test
     fun `a family whose item is its transaction carries nothing here, and says nothing`() {
         // Silence, not a complaint: "transaction not supplied" would be about a field EVM never sends.
-        val r = DeviceSignRequest.of(pending())
+        val r = DeviceSignRequest.of(pending(screening = arrayOf(screened(kind = 1))))
         assertFalse(r.transaction!!.hasAnything)
         assertTrue(r.transaction!!.findings.isEmpty())
         assertFalse(r.requiresAcknowledgement)
@@ -481,6 +513,121 @@ class DeviceSignRequestTest {
         assertTrue(r.requiresAcknowledgement)
     }
 
+    // ── an item the device could not read ───────────────────────────────────────────────────────────
+
+    /** One unread transaction item on [chainKey], under [transaction]. */
+    private fun unreadOn(
+        chainKey: String,
+        transaction: SapSession.ScreenedTransaction = SapSession.ScreenedTransaction.EMPTY,
+    ) = DeviceSignRequest.of(pending(chainKeys = arrayOf(chainKey), transaction = transaction))
+
+    private val unreadFamilies = listOf(
+        "nt:evm:ci:1", "nt:solana:ci:mainnet", "nt:ton:ci:mainnet", "nt:tron:ci:mainnet", "nt:sui:ci:mainnet",
+        // A UTXO input that no transaction above describes.
+        "nt:bitcoin:ci:bitcoin",
+    )
+
+    @Test
+    fun `an item the device could not read gates Accept, on every family the core can leave one unread`() {
+        for (chainKey in unreadFamilies) {
+            val r = unreadOn(chainKey)
+            assertNull(chainKey, r.undisplayable)
+            assertTrue(chainKey, r.hasUnreadItem)
+            assertTrue("$chainKey: no finding asks for it, the unread item does", r.items.none { it.screening!!.findings.isNotEmpty() })
+            assertTrue(chainKey, r.requiresAcknowledgement)
+        }
+    }
+
+    @Test
+    fun `a UTXO input of a transaction read above needs no tick`() {
+        // Every Bitcoin send: each input is unreadable by design, the transaction it belongs to was read and is shown.
+        val r = unreadOn("nt:bitcoin:ci:bitcoin", boundTransaction())
+        assertTrue(r.describedAbove)
+        assertFalse(r.hasUnreadItem)
+        assertFalse(r.requiresAcknowledgement)
+    }
+
+    @Test
+    fun `a request the device read is not gated by this`() {
+        for (chainKey in unreadFamilies) {
+            val r = DeviceSignRequest.of(pending(chainKeys = arrayOf(chainKey), screening = arrayOf(screened(kind = 1))))
+            assertFalse(chainKey, r.hasUnreadItem)
+            assertFalse(chainKey, r.requiresAcknowledgement)
+        }
+    }
+
+    @Test
+    fun `one unread item among read ones gates the whole request, and so do two`() {
+        fun two(first: SapSession.ScreenedOperation, second: SapSession.ScreenedOperation) = DeviceSignRequest.of(
+            pending(
+                urns = arrayOf(evmUrn, evmUrn),
+                chainKeys = arrayOf("nt:evm:ci:1", "nt:evm:ci:1"),
+                digests = arrayOf(ByteArray(32), ByteArray(32) { 1 }),
+                profiles = arrayOf("evm-keccak256", "evm-keccak256"),
+                screening = arrayOf(first, second),
+            ),
+        )
+        assertTrue(two(screened(kind = 1), notDerived()).requiresAcknowledgement)
+        assertTrue(two(notDerived(), screened(kind = 1)).requiresAcknowledgement)
+        assertTrue(two(notDerived(), notDerived()).hasUnreadItem)
+        assertFalse(two(screened(kind = 1), screened(kind = 1)).requiresAcknowledgement)
+    }
+
+    @Test
+    fun `a message carries no operation, so nothing in it is an unread item`() {
+        val r = DeviceSignRequest.of(pending(kindCode = 2, messageKind = "eip191", messageBody = "hi".toByteArray()))
+        assertFalse(r.hasUnreadItem)
+        assertFalse(r.requiresAcknowledgement)
+    }
+
+    @Test
+    fun `a call the device read but does not recognise keeps its warning and gets no tick, on every family`() {
+        // Deliberate: the device shows what will be signed and says it does not recognise the call. Only a
+        // transaction it could not read at all waits for the tick.
+        for (chainKey in listOf("nt:evm:ci:1", "nt:solana:ci:mainnet", "nt:ton:ci:mainnet", "nt:tron:ci:mainnet", "nt:sui:ci:mainnet")) {
+            val r = DeviceSignRequest.of(
+                pending(
+                    chainKeys = arrayOf(chainKey),
+                    screening = arrayOf(
+                        screened(
+                            kind = SapSession.ScreenedOperation.OperationKind.UNKNOWN.ordinal,
+                            findingCode = SapSession.ScreenedOperation.Code.UNRECOGNISED_CALL.ordinal,
+                            severity = SapSession.ScreenedOperation.Severity.WARNING.ordinal,
+                        ),
+                    ),
+                ),
+            )
+            assertNull(chainKey, r.undisplayable)
+            assertEquals(chainKey, SapSession.ScreenedOperation.Code.UNRECOGNISED_CALL, r.items.single().screening!!.findings.single().code)
+            assertFalse(chainKey, r.hasUnreadItem)
+            assertFalse(chainKey, r.requiresAcknowledgement)
+        }
+    }
+
+    @Test
+    fun `the tick names an unread item only when nothing else asks for it`() {
+        assertTrue(unreadOn("nt:evm:ci:1").acknowledgesUnreadItemOnly)
+        // Bitcoin inputs under a transaction that is not the one being signed: its warning asks to decline.
+        val unbound = unreadOn("nt:bitcoin:ci:bitcoin", unboundTransaction())
+        assertTrue(unbound.hasUnreadItem)
+        assertTrue(unbound.requiresAcknowledgement)
+        assertFalse(unbound.acknowledgesUnreadItemOnly)
+        // An unread item beside a read one whose finding demands the tick.
+        val mixed = DeviceSignRequest.of(
+            pending(
+                urns = arrayOf(evmUrn, evmUrn),
+                chainKeys = arrayOf("nt:evm:ci:1", "nt:evm:ci:1"),
+                digests = arrayOf(ByteArray(32), ByteArray(32) { 1 }),
+                profiles = arrayOf("evm-keccak256", "evm-keccak256"),
+                screening = arrayOf(screened(kind = 4, findingCode = 3, severity = 2, subject = "0xSpender"), notDerived()),
+            ),
+        )
+        assertTrue(mixed.hasUnreadItem)
+        assertFalse(mixed.acknowledgesUnreadItemOnly)
+        // A read request with a danger finding: the danger wording, as before.
+        assertFalse(DeviceSignRequest.of(pending(screening = arrayOf(screened(kind = 4, findingCode = 3, severity = 2)))).acknowledgesUnreadItemOnly)
+    }
+
     @Test
     fun `a note or a warning never gates acceptance`() {
         // The gate is derived DANGER, not unknown-ness. An unverified contract is the ordinary case with a
@@ -526,7 +673,7 @@ class DeviceSignRequestTest {
     private fun withVerdict(blocked: Boolean, codes: IntArray, severities: IntArray, subjects: Array<String>) =
         SapSession.PendingSignature(
             1L, 1, "73c5da0a03d2d080", arrayOf(evmUrn), arrayOf("nt:evm:ci:1"), arrayOf(ByteArray(32)),
-            arrayOf("evm-keccak256"), "", ByteArray(0), arrayOf(notDerived()), SapSession.ScreenedTransaction.EMPTY,
+            arrayOf("evm-keccak256"), "", ByteArray(0), arrayOf(screened(kind = 1)), SapSession.ScreenedTransaction.EMPTY,
             policyBlocked = blocked,
             policyRefusal = if (blocked) "The rule's sentence." else "",
             policyCodes = codes,

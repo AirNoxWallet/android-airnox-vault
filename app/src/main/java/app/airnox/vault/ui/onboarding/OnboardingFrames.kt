@@ -114,8 +114,25 @@ private fun lengthFrame(binding: ScreenOnboardingLengthBinding, controller: Onbo
     return StillFrame(binding.root)
 }
 
-private fun TextView.onText(edited: (String) -> Unit) {
+private fun TextView.onText(edited: (String) -> Unit): TextWatcher =
     doAfterTextChanged { edited(it?.toString().orEmpty()) }
+
+/** The inputs of one screen that a phrase, a seed or a passphrase is typed into. [empty], for the screen that goes,
+ * overwrites each input's buffer and empties it. Copies the keyboard or the layout made are out of its reach. */
+private class SecretInputs {
+    private val heard = mutableListOf<Pair<TextView, TextWatcher>>()
+
+    fun hear(input: TextView, edited: (String) -> Unit) {
+        heard += input to input.onText(edited)
+    }
+
+    // Unheard first, so that emptying an input takes nothing from the draft, which the next steps need. setText, not
+    // clear(): it also forgets the undo history.
+    fun empty() = heard.forEach { (input, watcher) ->
+        input.removeTextChangedListener(watcher)
+        input.editableText?.let { it.replace(0, it.length, CharBuffer.wrap(CharArray(it.length))) }
+        input.setText("")
+    }
 }
 
 /** Hands over what the field holds after each change, as an array of the receiver's own. */
@@ -203,7 +220,7 @@ private class PhraseFrame(
     }
 }
 
-/** The backup check: a field for each word asked, named after its place, counted from 1. */
+/** The backup check: a field for each word asked, named after its place, counted from 1, emptied as the screen goes. */
 private class ConfirmFrame(
     private val binding: ScreenOnboardingConfirmBinding,
     controller: OnboardingController,
@@ -211,6 +228,7 @@ private class ConfirmFrame(
 ) : OnboardingFrame {
     override val root: View get() = binding.root
     private val fields = listOf(binding.word1, binding.word2, binding.word3)
+    private val inputs = SecretInputs()
 
     init {
         val res = root.resources
@@ -221,7 +239,7 @@ private class ConfirmFrame(
             if (i >= asked.size) return@forEachIndexed
             field.label = res.getString(R.string.onboarding_word_n, asked[i])
             field.wordlist = wordlist
-            field.input.onText { controller.wordEdited(i, it) }
+            inputs.hear(field.input) { controller.wordEdited(i, it) }
         }
         // A phrase too short to ask every word has no sentence naming them.
         if (asked.size == fields.size) {
@@ -233,9 +251,12 @@ private class ConfirmFrame(
     override fun render(state: OnboardingState) {
         binding.confirm.isEnabled = state.confirmed
     }
+
+    override fun gone() = inputs.empty()
 }
 
-/** The import: the modes the device offers, one selected, and that mode's field, which a switch of mode empties. */
+/** The import: the modes the device offers, one selected, and that mode's field, which a switch of mode empties. Every
+ * field is emptied as the screen goes; a return finds the passphrase put back, and the phrase to type again. */
 private class ImportFrame(
     private val binding: ScreenOnboardingImportBinding,
     private val controller: OnboardingController,
@@ -243,6 +264,7 @@ private class ImportFrame(
 ) : OnboardingFrame {
     override val root: View get() = binding.root
     private val modes: Map<SeedMode, SeedModeRowView> = SeedMode.entries.associateWith { rowOf(it) }
+    private val inputs = SecretInputs()
 
     init {
         binding.seedModes.isVisible = vault.supportedModes.size > 1
@@ -251,10 +273,10 @@ private class ImportFrame(
             row.setOnClickListener { choose(mode) }
         }
         binding.phrase.wordlist = vault.wordlist()
-        binding.phrase.input.onText(controller::importEdited)
-        binding.hexSeed.onText(controller::importEdited)
+        inputs.hear(binding.phrase.input, controller::importEdited)
+        inputs.hear(binding.hexSeed, controller::importEdited)
         binding.passphrase.input.setText(controller.draft.passphrase)
-        binding.passphrase.input.onText(controller::passphraseEdited)
+        inputs.hear(binding.passphrase.input, controller::passphraseEdited)
         binding.importPhrase.setOnClickListener {
             controller.importPhrase(fieldOf(controller.current.seedMode).text?.toString().orEmpty())
         }
@@ -285,6 +307,8 @@ private class ImportFrame(
         binding.passphrase.isVisible = !raw
         binding.importPhrase.isEnabled = state.importAccepted
     }
+
+    override fun gone() = inputs.empty()
 }
 
 /** The wallet's name and whether it is cold. The field holds what a name may, as the rename question's does. */

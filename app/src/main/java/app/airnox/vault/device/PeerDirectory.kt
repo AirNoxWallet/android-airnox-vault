@@ -10,14 +10,13 @@ interface PeerDirectory {
      * empty list would claim that no desktop is paired. */
     suspend fun pairedPeers(): List<NativePeerStore.Peer>
 
-    /** Set what a peer may DO — its wallet ACL and pro tier — leaving WHO it is untouched. See
-     * [DeviceCoordinator.setPeerBindings]: the read-modify-write happens inside the coordinator so the durable
-     * replay floor is carried forward rather than trusted to a caller. */
-    suspend fun setPeerBindings(
-        connectedStatic: ByteArray,
-        boundWallets: Set<String>,
-        proAllowed: Boolean,
-    ): Boolean
+    /** Apply [change] to the peer's wallet grant as the roster holds it at the write, never as a screen last read it. A
+     * wallet this device does not hold, or is deleting, is not added. Returns the grant as written, or null when the
+     * peer is gone. */
+    suspend fun changeGrant(connectedStatic: ByteArray, change: GrantChange): Set<String>?
+
+    /** Set a peer's pro-tier consent, leaving its wallet grant as the roster holds it. False when the peer is gone. */
+    suspend fun setProAllowed(connectedStatic: ByteArray, allowed: Boolean): Boolean
 
     /** FORGET a peer — the user-initiated revocation. Close that peer's session before calling, or the device
      * reports the desktop as forgotten while still answering it. */

@@ -243,6 +243,11 @@ fun DeviceConfirmScreen(
             )
         }
 
+        // A test network is marked as one, before any amount or address: its name alone is easy to read past.
+        if (request.onTestNetwork) {
+            HintCard(text = stringResource(R.string.session_testnet_mark), tone = NoticeTone.Info)
+        }
+
         // WHAT THE TRANSACTION DOES, ONCE, ABOVE THE SIGNATURES. On a UTXO chain each signature covers one input and
         // none of them contains where the money goes — that is in the transaction, and this is the only place it can
         // be shown.
@@ -250,8 +255,7 @@ fun DeviceConfirmScreen(
             TransactionSummary(request.transaction, first.chainKey, first.screening)
         }
         // Whether it actually SPOKE, which is what the per-item cards below must not contradict.
-        val describedAbove = request.transaction?.derivation ==
-            SapSession.ScreenedOperation.Derivation.DERIVED
+        val describedAbove = request.describedAbove
 
         // WHAT EACH ITEM DOES FIRST, in the order a person checks it: the operation and the network in one line, the
         // amount, the payee with its picture, the fees, then what the device found. The digest comes after, behind its
@@ -284,8 +288,9 @@ fun DeviceConfirmScreen(
                     modifier = if (spoken != null) Modifier.semantics { contentDescription = spoken } else Modifier,
                 )
             }
-            // A test network is marked as one: its name alone is easy to read past.
-            if (item.testnet) {
+            // A defence: the core refuses a request whose items are on different networks. Were one to come, the mark
+            // would stand under the test network's own name.
+            if (item.testnet && !request.onTestNetwork) {
                 HintCard(text = stringResource(R.string.session_testnet_mark), tone = NoticeTone.Info)
             }
             // Which key signs, under the network it signs on.
@@ -326,7 +331,8 @@ fun DeviceConfirmScreen(
 
         if (request.requiresAcknowledgement) {
             AcknowledgeRow(
-                text = stringResource(ACKNOWLEDGE),
+                // An unread item alone is acknowledged as what it is; a danger finding keeps its own wording.
+                text = stringResource(if (request.acknowledgesUnreadItemOnly) ACKNOWLEDGE_UNREADABLE else ACKNOWLEDGE),
                 checked = acknowledged,
                 onCheckedChange = { acknowledged = it },
                 modifier = Modifier.dropObscuredTouches(),
@@ -529,6 +535,11 @@ val DECLINE: Int = R.string.session_decline
 /** The acknowledgement the user must tick before Accept, when the device derived something dangerous. */
 @StringRes
 val ACKNOWLEDGE: Int = R.string.session_acknowledge
+
+/** The acknowledgement in place of [ACKNOWLEDGE] when the only reason for it is an item the device could not read
+ * ([DeviceSignRequest.acknowledgesUnreadItemOnly]). */
+@StringRes
+val ACKNOWLEDGE_UNREADABLE: Int = R.string.session_acknowledge_unreadable
 
 /** What the deadline row says once an answer is out, in place of a countdown that no longer applies. */
 @StringRes

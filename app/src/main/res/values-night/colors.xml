@@ -5,6 +5,7 @@
     <color name="role_screen">@color/dark_bg_screen</color>
     <color name="role_surface">@color/dark_surface</color>
     <color name="role_surface_alt">@color/dark_surface_2</color>
+    <color name="role_hash_plate">@color/dark_bg_screen</color>
     <color name="role_border">@color/dark_border_card</color>
     <color name="role_divider">@color/dark_divider</color>
     <color name="role_text_primary">@color/dark_text_primary</color>

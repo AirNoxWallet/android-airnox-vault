@@ -120,6 +120,9 @@ class OnboardingController(
     // The wallet is stored: this flow commits nothing more.
     private var stored = false
 
+    private var commit: Job? = null
+    private var closed = false
+
     private var repeated = CharArray(0)
     private var phrase: PhraseState = PhraseState.Checking
     private var generation: Job? = null
@@ -160,10 +163,17 @@ class OnboardingController(
         publish()
     }
 
-    /** The screen went: the passwords typed on it are wiped. A commit on its way out holds a copy of its own. */
+    /** The flow was left, finished or not: it commits nothing more, wipes the passwords typed and drops the phrase and
+     * the passphrase. A commit on its way is cancelled and reads the draft until it has ended, so they go then: a seal
+     * never sees half of them. The last call. */
     fun close() {
-        repeatTyped(CharArray(0))
+        closed = true
+        dropStepInput()
         draft.passwordTyped(CharArray(0))
+        publish()
+        val running = commit
+        running?.cancel()
+        if (running == null) draft.wipeSecrets() else running.invokeOnCompletion { draft.wipeSecrets() }
     }
 
     private fun repeatTyped(typed: CharArray) {
@@ -231,8 +241,9 @@ class OnboardingController(
         publish()
     }
 
+    /** The passphrase field holds [passphrase]; unheard off the import step, whose field is emptied as it goes. */
     fun passphraseEdited(passphrase: String) {
-        draft.passphrase = passphrase
+        if (step == OnboardingStep.ImportMnemonic) draft.passphrase = passphrase
     }
 
     /** Takes [text] as the wallet's phrase, or as its raw seed: one hex token, carried as typed. */
@@ -316,8 +327,8 @@ class OnboardingController(
         enter(OnboardingStep.CreateOrImport)
     }
 
-    // Opens [next] with nothing of the step before it: what was typed there and not kept in the draft is dropped.
-    private fun enter(next: OnboardingStep) {
+    // What the open step made or was given and the draft does not keep.
+    private fun dropStepInput() {
         generation?.cancel()
         generation = null
         phrase = PhraseState.Checking
@@ -325,6 +336,11 @@ class OnboardingController(
         positions = emptyList()
         answers = mutableListOf()
         importAccepted = false
+    }
+
+    // Opens [next] with nothing of the step before it.
+    private fun enter(next: OnboardingStep) {
+        dropStepInput()
         step = next
         when (next) {
             OnboardingStep.ShowRecoveryPhrase -> preparePhrase()
@@ -389,11 +405,11 @@ class OnboardingController(
      * stored. A cancellation (the view went: a relock, a screen lock removed) throws past the outcome, so a flow
      * that is gone shows no failure and does not finish. */
     private fun startCommit() {
-        if (stored || phase == CommitPhase.Sealing || !scope.isActive) return
+        if (stored || closed || phase == CommitPhase.Sealing || !scope.isActive) return
         phase = CommitPhase.Sealing
         publish()
         seams.commitStarted()
-        scope.launch {
+        commit = scope.launch {
             try {
                 when (val outcome = commitWallet(draft, seams.device, log)) {
                     CommitOutcome.Committed -> {

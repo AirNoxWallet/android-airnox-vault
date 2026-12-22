@@ -176,20 +176,6 @@ fun ScreenedOperation.Finding.message(chainKey: String, zero: ZeroAllowance = Ze
 @Composable
 fun ScreenedOperation.Finding.text(chainKey: String, zero: ZeroAllowance = ZeroAllowance.NONE): String = message(chainKey, zero).text()
 
-/** The Amount row of [op] on [chainKey]'s network, as [readAmount] reads it: a token named and scaled only off its
- * contract on that network's verified list, else at a scale the signed bytes state, else in smallest units and
- * saying so; a coin at its family's scale with its ticker. */
-@Composable
-private fun amountRow(op: ScreenedOperation, chainKey: String): String? = when (op.amountUnit) {
-    AmountUnit.NONE -> null
-    // A send of everything: the transaction names no figure, the chain takes the fee out of what goes.
-    AmountUnit.NATIVE_ALL -> stringResource(R.string.signing_amount_native_all)
-    else -> readAmount(chainKey, op.amountUnit, op.amount, op.amountDecimals, amountTokenOf(op))?.let { reading ->
-        val coin = op.amountUnit == AmountUnit.NATIVE && familyOf(chainKey) == Family.EVM && reading.figure != null
-        (if (coin) reading.head() else reading.line()).text()
-    }
-}
-
 /** [raw], a figure in [chainKey]'s smallest coin unit, as an amount row reads it ([readAmount]); a [fee] as the
  * scaled figure alone, at most [FEE_DIGITS] significant digits, rounded up ([roundedUp]). */
 @Composable
@@ -252,8 +238,9 @@ fun DerivedFacts(
     // The caption and the operation are the screen's, above this: the item's header names the operation and the
     // network in one line, under the caption, only when [isRead] holds.
     val family = familyOf(item.chainKey)
-    amountRow(op, item.chainKey)?.let {
-        FieldRow(stringResource(R.string.signing_row_amount), it, mono = true, large = true)
+    amountRows(op, item.chainKey)?.let { rows ->
+        FieldRow(stringResource(R.string.signing_row_amount), rows.amount.text(), mono = true, large = true)
+        rows.exact?.let { FieldRow(stringResource(R.string.signing_row_exact_amount), it.text(), mono = true) }
     }
     // A text sent to the account, or a Solana memo beside the operation it travels with, shown as the text it is, not
     // as bytes. The bytes are the ones the transaction carries, never the text encoded again, which would turn a byte

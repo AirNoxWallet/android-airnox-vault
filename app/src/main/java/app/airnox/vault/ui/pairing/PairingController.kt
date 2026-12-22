@@ -13,6 +13,7 @@ import app.airnox.vault.text.UiMessage
 import app.airnox.vault.device.NfcPairingArming
 import app.airnox.vault.device.NfcPairingEnd
 import app.airnox.vault.device.NfcResponderHolder
+import app.airnox.vault.device.GrantChange
 import app.airnox.vault.device.PeerDirectory
 import app.airnox.vault.device.PeerStallWatch
 import app.airnox.vault.device.SapPairingDriver
@@ -601,21 +602,34 @@ class PairingController(
     }
 
     /** Write the grant for the desktop just paired, then hand the flow on via [onGranted] so the host can run the
-     * bootstrap sync for THAT static. */
+     * bootstrap sync for THAT static. Not called when no ticked wallet is left to sync. A ticked wallet that is gone,
+     * or being deleted, at the write is not shared, and the person is told. */
     fun commitGrant(onGranted: (ByteArray) -> Unit) {
         val target = grantTarget ?: return
         serialize {
             requireIdleSlot()
             val wanted = grantSelection.toSet()
-            val written = directory.setPeerBindings(target, wanted, proAllowed = false)
+            val unticked = wallets.map { it.id }.toSet() - wanted
+            val granted = directory.changeGrant(target, GrantChange(share = wanted, unshare = unticked))
             reload() // the roster is the authority, and it must be settled BEFORE the host takes over
-            if (!written) {
+            if (granted == null) {
                 lastError = UiMessage.of(R.string.pairing_desktop_already_removed)
+                return@serialize
+            }
+            if (wanted.isEmpty()) return@serialize
+            if (granted.none { it in wanted }) {
+                // Every ticked wallet was deleted while the choice was open: a sync would have nothing to return.
+                lastError = UiMessage.of(R.string.pairing_wallet_already_removed)
+                return@serialize
+            }
+            if (!granted.containsAll(wanted)) {
+                toPeers()
+                lastError = UiMessage.of(R.string.pairing_wallet_already_removed)
                 return@serialize
             }
             // LAST, deliberately: the callback hands the flow to the host, which swaps this screen out. Any
             // work left after it would run against a composition on its way down.
-            if (wanted.isNotEmpty()) onGranted(target)
+            onGranted(target)
         }
     }
 
@@ -697,14 +711,19 @@ class PairingController(
         }
     }
 
-    /** Grants or revokes one wallet for [peer], durably. The whole list is rewritten, so the write carries the
-     * peer's other grants forward, those of wallets this device does not hold included. */
+    /** Grants or revokes one wallet for [peer], durably: revoked when [peer], as the screen shows it, has it ticked. The
+     * write names that wallet alone, so the rest of the grant stays as the roster has it now. A wallet deleted while the
+     * screen was open is not shared, and the screen says so. */
     fun toggleBinding(peer: Peer, walletId: String) = write {
-        val next = peer.boundWallets.toMutableSet()
-        val sharing = !next.remove(walletId)
-        if (sharing) next.add(walletId)
-        if (!directory.setPeerBindings(peer.staticPub, next, peer.proAllowed)) {
+        val sharing = walletId !in peer.boundWallets
+        val change = if (sharing) GrantChange(share = setOf(walletId)) else GrantChange(unshare = setOf(walletId))
+        val granted = directory.changeGrant(peer.staticPub, change)
+        if (granted == null) {
             lastError = UiMessage.of(R.string.pairing_desktop_already_removed)
+            return@write
+        }
+        if (sharing && walletId !in granted) {
+            lastError = UiMessage.of(R.string.pairing_wallet_already_removed)
             return@write
         }
         // Said only once the roster took the write: a line that promised a share the disk never recorded would be the
@@ -720,7 +739,7 @@ class PairingController(
 
     /** Set the pro-tier consent for [peer], durably, leaving its wallet ACL untouched. */
     fun setProAllowed(peer: Peer, allowed: Boolean) = write {
-        if (!directory.setPeerBindings(peer.staticPub, peer.boundWallets.toSet(), allowed)) {
+        if (!directory.setProAllowed(peer.staticPub, allowed)) {
             lastError = UiMessage.of(R.string.pairing_desktop_already_removed)
         }
     }

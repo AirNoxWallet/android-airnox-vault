@@ -400,6 +400,7 @@
     <string name="pairing_identity_unreadable">Пов\'язано, але цей телефон не зміг зчитати ідентифікатор комп\'ютера. Надайте доступ до гаманців зі списку «Пристрої».</string>
     <string name="pairing_rejection_not_relayed">Не вдалося передати відхилення комп\'ютеру. Скасуйте пов\'язування також і там.</string>
     <string name="pairing_desktop_already_removed">Цей комп\'ютер уже видалено.</string>
+    <string name="pairing_wallet_already_removed">Цей гаманець уже видалено.</string>
     <string name="pairing_could_not_open">не вдалося відкрити сеанс пов\'язування</string>
     <string name="pairing_link_open_no_roster_edit">Зараз відкрито зв\'язок із комп\'ютером. Завершіть або скасуйте його, перш ніж змінювати, що може бачити комп\'ютер.</string>
     <string name="pairing_no_sas_readable">Цей телефон не зміг зчитати код звірки. Скасуйте та виконайте пов\'язування знову.</string>
@@ -520,6 +521,7 @@
     <string name="session_accept">Схвалити</string>
     <string name="session_decline">Відхилити</string>
     <string name="session_acknowledge">Підтверджую, що попередження вище прочитано, і хочу підписати все одно.</string>
+    <string name="session_acknowledge_unreadable">Підтверджую, що попередження вище прочитано, і розумію, що пристрій не може показати, що робить цей запит.</string>
     <string name="session_cannot_show_title">Не вдається показати цей запит</string>
     <string name="session_will_not_sign">Цей пристрій не підпише те, чого не може вам показати: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
     <string name="session_decline_it_here">Відхиліть його тут. Якщо це повторюватиметься, оновіть обидва застосунки — на комп\'ютері й на цьому телефоні.</string>
@@ -553,7 +555,7 @@
     <string name="help_signing_title">Що показує цей екран</string>
     <string name="help_signing_body">Усе на цьому екрані цей пристрій розшифрував безпосередньо з байтів, які буде підписано: опис запиту від комп\'ютера тут ніколи не показується.\n\nТокен, якого немає в короткому списку перевірених токенів пристрою, позначається як неперевірений — саме по собі це не є попередженням. Якщо в байтах немає певних даних, наприклад назви токена на рахунку, пристрій прямо повідомляє про це замість того, щоб здогадуватися, і не показує отримувача чи суму, які описували б іншу транзакцію.\n\nОбов\'язкове попередження блокує кнопку «Схвалити», доки ви не позначите прапорець під ним. Підпис без строку дії залишається дійсним, доки його nonce-рахунок не змінить стан, тому його можна надіслати навіть через кілька днів.</string>
     <string name="help_request_unreadable_title">Коли запит неможливо показати</string>
-    <string name="help_request_unreadable_body">Цей пристрій підписує або підтверджує лише те, що може показати вам повністю. Запит, який неможливо прочитати або частини якого не узгоджуються між собою, взагалі не отримує кнопки «Схвалити».\n\nЗупинка одразу повідомляє комп\'ютер, щоб він не чекав на відповідь, яка не надійде.\n\nЯкщо це повторюватиметься, імовірно, застосунок на комп\'ютері й цей застосунок мають несумісні версії: оновіть обидва.</string>
+    <string name="help_request_unreadable_body">Цей пристрій ніколи не підписує і не підтверджує запит, який не може вам показати, або запит, частини якого він не може зіставити з кожним підписом: такий запит взагалі не отримує кнопки «Схвалити». Якщо пристрій ще не вміє читати транзакцію або надіслана транзакція не та, що підписується, він про це повідомляє, і кнопка «Схвалити» стане доступною, лише коли ви поставите позначку. Виклик, який пристрій може показати, але не розпізнає, показується зі своїм попередженням.\n\nЗупинка одразу повідомляє комп\'ютер, щоб він не чекав на відповідь, яка не надійде.\n\nЯкщо це повторюватиметься, імовірно, застосунок на комп\'ютері й цей застосунок мають несумісні версії: оновіть обидва.</string>
     <string name="session_no_meta_transaction">Усе вищезазначене цей пристрій визначив безпосередньо з байтів, які буде підписано.</string>
     <string name="session_no_meta_message">Цей пристрій не може показати, навіщо комп\'ютер надіслав цей запит. Схвалюйте лише якщо ви самі почали цю дію на комп\'ютері.</string>
     <string name="session_cannot_read_title">Не вдається прочитати цей запит</string>
@@ -825,6 +827,9 @@
     <string name="signing_row_memo">Примітка (memo)</string>
     <string name="signing_row_memo_hex">Байти примітки (hex)</string>
     <string name="signing_row_amount">Сума</string>
+    <string name="signing_amount_unlimited">Без обмежень</string>
+    <string name="signing_amount_unlimited_named"><xliff:g id="token" example="USDC">%1$s</xliff:g> без обмежень</string>
+    <string name="signing_row_exact_amount">Точна сума</string>
     <string name="signing_row_spender">Отримувач дозволу</string>
     <string name="signing_row_to">Кому</string>
     <string name="signing_row_to_token_account">Кому (токен-рахунок)</string>
@@ -862,10 +867,10 @@
     <string name="signing_item_unreadable_described_above">Цей підпис охоплює один вхід. Що робить уся транзакція, показано вище.</string>
     <string name="signing_item_unreadable">Цей пристрій ще не вміє читати транзакції мережі <xliff:g id="network" example="Bitcoin">%1$s</xliff:g>. Схвалюйте лише якщо ви самі почали цю дію на комп\'ютері.</string>
     <string name="signing_tx_checked">Отримувачів, суми та комісію зчитано з транзакції, і кожен підпис охоплює саме її.</string>
-    <string name="signing_finding_known_good_contract">Цей контракт є в списку перевірених токенів цього пристрою: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
-    <string name="signing_finding_known_good_coin_type">Цей тип монети є в списку перевірених токенів цього пристрою: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
-    <string name="signing_finding_unverified_contract">Контракту <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> немає в короткому списку відомих токенів цього пристрою. Саме по собі це не є попередженням.</string>
-    <string name="signing_finding_unverified_coin_type">Типу монети <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> немає в короткому списку відомих токенів цього пристрою. Саме по собі це не є попередженням.</string>
+    <string name="signing_finding_known_good_contract">Цей контракт є в списку перевірених токенів цього пристрою: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="signing_finding_known_good_coin_type">Цей тип монети є в списку перевірених токенів цього пристрою: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g></string>
+    <string name="signing_finding_unverified_contract">Контракту <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> немає в короткому списку перевірених токенів цього пристрою. Саме по собі це не є попередженням.</string>
+    <string name="signing_finding_unverified_coin_type">Типу монети <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> немає в короткому списку перевірених токенів цього пристрою. Саме по собі це не є попередженням.</string>
     <string name="signing_finding_allowance">Це не переказує токени. Це надає <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> постійне право списувати їх від вашого імені, і це право діє, доки ви його не відкличете.</string>
     <string name="signing_finding_allowance_revoked">Це не переказує токени. Це обнуляє дозвіл на списання для <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, тож він більше не зможе списувати їх від вашого імені.</string>
     <string name="signing_finding_allowance_zero">Це не переказує токени. Тут зазначено нульову суму для <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, і цей пристрій не може визначити, чи припиняє це його дозвіл на списання.</string>

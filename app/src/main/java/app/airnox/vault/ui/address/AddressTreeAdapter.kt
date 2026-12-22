@@ -122,10 +122,12 @@ class AddressTreeAdapter(
             binding.web3Badge.isVisible = entry.web3Used
             binding.hiddenBadge.isVisible = entry.hidden
             binding.address.text = middleTruncate(entry.encoded)
-            // The row's own alpha is the item animator's: it fades an added or changed row in to 1, over any dim set here.
+            // Each part is dimmed, not the row, whose own alpha is the item animator's: it fades an added or changed row in
+            // to 1. The hidden tag is left out: it says why the rest is dim, so it has to read.
             val emphasis = if (entry.hidden) ResourcesCompat.getFloat(res, R.dimen.emphasis_hidden) else 1f
-            binding.content.alpha = emphasis
-            binding.chevron.alpha = emphasis
+            for (part in listOf(
+                binding.coordinate, binding.label, binding.coldBadge, binding.web3Badge, binding.address, binding.chevron,
+            )) part.alpha = emphasis
         }
     }
 

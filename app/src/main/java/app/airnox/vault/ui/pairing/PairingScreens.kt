@@ -759,7 +759,7 @@ fun PeerDetailScreen(
             color = AirNoxTheme.colors.textTertiary,
         )
         HintCard(stringResource(R.string.pairing_shared_wallets_hint))
-        // Show the grants of wallets this device does not hold too.
+        // Count the grants of wallets this device does not list too: no row would show them.
         val unknownGrants = peer.boundWallets - wallets.map { it.id }.toSet()
         wallets.forEach { wallet ->
             // Every toggle is a durable roster write followed by a re-read — the screen never holds an

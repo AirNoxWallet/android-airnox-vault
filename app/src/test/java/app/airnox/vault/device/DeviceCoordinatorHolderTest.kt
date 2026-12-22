@@ -168,9 +168,15 @@ class DeviceCoordinatorHolderTest {
     @Test
     fun `a grant edit cancelled while it waits still reaches the roster`() {
         val ended = cancelledWhileWaiting {
-            DeviceCoordinatorHolder.setPeerBindings(ByteArray(32) { 1 }, setOf("w"), proAllowed = false)
+            DeviceCoordinatorHolder.changeGrant(ByteArray(32) { 1 }, GrantChange(share = setOf("w")))
         }
         assertReachedTheRoster("the grant edit", ended)
+    }
+
+    @Test
+    fun `a pro consent cancelled while it waits still reaches the roster`() {
+        val ended = cancelledWhileWaiting { DeviceCoordinatorHolder.setProAllowed(ByteArray(32) { 1 }, true) }
+        assertReachedTheRoster("the pro consent", ended)
     }
 
     @Test

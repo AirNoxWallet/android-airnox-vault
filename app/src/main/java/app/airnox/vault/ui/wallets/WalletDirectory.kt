@@ -14,10 +14,8 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.withContext
 
 /** The seam of the Wallets management view: the wallets this device holds and who may see each. The IDENTITIES
@@ -55,9 +53,6 @@ interface WalletDirectory {
 
 /** The production [WalletDirectory]: the device's own wallet store and the durable grants. */
 private val NOTHING_DELETING: StateFlow<Set<String>> = MutableStateFlow(emptySet())
-
-/** The wallets whose device delete is running, for every [DeviceWalletDirectory] a screen builds. */
-private val deletesInFlight = MutableStateFlow(emptySet<String>())
 
 /** The device half of forgetting a wallet: its seed, its registry entry, its address metadata and its contacts. */
 private fun forgetWallet(id: String) {
@@ -114,14 +109,14 @@ class DeviceWalletDirectory(
         return WalletStore.setCold(id, cold)
     }
 
-    override val deleting: StateFlow<Set<String>> get() = deletesInFlight.asStateFlow()
+    override val deleting: StateFlow<Set<String>> get() = WalletStore.leavingState
 
     override suspend fun delete(id: String, name: String): UiMessage? {
-        deletesInFlight.update { it + id }
+        WalletStore.beginLeaving(id)
         try {
             return forgetAfterGrants(id, name)
         } finally {
-            deletesInFlight.update { it - id }
+            WalletStore.endLeaving(id)
         }
     }
 

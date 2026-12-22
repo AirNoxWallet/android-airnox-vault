@@ -145,30 +145,28 @@ class DeviceCoordinator(
         (pairedStore ?: throw IllegalStateException("pairedPeers: the roster is not bootstrapped (locked?)"))
             .peers()
 
-    /** Sets what a paired peer may do and leaves who it is untouched, replay floor included. Keyed by the full
-     * static, never by the display fingerprint, which can be collided. */
-    fun setPeerBindings(
-        connectedStatic: ByteArray,
-        boundWallets: Set<String>,
-        proAllowed: Boolean,
-    ): Boolean {
+    /** Applies [change] to the wallet grant of the peer pinned by [connectedStatic]; an id outside [held], the wallets
+     * this device holds, is not added. Every other field is carried forward, replay floor included. Returns the grant
+     * as written, or null when the peer is gone. Edit only with no session open: a session serves its own snapshot. */
+    fun changeGrant(connectedStatic: ByteArray, change: GrantChange, held: Set<String>): Set<String>? {
         val current = pairedStore
-            ?: throw IllegalStateException("setPeerBindings: the roster is not bootstrapped (locked?)")
-        val existing = current.peers().firstOrNull { it.staticPub.contentEquals(connectedStatic) }
-            ?: return false
+            ?: throw IllegalStateException("changeGrant: the roster is not bootstrapped (locked?)")
+        val existing = current.peers().firstOrNull { it.staticPub.contentEquals(connectedStatic) } ?: return null
+        val next = change.appliedTo(existing.boundWallets, held)
+        commitRoster(current, current.documentWithPeerUpserted(existing.withBindings(next)))
+        return next
+    }
+
+    /** Sets the pro-tier consent of the peer pinned by [connectedStatic], its grant and replay floor carried forward.
+     *  Returns false when no record holds the static; throws, and is ordered against a live session, as
+     *  [changeGrant]. */
+    fun setProAllowed(connectedStatic: ByteArray, allowed: Boolean): Boolean {
+        val current = pairedStore
+            ?: throw IllegalStateException("setProAllowed: the roster is not bootstrapped (locked?)")
+        val existing = current.peers().firstOrNull { it.staticPub.contentEquals(connectedStatic) } ?: return false
         commitRoster(
             current,
-            current.documentWithPeerUpserted(
-                NativePeerStore.Peer(
-                    staticPub = existing.staticPub,
-                    name = existing.name,
-                    boundWallets = boundWallets,
-                    proAllowed = proAllowed,
-                    lastSeen = existing.lastSeen,
-                    transport = existing.transport,
-                    counter = existing.counter, // CARRIED FORWARD — dropping it would wipe the replay floor
-                ),
-            ),
+            current.documentWithPeerUpserted(existing.withBindings(existing.boundWallets, proAllowed = allowed)),
         )
         return true
     }
@@ -293,9 +291,12 @@ class DeviceCoordinator(
         }
     }
 
-    /** The same record with [bound] as its grant — identity, pro consent, clock, transport and the replay floor
-     *  CARRIED FORWARD, which is the part a hand-assembled record forgets. */
-    private fun NativePeerStore.Peer.withBindings(bound: Collection<String>) = NativePeerStore.Peer(
+    /** The same record with [bound] as its grant and [proAllowed] as its pro consent — identity, clock, transport and
+     *  the replay floor CARRIED FORWARD, which is the part a hand-assembled record forgets. */
+    private fun NativePeerStore.Peer.withBindings(
+        bound: Collection<String>,
+        proAllowed: Boolean = this.proAllowed,
+    ) = NativePeerStore.Peer(
         staticPub = staticPub,
         name = name,
         boundWallets = bound.toSet(),

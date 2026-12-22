@@ -216,20 +216,20 @@ class AddressSegmentsTest {
     @Test
     fun `a character no address has takes a cell of its own as its escape, never drawn as itself`() {
         val cases = mapOf(
-            "zero-width space" to ("0x09\u200B7Fe4" to listOf("0x", "09", "U+200B", "7Fe4")),
-            "zero-width joiner, mid-group" to ("0x0\u200D97Fe" to listOf("0x", "0", "U+200D", "97Fe")),
+            "zero-width space" to ("0x09\u200B5Ad3" to listOf("0x", "09", "U+200B", "5Ad3")),
+            "zero-width joiner, mid-group" to ("0x0\u200D95Ad" to listOf("0x", "0", "U+200D", "95Ad")),
             "right-to-left override" to ("0x\u202EC331" to listOf("0x", "U+202E", "C331")),
             "left-to-right isolate" to ("\u20660x09" to listOf("U+2066", "0x09")),
             "combining mark" to ("0x0e\u0301ab" to listOf("0x", "0e", "U+0301", "ab")),
             "surrogate pair, one character" to ("0x\uD83D\uDE0009" to listOf("0x", "U+1F600", "09")),
             "lone high surrogate" to ("0x\uD83D09" to listOf("0x", "U+D83D", "09")),
             "lone low surrogate" to ("0x\uDE0009" to listOf("0x", "U+DE00", "09")),
-            "Cyrillic a, a homoglyph" to ("0x\u04307Fe4" to listOf("0x", "U+0430", "7Fe4")),
-            "Latin-1 letter" to ("0x\u00E97Fe4" to listOf("0x", "U+00E9", "7Fe4")),
-            "space" to ("0x09 7Fe4" to listOf("0x", "09", "U+0020", "7Fe4")),
-            "no-break space" to ("0x09\u00A07Fe4" to listOf("0x", "09", "U+00A0", "7Fe4")),
-            "control" to ("0x09\u00007Fe4" to listOf("0x", "09", "U+0000", "7Fe4")),
-            "delete" to ("0x09\u007F7Fe4" to listOf("0x", "09", "U+007F", "7Fe4")),
+            "Cyrillic a, a homoglyph" to ("0x\u04305Ad3" to listOf("0x", "U+0430", "5Ad3")),
+            "Latin-1 letter" to ("0x\u00E95Ad3" to listOf("0x", "U+00E9", "5Ad3")),
+            "space" to ("0x09 5Ad3" to listOf("0x", "09", "U+0020", "5Ad3")),
+            "no-break space" to ("0x09\u00A05Ad3" to listOf("0x", "09", "U+00A0", "5Ad3")),
+            "control" to ("0x09\u00005Ad3" to listOf("0x", "09", "U+0000", "5Ad3")),
+            "delete" to ("0x09\u007F5Ad3" to listOf("0x", "09", "U+007F", "5Ad3")),
             "two in a row" to ("0x\u200B\u200B09" to listOf("0x", "U+200B", "U+200B", "09")),
             "left-to-right mark" to ("0x\u200E09" to listOf("0x", "U+200E", "09")),
             "right-to-left mark" to ("0x\u200F09" to listOf("0x", "U+200F", "09")),
@@ -262,7 +262,7 @@ class AddressSegmentsTest {
 
     @Test
     fun `the mixed case of a checksum is kept group by group`() {
-        assertEquals(listOf("0x", "C751", "e497", "8334", "0f2F", "5f"), addressGroups("0xC751e49783340f2F5f"))
+        assertEquals(listOf("0x", "Ab12", "cD34", "Ef56", "7890", "0a"), addressGroups("0xAb12cD34Ef5678900a"))
     }
 
     @Test

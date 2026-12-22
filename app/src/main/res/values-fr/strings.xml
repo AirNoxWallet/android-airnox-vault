@@ -392,6 +392,7 @@
     <string name="pairing_identity_unreadable">Associé, mais ce téléphone n’a pas pu relire l’identité de l’ordinateur. Partagez les portefeuilles depuis la liste des appareils.</string>
     <string name="pairing_rejection_not_relayed">Le refus n’a pas pu atteindre l’ordinateur. Annulez aussi l’association sur celui-ci.</string>
     <string name="pairing_desktop_already_removed">Cet ordinateur a déjà été supprimé.</string>
+    <string name="pairing_wallet_already_removed">Ce portefeuille a déjà été supprimé.</string>
     <string name="pairing_could_not_open">impossible d’ouvrir la session d’association</string>
     <string name="pairing_link_open_no_roster_edit">Une liaison avec un ordinateur est ouverte. Terminez-la ou annulez-la avant de modifier ce qu’un ordinateur peut voir.</string>
     <string name="pairing_no_sas_readable">Ce téléphone n’a pas pu lire le code de comparaison. Annulez et associez de nouveau.</string>
@@ -511,6 +512,7 @@
     <string name="session_accept">Approuver</string>
     <string name="session_decline">Refuser</string>
     <string name="session_acknowledge">J’ai lu les avertissements ci-dessus et je souhaite tout de même signer.</string>
+    <string name="session_acknowledge_unreadable">J’ai lu les avertissements ci-dessus et je comprends que cet appareil ne peut pas montrer ce que fait cette demande.</string>
     <string name="session_cannot_show_title">Impossible d’afficher cette demande</string>
     <string name="session_will_not_sign">Cet appareil ne signera pas ce qu’il ne peut pas vous montrer\u00A0: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
     <string name="session_decline_it_here">Refusez-la ici. Si cela se reproduit, mettez à jour l’ordinateur et cette application.</string>
@@ -541,9 +543,9 @@
     </plurals>
     <string name="session_message_not_text">Ce message n’est pas du texte lisible\u00A0; seuls ses octets sont donc affichés. Ne le signez que si vous savez ce qui l’a produit.</string>
     <string name="help_signing_title">Ce qu’affiche cet écran</string>
-    <string name="help_signing_body">Tout ce qui figure ici a été calculé sur cet appareil à partir des octets qu’il signe\u00A0: il n’affiche jamais la description de la demande fournie par l’ordinateur.\n\nUn jeton qui ne figure pas sur la courte liste des jetons reconnus fiables de l’appareil est indiqué comme tel, et cela seul ne constitue pas un avertissement. Lorsque les octets n’indiquent pas un élément, comme le jeton détenu par un compte, l’appareil le précise plutôt que de deviner, et il omet tout bénéficiaire ou montant qui décrirait la mauvaise transaction.\n\nUn avertissement à lire obligatoirement désactive le bouton Approuver tant que vous n’avez pas coché la case située dessous. Une signature qui n’expire jamais reste valide tant que son compte de nonce n’avance pas\u00A0; elle peut donc être envoyée plusieurs jours plus tard.</string>
+    <string name="help_signing_body">Tout ce qui figure ici a été calculé sur cet appareil à partir des octets qu’il signe\u00A0: il n’affiche jamais la description de la demande fournie par l’ordinateur.\n\nUn jeton qui ne figure pas sur la courte liste des jetons vérifiés de l’appareil est indiqué comme tel, et cela seul ne constitue pas un avertissement. Lorsque les octets n’indiquent pas un élément, comme le jeton détenu par un compte, l’appareil le précise plutôt que de deviner, et il omet tout bénéficiaire ou montant qui décrirait la mauvaise transaction.\n\nUn avertissement à lire obligatoirement désactive le bouton Approuver tant que vous n’avez pas coché la case située dessous. Une signature qui n’expire jamais reste valide tant que son compte de nonce n’avance pas\u00A0; elle peut donc être envoyée plusieurs jours plus tard.</string>
     <string name="help_request_unreadable_title">Lorsqu’une demande ne peut pas être affichée</string>
-    <string name="help_request_unreadable_body">Cet appareil ne signe ou ne confirme que ce qu’il peut vous afficher intégralement. Une demande qu’il ne peut pas lire, ou dont les éléments ne concordent pas, n’offre aucun bouton Approuver.\n\nArrêter informe immédiatement l’ordinateur afin qu’il n’attende pas une réponse qui ne viendra pas.\n\nSi cela se reproduit, l’ordinateur et cette application utilisent probablement des versions incompatibles\u00A0: mettez-les tous les deux à jour.</string>
+    <string name="help_request_unreadable_body">Cet appareil ne signe ni ne confirme jamais une demande qu’il ne peut pas vous afficher, ni une demande dont il ne peut pas rattacher les éléments à chaque signature\u00A0: celles-ci n’offrent aucun bouton Approuver. S’il ne sait pas encore lire une transaction, ou si la transaction envoyée n’est pas celle qui est signée, il vous le signale, et Approuver ne devient disponible qu’une fois la case cochée. Un appel qu’il peut afficher sans le reconnaître est affiché avec son avertissement.\n\nArrêter informe immédiatement l’ordinateur afin qu’il n’attende pas une réponse qui ne viendra pas.\n\nSi cela se reproduit, l’ordinateur et cette application utilisent probablement des versions incompatibles\u00A0: mettez-les tous les deux à jour.</string>
     <string name="session_no_meta_transaction">Tout ce qui précède a été calculé sur cet appareil à partir des octets qui seront signés.</string>
     <string name="session_no_meta_message">Cet appareil ne peut pas indiquer pourquoi l’ordinateur a fait cette demande. N’approuvez que si vous êtes à l’origine de cette action sur l’ordinateur.</string>
     <string name="session_cannot_read_title">Impossible de lire cette demande</string>
@@ -809,6 +811,9 @@
     <string name="signing_row_memo">Mémo</string>
     <string name="signing_row_memo_hex">Octets du mémo (hex)</string>
     <string name="signing_row_amount">Montant</string>
+    <string name="signing_amount_unlimited">Sans limite</string>
+    <string name="signing_amount_unlimited_named"><xliff:g id="token" example="USDC">%1$s</xliff:g> sans limite</string>
+    <string name="signing_row_exact_amount">Montant exact</string>
     <string name="signing_row_spender">Bénéficiaire autorisé</string>
     <string name="signing_row_to">Vers</string>
     <string name="signing_row_to_token_account">Vers (compte de jetons)</string>
@@ -846,10 +851,10 @@
     <string name="signing_item_unreadable_described_above">Cette signature couvre une entrée. Ce que fait l’ensemble de la transaction est indiqué ci-dessus.</string>
     <string name="signing_item_unreadable">Cet appareil ne sait pas encore lire les transactions <xliff:g id="network" example="Bitcoin">%1$s</xliff:g>. N’approuvez que si vous êtes à l’origine de cette action sur l’ordinateur.</string>
     <string name="signing_tx_checked">Les bénéficiaires, les montants et les frais ont été lus depuis la transaction, et chaque signature la couvre exactement.</string>
-    <string name="signing_finding_known_good_contract">Ce contrat figure sur la liste des jetons reconnus fiables de cet appareil\u00A0: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
-    <string name="signing_finding_known_good_coin_type">Ce type de pièce figure sur la liste des jetons reconnus fiables de cet appareil\u00A0: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
-    <string name="signing_finding_unverified_contract">Le contrat <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> ne figure pas sur la courte liste des jetons connus de cet appareil. Cela seul n’est pas un avertissement.</string>
-    <string name="signing_finding_unverified_coin_type">Le type de pièce <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> ne figure pas sur la courte liste des jetons connus de cet appareil. Cela seul n’est pas un avertissement.</string>
+    <string name="signing_finding_known_good_contract">Ce contrat figure sur la liste des jetons vérifiés de cet appareil\u00A0: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="signing_finding_known_good_coin_type">Ce type de pièce figure sur la liste des jetons vérifiés de cet appareil\u00A0: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g></string>
+    <string name="signing_finding_unverified_contract">Le contrat <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> ne figure pas sur la courte liste des jetons vérifiés de cet appareil. Cela seul n’est pas un avertissement.</string>
+    <string name="signing_finding_unverified_coin_type">Le type de pièce <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> ne figure pas sur la courte liste des jetons vérifiés de cet appareil. Cela seul n’est pas un avertissement.</string>
     <string name="signing_finding_allowance">Cette opération ne déplace aucun jeton. Elle accorde à <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> le droit permanent de les déplacer pour vous, et ce droit reste actif jusqu’à ce que vous le révoquiez.</string>
     <string name="signing_finding_allowance_revoked">Cette opération ne déplace aucun jeton. Elle fixe à zéro l’autorisation de dépense de <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, qui ne pourra donc plus les déplacer pour vous.</string>
     <string name="signing_finding_allowance_zero">Cette opération ne déplace aucun jeton. Elle indique un montant de zéro pour <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, mais cet appareil ne peut pas déterminer si cela met fin à son autorisation de dépense.</string>

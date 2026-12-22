@@ -15,6 +15,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -68,11 +69,15 @@ class OnboardingControllerTest {
         var open: suspend () -> Unit = {}
         var sealing: suspend () -> Unit = {}
 
+        /** The phrase and the passphrase the draft held when the last seal read them, after [sealing]. */
+        var sealedFrom: Pair<List<String>, String>? = null
+
         override suspend fun walletId(draft: OnboardingDraft) = "wi:test"
         override fun holds(walletId: String) = held
         override suspend fun seal(password: CharArray, draft: OnboardingDraft): ByteArray {
             seals++
             sealing()
+            sealedFrom = draft.mnemonic to draft.passphrase
             faults.removeFirstOrNull()?.let { throw it }
             return ByteArray(32) { 7 }
         }
@@ -487,6 +492,122 @@ class OnboardingControllerTest {
         assertEquals("", controller.draft.passphrase)
     }
 
+    /** What the emptied fields of the import screen would say, were they heard, once their step is left either way. */
+    @Test
+    fun `a field emptied after its step was left takes nothing from the draft`() {
+        val controller = controller()
+        controller.toWalletChoice()
+        controller.importWallet()
+        controller.passphraseEdited(EXTRA)
+        fun emptied() {
+            controller.importEdited("")
+            controller.passphraseEdited("")
+        }
+        controller.back()
+        emptied()
+        controller.importWallet()
+        assertEquals("a person who steps back finds the passphrase", EXTRA, controller.draft.passphrase)
+        controller.importPhrase(PHRASE)
+        emptied()
+        assertEquals(OnboardingStep.NameWallet, controller.step)
+        controller.nameDone()
+        assertEquals("sealed as typed", WORDS to EXTRA, device.sealedFrom)
+        assertEquals(1, device.stores)
+    }
+
+    // ── Leaving the flow ──────────────────────────────────────────────────────────────────────────────────────
+
+    private fun assertHoldsNoPhrase(controller: OnboardingController) {
+        assertEquals(emptyList<String>(), controller.draft.mnemonic)
+        assertEquals("", controller.draft.passphrase)
+        assertEquals(0, controller.draft.password.size)
+        assertNull("nor does the state", controller.words())
+    }
+
+    @Test
+    fun `a flow left at the phrase, at its check or at the name holds no phrase and no passphrase`() {
+        val made = controller()
+        made.toPhrase()
+        made.close()
+        assertHoldsNoPhrase(made)
+
+        val checked = controller()
+        checked.toPhrase()
+        val words = checked.words().orEmpty()
+        checked.phraseWritten()
+        checked.current.confirmPositions.forEachIndexed { i, position -> checked.wordEdited(i, words[position]) }
+        assertTrue(checked.current.confirmed)
+        checked.close()
+        assertHoldsNoPhrase(checked)
+        assertFalse("the words typed went too", checked.current.confirmed)
+
+        val imported = controller()
+        imported.toWalletChoice()
+        imported.importWallet()
+        imported.passphraseEdited(EXTRA)
+        imported.importPhrase(PHRASE)
+        imported.close()
+        assertHoldsNoPhrase(imported)
+    }
+
+    @Test
+    fun `a phrase still being generated when the flow is left reaches nothing`() {
+        val background = HeldBackground()
+        val controller = controller(background = background)
+        controller.toPhrase()
+        background.runNext()
+        assertEquals(PhraseState.Generating, controller.current.phrase)
+        controller.close()
+        background.runNext()
+        assertHoldsNoPhrase(controller)
+    }
+
+    /** The seal does not hear the cancellation, so it ends with a frame, or a fault, after the flow was left. */
+    @Test
+    fun `a flow left while it seals stores nothing, and the seal never reads a draft half emptied`() {
+        for (viewGoesFirst in listOf(true, false)) for (fault in listOf(null, IllegalStateException("no keystore"))) {
+            val seams = Seams()
+            val view = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+            val sealed = CompletableDeferred<Unit>()
+            device.sealing = { withContext(NonCancellable) { sealed.await() } }
+            device.sealedFrom = null
+            fault?.let { device.faults += it }
+            val controller = controller(seams, scope = view)
+            controller.toWalletChoice()
+            controller.importWallet()
+            controller.passphraseEdited(EXTRA)
+            controller.importPhrase(PHRASE)
+            controller.nameDone()
+            if (viewGoesFirst) view.cancel()
+            controller.close()
+            sealed.complete(Unit)
+            val case = "view first: $viewGoesFirst, fault: $fault"
+            assertEquals(case, WORDS to EXTRA, device.sealedFrom)
+            assertEquals(case, 0, device.stores)
+            assertEquals(case, listOf("started", "ended"), seams.said)
+            assertFalse("$case: the password went nowhere", VaultSession.isOpen)
+            assertHoldsNoPhrase(controller)
+            view.cancel()
+        }
+    }
+
+    @Test
+    fun `a flow left after a failed seal holds no phrase, and commits nothing more`() {
+        val seams = Seams()
+        device.faults += IllegalStateException("the keystore is unavailable")
+        val controller = controller(seams)
+        controller.toName()
+        controller.nameDone()
+        assertEquals("kept for the retry", WORDS, controller.draft.mnemonic)
+        controller.close()
+        assertHoldsNoPhrase(controller)
+        controller.retry()
+        controller.back()
+        controller.nameDone()
+        assertEquals(1, device.seals)
+        assertEquals(listOf("started", "ended"), seams.said)
+    }
+
     // ── The commit ────────────────────────────────────────────────────────────────────────────────────────────
 
     /** The thread a single-thread dispatcher stands in for the main one on, and what the state was written from. */
@@ -775,6 +896,8 @@ class OnboardingControllerTest {
     private companion object {
         const val PASSWORD = "AirNox-test-9"
         const val PHRASE = "abandon ability zoo"
+        val WORDS = listOf("abandon", "ability", "zoo")
+        const val EXTRA = "extra words"
         const val TIMEOUT_MS = 10_000L
     }
 }

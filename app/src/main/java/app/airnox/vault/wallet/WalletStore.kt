@@ -9,6 +9,7 @@ import app.airnox.vault.journal.recordQuietly
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 /** Canonical identity of a device wallet, shared by every surface that projects a per-surface view. A [cold]
  * wallet stays sealed at the app unlock and opens only by its own Unlock. */
@@ -34,6 +35,25 @@ object WalletStore {
 
     /** The same list as [wallets], as a flow: a copy taken after each mutation. */
     val walletsState: StateFlow<List<DeviceWallet>> = state.asStateFlow()
+
+    private val leaving = MutableStateFlow<Set<String>>(emptySet())
+
+    /** The wallets whose delete has started and not yet ended ([beginLeaving], [endLeaving]); held by the process. */
+    val leavingState: StateFlow<Set<String>> = leaving.asStateFlow()
+
+    /** A delete of [id] starts: from here until [endLeaving] no grant may name it ([staying]). Called before its grants
+     * are dropped. */
+    fun beginLeaving(id: String) = leaving.update { it + id }
+
+    /** The delete of [id] ended, whether the wallet went or stayed. */
+    fun endLeaving(id: String) = leaving.update { it - id }
+
+    /** The ids this device holds and is not deleting. */
+    fun staying(): Set<String> {
+        // The deletes FIRST: one that ends between the two reads is then still excluded, or its wallet already gone.
+        val going = leaving.value
+        return state.value.mapTo(mutableSetOf()) { it.id } - going
+    }
 
     // Every mutation ends here, so the flow never lags the snapshot list.
     private fun published() {

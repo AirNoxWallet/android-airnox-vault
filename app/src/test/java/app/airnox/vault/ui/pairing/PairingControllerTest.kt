@@ -16,6 +16,7 @@ import app.airnox.vault.device.StaticHex
 import org.junit.Assert.assertArrayEquals
 import app.airnox.vault.device.NfcPairingArming
 import app.airnox.vault.device.NfcPairingEnd
+import app.airnox.vault.device.GrantChange
 import app.airnox.vault.device.PeerDirectory
 import app.airnox.vault.device.SapPairingDriver
 import app.airnox.vault.transport.HostCardUri
@@ -92,17 +93,31 @@ class PairingControllerTest {
             return records.toList()
         }
 
-        override suspend fun setPeerBindings(
+        /** The wallets this device holds, as the holder reads them at the write; null holds every id a test names. */
+        var held: (() -> Set<String>)? = null
+
+        override suspend fun changeGrant(connectedStatic: ByteArray, change: GrantChange): Set<String>? {
+            var next: Set<String>? = null
+            val landed = write(connectedStatic) { old ->
+                change.appliedTo(old.boundWallets, held?.invoke() ?: change.share).also { next = it } to old.proAllowed
+            }
+            return next.takeIf { landed }
+        }
+
+        override suspend fun setProAllowed(connectedStatic: ByteArray, allowed: Boolean): Boolean =
+            write(connectedStatic) { old -> old.boundWallets to allowed }
+
+        private suspend fun write(
             connectedStatic: ByteArray,
-            boundWallets: Set<String>,
-            proAllowed: Boolean,
+            next: (NativePeerStore.Peer) -> Pair<Set<String>, Boolean>,
         ): Boolean {
             gate?.await()
             failWith?.let { throw it }
             val i = records.indexOfFirst { it.staticPub.contentEquals(connectedStatic) }
             if (i < 0) return false
-            bindingWrites += Triple(connectedStatic, boundWallets, proAllowed)
             val old = records[i]
+            val (boundWallets, proAllowed) = next(old)
+            bindingWrites += Triple(connectedStatic, boundWallets, proAllowed)
             // Mirror the coordinator: only the two fields a grant is about change; the floor is carried.
             records[i] = NativePeerStore.Peer(
                 staticPub = old.staticPub, name = old.name, boundWallets = boundWallets,
@@ -410,7 +425,7 @@ class PairingControllerTest {
     }
 
     @Test
-    fun `toggling a binding writes the WHOLE acl keyed on the static, then re-reads`() {
+    fun `toggling a binding keeps the rest of the grant, keyed on the static, then re-reads`() {
         val peer = record(0x33, bound = setOf("keep-me"))
         val directory = FakeDirectory(listOf(peer))
         val c = controller(directory)
@@ -423,6 +438,90 @@ class PairingControllerTest {
         assertEquals("the existing grant is carried forward", setOf("keep-me", "grant-me"), bound)
         assertFalse(pro)
         assertEquals("and the screen shows what the roster now holds", 2, c.peers.single().boundWallets.size)
+    }
+
+    // The screen's list is older than the roster: a deleted wallet, or one the desktop asked to take off its own
+    // grant, has left the record while the row on screen still carries it.
+    private fun screenOlderThanTheRoster(directory: FakeDirectory): PairingController {
+        val c = controller(directory)
+        c.refresh()
+        directory.records[0] = record(0x45, bound = setOf("bbbb0000bbbb0002"))
+        return c
+    }
+
+    @Test
+    fun `a tick on an old screen does not give back a share taken away meanwhile`() {
+        val directory = FakeDirectory(listOf(record(0x45, bound = setOf("bbbb0000bbbb0001", "bbbb0000bbbb0002"))))
+        val c = screenOlderThanTheRoster(directory)
+
+        c.toggleBinding(c.peers.single(), "cccc0000cccc0003")
+
+        assertEquals(setOf("bbbb0000bbbb0002", "cccc0000cccc0003"), directory.records.single().boundWallets)
+    }
+
+    @Test
+    fun `an untick on an old screen does not give back a share taken away meanwhile`() {
+        val directory = FakeDirectory(listOf(record(0x45, bound = setOf("bbbb0000bbbb0001", "bbbb0000bbbb0002"))))
+        val c = screenOlderThanTheRoster(directory)
+
+        c.toggleBinding(c.peers.single(), "bbbb0000bbbb0002")
+
+        assertEquals(emptySet<String>(), directory.records.single().boundWallets)
+    }
+
+    @Test
+    fun `a pro consent on an old screen does not give back a share taken away meanwhile`() {
+        val directory = FakeDirectory(listOf(record(0x45, bound = setOf("bbbb0000bbbb0001", "bbbb0000bbbb0002"))))
+        val c = screenOlderThanTheRoster(directory)
+
+        c.setProAllowed(c.peers.single(), true)
+
+        assertEquals(setOf("bbbb0000bbbb0002"), directory.records.single().boundWallets)
+        assertTrue(directory.records.single().proAllowed)
+    }
+
+    @Test
+    fun `a tick for a wallet deleted while the screen was open shares nothing and says so`() {
+        val directory = FakeDirectory(listOf(record(0x46, bound = setOf("bbbb0000bbbb0002"))))
+        directory.held = WalletStore::staying
+        val c = controller(directory)
+        c.refresh()
+        WalletStore.remove("bbbb0000bbbb0001")
+
+        c.toggleBinding(c.peers.single(), "bbbb0000bbbb0001")
+
+        assertEquals(setOf("bbbb0000bbbb0002"), directory.records.single().boundWallets)
+        assertEquals(UiMessage.of(R.string.pairing_wallet_already_removed), c.lastError)
+        assertNull("no share is promised", c.lastNotice)
+    }
+
+    @Test
+    fun `a wallet being deleted cannot be shared, and can be again when the delete failed`() {
+        val directory = FakeDirectory(listOf(record(0x47)))
+        directory.held = WalletStore::staying
+        val c = controller(directory)
+        c.refresh()
+
+        WalletStore.beginLeaving("bbbb0000bbbb0001")
+        c.toggleBinding(c.peers.single(), "bbbb0000bbbb0001")
+        WalletStore.endLeaving("bbbb0000bbbb0001")
+        assertTrue(directory.records.single().boundWallets.isEmpty())
+
+        c.toggleBinding(c.peers.single(), "bbbb0000bbbb0001")
+        assertEquals(setOf("bbbb0000bbbb0001"), directory.records.single().boundWallets)
+    }
+
+    @Test
+    fun `an untick for a wallet this device no longer lists takes it off`() {
+        val directory = FakeDirectory(listOf(record(0x48, bound = setOf("gone"))))
+        directory.held = WalletStore::staying
+        val c = controller(directory)
+        c.refresh()
+
+        c.toggleBinding(c.peers.single(), "gone")
+
+        assertTrue(directory.records.single().boundWallets.isEmpty())
+        assertNull(c.lastError)
     }
 
     @Test
@@ -1220,6 +1319,69 @@ class PairingControllerTest {
 
         assertEquals("the empty ACL is still written", setOf<String>(), dir.bindingWrites.single().second)
         assertFalse("...and nothing is handed on", handedOn)
+    }
+
+    @Test
+    fun `a wallet deleted while the choice is open is not shared, the others are, and the roster says so`() {
+        val dir = FakeDirectory(listOf(record(pairedFill)))
+        dir.held = WalletStore::staying
+        val c = controller(dir)
+        c.goTo(grantStep())
+        c.toggleGrant("bbbb0000bbbb0001")
+        c.toggleGrant("bbbb0000bbbb0002")
+        WalletStore.remove("bbbb0000bbbb0001")
+
+        var handedOn = false
+        c.commitGrant { handedOn = true }
+
+        assertEquals(setOf("bbbb0000bbbb0002"), dir.records.single().boundWallets)
+        assertFalse("a sync would cover the words", handedOn)
+        assertEquals("the wallet choice cannot be left as if nothing were shared", PairingStep.Peers, c.current)
+        assertEquals(UiMessage.of(R.string.pairing_wallet_already_removed), c.lastError)
+    }
+
+    @Test
+    fun `a ticked wallet whose delete is running is not shared, and the roster says so`() {
+        val dir = FakeDirectory(listOf(record(pairedFill)))
+        dir.held = WalletStore::staying
+        val c = controller(dir)
+        c.goTo(grantStep())
+        c.toggleGrant("bbbb0000bbbb0001")
+        c.toggleGrant("bbbb0000bbbb0002")
+
+        WalletStore.beginLeaving("bbbb0000bbbb0001")
+        c.commitGrant {}
+        WalletStore.endLeaving("bbbb0000bbbb0001")
+
+        assertEquals(setOf("bbbb0000bbbb0002"), dir.records.single().boundWallets)
+        assertEquals(UiMessage.of(R.string.pairing_wallet_already_removed), c.lastError)
+    }
+
+    @Test
+    fun `a choice whose only wallet was deleted shares nothing, says so and starts no sync`() {
+        val dir = FakeDirectory(listOf(record(pairedFill)))
+        dir.held = WalletStore::staying
+        val c = controller(dir)
+        c.goTo(grantStep())
+        c.toggleGrant("bbbb0000bbbb0001")
+        WalletStore.remove("bbbb0000bbbb0001")
+
+        var handedOn = false
+        c.commitGrant { handedOn = true }
+
+        assertTrue(dir.records.single().boundWallets.isEmpty())
+        assertFalse(handedOn)
+        assertEquals(UiMessage.of(R.string.pairing_wallet_already_removed), c.lastError)
+    }
+
+    @Test
+    fun `a wallet unticked before a second try is taken off again`() {
+        val dir = FakeDirectory(listOf(record(pairedFill, bound = setOf("bbbb0000bbbb0001"))))
+        val c = controller(dir)
+        c.goTo(grantStep())
+        c.toggleGrant("bbbb0000bbbb0002")
+        c.commitGrant {}
+        assertEquals(setOf("bbbb0000bbbb0002"), dir.records.single().boundWallets)
     }
 
     @Test

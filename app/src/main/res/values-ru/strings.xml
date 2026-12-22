@@ -400,6 +400,7 @@
     <string name="pairing_identity_unreadable">Сопряжено, но этот телефон не смог прочитать обратно идентификатор десктопа. Поделитесь кошельками на вкладке «Устройства».</string>
     <string name="pairing_rejection_not_relayed">Отказ не удалось передать десктопу. Отмените сопряжение и на нем.</string>
     <string name="pairing_desktop_already_removed">Этот десктоп уже удален.</string>
+    <string name="pairing_wallet_already_removed">Этот кошелек уже удален.</string>
     <string name="pairing_could_not_open">не удалось открыть сессию сопряжения</string>
     <string name="pairing_link_open_no_roster_edit">Открыта связь с десктопом. Завершите или отмените ее, прежде чем менять то, что может видеть десктоп.</string>
     <string name="pairing_no_sas_readable">Этот телефон не смог прочитать код проверки. Отмените и сопрягите снова.</string>
@@ -521,6 +522,7 @@
     <string name="session_accept">Принять</string>
     <string name="session_decline">Отклонить</string>
     <string name="session_acknowledge">Предупреждения выше прочитаны, и я все равно хочу это подписать.</string>
+    <string name="session_acknowledge_unreadable">Предупреждения выше прочитаны, и я понимаю, что устройство не может показать, что делает этот запрос.</string>
     <string name="session_cannot_show_title">Не удается показать запрос</string>
     <string name="session_will_not_sign">Это устройство не подпишет то, что не может вам показать: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
     <string name="session_decline_it_here">Отклоните его здесь. Если это повторяется, обновите десктоп и это приложение.</string>
@@ -554,9 +556,9 @@
     <string name="help_signing_title">Что показывает этот экран</string>
     <string name="help_signing_body">Все здесь вычислено на этом устройстве из байтов, которые будут подписаны: оно никогда не показывает собственное описание запроса от десктопа.\n\nТокен, которого нет в коротком списке проверенных токенов устройства, отмечен как таковой — само по себе это не предупреждение. Когда в байтах нет каких-то сведений (например, какой токен хранится на аккаунте), устройство прямо сообщает об этом вместо догадок и не показывает получателя или сумму, которые описали бы другую транзакцию.\n\nПредупреждение, которое нужно прочитать, держит кнопку «Принять» выключенной, пока вы не отметите флажок под ним. Подпись без срока действия остается действительной, пока не обновится ее nonce-аккаунт, поэтому ее можно отправить спустя дни.</string>
     <string name="help_request_unreadable_title">Когда запрос нельзя показать</string>
-    <string name="help_request_unreadable_body">Это устройство подписывает или подтверждает только то, что может показать вам полностью. Запрос, который оно не может прочитать или части которого не сходятся, вовсе не получает кнопки «Принять».\n\nОстановка сразу сообщает об этом десктопу, чтобы он не ждал ответа, который не придет.\n\nЕсли это повторяется, вероятно, версии десктопа и этого приложения не согласованы: обновите оба.</string>
+    <string name="help_request_unreadable_body">Это устройство никогда не подписывает и не подтверждает запрос, который не может вам показать, или запрос, части которого оно не может сопоставить с каждой подписью: у таких запросов вовсе нет кнопки «Принять». Если оно пока не умеет читать транзакцию или присланная транзакция не та, что подписывается, оно сообщает об этом, и кнопка «Принять» станет доступна, только когда вы поставите отметку. Вызов, который оно может показать, но не распознаёт, показывается со своим предупреждением.\n\nОстановка сразу сообщает об этом десктопу, чтобы он не ждал ответа, который не придет.\n\nЕсли это повторяется, вероятно, версии десктопа и этого приложения не согласованы: обновите оба.</string>
     <string name="session_no_meta_transaction">Все выше вычислено на этом устройстве из байтов, которые будут подписаны.</string>
-    <string name="session_no_meta_message">Это устройство не может показать, зачем десктоп это запросил. Подтверждайте, только если вы сами начали это на десктопе.</string>
+    <string name="session_no_meta_message">Это устройство не может показать, зачем десктоп это запросил. Нажимайте «Принять», только если вы сами начали это на десктопе.</string>
     <string name="session_cannot_read_title">Не удается прочитать запрос</string>
     <string name="session_tell_and_stop">Сообщить десктопу и остановить</string>
     <string name="session_cannot_read_body">Десктоп просит это устройство подписать то, что оно не может прочитать: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>.</string>
@@ -824,6 +826,9 @@
     <string name="signing_row_memo">Мемо</string>
     <string name="signing_row_memo_hex">Байты мемо (hex)</string>
     <string name="signing_row_amount">Сумма</string>
+    <string name="signing_amount_unlimited">Без ограничений</string>
+    <string name="signing_amount_unlimited_named"><xliff:g id="token" example="USDC">%1$s</xliff:g> без ограничений</string>
+    <string name="signing_row_exact_amount">Точная сумма</string>
     <string name="signing_row_spender">Получатель разрешения</string>
     <string name="signing_row_to">Кому</string>
     <string name="signing_row_to_token_account">Кому (токен-аккаунт)</string>
@@ -859,12 +864,12 @@
     <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
     <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> наименьших единиц</string>
     <string name="signing_item_unreadable_described_above">Эта подпись покрывает один вход. Действие всей транзакции показано выше.</string>
-    <string name="signing_item_unreadable">Это устройство пока не умеет читать транзакции <xliff:g id="network" example="Bitcoin">%1$s</xliff:g>. Подтверждайте, только если вы сами начали это на десктопе.</string>
+    <string name="signing_item_unreadable">Это устройство пока не умеет читать транзакции <xliff:g id="network" example="Bitcoin">%1$s</xliff:g>. Нажимайте «Принять», только если вы сами начали это на десктопе.</string>
     <string name="signing_tx_checked">Получатели, суммы и комиссия прочитаны из транзакции, и каждая подпись покрывает именно ее.</string>
-    <string name="signing_finding_known_good_contract">Этот контракт есть в списке проверенных токенов этого устройства: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
-    <string name="signing_finding_known_good_coin_type">Этот тип монеты есть в списке проверенных токенов этого устройства: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
-    <string name="signing_finding_unverified_contract">Контракта <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> нет в коротком списке известных токенов этого устройства. Само по себе это не предупреждение.</string>
-    <string name="signing_finding_unverified_coin_type">Типа монеты <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> нет в коротком списке известных токенов этого устройства. Само по себе это не предупреждение.</string>
+    <string name="signing_finding_known_good_contract">Этот контракт есть в списке проверенных токенов этого устройства: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="signing_finding_known_good_coin_type">Этот тип монеты есть в списке проверенных токенов этого устройства: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g></string>
+    <string name="signing_finding_unverified_contract">Контракта <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> нет в коротком списке проверенных токенов этого устройства. Само по себе это не предупреждение.</string>
+    <string name="signing_finding_unverified_coin_type">Типа монеты <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> нет в коротком списке проверенных токенов этого устройства. Само по себе это не предупреждение.</string>
     <string name="signing_finding_allowance">Эта операция не переводит токены. Она дает <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> постоянное разрешение на списание токенов от вашего имени, и оно действует, пока вы его не отзовете.</string>
     <string name="signing_finding_allowance_revoked">Эта операция не переводит токены. Она обнуляет разрешение на списание для <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, чтобы он больше не мог распоряжаться ими за вас.</string>
     <string name="signing_finding_allowance_zero">Эта операция не переводит токены. Она задает нулевую сумму для <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, и это устройство не может определить, прекращает ли это разрешение на списание.</string>
@@ -883,7 +888,7 @@
         <item quantity="many">Средства перемещаются в <xliff:g id="count" example="3">%1$s</xliff:g> отдельных местах, поэтому единая сумма и получатель не показаны.</item>
         <item quantity="other">Средства перемещаются в <xliff:g id="count" example="3">%1$s</xliff:g> отдельных местах, поэтому единая сумма и получатель не показаны.</item>
     </plurals>
-    <string name="signing_finding_transaction_not_supplied">Десктоп прислал только части для подписи, но не саму транзакцию. Подтверждайте, только если вы сами начали это на десктопе.</string>
+    <string name="signing_finding_transaction_not_supplied">Десктоп прислал только части для подписи, но не саму транзакцию. Нажимайте «Принять», только если вы сами начали это на десктопе.</string>
     <string name="signing_finding_transaction_not_bound">Присланная транзакция не совпадает с той, которую вас просят подписать. Отклоните, если не знаете точно, почему они различаются.</string>
     <string name="signing_finding_text_may_call">Этот запрос отправляет текст выше на аккаунт. Если на этом аккаунте работает код, текст станет его вызовом — это устройство не может проверить, так ли это.</string>
     <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> — системный адрес: отправленные туда средства будут потеряны, заблокированы или перенаправлены.</string>

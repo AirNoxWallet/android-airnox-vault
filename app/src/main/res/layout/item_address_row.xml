@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- One address in the address tree: its coordinate, its label with the label's colour, its tags, and the address cut
-     in the middle. A hidden address is still listed, its content dimmed (the row's own alpha is the list animator's).
-     The whole row opens the address's detail. -->
+     in the middle. A hidden address is still listed, every part but the hidden tag dimmed (the row's own alpha is the
+     list animator's). The whole row opens the address's detail. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -16,7 +16,6 @@
     android:paddingVertical="@dimen/space_s">
 
     <LinearLayout
-        android:id="@+id/content"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
@@ -91,7 +90,7 @@
                 android:layout_height="wrap_content"
                 android:text="@string/address_badge_hidden"
                 android:visibility="gone"
-                app:badgeTint="?attr/anxColorTextTertiary" />
+                app:badgeTint="?attr/anxColorTextSecondary" />
         </LinearLayout>
 
         <com.google.android.material.textview.MaterialTextView

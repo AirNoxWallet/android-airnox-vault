@@ -3,6 +3,7 @@ package app.airnox.vault.ui.session
 import app.airnox.vault.R
 import app.airnox.vault.chain.PINNED_CHAIN_TICKERS
 import app.airnox.vault.chain.PINNED_TOKENS
+import app.airnox.vault.chain.TokenName
 import app.airnox.vault.chain.TokenNames
 import app.airnox.vault.text.ProtocolText
 import app.airnox.vault.text.UiMessage
@@ -34,6 +35,80 @@ class AmountReadingTest {
     private fun coin(raw: String, chainKey: String) = readAmount(chainKey, AmountUnit.NATIVE, raw)
 
     private fun named(figure: String, name: String) = UiMessage.of(R.string.amount_named, ProtocolText.of(figure), ProtocolText.of(name))
+
+    private val max256 = "115792089237316195423570985008687907853269984665640564039457584007913129639935"
+
+    private fun allowance(
+        amount: String,
+        token: String,
+        unlimited: Boolean,
+        kind: OperationKind = OperationKind.ALLOWANCE,
+        decimals: Int = -1,
+    ) = ScreenedOperation(
+        derivationCode = 1, kindCode = kind.ordinal, counterparty = token, recipient = "r", spender = "s",
+        amount = amount, amountUnitCode = AmountUnit.TOKEN.ordinal, amountDecimals = decimals, nativeValue = "0", gasLimit = 0L,
+        findingCodes = if (unlimited) intArrayOf(ScreenedOperation.Code.UNLIMITED_ALLOWANCE.ordinal) else IntArray(0),
+        findingSeverities = if (unlimited) intArrayOf(ScreenedOperation.Severity.MUST_ACKNOWLEDGE.ordinal) else IntArray(0),
+        findingSubjects = if (unlimited) arrayOf("s") else emptyArray(),
+    )
+
+    @Test
+    fun `an unlimited allowance says so with the token's name, and keeps its raw figure whole beside it`() {
+        val named = UiMessage.of(R.string.signing_amount_unlimited_named, ProtocolText.of("USDC"))
+        // A Permit2 allowance ends at uint160: the device's finding says unlimited, not the figure.
+        for (max in listOf(max256, "1461501637330902918203684832716283019655932542975")) {
+            assertEquals(
+                AmountRows(named, UiMessage.of(R.string.amount_raw_units, ProtocolText.of(max))),
+                amountRows(allowance(max, usdc, unlimited = true), evm),
+            )
+        }
+    }
+
+    @Test
+    fun `an unlimited allowance of a token the device does not know carries no name`() {
+        val unknown = "0x1111111111111111111111111111111111111111"
+        assertEquals(
+            AmountRows(
+                UiMessage.of(R.string.signing_amount_unlimited),
+                UiMessage.of(R.string.signing_amount_token_unscaled, ProtocolText.of(max256)),
+            ),
+            amountRows(allowance(max256, unknown, unlimited = true), evm),
+        )
+        val u64 = "18446744073709551615" // an SPL approve that states its scale
+        assertEquals(
+            AmountRows(UiMessage.of(R.string.signing_amount_unlimited), UiMessage.of(R.string.amount_raw_units, ProtocolText.of(u64))),
+            amountRows(allowance(u64, "unlistedMint", unlimited = true, decimals = 6), "nt:solana:ci:mainnet"),
+        )
+    }
+
+    @Test
+    fun `only the device's finding makes an amount unlimited, and only an allowance's`() {
+        // The largest figure with no finding stays a figure; a swap beside an unlimited grant keeps its own amount.
+        for (op in listOf(
+            allowance(max256, usdc, unlimited = false),
+            allowance("12500000", usdc, unlimited = true, kind = OperationKind.SWAP),
+            allowance("12500000", usdc, unlimited = true, kind = OperationKind.TOKEN_TRANSFER),
+        )) {
+            val reading = readAmount(evm, op.amountUnit, op.amount, token = amountTokenOf(op))!!
+            assertEquals(AmountRows(reading.line()), amountRows(op, evm))
+        }
+    }
+
+    @Test
+    fun `a coin's row, a send of everything and no amount read as they are`() {
+        fun coin(amount: String, unit: AmountUnit) = ScreenedOperation(
+            derivationCode = 1, kindCode = OperationKind.NATIVE_TRANSFER.ordinal, counterparty = "", recipient = "r", spender = "",
+            amount = amount, amountUnitCode = unit.ordinal, nativeValue = "0", gasLimit = 0L,
+            findingCodes = IntArray(0), findingSeverities = IntArray(0), findingSubjects = emptyArray(),
+        )
+        assertEquals(AmountRows(named("0.5", "ETH")), amountRows(coin("500000000000000000", AmountUnit.NATIVE), evm))
+        assertEquals(
+            AmountRows(UiMessage.of(R.string.signing_amount_lamports, named("0.5", "SOL"), ProtocolText.of("500000000"))),
+            amountRows(coin("500000000", AmountUnit.NATIVE), "nt:solana:ci:mainnet"),
+        )
+        assertEquals(AmountRows(UiMessage.of(R.string.signing_amount_native_all)), amountRows(coin("", AmountUnit.NATIVE_ALL), "nt:ton:ci:mainnet"))
+        assertEquals(null, amountRows(coin("", AmountUnit.NONE), evm))
+    }
 
     private fun op(kind: OperationKind, counterparty: String) = ScreenedOperation(
         derivationCode = 1, kindCode = kind.ordinal, counterparty = counterparty, recipient = "r", spender = "s",
@@ -134,17 +209,39 @@ class AmountReadingTest {
         assertNull(amountTokenOf(op(OperationKind.TOKEN_TRANSFER, "")))
     }
 
+    /** Every Permit2 contract the core names: the canonical one, PancakeSwap's and Mantle's. */
+    private val permit2Contracts = listOf(
+        "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+        "0x31c2F6fcFf4F8759b3Bd5Bf0e1084A055615c768",
+        "0x5d6b0f5335ec95cD2aB7E52f2A0750dd86502435",
+    )
+
     @Test
-    fun `the Permit2 contract is on no network's list, so a Permit2 transfer or allowance is never named`() {
+    fun `a Permit2 contract never names an amount, even on a list that holds it`() {
         // Permit2's calls are a transfer or an allowance whose counterparty is Permit2 itself, not the amount's token.
-        val permit2 = "0x000000000022D473030F116dDEE9F6B43aC78BA3"
+        val listed = { key: String, contract: String -> TokenName(key, contract, "LISTED", 6) }
+        fun read(contract: String, stated: Int = -1) =
+            readAmount(evm, AmountUnit.TOKEN, "1000000000000", stated, contract, nameOf = listed)
+        assertEquals("the list names any other contract", "LISTED", read(usdc)?.name)
+        for (permit2 in permit2Contracts) {
+            for (spelling in listOf(permit2, permit2.lowercase(), "0x" + permit2.drop(2).uppercase())) {
+                assertEquals(spelling, AmountReading("1000000000000", null, null, RawUnit.SMALLEST), read(spelling))
+                assertNull(spelling, read(spelling, stated = 6)?.name)
+            }
+        }
+    }
+
+    @Test
+    fun `no Permit2 contract is on a network's list, so a Permit2 transfer or allowance is never named`() {
         val evmKeys = PINNED_TOKENS.map { it.chainKey }.filter { it.startsWith("nt:evm:") }.toSet()
         assertTrue("the list holds EVM networks", evmKeys.size > 1)
         for (key in evmKeys) {
-            assertNull(key, TokenNames.of(key, permit2))
-            for (kind in listOf(OperationKind.TOKEN_TRANSFER, OperationKind.ALLOWANCE)) {
-                val reading = token("1000000000000", amountTokenOf(op(kind, permit2)), key)
-                assertEquals("$key $kind", AmountReading("1000000000000", null, null, RawUnit.SMALLEST), reading)
+            for (permit2 in permit2Contracts) {
+                assertNull("$key $permit2", TokenNames.of(key, permit2))
+                for (kind in listOf(OperationKind.TOKEN_TRANSFER, OperationKind.ALLOWANCE)) {
+                    val reading = token("1000000000000", amountTokenOf(op(kind, permit2)), key)
+                    assertEquals("$key $kind $permit2", AmountReading("1000000000000", null, null, RawUnit.SMALLEST), reading)
+                }
             }
         }
     }

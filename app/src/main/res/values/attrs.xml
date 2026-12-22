@@ -177,6 +177,11 @@
         <attr name="copyOnTap" format="boolean" />
     </declare-styleable>
 
+    <declare-styleable name="HashImageView">
+        <!-- Drawn under a picture, at the picture's bounds; nothing is drawn while no picture shows. -->
+        <attr name="picturePlate" format="reference" />
+    </declare-styleable>
+
     <declare-styleable name="AddressSegmentsView">
         <!-- The space between two groups on a line. -->
         <attr name="groupGap" format="dimension" />

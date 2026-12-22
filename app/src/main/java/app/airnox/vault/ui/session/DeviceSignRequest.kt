@@ -69,6 +69,10 @@ data class DeviceSignRequest(
         private fun segment(label: String): String? = MhdaUrn.segment(urn, label)
     }
 
+    /** Whether every item is on a test network, so the request as a whole is marked as one, above what it does. All of
+     * them are asked, so that a real network could not stand under the mark. */
+    val onTestNetwork: Boolean get() = items.isNotEmpty() && items.all { it.testnet }
+
     /** Whether this is a whole-transaction approval (all items at once) rather than a single message. */
     val isTransaction: Boolean get() = kind == SapSession.PendingSignature.Kind.TRANSACTION
 
@@ -76,13 +80,33 @@ data class DeviceSignRequest(
      * allowance the device read from it. */
     val isPermit: Boolean get() = !isTransaction && isPermitKind(messageKind)
 
-    /** Whether the user must acknowledge something explicitly before this may be accepted. Approving is
-     * all-or-nothing over every item, so ONE item that demands it makes the whole request demand it. A screen must
-     * not add conditions of its own, and must not offer an enabled Accept while it holds. */
-    val requiresAcknowledgement: Boolean
+    /** Whether the device read the whole transaction, so that what it does is shown once above the items. An item it
+     * could not read is then one input of a transaction that was read. */
+    val describedAbove: Boolean
+        get() = transaction?.derivation == SapSession.ScreenedOperation.Derivation.DERIVED
+
+    /** Whether some item signed as an operation (a transaction, a token permission) is one the device could not read
+     * ([isRead]) and no transaction above describes. A call it read but does not recognise is not unread: it is shown
+     * with its warning. */
+    val hasUnreadItem: Boolean
+        get() = (isTransaction || isPermit) && !describedAbove && items.any { !isRead(it.screening) }
+
+    /** Whether a finding, of an item, of the transaction or of the filter, demands the acknowledgement. */
+    private val findingRequiresAcknowledgement: Boolean
         get() = items.any { it.screening?.requiresAcknowledgement == true } ||
             transaction?.requiresAcknowledgement == true ||
             policyFindings.any { it.severity == SapSession.ScreenedOperation.Severity.MUST_ACKNOWLEDGE }
+
+    /** Whether the user must acknowledge something explicitly before this may be accepted: a finding that demands it,
+     * or an item the device could not read ([hasUnreadItem]). ONE such item makes the whole request demand it. A screen
+     * must not add conditions of its own, and must not offer an enabled Accept while it holds. */
+    val requiresAcknowledgement: Boolean
+        get() = findingRequiresAcknowledgement || hasUnreadItem
+
+    /** Whether the acknowledgement is for an unread item alone, so the tick says the device cannot show what this does.
+     * When a finding demands it too, the tick keeps the danger wording. */
+    val acknowledgesUnreadItemOnly: Boolean
+        get() = hasUnreadItem && !findingRequiresAcknowledgement
 
     companion object {
 

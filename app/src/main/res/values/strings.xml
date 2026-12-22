@@ -511,6 +511,7 @@
     <string name="pairing_identity_unreadable">Paired, but this phone could not read the desktop\'s identity back. Share wallets from the Devices list.</string>
     <string name="pairing_rejection_not_relayed">The rejection could not reach the desktop. Cancel the pairing there too.</string>
     <string name="pairing_desktop_already_removed">That desktop was already removed.</string>
+    <string name="pairing_wallet_already_removed">That wallet was already removed.</string>
     <string name="pairing_could_not_open">could not open the pairing session</string>
     <!-- A change to what a desktop may see, refused while a link to a desktop is still open. -->
     <string name="pairing_link_open_no_roster_edit">A link to a desktop is open. Finish or cancel it before changing what a desktop may see.</string>
@@ -648,6 +649,7 @@
     <string name="session_accept">Accept</string>
     <string name="session_decline">Decline</string>
     <string name="session_acknowledge">I have read the warnings above and want to sign this anyway.</string>
+    <string name="session_acknowledge_unreadable">I have read the warnings above and understand this device cannot show what this does.</string>
     <string name="session_cannot_show_title">Cannot show this request</string>
     <!-- %1$s is why the request cannot be shown, in a few words. -->
     <string name="session_will_not_sign">This device will not sign what it cannot show you: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
@@ -689,11 +691,11 @@
     </plurals>
     <string name="session_message_not_text">This message is not readable text, so only its bytes are shown. Sign it only if you know what produced it.</string>
     <string name="help_signing_title">What this screen shows</string>
-    <string name="help_signing_body">Everything here was worked out on this device from the bytes it signs: it never shows the desktop\'s own description of the request.\n\nA token that is not on the device\'s short list of known-good tokens is shown as such, and that alone is not a warning. Where the bytes do not show something, such as the token an account holds, the device says so rather than guess, and it leaves out a payee or an amount that would describe the wrong transaction.\n\nA warning you must read keeps Accept off until you tick the box under it. A signature that never expires stays valid until its nonce account moves on, so it can be sent days later.</string>
+    <string name="help_signing_body">Everything here was worked out on this device from the bytes it signs: it never shows the desktop\'s own description of the request.\n\nA token that is not on the device\'s short list of verified tokens is shown as such, and that alone is not a warning. Where the bytes do not show something, such as the token an account holds, the device says so rather than guess, and it leaves out a payee or an amount that would describe the wrong transaction.\n\nA warning you must read keeps Accept off until you tick the box under it. A signature that never expires stays valid until its nonce account moves on, so it can be sent days later.</string>
     <string name="help_request_unreadable_title">When a request cannot be shown</string>
-    <string name="help_request_unreadable_body">This device signs or confirms only what it can show you in full. A request it cannot read, or whose parts do not line up, gets no Accept at all.\n\nStopping tells the desktop at once, so it does not wait for an answer that will not come.\n\nIf this keeps happening, the desktop and this app are probably on versions that do not agree: update both.</string>
+    <string name="help_request_unreadable_body">This device never signs or confirms a request it cannot show you, or one whose parts it cannot match to each signature: those get no Accept at all. When it cannot read a transaction yet, or the transaction sent is not the one being signed, it says so, and Accept waits until you tick the box. A call it can show but does not recognise is shown with its warning.\n\nStopping tells the desktop at once, so it does not wait for an answer that will not come.\n\nIf this keeps happening, the desktop and this app are probably on versions that do not agree: update both.</string>
     <string name="session_no_meta_transaction">Everything above was worked out on this device from the bytes it will sign.</string>
-    <string name="session_no_meta_message">This device cannot show why the desktop asked. Approve only if you started this on the desktop.</string>
+    <string name="session_no_meta_message">This device cannot show why the desktop asked. Accept only if you started this on the desktop.</string>
     <string name="session_cannot_read_title">Cannot read this request</string>
     <string name="session_tell_and_stop">Tell the desktop and stop</string>
     <!-- %1$s is session_fault_unreadable_request, or the platform's own words when it gave some. -->
@@ -1057,6 +1059,12 @@
     <!-- Under a memo shown as text: the bytes the transaction carries, in hex. -->
     <string name="signing_row_memo_hex">Memo bytes (hex)</string>
     <string name="signing_row_amount">Amount</string>
+    <!-- The Amount of an approval with no upper limit, where the token has no verified name. -->
+    <string name="signing_amount_unlimited">Unlimited</string>
+    <!-- The same, with a verified name. %1$s: the token's symbol (USDC), never translated -->
+    <string name="signing_amount_unlimited_named">Unlimited <xliff:g id="token" example="USDC">%1$s</xliff:g></string>
+    <!-- The caption of the raw figure under an unlimited Amount. -->
+    <string name="signing_row_exact_amount">Exact amount</string>
     <string name="signing_row_spender">Spender</string>
     <string name="signing_row_to">To</string>
     <string name="signing_row_to_token_account">To (token account)</string>
@@ -1113,17 +1121,17 @@
     <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> smallest units</string>
     <string name="signing_item_unreadable_described_above">This signature covers one input. What the whole transaction does is shown above.</string>
     <!-- %1$s is the network's name as it reads inside a sentence. -->
-    <string name="signing_item_unreadable">This device cannot yet read <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> transactions. Approve only if you started this on the desktop.</string>
+    <string name="signing_item_unreadable">This device cannot yet read <xliff:g id="network" example="Bitcoin">%1$s</xliff:g> transactions. Accept only if you started this on the desktop.</string>
     <string name="signing_tx_checked">Payees, amounts and fee were read from the transaction, and every signature covers exactly it.</string>
     <!-- The findings. The subject is placed BY the sentence, because what it IS differs per finding. -->
     <!-- %1$s is the token's contract address. -->
-    <string name="signing_finding_known_good_contract">This contract is on this device\'s list of known-good tokens: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
+    <string name="signing_finding_known_good_contract">This contract is on this device\'s list of verified tokens: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
     <!-- %1$s is the token's Move coin type. -->
-    <string name="signing_finding_known_good_coin_type">This coin type is on this device\'s list of known-good tokens: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
+    <string name="signing_finding_known_good_coin_type">This coin type is on this device\'s list of verified tokens: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g></string>
     <!-- %1$s is the token's contract address. -->
-    <string name="signing_finding_unverified_contract">Contract <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> is not on this device\'s short list of known tokens. That alone is no warning.</string>
+    <string name="signing_finding_unverified_contract">Contract <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> is not on this device\'s short list of verified tokens. That alone is no warning.</string>
     <!-- %1$s is the token's Move coin type. -->
-    <string name="signing_finding_unverified_coin_type">Coin type <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> is not on this device\'s short list of known tokens. That alone is no warning.</string>
+    <string name="signing_finding_unverified_coin_type">Coin type <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> is not on this device\'s short list of verified tokens. That alone is no warning.</string>
     <!-- %1$s is the spender's address. -->
     <string name="signing_finding_allowance">This does not move tokens. It gives <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> the standing right to move them for you, and that right stays in force until you revoke it.</string>
     <!-- %1$s is the spender's address. -->
@@ -1150,7 +1158,7 @@
         <item quantity="one">This moves value in <xliff:g id="count" example="21">%1$s</xliff:g> separate place, so no single amount or recipient is shown.</item>
         <item quantity="other">This moves value in <xliff:g id="count" example="3">%1$s</xliff:g> separate places, so no single amount or recipient is shown.</item>
     </plurals>
-    <string name="signing_finding_transaction_not_supplied">The desktop sent only the parts to sign, not the transaction. Approve only if you started this on the desktop.</string>
+    <string name="signing_finding_transaction_not_supplied">The desktop sent only the parts to sign, not the transaction. Accept only if you started this on the desktop.</string>
     <!-- NOT a missing piece — a CONTRADICTION, and the one this whole check exists to catch. -->
     <string name="signing_finding_transaction_not_bound">The transaction sent is not the one you are asked to sign. Decline unless you know exactly why they differ.</string>
     <!-- A Message's note. -->

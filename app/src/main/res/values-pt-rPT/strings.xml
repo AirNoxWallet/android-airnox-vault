@@ -392,6 +392,7 @@
     <string name="pairing_identity_unreadable">Emparelhado, mas este telemóvel não conseguiu reler a identidade do computador. Partilhe as carteiras a partir da lista Dispositivos.</string>
     <string name="pairing_rejection_not_relayed">A recusa não chegou ao computador. Cancele também o emparelhamento lá.</string>
     <string name="pairing_desktop_already_removed">Esse computador já tinha sido removido.</string>
+    <string name="pairing_wallet_already_removed">Essa carteira já tinha sido removida.</string>
     <string name="pairing_could_not_open">não foi possível abrir a sessão de emparelhamento</string>
     <string name="pairing_link_open_no_roster_edit">Está aberta uma ligação a um computador. Termine-a ou cancele-a antes de alterar o que um computador pode ver.</string>
     <string name="pairing_no_sas_readable">Este telemóvel não conseguiu ler o código de comparação. Cancele e volte a emparelhar.</string>
@@ -510,6 +511,7 @@
     <string name="session_accept">Aceitar</string>
     <string name="session_decline">Recusar</string>
     <string name="session_acknowledge">Li os avisos acima e quero assinar mesmo assim.</string>
+    <string name="session_acknowledge_unreadable">Li os avisos acima e compreendo que este dispositivo não consegue mostrar o que isto faz.</string>
     <string name="session_cannot_show_title">Não é possível mostrar este pedido</string>
     <string name="session_will_not_sign">Este dispositivo não assina o que não lhe consegue mostrar: <xliff:g id="reason" example="a network this device does not know">%1$s</xliff:g>.</string>
     <string name="session_decline_it_here">Recuse-o aqui. Se continuar a acontecer, atualize o computador e esta app.</string>
@@ -542,9 +544,9 @@
     <string name="help_signing_title">O que mostra este ecrã</string>
     <string name="help_signing_body">Tudo o que aparece aqui foi apurado neste dispositivo a partir dos bytes que vai assinar: nunca mostra a descrição do pedido enviada pelo computador.\n\nUm token que não consta da lista curta de tokens verificados deste dispositivo é assinalado como tal, e isso por si só não constitui um aviso. Quando os bytes não mostram algo, como o token guardado numa conta, o dispositivo indica-o em vez de adivinhar e omite um destinatário ou montante que descreveria a transação errada.\n\nUm aviso de leitura obrigatória mantém «Aceitar» desativado até assinalar a caixa abaixo. Uma assinatura que nunca expira mantém-se válida até a respetiva conta de nonce avançar, podendo ser enviada dias mais tarde.</string>
     <string name="help_request_unreadable_title">Quando não é possível mostrar um pedido</string>
-    <string name="help_request_unreadable_body">Este dispositivo só assina ou confirma o que lhe consegue mostrar na íntegra. Um pedido que não consegue ler, ou cujas partes não coincidem, não tem opção «Aceitar».\n\nParar avisa imediatamente o computador, para que não fique à espera de uma resposta que não chegará.\n\nSe isto continuar a acontecer, o computador e esta app estão provavelmente em versões incompatíveis: atualize ambos.</string>
+    <string name="help_request_unreadable_body">Este dispositivo nunca assina nem confirma um pedido que não lhe consegue mostrar, nem um cujas partes não consegue associar a cada assinatura: esses não têm opção «Aceitar». Se ainda não conseguir ler uma transação, ou se a transação enviada não for a que está a ser assinada, indica-o, e «Aceitar» só fica disponível depois de assinalar a caixa. Uma chamada que consegue mostrar mas não reconhece é mostrada com o respetivo aviso.\n\nParar avisa imediatamente o computador, para que não fique à espera de uma resposta que não chegará.\n\nSe isto continuar a acontecer, o computador e esta app estão provavelmente em versões incompatíveis: atualize ambos.</string>
     <string name="session_no_meta_transaction">Tudo o que está acima foi apurado neste dispositivo a partir dos bytes que vai assinar.</string>
-    <string name="session_no_meta_message">Este dispositivo não consegue mostrar por que razão o computador fez este pedido. Aprove apenas se iniciou isto no computador.</string>
+    <string name="session_no_meta_message">Este dispositivo não consegue mostrar por que razão o computador fez este pedido. Aceite apenas se iniciou isto no computador.</string>
     <string name="session_cannot_read_title">Não é possível ler este pedido</string>
     <string name="session_tell_and_stop">Avisar o computador e parar</string>
     <string name="session_cannot_read_body">O computador está a pedir a este dispositivo para assinar algo que não consegue ler: <xliff:g id="reason" example="a kind of request this version of the app does not know how to show">%1$s</xliff:g>.</string>
@@ -808,6 +810,9 @@
     <string name="signing_row_memo">Memo</string>
     <string name="signing_row_memo_hex">Bytes do memo (hex)</string>
     <string name="signing_row_amount">Montante</string>
+    <string name="signing_amount_unlimited">Sem limite</string>
+    <string name="signing_amount_unlimited_named"><xliff:g id="token" example="USDC">%1$s</xliff:g> sem limite</string>
+    <string name="signing_row_exact_amount">Montante exato</string>
     <string name="signing_row_spender">Autorizado</string>
     <string name="signing_row_to">Para</string>
     <string name="signing_row_to_token_account">Para (conta de token)</string>
@@ -843,12 +848,12 @@
     <string name="amount_raw_sat"><xliff:g id="raw" example="120000">%1$s</xliff:g> sat</string>
     <string name="amount_raw_units"><xliff:g id="raw" example="12500000">%1$s</xliff:g> unidades mínimas</string>
     <string name="signing_item_unreadable_described_above">Esta assinatura cobre uma entrada. O que toda a transação faz é mostrado acima.</string>
-    <string name="signing_item_unreadable">Este dispositivo ainda não consegue ler transações de <xliff:g id="network" example="Bitcoin">%1$s</xliff:g>. Aprove apenas se iniciou isto no computador.</string>
+    <string name="signing_item_unreadable">Este dispositivo ainda não consegue ler transações de <xliff:g id="network" example="Bitcoin">%1$s</xliff:g>. Aceite apenas se iniciou isto no computador.</string>
     <string name="signing_tx_checked">Os destinatários, montantes e comissão foram lidos da transação, e cada assinatura cobre exatamente essa transação.</string>
-    <string name="signing_finding_known_good_contract">Este contrato consta da lista de tokens verificados deste dispositivo: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>.</string>
-    <string name="signing_finding_known_good_coin_type">Este tipo de moeda consta da lista de tokens verificados deste dispositivo: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g>.</string>
-    <string name="signing_finding_unverified_contract">O contrato <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> não consta da lista curta de tokens conhecidos deste dispositivo. Isso por si só não constitui um aviso.</string>
-    <string name="signing_finding_unverified_coin_type">O tipo de moeda <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> não consta da lista curta de tokens conhecidos deste dispositivo. Isso por si só não constitui um aviso.</string>
+    <string name="signing_finding_known_good_contract">Este contrato consta da lista de tokens verificados deste dispositivo: <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g></string>
+    <string name="signing_finding_known_good_coin_type">Este tipo de moeda consta da lista de tokens verificados deste dispositivo: <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g></string>
+    <string name="signing_finding_unverified_contract">O contrato <xliff:g id="contract" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> não consta da lista curta de tokens verificados deste dispositivo. Isso por si só não constitui um aviso.</string>
+    <string name="signing_finding_unverified_coin_type">O tipo de moeda <xliff:g id="coin_type" example="0x2::sui::SUI">%1$s</xliff:g> não consta da lista curta de tokens verificados deste dispositivo. Isso por si só não constitui um aviso.</string>
     <string name="signing_finding_allowance">Isto não movimenta tokens. Concede a <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> permissão permanente para os movimentar em seu nome, e essa permissão mantém-se em vigor até a revogar.</string>
     <string name="signing_finding_allowance_revoked">Isto não movimenta tokens. Define a permissão de gasto de <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> para zero, pelo que deixa de poder movimentá-los em seu nome.</string>
     <string name="signing_finding_allowance_zero">Isto não movimenta tokens. Indica um montante de zero para <xliff:g id="spender" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g>, mas este dispositivo não consegue saber se isso termina a permissão de gasto.</string>
@@ -866,7 +871,7 @@
         <item quantity="many">Esta operação movimenta valor em <xliff:g id="count" example="3">%1$s</xliff:g> pontos distintos, pelo que não é mostrado um único montante nem destinatário.</item>
         <item quantity="other">Esta operação movimenta valor em <xliff:g id="count" example="3">%1$s</xliff:g> pontos distintos, pelo que não é mostrado um único montante nem destinatário.</item>
     </plurals>
-    <string name="signing_finding_transaction_not_supplied">O computador enviou apenas as partes a assinar, não a transação. Aprove apenas se iniciou isto no computador.</string>
+    <string name="signing_finding_transaction_not_supplied">O computador enviou apenas as partes a assinar, não a transação. Aceite apenas se iniciou isto no computador.</string>
     <string name="signing_finding_transaction_not_bound">A transação enviada não corresponde à que lhe é pedido que assine. Recuse, salvo se souber exatamente por que motivo diferem.</string>
     <string name="signing_finding_text_may_call">Isto envia o texto acima para a conta. Se essa conta executar código, o texto torna-se uma chamada a esse código — este dispositivo não consegue verificar qual é.</string>
     <string name="signing_finding_system_address"><xliff:g id="address" example="0xdAC17F958D2ee523a2206206994597C13D831ec7">%1$s</xliff:g> é um endereço de sistema: o valor enviado para lá fica perdido, retido ou desviado.</string>
