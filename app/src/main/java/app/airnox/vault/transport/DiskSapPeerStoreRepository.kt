@@ -17,6 +17,10 @@ interface SapPeerStoreRepository {
     /** Seal + persist the whole [store] atomically. Throws on a write / seal failure (never silent). */
     fun save(store: NativePeerStore)
 
+    /** Persist an EMPTY roster over whatever is there, as [save] persists one: every record is gone once this
+     *  returns. Throws on a write / seal failure, the stored roster then standing as it was. */
+    fun saveEmpty() = NativePeerStore.open().use { save(it) }
+
     /** Boot-time health check: archive the document iff it is genuinely corrupt. Returns whether an archive
      *  happened (false = healthy/absent, or the rename failed). Re-throws
      *  [app.airnox.vault.crypto.HardwareEnvelopeLockedException] untouched (locked != corrupt). */

@@ -78,7 +78,7 @@ internal fun drawerStaysOpenOver(screen: HostScreen, responderShown: Boolean): B
     if (screen !is HostScreen.Root || responderShown) return false
     return when (screen.root) {
         RootScreen.Wallets, RootScreen.ScanDesktop, RootScreen.Pairing, RootScreen.Addresses, RootScreen.Journal,
-        RootScreen.Settings, RootScreen.About,
+        RootScreen.Settings, RootScreen.About, RootScreen.Contacts,
         -> true
         // The responder's status view is the responder itself; the sessions and adding a wallet draw no chrome.
         RootScreen.BleScheduled, RootScreen.Session, RootScreen.BleSession, RootScreen.AddWallet -> false

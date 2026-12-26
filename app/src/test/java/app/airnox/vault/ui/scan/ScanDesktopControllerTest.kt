@@ -13,6 +13,7 @@ import kotlinx.coroutines.CancellationException
 import app.airnox.vault.text.LinkRefused
 import app.airnox.vault.R
 import app.airnox.vault.text.UiMessage
+import app.airnox.vault.wallet.ScannedContact
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -63,6 +64,7 @@ class ScanDesktopControllerTest {
         nfc: NfcReadiness = NfcReadiness.ON,
         val hold: ScanAnswerHold = ScanAnswerHold(),
         sapFrame: (ByteArray) -> Boolean = { false },
+        contact: (String) -> ScannedContact? = { null },
     ) {
         /** The raw reads the frame check was asked about. */
         val framesChecked = mutableListOf<ByteArray>()
@@ -93,6 +95,7 @@ class ScanDesktopControllerTest {
             nfcReadiness = { nfcReads++; nfcNow },
             hold = hold,
             isSapFrame = { bytes -> framesChecked += bytes; sapFrame(bytes) },
+            contactOf = { text -> contact(text) },
         )
     }
 
@@ -785,5 +788,44 @@ class ScanDesktopControllerTest {
         assertTrue(rig.framesChecked.isEmpty())
         assertFalse(rig.controller.sawProtocolFrame)
         assertNull(rig.controller.scanNotice)
+    }
+
+    @Test
+    fun aContactCodeIsHandedOverOnceAndNothingIsReadAfterIt() = runBlocking {
+        val alice = ScannedContact("0x52908400098527886E0F7030069857D2E4169EE7", "Alice")
+        val rig = Rig(contact = { text -> alice.takeIf { text.startsWith("airnox:contact?") } })
+        val handed = mutableListOf<ScannedContact>()
+        rig.controller.accept("airnox:contact?v=1&addr=${alice.address}&title=Alice") { handed += it }
+        assertEquals(listOf(alice), handed)
+        assertFalse("a contact's code is not an unrelated symbol", rig.controller.sawUnrelatedSymbol)
+        assertTrue(rig.controller.stage is ScanDesktopController.Stage.Scanning)
+        // The camera reads the same symbol again before the screen is gone, and then a card.
+        rig.controller.accept("airnox:contact?v=1&addr=${alice.address}&title=Alice") { handed += it }
+        rig.controller.accept(card()) { handed += it }
+        rig.controller.accept("WIFI:S:cafe;T:WPA;P:pass;;") { handed += it }
+        assertEquals(1, handed.size)
+        assertTrue("no card answered after the hand-over", rig.controller.stage is ScanDesktopController.Stage.Scanning)
+        assertEquals(0, rig.rosterReads)
+        assertFalse(rig.controller.sawUnrelatedSymbol)
+    }
+
+    @Test
+    fun aHostCardIsNeverAskedAsAContact() = runBlocking {
+        var asked = 0
+        val rig = Rig(contact = { asked++; ScannedContact("0x52908400098527886E0F7030069857D2E4169EE7") })
+        val handed = mutableListOf<ScannedContact>()
+        rig.controller.accept(card(tr = "qr")) { handed += it }
+        assertEquals(0, asked)
+        assertTrue(handed.isEmpty())
+        assertTrue(rig.controller.stage is ScanDesktopController.Stage.Showing)
+    }
+
+    @Test
+    fun aContactCodeReadAfterACardLatchedIsIgnored() = runBlocking {
+        val rig = Rig(contact = { ScannedContact("0x52908400098527886E0F7030069857D2E4169EE7") })
+        val handed = mutableListOf<ScannedContact>()
+        rig.controller.accept(card(tr = "qr"))
+        rig.controller.accept("airnox:contact?v=1&addr=0x52908400098527886E0F7030069857D2E4169EE7") { handed += it }
+        assertTrue(handed.isEmpty())
     }
 }

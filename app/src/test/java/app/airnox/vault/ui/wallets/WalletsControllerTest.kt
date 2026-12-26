@@ -143,6 +143,35 @@ class WalletsControllerTest {
     }
 
     @Test
+    fun `a rename or a mark the disk refuses is a refused change, the wallet as it was and its seed closed`() {
+        val closed = mutableListOf<String>()
+        WalletStore.attach(object : app.airnox.vault.wallet.WalletVault {
+            override fun entries(): List<app.airnox.vault.wallet.VaultEntry> = emptyList()
+            override fun add(id: String, name: String, seedModeLabel: String, sealedSeed: ByteArray, cold: Boolean) =
+                app.airnox.vault.wallet.VaultEntry(id, name, seedModeLabel, cold)
+            override fun setCold(id: String, cold: Boolean): app.airnox.vault.wallet.VaultEntry? =
+                throw java.io.IOException("disk full")
+            override fun rename(id: String, name: String): app.airnox.vault.wallet.VaultEntry? =
+                throw java.io.IOException("disk full")
+            override fun remove(id: String) = Unit
+            override fun sealedSeed(id: String): ByteArray? = null
+        })
+        try {
+            WalletStore.add(walletA, "Kept", "12 words", ByteArray(0), imported = false)
+            val directory = DeviceWalletDirectory(seedOpen = { true }, closeSeed = { closed += it })
+            assertFalse(directory.rename(walletA, "New"))
+            assertFalse(directory.setCold(walletA, true))
+            val held = directory.wallets().single { it.id == walletA }
+            assertEquals("Kept", held.name)
+            assertFalse(held.cold)
+            assertEquals("the seed closes before the mark is tried", listOf(walletA), closed)
+        } finally {
+            WalletStore.remove(walletA)
+            WalletStore.detachForTest()
+        }
+    }
+
+    @Test
     fun `a card's mark writes one journal entry, and one refused while the wallet's Unlock runs writes none`() {
         val sink = RecordingJournalSink()
         try {

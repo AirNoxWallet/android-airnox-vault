@@ -11,8 +11,9 @@ sealed interface QrRead {
      * parser decides whether it means anything. */
     class NotAFrame(val text: String) : QrRead
 
-    /** A SAP layer-1 frame, as carried by the symbol. */
-    class Frame(bytes: ByteArray) : QrRead {
+    /** A SAP layer-1 frame, as carried by the symbol. [text] is what the symbol spelled: most addresses are spelled
+     * in the same alphabets, so a screen that takes no frame reads the text instead. */
+    class Frame(bytes: ByteArray, val text: String = "") : QrRead {
         private val payload: ByteArray = bytes.copyOf()
 
         val bytes: ByteArray get() = payload.copyOf()

@@ -45,6 +45,9 @@ fun QrCameraScanner(
     // A decoded symbol that is not a frame, such as a host card. Untrusted camera text: the parser decides whether it
     // is valid. Arrives off the main thread.
     onText: (String) -> Unit = {},
+    // Whether decoded bytes are a frame this screen takes; one that is not arrives through [onText] as the text its
+    // symbol spelled ([QrImageAnalyzer]). Read once, when the analyzer is made; called off the main thread.
+    isFrame: (ByteArray) -> Boolean = { true },
 ) {
     var failure by remember { mutableStateOf<String?>(null) }
     // Read here, not at the failure site: both are assigned from a coroutine and from a catch block,
@@ -67,6 +70,7 @@ fun QrCameraScanner(
             // indistinguishable from bad optics and would be debugged as such.
             onError = { t -> failure = t.message ?: t::class.java.simpleName },
             onText = { text -> currentText(text) },
+            isFrame = isFrame,
         )
     }
     val previewView = remember {

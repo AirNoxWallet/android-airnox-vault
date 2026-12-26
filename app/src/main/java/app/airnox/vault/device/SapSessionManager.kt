@@ -11,6 +11,7 @@ import app.airnox.vault.transport.SapPairingSession
 import app.airnox.vault.transport.SapSession
 import app.airnox.vault.ui.session.JournalParty
 import app.airnox.vault.ui.session.SessionJournal
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 
@@ -138,10 +139,12 @@ class SapSessionManager(
         active = null
         activeFlush = null
 
+        // Read before the endpoint opens: a cancellation while the roster is awaited then leaves nothing to release.
+        val name = peerName(connectedStatic)
         val session = gate.openSession(
             appPassword, connectedStatic, transport, schemaMin, schemaMax, maxFramePayload, maxMessageSize,
         )
-        val party = JournalParty(SapFingerprint.of(connectedStatic), peerName(connectedStatic), transport)
+        val party = JournalParty(SapFingerprint.of(connectedStatic), name, transport)
         val driver = SapSessionDriver(session, connectedStatic, gate, SessionJournal(party, journal), transport)
         active = driver
         // LAST and defaulted: a transport that cannot carry a frame on the way down from a lock (the debug TCP
@@ -252,7 +255,9 @@ class SapSessionManager(
     // The roster's name for [connectedStatic], for the journal; empty when the gate keeps no directory or it is unread.
     private suspend fun peerName(connectedStatic: ByteArray): String {
         val directory = gate as? PeerDirectory ?: return ""
-        val peers = runCatching { directory.pairedPeers() }.getOrNull() ?: return ""
+        val peers = runCatching { directory.pairedPeers() }
+            .onFailure { if (it is CancellationException) throw it }
+            .getOrNull() ?: return ""
         return peers.firstOrNull { it.staticPub.contentEquals(connectedStatic) }?.name.orEmpty()
     }
 }

@@ -746,6 +746,43 @@ class PairingControllerTest {
         assertFalse(c.canGoBack)
     }
 
+    @Test
+    fun `back on the compare step does nothing while an operation is in flight, and leaves once it is over`() {
+        // A JVM test has no handshake to confirm, so a parked roster read holds the same latch a confirm holds.
+        val dir = FakeDirectory()
+        val c = controller(dir)
+        c.goTo(PairingStep.QrPairing)
+        c.goTo(PairingStep.SasCompare)
+        val gate = CompletableDeferred<Unit>()
+        dir.readGate = gate
+        c.refresh()
+        assertTrue(c.busy)
+
+        c.back()
+
+        assertEquals("the step under a confirm stays", PairingStep.SasCompare, c.current)
+        assertTrue("and so does the way back from it", c.canGoBack)
+
+        gate.complete(Unit)
+        assertFalse(c.busy)
+        c.back()
+        assertEquals(PairingStep.Peers, c.current)
+    }
+
+    @Test
+    fun `back from any other step is not held by an operation in flight`() {
+        val dir = FakeDirectory()
+        val c = controller(dir)
+        c.goTo(PairingStep.Success)
+        dir.readGate = CompletableDeferred()
+        c.refresh()
+        assertTrue(c.busy)
+
+        c.back()
+
+        assertEquals(PairingStep.Peers, c.current)
+    }
+
     // === The GRANT that follows a pairing ==============================================================
     // Reachable in a unit test because PairingStep.Grant CARRIES its subject: the screen and the ACL write
     // read the same static from the same place, so a test can stand at that step without a live handshake.

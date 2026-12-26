@@ -49,6 +49,11 @@ import kotlinx.coroutines.channels.Channel
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import app.airnox.vault.ui.theme.Dimens
+import app.airnox.vault.wallet.ContactCode
+import app.airnox.vault.wallet.DeviceContactFamilies
+import app.airnox.vault.wallet.ScannedContact
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /** The UNIVERSAL "Scan desktop" entry: point the camera at what the desktop shows first, its host card, and this
  * device answers with the hello and routes itself, with no Pair-vs-Sync choice and no device picker. */
@@ -65,6 +70,8 @@ fun ScanDesktopFlow(
     onPairNewBle: (pairUuid: String, card: HostCardUri.HostCard?) -> Unit,
     // The NFC route: every NFC card goes to the NFC pairing bound to it; a paired desktop's is paired again.
     onPairNewNfc: (card: HostCardUri.HostCard) -> Unit,
+    // A contact's code was read (the desktop's hand-over code, or a payment code): the address book opens on it.
+    onContact: (ScannedContact) -> Unit = {},
     // Where a shown hello waits out a tab switch: the host's, so coming back shows the same answer.
     hold: ScanAnswerHold = remember { ScanAnswerHold() },
     // THE CAMERA, AS A SLOT.
@@ -76,6 +83,8 @@ fun ScanDesktopFlow(
                     // not the card, and whether it was a desktop's protocol frame ([ScanDesktopController.sawRawSymbol]).
                     onFrame = { frame -> onFrame(frame) },
                     onText = onText,
+                    // Only a protocol frame is a frame here: an address spelled in the frame alphabets is text.
+                    isFrame = SapQrCodec::isSapFrame,
                     modifier = Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(Dimens.radiusCard)),
                 )
             }
@@ -91,12 +100,13 @@ fun ScanDesktopFlow(
             nfcReadiness = { appContext.nfcReadiness() },
             hold = hold,
             isSapFrame = SapQrCodec::isSapFrame,
+            contactOf = ::scannedContactOf,
         )
     }
     // Camera text arrives on the analyzer's thread; the channel marshals it into this composition's coroutine, where
     // the controller's Compose state may be written.
     val texts = remember { Channel<String>(Channel.CONFLATED) }
-    LaunchedEffect(Unit) { for (text in texts) controller.accept(text) }
+    LaunchedEffect(Unit) { for (text in texts) controller.accept(text, onContact) }
     // A symbol that came back as raw bytes rather than text arrives the same way: this screen has no link, so its
     // bytes are only checked for a protocol frame. Conflating loses nothing, as the camera reads it again.
     val rawSymbols = remember { Channel<ByteArray>(Channel.CONFLATED) }
@@ -242,3 +252,11 @@ fun ScanDesktopFlow(
     }
 }
 
+// The contact a scanned text proposes: the code's parser, then the core's family check off the main thread. A text
+// whose address no family reads proposes none.
+private suspend fun scannedContactOf(text: String): ScannedContact? {
+    val contact = ContactCode.parse(text) ?: return null
+    return withContext(Dispatchers.Default) {
+        contact.takeIf { DeviceContactFamilies.chainKeyOf(it.address) != null }
+    }
+}

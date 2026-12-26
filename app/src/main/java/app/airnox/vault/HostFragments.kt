@@ -26,6 +26,9 @@ import app.airnox.vault.ui.address.AddressSeams
 import app.airnox.vault.ui.address.SessionWalletCatalog
 import app.airnox.vault.ui.address.WalletCatalog
 import app.airnox.vault.ui.components.QrBackingState
+import app.airnox.vault.ui.contacts.ContactWallet
+import app.airnox.vault.ui.contacts.ContactsFragment
+import app.airnox.vault.ui.contacts.ContactsSeams
 import app.airnox.vault.ui.journal.DeletedWalletProbe
 import app.airnox.vault.ui.journal.JournalFragment
 import app.airnox.vault.ui.journal.JournalRead
@@ -59,6 +62,13 @@ import app.airnox.vault.ui.wallets.WalletDirectory
 import app.airnox.vault.ui.wallets.OpenWalletQuestion
 import app.airnox.vault.ui.wallets.WalletsFragment
 import app.airnox.vault.ui.wallets.WalletsSeams
+import app.airnox.vault.wallet.ContactFamilies
+import app.airnox.vault.wallet.ContactStore
+import app.airnox.vault.wallet.ContactStores
+import app.airnox.vault.wallet.DeviceContactFamilies
+import app.airnox.vault.wallet.NoContacts
+import app.airnox.vault.wallet.NativeContactBook
+import app.airnox.vault.wallet.ScannedContact
 import app.airnox.vault.wallet.VaultSession
 import app.airnox.vault.wallet.WalletSession
 import app.airnox.vault.wallet.WalletStore
@@ -81,6 +91,7 @@ internal fun fragmentClassOf(screen: HostScreen): Class<out Fragment> = when (sc
     HostScreen.Root(RootScreen.Addresses) -> AddressFragment::class.java
     HostScreen.Root(RootScreen.About) -> AboutFragment::class.java
     HostScreen.Root(RootScreen.AddWallet) -> AddWalletFragment::class.java
+    HostScreen.Root(RootScreen.Contacts) -> ContactsFragment::class.java
     HostScreen.Gate(HostGate.ONBOARDING) -> FirstRunFragment::class.java
     HostScreen.Gate(HostGate.LOCKED) -> LockFragment::class.java
     HostScreen.Gate(HostGate.DEVICE_LOCK_REQUIRED) -> DeviceLockRequiredFragment::class.java
@@ -97,6 +108,7 @@ internal class HostFragmentFactory(private val main: MainActivity) : FragmentFac
             WalletsFragment::class.java -> WalletsFragment(HostWalletsSeams(main), HostWorkspaceSeams(main))
             AddressFragment::class.java -> AddressFragment(HostAddressSeams(main), HostWorkspaceSeams(main))
             AboutFragment::class.java -> AboutFragment(HostAboutSeams(main), HostWorkspaceSeams(main))
+            ContactsFragment::class.java -> ContactsFragment(HostContactsSeams(main), HostWorkspaceSeams(main))
             FirstRunFragment::class.java -> FirstRunFragment(HostOnboardingSeams(main, addMode = false))
             AddWalletFragment::class.java -> AddWalletFragment(HostOnboardingSeams(main, addMode = true))
             LockFragment::class.java -> LockFragment(HostLockSeams(main))
@@ -213,6 +225,23 @@ private class HostAddressSeams(private val main: MainActivity) : AddressSeams {
         return password != null && openWalletSession(main, walletId, password) == UnlockOutcome.OPENED
     }
 
+    override fun back() = main.host.backToWorkspace()
+}
+
+/** The address book's access to the host: the wallets, each wallet's sealed book (none for a wallet the store no
+ * longer holds, so a late write cannot put its book back), the contact the Scan tab read, and the way back. */
+private class HostContactsSeams(private val main: MainActivity) : ContactsSeams {
+    override val wallets: Flow<List<ContactWallet>>
+        get() = WalletStore.walletsState.map { list -> list.map { ContactWallet(it.id, it.name) } }.distinctUntilChanged()
+    override val preferredWalletId: String? get() = main.host.state.value.route.addressWalletId
+    override val families: ContactFamilies get() = DeviceContactFamilies
+    override val limits: NativeContactBook.Limits get() = NativeContactBook.limits
+
+    override fun store(walletId: String): ContactStore =
+        if (WalletStore.walletsState.value.any { it.id == walletId }) ContactStores.of(walletId) else NoContacts
+
+    override fun takeScanned(): ScannedContact? = main.host.scannedContact.take()
+    override fun scan() = main.host.selectTab(WorkspaceTab.SCAN)
     override fun back() = main.host.backToWorkspace()
 }
 

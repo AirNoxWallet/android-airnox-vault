@@ -7,10 +7,12 @@ import app.airnox.vault.transport.HostCardUri
 import app.airnox.vault.transport.NfcApduGate
 import app.airnox.vault.ui.address.HomeDestination
 import app.airnox.vault.ui.pairing.PairingTransport
+import app.airnox.vault.ui.contacts.ScannedContactHold
 import app.airnox.vault.ui.scan.ScanAnswerHold
 import app.airnox.vault.ui.session.ResponderArming
 import app.airnox.vault.ui.shell.WorkspaceTab
 import app.airnox.vault.ui.wallets.OpenWalletQuestion
+import app.airnox.vault.wallet.ScannedContact
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -240,6 +242,9 @@ internal class HostController(
      * removed (its known-desktop read would be stale). */
     val scanAnswer = ScanAnswerHold()
 
+    /** The contact the Scan tab read for the address book, until its screen takes it; a lock drops it. */
+    val scannedContact = ScannedContactHold()
+
     /** Start following the vault, the wallet list, the auto-lock policy and the NFC card's keys. Call once. */
     fun start() {
         scope.launch {
@@ -257,6 +262,7 @@ internal class HostController(
                 .onEach { open -> if (!open) closedEdge() }
                 .collectLatest { open ->
                     scanAnswer.answer = null
+                    scannedContact.take()
                     changeInputs { copy(vaultOpen = open) }
                     if (open) {
                         openedAway()
@@ -312,6 +318,7 @@ internal class HostController(
     // The vault closed: the gate locks and the route settles at once; the effects' teardown follows in the collector.
     private fun closedEdge() {
         scanAnswer.answer = null
+        scannedContact.take()
         walletQuestion.question = null
         changeInputs { copy(vaultOpen = false, firstWalletReady = false) }
     }
@@ -345,6 +352,13 @@ internal class HostController(
     /** A drawer destination, opened from here: its Done returns to where it was opened. The screen already shown
      * changes nothing, so a screen never returns to itself. */
     fun openMenu(destination: HomeDestination) = open(rootFor(destination))
+
+    /** The Scan tab read a contact's code: the address book opens on it, and its back returns to the Scan tab. Held in
+     * memory only, for the address book's next view to take. */
+    fun openScannedContact(contact: ScannedContact) {
+        scannedContact.put(contact)
+        open(RootScreen.Contacts)
+    }
 
     /** About, from the drawer, as a destination is opened. */
     fun openAbout() = open(RootScreen.About)

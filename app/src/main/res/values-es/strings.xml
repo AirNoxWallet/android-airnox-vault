@@ -1029,4 +1029,42 @@
 
     <!-- transport: the NFC service, as Android's NFC settings list it -->
     <string name="nfc_service_description">AirNox Vault: el enlace con el ordenador por NFC</string>
+
+    <!-- contacts: the address book, a wallet's contacts (other people's addresses), and a contact's page -->
+    <string name="contacts_title">Libreta de direcciones</string>
+    <string name="contacts_wallet">Cartera: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="contacts_wallet_title">Cartera</string>
+    <string name="contacts_add">Añadir contacto</string>
+    <string name="contacts_scan">Escanear un código</string>
+    <string name="contacts_empty_title">Aún no hay contactos</string>
+    <string name="contacts_empty_text">Añade una dirección a mano o escanea su código en la pestaña Escanear.</string>
+    <string name="contacts_unreadable">La libreta de direcciones no se puede leer ahora. Desbloquea el teléfono e inténtalo de nuevo.</string>
+    <string name="contacts_retry">Reintentar</string>
+    <string name="contacts_reading">Leyendo la libreta de direcciones</string>
+    <string name="contacts_new_title">Nuevo contacto</string>
+    <string name="contacts_edit_title">Editar contacto</string>
+    <string name="contacts_field_address">Dirección</string>
+    <string name="contacts_field_title">Nombre</string>
+    <string name="contacts_field_notes">Notas</string>
+    <string name="contacts_color">Color</string>
+    <string name="contacts_icon">Icono</string>
+    <string name="contacts_color_item">Color <xliff:g id="number" example="3">%1$s</xliff:g></string>
+    <string name="contacts_icon_item">Icono <xliff:g id="number" example="12">%1$s</xliff:g></string>
+    <string name="contacts_wallets">Añadir a las carteras</string>
+    <string name="contacts_scanned">Leído de un código. Compara la imagen y la dirección con el origen antes de guardar.</string>
+    <string name="contacts_save">Guardar</string>
+    <string name="contacts_delete">Eliminar</string>
+    <string name="contacts_delete_title">¿Eliminar <xliff:g id="contact" example="Alice">%1$s</xliff:g>?</string>
+    <string name="contacts_delete_body">El contacto sale de la libreta de direcciones de esta cartera en este teléfono.</string>
+    <string name="contacts_delete_keep">Conservar</string>
+    <string name="contacts_family">Dirección de <xliff:g id="family" example="EVM">%1$s</xliff:g>. Aparece en todas las redes <xliff:g id="family" example="EVM">%1$s</xliff:g>.</string>
+    <string name="contacts_problem_address">Este teléfono no conoce esta dirección.</string>
+    <string name="contacts_problem_title_empty">Ponle un nombre al contacto.</string>
+    <string name="contacts_problem_title_long">El nombre es demasiado largo.</string>
+    <string name="contacts_problem_notes_long">Las notas son demasiado largas.</string>
+    <string name="contacts_problem_text">El nombre o las notas tienen caracteres que no se pueden guardar.</string>
+    <string name="contacts_problem_duplicate"><xliff:g id="wallet" example="Main">%1$s</xliff:g> ya tiene esta dirección.</string>
+    <string name="contacts_problem_full">La libreta de direcciones de <xliff:g id="wallet" example="Main">%1$s</xliff:g> está llena.</string>
+    <string name="contacts_problem_gone">Este contacto ya no está en la libreta de direcciones.</string>
+    <string name="contacts_problem_not_saved">El contacto no se guardó. Desbloquea el teléfono e inténtalo de nuevo.</string>
 </resources>

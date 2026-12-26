@@ -2,4 +2,7 @@
 <resources>
     <!-- One pulse of the pairing radar, in milliseconds. -->
     <integer name="radar_period">1800</integer>
+    <!-- The address book's pickers: colours and icons per row (the icon set is five per row on the desktop too). -->
+    <integer name="contact_color_columns">8</integer>
+    <integer name="contact_icon_columns">5</integer>
 </resources>

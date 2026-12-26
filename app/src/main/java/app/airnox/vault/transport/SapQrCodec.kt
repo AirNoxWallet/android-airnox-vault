@@ -80,14 +80,17 @@ object SapQrCodec {
     /** Assemble the read outcome native code produced. */
     @JvmStatic
     @JvmName("readFromNative")
-    internal fun readFromNative(code: Int, bytes: ByteArray?): QrRead = when (code) {
+    internal fun readFromNative(code: Int, bytes: ByteArray?, symbol: ByteArray?): QrRead = when (code) {
         0 -> QrRead.NoSymbol
         // The raw symbol content rides up so the host-card parser can see it (QrRead.NotAFrame's note).
         // ISO-8859-1 maps every byte to the char of the same value, so nothing is reinterpreted on the way.
         1 -> QrRead.NotAFrame(
             String(requireNotNull(bytes) { "a non-frame read must carry its text" }, Charsets.ISO_8859_1),
         )
-        2 -> QrRead.Frame(requireNotNull(bytes) { "a decoded frame must carry its bytes" })
+        2 -> QrRead.Frame(
+            requireNotNull(bytes) { "a decoded frame must carry its bytes" },
+            String(requireNotNull(symbol) { "a decoded frame must carry its symbol's text" }, Charsets.ISO_8859_1),
+        )
         else -> throw IllegalStateException("unknown QR read outcome $code")
     }
 

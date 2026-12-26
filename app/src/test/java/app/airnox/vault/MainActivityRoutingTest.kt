@@ -30,6 +30,7 @@ class MainActivityRoutingTest {
         assertEquals(RootScreen.BleScheduled, rootFor(HomeDestination.WaitForDesktop))
         assertEquals(RootScreen.Settings, rootFor(HomeDestination.Settings))
         assertEquals(RootScreen.Journal, rootFor(HomeDestination.Journal))
+        assertEquals(RootScreen.Contacts, rootFor(HomeDestination.Contacts))
         val screens = HomeDestination.entries.map { rootFor(it) }
         assertEquals(screens.size, screens.toSet().size)
     }
@@ -67,11 +68,16 @@ class MainActivityRoutingTest {
         assertNull(tabFor(RootScreen.BleSession))
         assertNull(tabFor(RootScreen.AddWallet))
         assertNull(tabFor(RootScreen.About))
+        assertNull(tabFor(RootScreen.Contacts))
     }
 
     @Test
     fun aScreenAboutTheWholeAppLightsNoTabAndAddingAWalletLightsTheLast() {
-        for (root in listOf(RootScreen.Settings, RootScreen.BleScheduled, RootScreen.Journal, RootScreen.Session, RootScreen.BleSession, RootScreen.About)) {
+        val wholeApp = listOf(
+            RootScreen.Settings, RootScreen.BleScheduled, RootScreen.Journal, RootScreen.Session, RootScreen.BleSession,
+            RootScreen.About, RootScreen.Contacts,
+        )
+        for (root in wholeApp) {
             assertNull("$root", litTabFor(root, WorkspaceTab.DEVICES))
         }
         assertEquals(WorkspaceTab.DEVICES, litTabFor(RootScreen.AddWallet, WorkspaceTab.DEVICES))
@@ -116,6 +122,7 @@ class MainActivityRoutingTest {
         listOf(
             RootScreen.Settings,
             RootScreen.Journal,
+            RootScreen.Contacts,
             RootScreen.BleScheduled,
             RootScreen.Session,
             RootScreen.BleSession,

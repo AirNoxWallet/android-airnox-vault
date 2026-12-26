@@ -136,8 +136,8 @@ android {
         minSdk = 28
         targetSdk = 35
         // major * 10000 + minor * 100 + patch of versionName
-        versionCode = 903
-        versionName = "0.9.3"
+        versionCode = 905
+        versionName = "0.9.5"
         vectorDrawables { useSupportLibrary = true }
 
         // Two APKs: arm64-v8a with x86_64 by default, the 32-bit one with -PvaultAbi=armeabi-v7a.

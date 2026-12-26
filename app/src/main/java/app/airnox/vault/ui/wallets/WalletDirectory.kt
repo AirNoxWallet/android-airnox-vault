@@ -10,6 +10,7 @@ import app.airnox.vault.wallet.WalletStore
 import app.airnox.vault.ui.address.AddressMetaStores
 import app.airnox.vault.text.UiMessage
 import app.airnox.vault.wallet.WalletSession
+import java.io.IOException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -99,14 +100,22 @@ class DeviceWalletDirectory(
         )
     }
 
-    override fun rename(id: String, name: String): Boolean = WalletStore.rename(id, name)
+    override fun rename(id: String, name: String): Boolean = written { WalletStore.rename(id, name) }
 
     override fun lock(id: String) = closeSeed(id)
 
     override fun setCold(id: String, cold: Boolean): Boolean {
         // The seed closes before the mark is written, so a write that fails leaves the wallet locked, never open.
         if (cold) closeSeed(id)
-        return WalletStore.setCold(id, cold)
+        return written { WalletStore.setCold(id, cold) }
+    }
+
+    // A write the disk refused reads as a refused change, as a locked device's does: the caller is a tap on the
+    // main thread, and the store's own throw would end the process there.
+    private fun written(change: () -> Boolean): Boolean = try {
+        change()
+    } catch (e: IOException) {
+        false
     }
 
     override val deleting: StateFlow<Set<String>> get() = WalletStore.leavingState

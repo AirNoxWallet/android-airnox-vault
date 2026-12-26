@@ -1030,4 +1030,42 @@
 
     <!-- transport: the NFC service, as Android's NFC settings list it -->
     <string name="nfc_service_description">AirNox Vault: ligação ao computador por NFC</string>
+
+    <!-- contacts: the address book, a wallet's contacts (other people's addresses), and a contact's page -->
+    <string name="contacts_title">Livro de endereços</string>
+    <string name="contacts_wallet">Carteira: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="contacts_wallet_title">Carteira</string>
+    <string name="contacts_add">Adicionar contacto</string>
+    <string name="contacts_scan">Ler um código</string>
+    <string name="contacts_empty_title">Ainda não há contactos</string>
+    <string name="contacts_empty_text">Adicione um endereço à mão ou leia o código dele no separador Ler código.</string>
+    <string name="contacts_unreadable">O livro de endereços não pode ser lido agora. Desbloqueie o telemóvel e tente de novo.</string>
+    <string name="contacts_retry">Tentar de novo</string>
+    <string name="contacts_reading">A ler o livro de endereços</string>
+    <string name="contacts_new_title">Novo contacto</string>
+    <string name="contacts_edit_title">Editar contacto</string>
+    <string name="contacts_field_address">Endereço</string>
+    <string name="contacts_field_title">Nome</string>
+    <string name="contacts_field_notes">Notas</string>
+    <string name="contacts_color">Cor</string>
+    <string name="contacts_icon">Ícone</string>
+    <string name="contacts_color_item">Cor <xliff:g id="number" example="3">%1$s</xliff:g></string>
+    <string name="contacts_icon_item">Ícone <xliff:g id="number" example="12">%1$s</xliff:g></string>
+    <string name="contacts_wallets">Adicionar às carteiras</string>
+    <string name="contacts_scanned">Lido de um código. Compare a imagem e o endereço com a origem antes de guardar.</string>
+    <string name="contacts_save">Guardar</string>
+    <string name="contacts_delete">Eliminar</string>
+    <string name="contacts_delete_title">Eliminar <xliff:g id="contact" example="Alice">%1$s</xliff:g>?</string>
+    <string name="contacts_delete_body">O contacto sai do livro de endereços desta carteira neste telemóvel.</string>
+    <string name="contacts_delete_keep">Manter</string>
+    <string name="contacts_family">Endereço <xliff:g id="family" example="EVM">%1$s</xliff:g>. Aparece em todas as redes <xliff:g id="family" example="EVM">%1$s</xliff:g>.</string>
+    <string name="contacts_problem_address">Este telemóvel não conhece este endereço.</string>
+    <string name="contacts_problem_title_empty">Dê um nome ao contacto.</string>
+    <string name="contacts_problem_title_long">O nome é demasiado longo.</string>
+    <string name="contacts_problem_notes_long">As notas são demasiado longas.</string>
+    <string name="contacts_problem_text">O nome ou as notas têm caracteres que não podem ser guardados.</string>
+    <string name="contacts_problem_duplicate"><xliff:g id="wallet" example="Main">%1$s</xliff:g> já tem este endereço.</string>
+    <string name="contacts_problem_full">O livro de endereços de <xliff:g id="wallet" example="Main">%1$s</xliff:g> está cheio.</string>
+    <string name="contacts_problem_gone">Este contacto já não está no livro de endereços.</string>
+    <string name="contacts_problem_not_saved">O contacto não foi guardado. Desbloqueie o telemóvel e tente de novo.</string>
 </resources>

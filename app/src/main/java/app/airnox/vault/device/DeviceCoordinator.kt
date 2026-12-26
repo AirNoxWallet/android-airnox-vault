@@ -30,7 +30,7 @@ class DeviceCoordinator(
     private var lastErrorMessage: String = ""
 
     /** Whether [bootstrapIdentity] had to MINT a fresh static this unlock (the corrupt-identity branch).
-     *  It decides whether the roster is still meaningful — see [invalidatedRoster]. */
+     *  It decides whether the roster is still meaningful — see [bootstrapIdentity]. */
     private var identityWasReminted: Boolean = false
 
     /** Whether the last [onUnlock] minted a fresh identity over a corrupt one: every pairing it held was dropped. */
@@ -193,7 +193,8 @@ class DeviceCoordinator(
         try {
             val public = bootstrapIdentity(password)
             document = "roster"
-            val roster = if (identityWasReminted) invalidatedRoster() else bootstrapRoster()
+            // After a re-mint the stored roster is the empty one written before the old identity was retired.
+            val roster = if (identityWasReminted) NativePeerStore.open() else bootstrapRoster()
             // Transactional commit — both bootstraps succeeded, so no half state can be observed.
             identityPublic = public
             pairedStore = roster
@@ -326,9 +327,9 @@ class DeviceCoordinator(
         current.close() // release the superseded native handle
     }
 
-    /** Mint on first run, present-wins load thereafter, with corrupt-recovery. A LOCKED KEK propagates (abort), and
-     *  so does a fault the quarantine finds no corruption behind; a CORRUPT identity is archived and re-minted ONCE
-     *  (a lost identity is a re-pair). */
+    /** Mints on first run and loads afterwards. A locked key propagates; a CORRUPT identity is archived and re-minted
+     * once (a lost identity is a re-pair). THE ROSTER GOES FIRST: its records were pinned against the retired static,
+     * so the empty roster is saved before the identity is archived; if that write fails, the next unlock repeats it. */
     private fun bootstrapIdentity(password: CharArray): ByteArray {
         identityWasReminted = false
         return try {
@@ -341,29 +342,11 @@ class DeviceCoordinator(
         } catch (e: Exception) {
             // Nothing archived: the document is healthy and the fault transient (memory, I/O). This unlock fails;
             // a retry would load the same identity and the re-mint below would then empty a healthy roster.
-            if (!sapStaticRepo.quarantineIfCorrupt(password)) throw e
+            if (!sapStaticRepo.quarantineIfCorrupt(password, peerStoreRepo::saveEmpty)) throw e
             val fresh = sapStaticRepo.loadOrCreate(password) // retry ONCE -> mints fresh; a second throw propagates
             identityWasReminted = true // every existing pairing was pinned to the static we just retired
             fresh
         }
-    }
-
-    /** The roster that survives an identity RE-MINT: an empty one, persisted over whatever was there. Every record
-     * was pinned against the retired static, so those desktops can never complete a session again; keeping them
-     * would list peers as paired, perhaps with wallet grants, though none can connect. */
-    private fun invalidatedRoster(): NativePeerStore {
-        val empty = NativePeerStore.open()
-        try {
-            peerStoreRepo.save(empty)
-        } catch (e: Throwable) {
-            try {
-                empty.close()
-            } catch (closeFailure: Throwable) {
-                e.addSuppressed(closeFailure)
-            }
-            throw e
-        }
-        return empty
     }
 
     /** Load the roster (empty on first run), with corrupt-recovery. A LOCKED KEK propagates (abort); a CORRUPT

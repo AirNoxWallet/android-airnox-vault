@@ -16,6 +16,7 @@ import app.airnox.vault.transport.SlowDispatchWatch
 import app.airnox.vault.ui.session.NfcHeldRequests
 import app.airnox.vault.ui.shell.DeviceStatusHolder
 import app.airnox.vault.wallet.VaultSession
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.runBlocking
 
@@ -90,7 +91,10 @@ object NfcResponderHolder : NfcPairingArming {
 
         override suspend fun roster(): Pair<ByteArray, List<ByteArray>>? {
             val phone = DeviceCoordinatorHolder.identityPublic() ?: return null
-            val paired = runCatching { DeviceCoordinatorHolder.pairedPeers().map { it.staticPub } }.getOrNull()
+            // A cancelled read is not an unreadable roster: it must not disarm the responder as a locked vault does.
+            val paired = runCatching { DeviceCoordinatorHolder.pairedPeers().map { it.staticPub } }
+                .onFailure { if (it is CancellationException) throw it }
+                .getOrNull()
             return paired?.let { phone to it }
         }
 

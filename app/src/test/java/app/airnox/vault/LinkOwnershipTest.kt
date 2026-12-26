@@ -58,6 +58,7 @@ class LinkOwnershipTest {
         assertFalse(open(RootScreen.Addresses, pairing = true, scan = true))
         assertFalse(open(RootScreen.Settings, pairing = true, scan = true))
         assertFalse(open(RootScreen.Journal, pairing = true, scan = true))
+        assertFalse(open(RootScreen.Contacts, pairing = true, scan = true))
         assertFalse(open(RootScreen.ScanDesktop, pairing = true))
         assertFalse(open(RootScreen.Pairing, scan = true))
     }

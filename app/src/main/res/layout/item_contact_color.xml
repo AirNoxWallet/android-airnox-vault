@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One colour of the contact palette in the colour picker: a disc the picker tints with the colour, in a cell
+     ringed while it is the one picked. The cell is the touch target. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/min_touch"
+    android:background="@drawable/bg_contact_pick"
+    android:clickable="true"
+    android:focusable="true"
+    tools:layout_width="@dimen/min_touch">
+
+    <View
+        android:id="@+id/swatch"
+        android:layout_width="@dimen/icon_size"
+        android:layout_height="@dimen/icon_size"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_contact_badge"
+        android:importantForAccessibility="no" />
+</FrameLayout>

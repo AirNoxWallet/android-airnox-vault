@@ -13,10 +13,10 @@ interface SapStaticRepository {
      *  present document (the caller archives via [quarantineIfCorrupt] then retries). */
     fun loadOrCreate(password: CharArray): ByteArray
 
-    /** Boot-time health check: archive the document iff it is genuinely corrupt (a tampered / malformed seal).
-     *  Returns whether an archive happened (false = healthy/absent, or the rename failed). Re-throws
-     *  [HardwareEnvelopeLockedException] and [KdfMemoryException] untouched (locked or short of memory != corrupt). */
-    fun quarantineIfCorrupt(password: CharArray): Boolean
+    /** Boot-time check: archives the document iff it is corrupt (a tampered or malformed seal), after [beforeArchive]
+     * has run; if that throws, nothing is archived. Returns whether an archive happened. A locked key or a shortage
+     * of memory is not corruption: [HardwareEnvelopeLockedException] and [KdfMemoryException] are re-thrown. */
+    fun quarantineIfCorrupt(password: CharArray, beforeArchive: () -> Unit = {}): Boolean
 
     /** Runs [block] with the device's sealed identity frame. Only the device wrap is opened here; the inner frame
      * stays sealed under its own Argon2id. Throws [IllegalStateException] when no identity exists and never makes
@@ -76,7 +76,12 @@ class DiskSapStaticRepository(
         return SapStaticKeystore.publicOf(password, frame)
     }
 
-    override fun quarantineIfCorrupt(password: CharArray): Boolean {
+    override fun quarantineIfCorrupt(password: CharArray, beforeArchive: () -> Unit): Boolean {
+        // The one way a proven-corrupt document is set aside: the caller's durable step first, the archive second.
+        fun archive(f: File): Boolean {
+            beforeArchive()
+            return sealed.archiveCorrupt(f)
+        }
         val f = file
         if (!f.isFile) return false // absent = healthy (first run)
         // Step 1 — the device-bound envelope. It AUTHENTICATES the whole inner frame, so any off-device tamper
@@ -86,11 +91,11 @@ class DiskSapStaticRepository(
         } catch (e: HardwareEnvelopeLockedException) {
             throw e // locked != corrupt: healthy but sealed -> retry after unlock, never archive
         } catch (e: AEADBadTagException) {
-            return sealed.archiveCorrupt(f) // tampered / truncated ciphertext — proven corrupt
+            return archive(f) // tampered / truncated ciphertext — proven corrupt
         } catch (e: BadPaddingException) {
-            return sealed.archiveCorrupt(f) // an integrity failure — proven corrupt
+            return archive(f) // an integrity failure — proven corrupt
         } catch (e: IllegalArgumentException) {
-            return sealed.archiveCorrupt(f) // malformed envelope (bad version / short) — proven corrupt
+            return archive(f) // malformed envelope (bad version / short) — proven corrupt
         }
         // The inner native frame. A transient failure is retried, so a healthy identity is never lost to a hiccup.
         // Runs only after the credential unlock, so a frame that will not open is unrecoverable, not a wrong
@@ -99,9 +104,9 @@ class DiskSapStaticRepository(
             SapStaticKeystore.publicOf(password, frame)
             false // healthy
         } catch (e: IllegalArgumentException) {
-            sealed.archiveCorrupt(f) // not a SAP-static frame -> unrecoverable -> archive + re-mint (re-pair)
+            archive(f) // not a SAP-static frame -> unrecoverable -> archive + re-mint (re-pair)
         } catch (e: IllegalStateException) {
-            sealed.archiveCorrupt(f) // bad payload / could not open (drifted password / format bump) -> archive
+            archive(f) // bad payload / could not open (drifted password / format bump) -> archive
         } catch (e: Exception) {
             throw e // a transient native fault (KdfMemoryException included) -> retry, never archive a healthy identity
         }

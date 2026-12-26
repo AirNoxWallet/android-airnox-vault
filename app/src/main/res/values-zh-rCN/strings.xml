@@ -985,4 +985,42 @@
 
     <!-- transport: the NFC service, as Android's NFC settings list it -->
     <string name="nfc_service_description">AirNox Vault：通过 NFC 连接电脑</string>
+
+    <!-- contacts: the address book, a wallet's contacts (other people's addresses), and a contact's page -->
+    <string name="contacts_title">地址簿</string>
+    <string name="contacts_wallet">钱包：<xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="contacts_wallet_title">钱包</string>
+    <string name="contacts_add">添加联系人</string>
+    <string name="contacts_scan">扫描二维码</string>
+    <string name="contacts_empty_title">还没有联系人</string>
+    <string name="contacts_empty_text">手动添加地址，或在“扫描”标签页扫描它的二维码。</string>
+    <string name="contacts_unreadable">现在无法读取地址簿。请解锁手机后重试。</string>
+    <string name="contacts_retry">重试</string>
+    <string name="contacts_reading">正在读取地址簿</string>
+    <string name="contacts_new_title">新联系人</string>
+    <string name="contacts_edit_title">编辑联系人</string>
+    <string name="contacts_field_address">地址</string>
+    <string name="contacts_field_title">名称</string>
+    <string name="contacts_field_notes">备注</string>
+    <string name="contacts_color">颜色</string>
+    <string name="contacts_icon">图标</string>
+    <string name="contacts_color_item">颜色 <xliff:g id="number" example="3">%1$s</xliff:g></string>
+    <string name="contacts_icon_item">图标 <xliff:g id="number" example="12">%1$s</xliff:g></string>
+    <string name="contacts_wallets">添加到钱包</string>
+    <string name="contacts_scanned">读取自二维码。保存前请将图案和地址与来源核对。</string>
+    <string name="contacts_save">保存</string>
+    <string name="contacts_delete">删除</string>
+    <string name="contacts_delete_title">删除 <xliff:g id="contact" example="Alice">%1$s</xliff:g>？</string>
+    <string name="contacts_delete_body">该联系人将从此手机上此钱包的地址簿中移除。</string>
+    <string name="contacts_delete_keep">保留</string>
+    <string name="contacts_family"><xliff:g id="family" example="EVM">%1$s</xliff:g> 地址。它会显示在每个 <xliff:g id="family" example="EVM">%1$s</xliff:g> 网络下。</string>
+    <string name="contacts_problem_address">这部手机不认识这个地址。</string>
+    <string name="contacts_problem_title_empty">请为联系人填写名称。</string>
+    <string name="contacts_problem_title_long">名称太长。</string>
+    <string name="contacts_problem_notes_long">备注太长。</string>
+    <string name="contacts_problem_text">名称或备注中含有无法保存的字符。</string>
+    <string name="contacts_problem_duplicate"><xliff:g id="wallet" example="Main">%1$s</xliff:g> 已有此地址。</string>
+    <string name="contacts_problem_full"><xliff:g id="wallet" example="Main">%1$s</xliff:g> 的地址簿已满。</string>
+    <string name="contacts_problem_gone">此联系人已不在地址簿中。</string>
+    <string name="contacts_problem_not_saved">联系人未保存。请解锁手机后重试。</string>
 </resources>

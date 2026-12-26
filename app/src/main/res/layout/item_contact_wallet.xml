@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One wallet a new contact can go to: its box and its name, the whole row the touch target. -->
+<com.google.android.material.checkbox.MaterialCheckBox xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:minHeight="@dimen/min_touch"
+    android:paddingStart="@dimen/space_m"
+    android:paddingEnd="@dimen/space_m"
+    android:saveEnabled="false"
+    android:textAlignment="viewStart"
+    android:textAppearance="@style/TextAppearance.AirNox.Body"
+    android:textColor="?attr/anxColorTextPrimary"
+    tools:text="Main" />

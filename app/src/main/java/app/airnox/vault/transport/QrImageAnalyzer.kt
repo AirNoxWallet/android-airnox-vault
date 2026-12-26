@@ -61,6 +61,9 @@ class QrImageAnalyzer(
     // What a decoded symbol that is not a frame said, for the host-card parser, which owns every validity decision.
     // Repeats are suppressed as for frames.
     private val onText: (String) -> Unit = {},
+    // Whether decoded bytes are a frame this screen takes. One that is not goes the way of a non-frame symbol, as the
+    // text it spelled: an address is base64url too, and a screen with no link wants the address. Analyzer thread.
+    private val isFrame: (ByteArray) -> Boolean = { true },
 ) : ImageAnalysis.Analyzer {
 
     // The current message's progress (distinct indices). Touched only on the analyzer thread.
@@ -84,7 +87,9 @@ class QrImageAnalyzer(
     override fun analyze(image: ImageProxy) {
         try {
             if (failed) return
-            val read = decode(image)
+            val read = decode(image).let { raw ->
+                if (raw is QrRead.Frame && !isFrame(raw.bytes)) QrRead.NotAFrame(raw.text) else raw
+            }
             stats = stats.copy(analyzed = stats.analyzed + 1)
             if (read is QrRead.NotAFrame) {
                 // Counted, not logged: this arrives at camera cadence, and the caller decides when a run of

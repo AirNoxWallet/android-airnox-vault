@@ -14,6 +14,7 @@ import app.airnox.vault.wallet.WalletSession
 import app.airnox.vault.wallet.WalletStore
 import app.airnox.vault.wallet.authenticateUser
 import app.airnox.vault.wallet.isUserCancel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.sync.Mutex
@@ -79,8 +80,13 @@ internal suspend fun openSealed(
         return if (earlier) UnlockOutcome.VAULT_OLD_FORMAT else UnlockOutcome.VAULT_UNAVAILABLE
     }
     auth.authenticate()?.let { return it }
+    // Kept in hand as well: a cancellation that lands once the key was used drops withContext's result.
+    var unwrapped: ByteArray? = null
     val frame = try {
-        withContext(Dispatchers.Default) { unwrap(wrapped) }
+        withContext(Dispatchers.Default) { unwrap(wrapped).also { unwrapped = it } }
+    } catch (e: CancellationException) {
+        unwrapped?.fill(0)
+        throw e
     } catch (e: Exception) {
         log("vault envelope did not open: ${e.javaClass.simpleName}")
         return if (e is SwksHardwareEnvelope.KeyLostException) UnlockOutcome.VAULT_KEY_LOST else UnlockOutcome.VAULT_UNAVAILABLE

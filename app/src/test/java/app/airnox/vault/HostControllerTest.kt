@@ -26,6 +26,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import app.airnox.vault.ui.scan.ScanDesktopController
+import app.airnox.vault.wallet.ScannedContact
 import org.junit.Test
 
 /** The host's decisions, lifted out of the activity's composition: the gates, the route each control leaves, the
@@ -1553,5 +1554,33 @@ class HostControllerTest {
         rig.host.lockNow()
         assertEquals(listOf("lockVault"), rig.calls.filter { it == "lockVault" })
         assertEquals(HostGate.LOCKED, rig.state.gate)
+    }
+
+    @Test
+    fun `a scanned contact opens the address book, held for its screen, and back returns to the scan tab`() {
+        val rig = Rig()
+        rig.host.selectTab(WorkspaceTab.SCAN)
+        val contact = ScannedContact("0x52908400098527886E0F7030069857D2E4169EE7", "Alice")
+        rig.host.openScannedContact(contact)
+        assertEquals(RootScreen.Contacts, rig.route.root)
+        assertEquals(RootScreen.ScanDesktop, rig.route.returnTo)
+        assertNull("the address book belongs to no tab", rig.host.state.value.selectedTab)
+        assertEquals(HomeDestination.Contacts, rig.host.state.value.currentDestination)
+        assertSame(contact, rig.host.scannedContact.take())
+        assertNull("taken once", rig.host.scannedContact.take())
+        rig.host.backToWorkspace()
+        assertEquals(RootScreen.ScanDesktop, rig.route.root)
+    }
+
+    @Test
+    fun `a lock drops a scanned contact no screen has taken, on either edge of the vault`() {
+        val rig = Rig()
+        rig.host.openScannedContact(ScannedContact("0x52908400098527886E0F7030069857D2E4169EE7"))
+        rig.host.lockNow()
+        assertNull(rig.host.scannedContact.take())
+        rig.host.scannedContact.put(ScannedContact("0x52908400098527886E0F7030069857D2E4169EE7"))
+        rig.vault.value = true
+        assertNull(rig.host.scannedContact.take())
+        assertEquals("the address book is kept across a lock", RootScreen.Contacts, rig.route.root)
     }
 }

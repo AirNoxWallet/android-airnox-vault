@@ -86,7 +86,7 @@ private fun ownsTheLink(root: RootScreen): Boolean = when (root) {
     // Reported per step by their own flows; see the note above.
     RootScreen.Pairing, RootScreen.ScanDesktop -> false
     RootScreen.Addresses, RootScreen.Wallets, RootScreen.AddWallet, RootScreen.Settings, RootScreen.Journal,
-    RootScreen.About,
+    RootScreen.About, RootScreen.Contacts,
     -> false
 }
 
@@ -114,6 +114,7 @@ internal fun cardOfSaved(text: String?): HostCardUri.HostCard? {
 
 internal enum class RootScreen {
     Addresses, Pairing, Wallets, AddWallet, Session, BleSession, BleScheduled, Settings, ScanDesktop, Journal, About,
+    Contacts,
 }
 
 /** Which root screen a bottom-bar tab opens. */
@@ -155,7 +156,7 @@ internal fun tabFor(root: RootScreen): WorkspaceTab? = when (root) {
     RootScreen.ScanDesktop -> WorkspaceTab.SCAN
     RootScreen.Pairing -> WorkspaceTab.DEVICES
     RootScreen.AddWallet, RootScreen.Session, RootScreen.BleSession, RootScreen.BleScheduled,
-    RootScreen.Settings, RootScreen.Journal, RootScreen.About,
+    RootScreen.Settings, RootScreen.Journal, RootScreen.About, RootScreen.Contacts,
     -> null
 }
 
@@ -164,14 +165,15 @@ internal fun tabFor(root: RootScreen): WorkspaceTab? = when (root) {
 internal fun litTabFor(root: RootScreen, lastTab: WorkspaceTab): WorkspaceTab? = when (root) {
     RootScreen.Wallets, RootScreen.Addresses, RootScreen.ScanDesktop, RootScreen.Pairing -> tabFor(root)
     RootScreen.AddWallet -> lastTab
-    RootScreen.Settings, RootScreen.Journal, RootScreen.About, RootScreen.BleScheduled, RootScreen.Session,
-    RootScreen.BleSession,
+    RootScreen.Settings, RootScreen.Journal, RootScreen.About, RootScreen.Contacts, RootScreen.BleScheduled,
+    RootScreen.Session, RootScreen.BleSession,
     -> null
 }
 
 /** Which root screen a navigation drawer destination opens. */
 internal fun rootFor(destination: HomeDestination): RootScreen = when (destination) {
     HomeDestination.Addresses -> RootScreen.Addresses
+    HomeDestination.Contacts -> RootScreen.Contacts
     // The card-free responder has a menu entry, because it derives its own rendezvous. The card-routed ones do not:
     // without a card they have nothing to advertise.
     HomeDestination.WaitForDesktop -> RootScreen.BleScheduled

@@ -1099,4 +1099,42 @@
 
     <!-- transport: the NFC service, as Android's NFC settings list it -->
     <string name="nfc_service_description">AirNox Vault: رابط الحاسوب عبر NFC</string>
+
+    <!-- contacts: the address book, a wallet's contacts (other people's addresses), and a contact's page -->
+    <string name="contacts_title">دفتر العناوين</string>
+    <string name="contacts_wallet">المحفظة: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="contacts_wallet_title">المحفظة</string>
+    <string name="contacts_add">إضافة جهة اتصال</string>
+    <string name="contacts_scan">مسح رمز</string>
+    <string name="contacts_empty_title">لا توجد جهات اتصال بعد</string>
+    <string name="contacts_empty_text">أضف عنوانًا يدويًا، أو امسح رمزه في تبويب المسح.</string>
+    <string name="contacts_unreadable">تتعذر قراءة دفتر العناوين الآن. افتح قفل الهاتف وحاول مرة أخرى.</string>
+    <string name="contacts_retry">إعادة المحاولة</string>
+    <string name="contacts_reading">جارٍ قراءة دفتر العناوين</string>
+    <string name="contacts_new_title">جهة اتصال جديدة</string>
+    <string name="contacts_edit_title">تعديل جهة الاتصال</string>
+    <string name="contacts_field_address">العنوان</string>
+    <string name="contacts_field_title">الاسم</string>
+    <string name="contacts_field_notes">ملاحظات</string>
+    <string name="contacts_color">اللون</string>
+    <string name="contacts_icon">الأيقونة</string>
+    <string name="contacts_color_item">اللون <xliff:g id="number" example="3">%1$s</xliff:g></string>
+    <string name="contacts_icon_item">الأيقونة <xliff:g id="number" example="12">%1$s</xliff:g></string>
+    <string name="contacts_wallets">إضافة إلى المحافظ</string>
+    <string name="contacts_scanned">قُرئ من رمز. قارن الصورة والعنوان بالمصدر قبل الحفظ.</string>
+    <string name="contacts_save">حفظ</string>
+    <string name="contacts_delete">حذف</string>
+    <string name="contacts_delete_title">حذف <xliff:g id="contact" example="Alice">%1$s</xliff:g>؟</string>
+    <string name="contacts_delete_body">ستخرج جهة الاتصال من دفتر عناوين هذه المحفظة على هذا الهاتف.</string>
+    <string name="contacts_delete_keep">إبقاء</string>
+    <string name="contacts_family">عنوان <xliff:g id="family" example="EVM">%1$s</xliff:g>. يظهر في كل شبكات <xliff:g id="family" example="EVM">%1$s</xliff:g>.</string>
+    <string name="contacts_problem_address">هذا الهاتف لا يعرف هذا العنوان.</string>
+    <string name="contacts_problem_title_empty">أعطِ جهة الاتصال اسمًا.</string>
+    <string name="contacts_problem_title_long">الاسم طويل جدًا.</string>
+    <string name="contacts_problem_notes_long">الملاحظات طويلة جدًا.</string>
+    <string name="contacts_problem_text">في الاسم أو الملاحظات أحرف لا يمكن حفظها.</string>
+    <string name="contacts_problem_duplicate"><xliff:g id="wallet" example="Main">%1$s</xliff:g> تحتوي على هذا العنوان بالفعل.</string>
+    <string name="contacts_problem_full">دفتر عناوين <xliff:g id="wallet" example="Main">%1$s</xliff:g> ممتلئ.</string>
+    <string name="contacts_problem_gone">جهة الاتصال هذه لم تعد في دفتر العناوين.</string>
+    <string name="contacts_problem_not_saved">لم تُحفظ جهة الاتصال. افتح قفل الهاتف وحاول مرة أخرى.</string>
 </resources>

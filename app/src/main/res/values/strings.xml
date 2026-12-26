@@ -1342,4 +1342,56 @@
 
     <!-- transport: the NFC service, as Android's NFC settings list it -->
     <string name="nfc_service_description">AirNox Vault: the desktop link over NFC</string>
+
+    <!-- contacts: the address book, a wallet's contacts (other people's addresses), and a contact's page -->
+    <!-- The address book's title, and its entry in the navigation drawer. -->
+    <string name="contacts_title">Address book</string>
+    <!-- %1$s: the name of the wallet whose address book shows -->
+    <string name="contacts_wallet">Wallet: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="contacts_wallet_title">Wallet</string>
+    <string name="contacts_add">Add contact</string>
+    <string name="contacts_scan">Scan a code</string>
+    <string name="contacts_empty_title">No contacts yet</string>
+    <string name="contacts_empty_text">Add an address by hand, or scan its code on the Scan tab.</string>
+    <string name="contacts_unreadable">The address book cannot be read right now. Unlock the phone and try again.</string>
+    <string name="contacts_retry">Try again</string>
+    <string name="contacts_reading">Reading the address book</string>
+    <string name="contacts_new_title">New contact</string>
+    <string name="contacts_edit_title">Edit contact</string>
+    <string name="contacts_field_address">Address</string>
+    <string name="contacts_field_title">Name</string>
+    <string name="contacts_field_notes">Notes</string>
+    <string name="contacts_color">Colour</string>
+    <string name="contacts_icon">Icon</string>
+    <!-- A colour of the palette, by its place in it. %1$s: the place, a number from 1 -->
+    <string name="contacts_color_item">Colour <xliff:g id="number" example="3">%1$s</xliff:g></string>
+    <!-- An icon of the set, by its place in it. %1$s: the place, a number from 1 -->
+    <string name="contacts_icon_item">Icon <xliff:g id="number" example="12">%1$s</xliff:g></string>
+    <string name="contacts_wallets">Add to wallets</string>
+    <string name="contacts_scanned">Read from a code. Compare the picture and the address with the source before you save.</string>
+    <string name="contacts_save">Save</string>
+    <string name="contacts_delete">Delete</string>
+    <!-- %1$s: the contact's name -->
+    <string name="contacts_delete_title">Delete <xliff:g id="contact" example="Alice">%1$s</xliff:g>?</string>
+    <string name="contacts_delete_body">The contact leaves this wallet\'s address book on this phone.</string>
+    <string name="contacts_delete_keep">Keep</string>
+    <!-- Under a recognised address. %1$s: the address family's name, said twice (EVM, Bitcoin, …) -->
+    <string name="contacts_family"><xliff:g id="family" example="EVM">%1$s</xliff:g> address. It shows under every <xliff:g id="family" example="EVM">%1$s</xliff:g> network.</string>
+    <string name="contacts_family_bitcoin" translatable="false">Bitcoin</string>
+    <string name="contacts_family_evm" translatable="false">EVM</string>
+    <string name="contacts_family_tron" translatable="false">TRON</string>
+    <string name="contacts_family_ton" translatable="false">TON</string>
+    <string name="contacts_family_solana" translatable="false">Solana</string>
+    <string name="contacts_family_sui" translatable="false">Sui</string>
+    <string name="contacts_problem_address">This is not an address this phone knows.</string>
+    <string name="contacts_problem_title_empty">Give the contact a name.</string>
+    <string name="contacts_problem_title_long">The name is too long.</string>
+    <string name="contacts_problem_notes_long">The notes are too long.</string>
+    <string name="contacts_problem_text">The name or the notes hold characters that cannot be saved.</string>
+    <!-- %1$s: the name of the wallet whose address book already holds the address -->
+    <string name="contacts_problem_duplicate"><xliff:g id="wallet" example="Main">%1$s</xliff:g> already holds this address.</string>
+    <!-- %1$s: the name of the wallet whose address book is full -->
+    <string name="contacts_problem_full">The address book of <xliff:g id="wallet" example="Main">%1$s</xliff:g> is full.</string>
+    <string name="contacts_problem_gone">This contact is no longer in the address book.</string>
+    <string name="contacts_problem_not_saved">The contact was not saved. Unlock the phone and try again.</string>
 </resources>

@@ -97,6 +97,8 @@
     <item name="swipe_open_share" format="float" type="dimen">0.4</item>
     <!-- The inset of a floating action button from the screen's gutter and from the bar below it. -->
     <dimen name="fab_inset">@dimen/space_xl</dimen>
+    <!-- The room a list keeps under its last row for the floating control over it: the control and its two insets. -->
+    <dimen name="contact_list_end">88dp</dimen>
 
     <!-- The badge in a chain/address row, one step down from the standalone one. -->
     <dimen name="network_badge_row">30dp</dimen>

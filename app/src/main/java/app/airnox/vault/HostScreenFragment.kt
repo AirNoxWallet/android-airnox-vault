@@ -136,6 +136,7 @@ class HostScreenFragment : Fragment(R.layout.screen_host_compose) {
                                             onSyncWithBle = host::syncWithBle,
                                             onPairNewBle = host::pairNewBle,
                                             onPairNewNfc = host::pairNewNfc,
+                                            onContact = host::openScannedContact,
                                             hold = host.scanAnswer,
                                         )
 
@@ -189,9 +190,10 @@ class HostScreenFragment : Fragment(R.layout.screen_host_compose) {
                                     RootScreen.BleScheduled -> Unit
 
                                     // XML screens of their own (SettingsFragment, WalletsFragment, JournalFragment,
-                                    // AddressFragment, AboutFragment, AddWalletFragment), never shown by this fragment.
+                                    // AddressFragment, AboutFragment, AddWalletFragment, ContactsFragment), never
+                                    // shown by this fragment.
                                     RootScreen.Settings, RootScreen.Wallets, RootScreen.Journal, RootScreen.Addresses,
-                                    RootScreen.About, RootScreen.AddWallet,
+                                    RootScreen.About, RootScreen.AddWallet, RootScreen.Contacts,
                                     -> Unit
                                 }
                             }

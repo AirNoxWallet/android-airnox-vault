@@ -1055,4 +1055,42 @@
 
     <!-- transport: the NFC service, as Android's NFC settings list it -->
     <string name="nfc_service_description">AirNox Vault: зв\'язок із комп\'ютером через NFC</string>
+
+    <!-- contacts: the address book, a wallet's contacts (other people's addresses), and a contact's page -->
+    <string name="contacts_title">Адресна книга</string>
+    <string name="contacts_wallet">Гаманець: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="contacts_wallet_title">Гаманець</string>
+    <string name="contacts_add">Додати контакт</string>
+    <string name="contacts_scan">Сканувати код</string>
+    <string name="contacts_empty_title">Контактів ще немає</string>
+    <string name="contacts_empty_text">Додайте адресу вручну або відскануйте її код на вкладці «Сканувати».</string>
+    <string name="contacts_unreadable">Адресну книгу зараз не вдається прочитати. Розблокуйте телефон і спробуйте ще раз.</string>
+    <string name="contacts_retry">Повторити</string>
+    <string name="contacts_reading">Читання адресної книги</string>
+    <string name="contacts_new_title">Новий контакт</string>
+    <string name="contacts_edit_title">Змінити контакт</string>
+    <string name="contacts_field_address">Адреса</string>
+    <string name="contacts_field_title">Ім\'я</string>
+    <string name="contacts_field_notes">Нотатки</string>
+    <string name="contacts_color">Колір</string>
+    <string name="contacts_icon">Значок</string>
+    <string name="contacts_color_item">Колір <xliff:g id="number" example="3">%1$s</xliff:g></string>
+    <string name="contacts_icon_item">Значок <xliff:g id="number" example="12">%1$s</xliff:g></string>
+    <string name="contacts_wallets">Додати до гаманців</string>
+    <string name="contacts_scanned">Прочитано з коду. Перед збереженням порівняйте картинку й адресу з джерелом.</string>
+    <string name="contacts_save">Зберегти</string>
+    <string name="contacts_delete">Видалити</string>
+    <string name="contacts_delete_title">Видалити <xliff:g id="contact" example="Alice">%1$s</xliff:g>?</string>
+    <string name="contacts_delete_body">Контакт зникне з адресної книги цього гаманця на цьому телефоні.</string>
+    <string name="contacts_delete_keep">Залишити</string>
+    <string name="contacts_family">Адреса <xliff:g id="family" example="EVM">%1$s</xliff:g>. Її показано в кожній мережі <xliff:g id="family" example="EVM">%1$s</xliff:g>.</string>
+    <string name="contacts_problem_address">Цей телефон не знає такої адреси.</string>
+    <string name="contacts_problem_title_empty">Дайте контакту ім\'я.</string>
+    <string name="contacts_problem_title_long">Ім\'я задовге.</string>
+    <string name="contacts_problem_notes_long">Нотатки задовгі.</string>
+    <string name="contacts_problem_text">В імені або нотатках є символи, які не можна зберегти.</string>
+    <string name="contacts_problem_duplicate">У гаманці <xliff:g id="wallet" example="Main">%1$s</xliff:g> уже є ця адреса.</string>
+    <string name="contacts_problem_full">Адресна книга гаманця <xliff:g id="wallet" example="Main">%1$s</xliff:g> заповнена.</string>
+    <string name="contacts_problem_gone">Цього контакту вже немає в адресній книзі.</string>
+    <string name="contacts_problem_not_saved">Контакт не збережено. Розблокуйте телефон і спробуйте ще раз.</string>
 </resources>

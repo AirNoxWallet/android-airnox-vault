@@ -63,6 +63,12 @@
                 android:text="@string/address_home_addresses" />
 
             <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/nav_contacts"
+                style="@style/Widget.AirNox.NavDrawerEntry"
+                android:drawableStart="@drawable/ic_address_card"
+                android:text="@string/contacts_title" />
+
+            <com.google.android.material.textview.MaterialTextView
                 android:id="@+id/nav_findable"
                 style="@style/Widget.AirNox.NavDrawerEntry"
                 android:drawableStart="@drawable/ic_broadcast"

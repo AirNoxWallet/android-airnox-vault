@@ -21,11 +21,20 @@ class DeviceCoordinatorTest {
      *  quarantine reports [archives] (true: the document was corrupt and is set aside; false: it is healthy). */
     private class FakeSapStaticRepo(
         private val archives: Boolean = true,
+        private val events: MutableList<String> = mutableListOf(),
         private val loadOrCreate: () -> ByteArray,
     ) : SapStaticRepository {
         var quarantineCalls = 0
         override fun loadOrCreate(password: CharArray): ByteArray = loadOrCreate.invoke()
-        override fun quarantineIfCorrupt(password: CharArray): Boolean { quarantineCalls++; return archives }
+
+        // As the disk repository does it: a corrupt document runs the caller's step, then is archived.
+        override fun quarantineIfCorrupt(password: CharArray, beforeArchive: () -> Unit): Boolean {
+            quarantineCalls++
+            if (!archives) return false
+            beforeArchive()
+            events += "identity archived"
+            return true
+        }
         override fun wipe() {}
 
         // These JVM tests never open a real endpoint (that needs the .so), so the identity seam is deliberately
@@ -37,13 +46,22 @@ class DeviceCoordinatorTest {
 
     /** A peer-store repo whose load behaviour is a per-call script; records loads, saves and quarantine calls. */
     private class FakePeerStoreRepo(
+        private val events: MutableList<String> = mutableListOf(),
         private val load: () -> NativePeerStore?,
     ) : SapPeerStoreRepository {
         var quarantineCalls = 0
         var loads = 0
         var saves = 0
+        var emptied = 0
+        var failEmptying = false
         override fun load(): NativePeerStore? { loads++; return load.invoke() }
         override fun save(store: NativePeerStore) { saves++ }
+
+        override fun saveEmpty() {
+            if (failEmptying) throw IOException("the roster cannot be written")
+            emptied++
+            events += "roster emptied"
+        }
         override fun quarantineIfCorrupt(): Boolean { quarantineCalls++; return true }
     }
 
@@ -88,7 +106,52 @@ class DeviceCoordinatorTest {
         assertEquals("loadOrCreate was retried after quarantine", 2, idCall)
         assertTrue("the retry minted a fresh identity", coord.identityReminted())
         assertEquals("a re-mint invalidates the roster rather than loading it", 0, roster.loads)
-        assertFalse(coord.identityReady()) // still aborted (roster locked)
+        assertEquals("the empty roster was persisted once", 1, roster.emptied)
+        assertFalse(coord.identityReady()) // still aborted (no native roster in a JVM test)
+    }
+
+    @Test
+    fun `a re-mint empties the stored roster before the corrupt identity is archived`() {
+        val events = mutableListOf<String>()
+        var idCall = 0
+        val id = FakeSapStaticRepo(events = events) {
+            if (++idCall == 1) throw RuntimeException("corrupt") else somePublic.also { events += "identity minted" }
+        }
+        val roster = FakePeerStoreRepo(events) { throw AssertionError("a re-mint loads no roster") }
+
+        DeviceCoordinator(id, roster).onUnlock("pw".toCharArray())
+
+        assertEquals(listOf("roster emptied", "identity archived", "identity minted"), events)
+    }
+
+    @Test
+    fun `a roster that cannot be emptied leaves the corrupt identity in place for the next unlock`() {
+        val events = mutableListOf<String>()
+        var idCall = 0
+        // Corrupt for as long as nothing archived it; a load after the archive mints.
+        val id = FakeSapStaticRepo(events = events) {
+            idCall++
+            if ("identity archived" !in events) throw RuntimeException("corrupt")
+            somePublic.also { events += "identity minted" }
+        }
+        val roster = FakePeerStoreRepo(events) { throw AssertionError("the old roster must never be loaded") }
+        roster.failEmptying = true
+        val coord = DeviceCoordinator(id, roster)
+
+        coord.onUnlock("pw".toCharArray()) // must not throw
+
+        assertTrue("nothing was archived or minted: $events", events.isEmpty())
+        assertEquals("the identity was not asked for again", 1, idCall)
+        assertFalse(coord.identityReminted())
+        assertFalse(coord.identityReady())
+        assertTrue(coord.lastError().isNotEmpty())
+
+        roster.failEmptying = false
+        coord.onUnlock("pw".toCharArray())
+
+        assertEquals(listOf("roster emptied", "identity archived", "identity minted"), events)
+        assertTrue(coord.identityReminted())
+        assertEquals("the old roster was never read", 0, roster.loads)
     }
 
     @Test

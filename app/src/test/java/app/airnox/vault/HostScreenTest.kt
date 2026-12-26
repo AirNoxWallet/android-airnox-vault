@@ -1,6 +1,7 @@
 package app.airnox.vault
 
 import app.airnox.vault.ui.about.AboutFragment
+import app.airnox.vault.ui.contacts.ContactsFragment
 import app.airnox.vault.ui.lock.DeviceLockRequiredFragment
 import app.airnox.vault.ui.lock.LockFragment
 import app.airnox.vault.ui.address.AddressFragment
@@ -101,6 +102,7 @@ class HostScreenTest {
             HostScreen.Root(RootScreen.Addresses) to AddressFragment::class.java,
             HostScreen.Root(RootScreen.About) to AboutFragment::class.java,
             HostScreen.Root(RootScreen.AddWallet) to AddWalletFragment::class.java,
+            HostScreen.Root(RootScreen.Contacts) to ContactsFragment::class.java,
             HostScreen.Gate(HostGate.ONBOARDING) to FirstRunFragment::class.java,
             HostScreen.Gate(HostGate.LOCKED) to LockFragment::class.java,
             HostScreen.Gate(HostGate.DEVICE_LOCK_REQUIRED) to DeviceLockRequiredFragment::class.java,
@@ -115,7 +117,7 @@ class HostScreenTest {
     fun theDrawerStaysOpenOnlyOverAScreenThatDrawsTheBurgerWithTheResponderHidden() {
         val withBurger = setOf(
             RootScreen.Wallets, RootScreen.ScanDesktop, RootScreen.Pairing, RootScreen.Addresses, RootScreen.Journal,
-            RootScreen.Settings, RootScreen.About,
+            RootScreen.Settings, RootScreen.About, RootScreen.Contacts,
         )
         for (root in RootScreen.entries) {
             assertEquals("$root", root in withBurger, drawerStaysOpenOver(HostScreen.Root(root), responderShown = false))

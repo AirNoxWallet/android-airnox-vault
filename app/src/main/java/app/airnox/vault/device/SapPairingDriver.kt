@@ -65,6 +65,20 @@ class SapPairingDriver private constructor(
     /** Whether the verified peer has already been durably recorded (guards [retryPersist]). */
     private var recorded = false
 
+    // Set while the gate writes the verified peer: a [close] that lands then leaves the pairing's entry to that write.
+    private val recording = java.util.concurrent.atomic.AtomicBoolean(false)
+
+    // The gate's durable record of [verified], marked as under way for [close]; a write that throws is over.
+    private suspend fun record(verified: ByteArray, peerName: String) {
+        recording.set(true)
+        try {
+            gate.recordPairedPeer(verified, peerName, transport)
+        } catch (t: Throwable) {
+            recording.set(false)
+            throw t
+        }
+    }
+
     /** How a pairing ended, for a shell to render. */
     sealed interface Outcome {
         /** The peer was verified and durably recorded, DEFAULT DENY. [peerId] is its display fingerprint. */
@@ -132,7 +146,7 @@ class SapPairingDriver private constructor(
         // session.confirm() has SPENT the endpoint: the gate's record is non-cancellable from its wait for the
         // roster on, so the pairing lands or throws here, never stops on a cancelled caller.
         // DEFAULT DENY is not passed here — the seam cannot express anything else. See PairingGate.
-        gate.recordPairedPeer(verified, peerName, transport)
+        record(verified, peerName)
         // The fingerprint comes from the copy already in hand — NOT a second trip into the session.
         recorded = true
         return paired(verified, peerName)
@@ -143,7 +157,7 @@ class SapPairingDriver private constructor(
     override suspend fun retryPersist(peerName: String): Outcome {
         if (recorded || session.phase() != SapPairingSession.Phase.PAIRED) return Outcome.NotAtCompareStep
         val verified = session.peerStatic()
-        gate.recordPairedPeer(verified, peerName, transport)
+        record(verified, peerName)
         recorded = true
         return paired(verified, peerName)
     }
@@ -216,13 +230,13 @@ class SapPairingDriver private constructor(
         }
     }
 
-    /** Release the endpoint, zeroizing its Noise static, [fence] retired first. Idempotent. A flow abandoned
-     *  mid-handshake MUST be closed, or a later confirmation could land on a session the user has navigated away from.
-     *  A handshake that failed and was never asked why is recorded here. */
+    /** Releases the endpoint, zeroizing its Noise static, [fence] retired first. Idempotent. A flow abandoned
+     * mid-handshake MUST be closed, or a later confirmation could land on a session the user has left. A confirm whose
+     * record is being written keeps its journal entry. */
     override fun close() {
         fence.retire()
         if (!ended.get()) runCatching { failure() }
-        ended.set(true)
+        if (!recording.get()) ended.set(true)
         session.close()
     }
 }

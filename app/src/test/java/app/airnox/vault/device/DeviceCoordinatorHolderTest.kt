@@ -27,7 +27,10 @@ class DeviceCoordinatorHolderTest {
 
     private class FakeSapStaticRepo(private val onLoad: () -> ByteArray) : SapStaticRepository {
         override fun loadOrCreate(password: CharArray): ByteArray = onLoad()
-        override fun quarantineIfCorrupt(password: CharArray): Boolean = true
+        override fun quarantineIfCorrupt(password: CharArray, beforeArchive: () -> Unit): Boolean {
+            beforeArchive()
+            return true
+        }
         override fun wipe() {}
 
         // These JVM tests never open a real endpoint (that needs the .so), so the identity seam is deliberately
@@ -53,6 +56,7 @@ class DeviceCoordinatorHolderTest {
     private class FakePeerStoreRepo : SapPeerStoreRepository {
         override fun load(): NativePeerStore? = null
         override fun save(store: NativePeerStore) {}
+        override fun saveEmpty() {}
         override fun quarantineIfCorrupt(): Boolean = true
     }
 

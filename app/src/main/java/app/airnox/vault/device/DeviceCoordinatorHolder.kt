@@ -58,6 +58,40 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
     private fun require(): DeviceCoordinator =
         coordinator ?: throw IllegalStateException("no DeviceCoordinator is attached")
 
+    /** REVOCATIONS OWED: desktops that unpaired themselves ([removePeer]) while the roster could not be written. Until
+     * its removal lands such a desktop is refused a session and is not listed as paired; the write is tried again at
+     * every unlock, session open, roster read and recorded pairing. Touched under [mutex] alone. */
+    private val revocationsOwed = LinkedHashMap<String, ByteArray>()
+
+    private fun owes(static: ByteArray): Boolean = StaticHex.encode(static) in revocationsOwed
+
+    // Tries each owed removal again; one that lands, or finds its record gone, is owed no more. Under [mutex], off the
+    // main thread. A write that fails again stays owed and is not thrown: the caller has its own answer to give.
+    private fun settleRevocations(c: DeviceCoordinator) {
+        val owed = revocationsOwed.values.iterator()
+        while (owed.hasNext()) {
+            val static = owed.next()
+            val before = peerBefore(c, static)
+            val removed = try {
+                c.removePeer(static)
+            } catch (e: VirtualMachineError) {
+                throw e
+            } catch (_: Throwable) {
+                continue
+            }
+            owed.remove()
+            if (removed) {
+                rosterMembershipChanged()
+                journalUnpaired(static, before, byDesktop = true)
+            }
+        }
+    }
+
+    // [settleRevocations] when anything is owed, on the background context every roster write uses. Under [mutex].
+    private suspend fun settleOwed(c: DeviceCoordinator) {
+        if (revocationsOwed.isNotEmpty()) withContext(Dispatchers.Default) { settleRevocations(c) }
+    }
+
     private val identity = MutableStateFlow<String?>(null)
     private val membership = MutableStateFlow(0)
     private val writes = MutableStateFlow(0)
@@ -100,6 +134,7 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
     internal fun detachForTest() {
         coordinator = null
         identity.value = null
+        revocationsOwed.clear()
     }
 
     /** Whether the identity is bootstrapped for this session (used by the host to skip a redundant re-bootstrap on
@@ -116,6 +151,7 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
             // placed after it could run.
             c.lastError().takeIf { it.isNotEmpty() }?.let { log("AirGap bootstrap did not activate: $it") }
             if (c.identityReminted()) log("AirGap identity re-minted over a corrupt one: every pairing was dropped")
+            if (c.identityReady()) settleRevocations(c)
         }
         identity.value = c.identityPublic()?.let { SapFingerprint.of(it) }
     }
@@ -168,9 +204,14 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
 
     override suspend fun removePeer(connectedStatic: ByteArray): Boolean = mutex.withLock {
         withContext(Dispatchers.Default) {
+            // Owed BEFORE the write and struck off when it answers: a throw of any kind (a locked or detached
+            // roster, a failed save, a cancellation that discards the answer) then leaves the revocation owed.
+            val owed = StaticHex.encode(connectedStatic)
+            revocationsOwed[owed] = connectedStatic.copyOf()
             val c = require()
             val before = peerBefore(c, connectedStatic)
             c.removePeer(connectedStatic).also { removed ->
+                revocationsOwed.remove(owed)
                 if (removed) {
                     rosterMembershipChanged()
                     journalUnpaired(connectedStatic, before, byDesktop = true)
@@ -225,7 +266,11 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
     // be reading a closed handle.
 
     override suspend fun pairedPeers(): List<NativePeerStore.Peer> = mutex.withLock {
-        require().pairedPeers() // throws when unattached or locked — never an empty stand-in
+        val c = require()
+        settleOwed(c)
+        // Throws when unattached or locked, never an empty stand-in. A desktop whose revocation is still owed is not
+        // paired, whatever the disk says: no responder names it and no screen offers it.
+        c.pairedPeers().filterNot { owes(it.staticPub) }
     }
 
     override suspend fun changeGrant(
@@ -275,6 +320,7 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
                 val c = require()
                 val before = peerBefore(c, connectedStatic)
                 c.removePeer(connectedStatic).also { removed ->
+                    revocationsOwed.remove(StaticHex.encode(connectedStatic)) // the record is gone either way
                     if (removed) {
                         rosterMembershipChanged()
                         journalUnpaired(connectedStatic, before, byDesktop = false)
@@ -308,6 +354,10 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
         maxFramePayload: Int,
         maxMessageSize: Int,
     ): SapSession = mutex.withLock {
+        // A desktop that unpaired itself is served nothing more, landed or not: the owed removal is tried first, and
+        // one that still cannot land refuses the open as an unpaired static is refused.
+        coordinator?.let { settleOwed(it) }
+        check(!owes(connectedStatic)) { "openSession: this desktop unpaired itself; its removal is still owed" }
         // Off-main: opening unseals the device identity with Argon2id (~1s at production cost) — and that
         // second is exactly where a cancellation lands (a relock, a screen leaving, a link dropping).
         openOrClose { epoch ->
@@ -342,6 +392,8 @@ object DeviceCoordinatorHolder : DeviceGate, PeerDirectory {
         mutex.withLock {
             withContext(Dispatchers.Default) {
                 require().recordPairedPeer(staticPub, name, transport)
+                // A new pairing replaces the record whole, its grants emptied: nothing of the old one is owed.
+                revocationsOwed.remove(StaticHex.encode(staticPub))
                 rosterMembershipChanged()
             }
         }

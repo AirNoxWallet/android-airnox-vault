@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A contact's page, new or edited: the address with its picture once a family reads it, the name, the notes, the
+     colour, the icon, and on a phone with several wallets the wallets a new contact goes to. A refused save says why
+     in the pinned footer, over Save. Delete, offered for a stored contact only, asks first. -->
+<app.airnox.vault.ui.shell.WorkspaceScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/contacts_new_title"
+    app:showBack="true">
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/scanned"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/contacts_scanned"
+        android:visibility="gone"
+        app:noticeTone="info"
+        tools:visibility="visible" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/address_field"
+        style="@style/Widget.AirNox.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/contacts_field_address">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/address"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionNext|flagNoPersonalizedLearning"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine|textNoSuggestions|textVisiblePassword"
+            android:saveEnabled="false"
+            android:textAlignment="viewStart"
+            android:textDirection="ltr"
+            tools:text="0x9858EfFD232B4033E47d90003D41EC34EcaEda94" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <app.airnox.vault.ui.components.AddressBlockView
+        android:id="@+id/preview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:text="0x9858EfFD232B4033E47d90003D41EC34EcaEda94"
+        tools:visibility="visible" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/family"
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        tools:text="EVM address. It shows under every EVM network."
+        tools:visibility="visible" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/title_field"
+        style="@style/Widget.AirNox.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/contacts_field_title"
+        app:counterEnabled="true">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:imeOptions="actionNext"
+            android:importantForAutofill="no"
+            android:inputType="textCapSentences"
+            android:maxLines="1"
+            android:saveEnabled="false"
+            tools:text="Alice" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/notes_field"
+        style="@style/Widget.AirNox.TextInputLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/contacts_field_notes"
+        app:counterEnabled="true">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/notes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine|textCapSentences"
+            android:saveEnabled="false"
+            tools:text="Rent, every first of the month" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/contacts_color" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/colors"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:nestedScrollingEnabled="false"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:spanCount="@integer/contact_color_columns"
+        tools:itemCount="16"
+        tools:listitem="@layout/item_contact_color" />
+
+    <com.google.android.material.textview.MaterialTextView
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/contacts_icon" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/icons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:nestedScrollingEnabled="false"
+        app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        app:spanCount="@integer/contact_icon_columns"
+        tools:itemCount="30"
+        tools:listitem="@layout/item_contact_icon" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/wallets_caption"
+        style="@style/Widget.AirNox.TextView.Caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityHeading="true"
+        android:text="@string/contacts_wallets"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <!-- One box per wallet (item_contact_wallet), in the Wallets tab's order. -->
+    <LinearLayout
+        android:id="@+id/wallets"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/problem"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/content_gap"
+        android:accessibilityLiveRegion="polite"
+        android:visibility="gone"
+        app:layout_slot="footer"
+        app:noticeTone="danger"
+        tools:text="@string/contacts_problem_address"
+        tools:visibility="visible" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/save"
+        style="@style/Widget.AirNox.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/contacts_save"
+        app:layout_slot="footer" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/delete"
+        style="@style/Widget.AirNox.Button.LowEmphasis.Danger"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/contacts_delete"
+        android:visibility="gone"
+        app:layout_slot="footer"
+        tools:visibility="visible" />
+</app.airnox.vault.ui.shell.WorkspaceScaffoldLayout>

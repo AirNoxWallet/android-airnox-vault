@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One icon of the contact set in the icon picker, in a cell ringed while it is the one picked. The cell is the
+     touch target. -->
+<androidx.appcompat.widget.AppCompatImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/min_touch"
+    android:background="@drawable/bg_contact_pick"
+    android:clickable="true"
+    android:focusable="true"
+    android:scaleType="center"
+    app:tint="?attr/anxColorTextPrimary"
+    tools:layout_width="@dimen/min_touch"
+    tools:src="@drawable/ic_contact_star" />

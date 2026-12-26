@@ -186,6 +186,9 @@ class PairingController(
     }
 
     fun back() {
+        // A confirm under way has spent the endpoint and is recording the peer: leaving now would close the driver
+        // under it, losing the journal entry and the grant step.
+        if (busy && current == PairingStep.SasCompare) return
         // Leaving a live-pairing step abandons the pairing: an endpoint the user navigated away from must not be able
         // to complete later.
         val leavingCompare = current == PairingStep.SasCompare

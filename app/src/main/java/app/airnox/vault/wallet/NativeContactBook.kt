@@ -83,6 +83,12 @@ class NativeContactBook private constructor(@Volatile private var handle: Long) 
         fun open(walletId: String, document: ByteArray? = null): NativeContactBook =
             NativeContactBook(nativeOpen(walletId, document))
 
+        /** The index of the first of [chainKeys] (`nt:<net>:ci:<id>`) whose address codec decodes [address], or -1 when
+         * none does: a contact's family, as the desktop reads it. A key this build does not hold matches nothing. Any
+         * thread. */
+        fun familyOf(address: String, chainKeys: List<String>): Int =
+            nativeFamilyOf(address.utf8(), chainKeys.toTypedArray())
+
         private fun String.utf8(): ByteArray = toByteArray(Charsets.UTF_8)
 
         @JvmStatic private external fun nativeOpen(walletId: String, document: ByteArray?): Long
@@ -99,6 +105,7 @@ class NativeContactBook private constructor(@Volatile private var handle: Long) 
         ): Int
         @JvmStatic private external fun nativeRemove(handle: Long, address: ByteArray): Boolean
         @JvmStatic private external fun nativeLimits(): IntArray
+        @JvmStatic private external fun nativeFamilyOf(address: ByteArray, chainKeys: Array<String>): Int
     }
 }
 

@@ -30,6 +30,7 @@ import app.airnox.vault.ui.components.NoticeTone
 import app.airnox.vault.ui.components.ScreenScaffold
 import app.airnox.vault.wallet.VaultSession
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 
 /** The BLE session responder without a card. One paired desktop is pinned at once; with several, the responder
@@ -80,7 +81,10 @@ fun BleScheduledResponderFlow(
             candidatesHex = emptyList()
         }
         if (VaultSession.appPassword == null) { refuse(SessionParams.LOCKED); return@LaunchedEffect }
+        // A cancelled read (the keys changed while it waited) is not a failed one: it refuses nothing, so the
+        // responder a new session has just started is not torn down under it.
         val peers = runCatching { DeviceCoordinatorHolder.pairedPeers() }.getOrElse {
+            if (it is CancellationException) throw it
             refuse(UiMessage.ofRefusal(it, R.string.session_could_not_read_desktops))
             return@LaunchedEffect
         }
@@ -94,7 +98,9 @@ fun BleScheduledResponderFlow(
             is SessionPeerChoice.Ambiguous -> waitFor = choice.peers.map { it.staticPub }
             is SessionPeerChoice.Single -> pinned = choice.peer.staticPub
         }
-        val own = runCatching { DeviceCoordinatorHolder.identityPublic() }.getOrNull()
+        val own = runCatching { DeviceCoordinatorHolder.identityPublic() }
+            .onFailure { if (it is CancellationException) throw it }
+            .getOrNull()
         if (own == null || own.size != SessionPeerChoice.STATIC_SIZE) {
             refuse(NO_IDENTITY_TO_ADVERTISE)
             return@LaunchedEffect

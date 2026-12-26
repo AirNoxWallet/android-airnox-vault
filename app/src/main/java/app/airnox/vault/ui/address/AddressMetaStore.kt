@@ -4,8 +4,11 @@ import app.airnox.vault.diag.Log
 import app.airnox.vault.wallet.AddressMetaRepository
 import app.airnox.vault.wallet.NativeAddressBook
 import app.airnox.vault.wallet.SessionAddressBooks
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 
 /** One address the wallet has recorded: what it is, and — once derived — what it encodes to. */
 data class RecordedAddress(val urn: String, val encoded: String)
@@ -57,10 +60,15 @@ class DeviceAddressMetaStore(
     private val walletId: String,
     private val repository: AddressMetaRepository,
     private val coordinates: AddressCoordinates = NativeAddressCoordinates,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
 ) : AddressMetaStore {
 
     private val mutex = Mutex()
     private var book: NativeAddressBook? = null
+
+    // Every call runs here: on [io], since a call loads, seals and syncs a file and its callers are on the main
+    // thread, and one at a time.
+    private suspend fun <T> serialized(block: suspend () -> T): T = withContext(io) { mutex.withLock { block() } }
 
     /** The open book, loading it on first use. A CORRUPT document is quarantined and replaced with an empty one —
      * the repository has already proved it unreadable, and the alternative is a wallet that can never record
@@ -99,9 +107,9 @@ class DeviceAddressMetaStore(
     }
 
     override suspend fun recorded(chainKey: String, branch: AddressBranch): List<RecordedAddress> =
-        mutex.withLock {
+        serialized {
             val onChain = openBook().addressesForChain(chainKey)
-            if (onChain.isEmpty()) return@withLock emptyList()
+            if (onChain.isEmpty()) return@serialized emptyList()
             val byUrn = onChain.associateBy { it.urn }
             // The bound is the chain's whole recorded count, which is an upper bound for either branch.
             recordedPrefix(
@@ -132,25 +140,25 @@ class DeviceAddressMetaStore(
 
     override suspend fun record(entries: List<RecordedAddress>) {
         if (entries.isEmpty()) return
-        mutex.withLock {
+        serialized {
             val b = openBook()
             entries.forEach { b.record(it.urn, it.encoded) }
             persist(b)
         }
     }
 
-    override suspend fun flagsFor(urns: List<String>): Map<String, AddressFlags> = mutex.withLock {
+    override suspend fun flagsFor(urns: List<String>): Map<String, AddressFlags> = serialized {
         val b = openBook()
         urns.mapNotNull { urn ->
             b.find(urn)?.let { urn to AddressFlags(it.labelId.ifEmpty { null }, it.hidden) }
         }.toMap()
     }
 
-    override suspend fun labels(): List<Label> = mutex.withLock {
+    override suspend fun labels(): List<Label> = serialized {
         openBook().labels().map { Label(it.id, it.name, it.color.ifEmpty { null }) }
     }
 
-    override suspend fun setLabel(urn: String, name: String?, color: String?) = mutex.withLock {
+    override suspend fun setLabel(urn: String, name: String?, color: String?) = serialized {
         val b = openBook()
         val previous = b.find(urn)?.labelId?.ifEmpty { null }
         val next = if (name.isNullOrBlank()) {
@@ -173,7 +181,7 @@ class DeviceAddressMetaStore(
         persist(b)
     }
 
-    override suspend fun setHidden(urn: String, hidden: Boolean) = mutex.withLock {
+    override suspend fun setHidden(urn: String, hidden: Boolean) = serialized {
         val b = openBook()
         b.setHidden(urn, hidden)
         persist(b)

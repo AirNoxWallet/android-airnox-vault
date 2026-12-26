@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One contact in the address book's list: its icon in its colour, its name, its address cut in the middle and the
+     first line of its notes. The whole row opens the contact's page. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/min_touch"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/space_s"
+    android:paddingBottom="@dimen/space_s">
+
+    <app.airnox.vault.ui.contacts.ContactBadgeView
+        android:id="@+id/badge"
+        android:layout_width="@dimen/network_badge"
+        android:layout_height="@dimen/network_badge"
+        android:background="@drawable/bg_contact_badge"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/space_s"
+        tools:src="@drawable/ic_contact_star" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_l"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/TextAppearance.AirNox.Body"
+            android:textColor="?attr/anxColorTextPrimary"
+            tools:text="Alice" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/address"
+            style="@style/Widget.AirNox.TextView.Mono"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.AirNox.Micro.Figures"
+            android:textColor="?attr/anxColorTextSecondary"
+            tools:text="0x9858Ef…9aBc81" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/notes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAlignment="viewStart"
+            android:textAppearance="@style/TextAppearance.AirNox.BodyS"
+            android:textColor="?attr/anxColorTextTertiary"
+            tools:text="Rent, every first of the month" />
+    </LinearLayout>
+</LinearLayout>

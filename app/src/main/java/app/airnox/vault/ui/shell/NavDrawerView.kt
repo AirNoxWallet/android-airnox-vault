@@ -68,6 +68,7 @@ internal fun View.takeFocus() {
 @IdRes
 fun drawerIdOf(destination: HomeDestination): Int = when (destination) {
     HomeDestination.Addresses -> R.id.nav_addresses
+    HomeDestination.Contacts -> R.id.nav_contacts
     HomeDestination.WaitForDesktop -> R.id.nav_findable
     HomeDestination.Journal -> R.id.nav_journal
     HomeDestination.Settings -> R.id.nav_settings

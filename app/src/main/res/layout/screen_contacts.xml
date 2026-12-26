@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The address book (ContactsFragment): a wallet's contacts, and over them one contact's page while it is added or
+     edited. Both pages live as long as the screen's view, so going back from a contact finds the list where it was. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <include
+        android:id="@+id/list"
+        layout="@layout/screen_contacts_list" />
+
+    <include
+        android:id="@+id/entry"
+        layout="@layout/screen_contacts_entry"
+        android:visibility="gone"
+        tools:visibility="gone" />
+</FrameLayout>

@@ -1007,4 +1007,42 @@
 
     <!-- transport: the NFC service, as Android's NFC settings list it -->
     <string name="nfc_service_description">AirNox Vault: NFC üzerinden bilgisayar bağlantısı</string>
+
+    <!-- contacts: the address book, a wallet's contacts (other people's addresses), and a contact's page -->
+    <string name="contacts_title">Adres defteri</string>
+    <string name="contacts_wallet">Cüzdan: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="contacts_wallet_title">Cüzdan</string>
+    <string name="contacts_add">Kişi ekle</string>
+    <string name="contacts_scan">Kod tara</string>
+    <string name="contacts_empty_title">Henüz kişi yok</string>
+    <string name="contacts_empty_text">Bir adresi elle ekleyin veya kodunu Tara sekmesinde tarayın.</string>
+    <string name="contacts_unreadable">Adres defteri şu anda okunamıyor. Telefonun kilidini açıp yeniden deneyin.</string>
+    <string name="contacts_retry">Yeniden dene</string>
+    <string name="contacts_reading">Adres defteri okunuyor</string>
+    <string name="contacts_new_title">Yeni kişi</string>
+    <string name="contacts_edit_title">Kişiyi düzenle</string>
+    <string name="contacts_field_address">Adres</string>
+    <string name="contacts_field_title">Ad</string>
+    <string name="contacts_field_notes">Notlar</string>
+    <string name="contacts_color">Renk</string>
+    <string name="contacts_icon">Simge</string>
+    <string name="contacts_color_item">Renk <xliff:g id="number" example="3">%1$s</xliff:g></string>
+    <string name="contacts_icon_item">Simge <xliff:g id="number" example="12">%1$s</xliff:g></string>
+    <string name="contacts_wallets">Cüzdanlara ekle</string>
+    <string name="contacts_scanned">Bir koddan okundu. Kaydetmeden önce resmi ve adresi kaynakla karşılaştırın.</string>
+    <string name="contacts_save">Kaydet</string>
+    <string name="contacts_delete">Sil</string>
+    <string name="contacts_delete_title"><xliff:g id="contact" example="Alice">%1$s</xliff:g> silinsin mi?</string>
+    <string name="contacts_delete_body">Kişi, bu telefonda bu cüzdanın adres defterinden çıkar.</string>
+    <string name="contacts_delete_keep">Sakla</string>
+    <string name="contacts_family"><xliff:g id="family" example="EVM">%1$s</xliff:g> adresi. Her <xliff:g id="family" example="EVM">%1$s</xliff:g> ağında gösterilir.</string>
+    <string name="contacts_problem_address">Bu telefon bu adresi tanımıyor.</string>
+    <string name="contacts_problem_title_empty">Kişiye bir ad verin.</string>
+    <string name="contacts_problem_title_long">Ad çok uzun.</string>
+    <string name="contacts_problem_notes_long">Notlar çok uzun.</string>
+    <string name="contacts_problem_text">Adda veya notlarda kaydedilemeyen karakterler var.</string>
+    <string name="contacts_problem_duplicate"><xliff:g id="wallet" example="Main">%1$s</xliff:g> bu adresi zaten içeriyor.</string>
+    <string name="contacts_problem_full"><xliff:g id="wallet" example="Main">%1$s</xliff:g> cüzdanının adres defteri dolu.</string>
+    <string name="contacts_problem_gone">Bu kişi artık adres defterinde değil.</string>
+    <string name="contacts_problem_not_saved">Kişi kaydedilmedi. Telefonun kilidini açıp yeniden deneyin.</string>
 </resources>

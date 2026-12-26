@@ -54,7 +54,8 @@ class SapSessionDriver internal constructor(
     fun qrLink(): QrLink = session
 
     /** Drains every queued message, seals what is owed, then persists. A failed roster write throws and must not
-     * be treated as a plain teardown: a lost revocation would leave a peer paired. */
+     * be treated as a plain teardown: a lost revocation would leave a peer paired. An abandoned session leaves the
+     * removal owed to the roster's holder, which refuses that peer and tries the write again. */
     suspend fun pump(): Int {
         // Drive this through [SapSessionManager.pump] in production: the manager serializes it against
         // teardown, and a pump racing a close would otherwise persist onto a roster that is being dropped.

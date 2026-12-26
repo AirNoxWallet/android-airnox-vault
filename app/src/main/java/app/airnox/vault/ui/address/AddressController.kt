@@ -1,6 +1,7 @@
 package app.airnox.vault.ui.address
 
 import app.airnox.vault.diag.Log
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -98,6 +99,8 @@ class AddressController(
         scope.launch {
             try {
                 unlocker.unlock(walletId)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 // A JNI or I/O fault (a corrupt per-wallet frame) fails closed: the wallet stays locked.
                 log("lazy unlock failed for $walletId: ${e.javaClass.simpleName}")
@@ -136,9 +139,10 @@ class AddressController(
             try {
                 state.meta.labels().forEach { state.labels[it.id] = it }
                 publish()
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                // A locked or unreadable document costs the chips, not the addresses. `Exception`, not `Throwable`:
-                // a cancellation must propagate rather than be painted over as a failure.
+                // A locked or unreadable document costs the chips, not the addresses.
                 log("label load failed for ${state.tree.walletId}: ${e.javaClass.simpleName}")
             }
         }
@@ -164,6 +168,8 @@ class AddressController(
                         state.meta.countFor(spec.key)
                     }
                     publish()
+                } catch (e: CancellationException) {
+                    throw e
                 } catch (e: Exception) {
                     // A locked or unreadable document costs this row its count, not the screen; the row says so.
                     state.uncounted.add(spec.key)
@@ -201,6 +207,8 @@ class AddressController(
                         deriveFromZero(state, spec, AddressBranch.CHANGE, changeCount.takeIf { it > 0 } ?: CHANGE_PAGE),
                     )
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 // A native fault shows no addresses rather than crashing the coroutine. Never a fabricated one.
                 log("derive failed for ${spec.chain.key()}: ${e.javaClass.simpleName}")
@@ -271,6 +279,8 @@ class AddressController(
                     // The NEXT leaf declined: the family ran out of coordinates. The page stays, the reason beside it.
                     is DerivedPage.Declined -> state.declined[extKey] = more
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 log("generate-next failed for ${spec.chain.key()}: ${e.javaClass.simpleName}")
             } finally {
@@ -299,6 +309,8 @@ class AddressController(
                     cold = entry.cold,
                 )
                 if (activeWalletId == originWalletId && step == originStep) push(AddressStep.Verify(spec, branch, merged))
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 // A native fault stays on the detail rather than crashing.
                 log("verify failed for ${spec.chain.key()}: ${e.javaClass.simpleName}")
@@ -351,6 +363,8 @@ class AddressController(
         scope.launch {
             try {
                 edit(state.meta)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 log("metadata write failed: ${e.javaClass.simpleName}")
             }

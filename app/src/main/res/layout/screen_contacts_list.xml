@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The address book's list: the wallet whose book shows (a tap chooses another), then its contacts by name
+     (item_contact_row). The empty state and the notice of a book that cannot be read stand where the list would.
+     Scan a code leaves for the Scan tab; the floating control adds a contact by hand. -->
+<app.airnox.vault.ui.shell.WorkspaceScaffoldLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:title="@string/contacts_title"
+    app:showBack="true">
+
+    <androidx.appcompat.widget.AppCompatImageButton
+        android:id="@+id/scan"
+        android:layout_width="@dimen/min_touch"
+        android:layout_height="@dimen/min_touch"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/contacts_scan"
+        app:layout_slot="actions"
+        app:srcCompat="@drawable/ic_tab_scan"
+        app:tint="?attr/anxColorTextPrimary" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/wallet"
+        style="@style/Widget.AirNox.DropdownField"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_slot="list"
+        tools:text="@string/contacts_wallet" />
+
+    <app.airnox.vault.ui.components.NoticeView
+        android:id="@+id/unreadable"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:accessibilityLiveRegion="polite"
+        android:text="@string/contacts_unreadable"
+        android:visibility="gone"
+        app:layout_slot="list"
+        app:noticeTone="warning" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/retry"
+        style="@style/Widget.AirNox.Button.LowEmphasis"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:text="@string/contacts_retry"
+        android:visibility="gone"
+        app:layout_slot="list" />
+
+    <app.airnox.vault.ui.components.EmptyStateView
+        android:id="@+id/empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/contacts_empty_text"
+        android:title="@string/contacts_empty_title"
+        android:visibility="gone"
+        app:layout_slot="list" />
+
+    <!-- The list's own progress row while the book is read; never a blocking spinner. -->
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:contentDescription="@string/contacts_reading"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorColor="?attr/anxColorAccent"
+        app:indicatorSize="@dimen/progress_inline"
+        app:layout_slot="list"
+        app:trackThickness="@dimen/progress_stroke" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rows"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/contact_list_end"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_slot="list"
+        tools:itemCount="4"
+        tools:listitem="@layout/item_contact_row" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/add"
+        style="@style/Widget.AirNox.Fab"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/contacts_add"
+        app:layout_slot="fab"
+        app:srcCompat="@drawable/ic_add" />
+</app.airnox.vault.ui.shell.WorkspaceScaffoldLayout>

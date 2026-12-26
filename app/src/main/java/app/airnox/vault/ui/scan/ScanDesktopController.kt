@@ -4,16 +4,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import app.airnox.vault.R
-import app.airnox.vault.text.UiMessage
 import app.airnox.vault.device.HostResolution
 import app.airnox.vault.device.StaticHex
+import app.airnox.vault.text.UiMessage
 import app.airnox.vault.transport.HostCardUri
 import app.airnox.vault.transport.HostHelloUri
 import app.airnox.vault.transport.NativePeerStore
+import app.airnox.vault.transport.NfcReadiness
 import app.airnox.vault.transport.RadioReadiness
 import app.airnox.vault.transport.RendezvousUuid
 import app.airnox.vault.ui.pairing.BluetoothOffRule
-import app.airnox.vault.transport.NfcReadiness
+import app.airnox.vault.wallet.ScannedContact
 import kotlinx.coroutines.CancellationException
 
 /** The state machine behind [ScanDesktopFlow], the phone half of the host card's QR path: scan the desktop's card,
@@ -32,6 +33,9 @@ class ScanDesktopController internal constructor(
     private val hold: ScanAnswerHold = ScanAnswerHold(),
     // Whether raw bytes are one well-formed SAP frame (the real check is `SapQrCodec.isSapFrame`, which the flow passes).
     private val isSapFrame: (ByteArray) -> Boolean = { false },
+    // The contact a symbol's text proposes for the address book, or null (the flow passes the code's parser and the
+    // core's family check).
+    private val contactOf: suspend (String) -> ScannedContact? = { null },
 ) {
 
     sealed interface Stage {
@@ -89,6 +93,9 @@ class ScanDesktopController internal constructor(
     // The shown hello already routed out: one answer is continued once, however many taps reach it.
     private var continued: Stage.Showing? = null
 
+    // A contact's code was handed to the address book: nothing more is read on this screen.
+    private var contactRead = false
+
     /** Whether ANY symbol decoded on this screen that was not the desktop's card: a symbol whose TEXT the card
      * parser refused (a poster, a wifi config, the desktop's receive address) or one that came back as raw bytes
      * ([sawRawSymbol]); the evidence cannot tell them apart, so neither does the screen. */
@@ -109,19 +116,28 @@ class ScanDesktopController internal constructor(
             else -> NOT_THE_CONNECTION_CODE
         }
 
-    /** A symbol decoded as raw bytes. Only [isSapFrame], the native header and CRC check, makes it a protocol
-     * frame. */
+    /** A symbol decoded as raw bytes. The scanner sends here only what [isSapFrame] passes, and the check is
+     * repeated: only the native header and CRC check makes it a protocol frame. */
     fun sawRawSymbol(bytes: ByteArray) {
         if (stage !is Stage.Scanning) return
         sawUnrelatedSymbol = true
         if (!sawProtocolFrame && isSapFrame(bytes)) sawProtocolFrame = true
     }
 
-    /** Takes one decoded symbol text. It never throws on input; a roster or an identity that cannot be read lands
-     * in [Stage.Failed]. */
-    suspend fun accept(text: String) {
-        if (stage !is Stage.Scanning) return // latched — the shown hello echoes the FIRST card's token
+    /** Takes one decoded symbol text. A contact's code ([contactOf]) is handed to [onContact], once, and nothing is
+     * read after it. It never throws on input; a roster or an identity that cannot be read lands in [Stage.Failed]. */
+    suspend fun accept(text: String, onContact: (ScannedContact) -> Unit = {}) {
+        if (stage !is Stage.Scanning || contactRead) return // latched — the shown hello echoes the FIRST card's token
         val card = HostCardUri.parse(text) ?: run {
+            // A contact's code leaves for the address book, once: [onContact] opens it, and this screen ends.
+            val contact = contactOf(text)
+            if (contact != null) {
+                if (stage is Stage.Scanning && !contactRead) {
+                    contactRead = true
+                    onContact(contact)
+                }
+                return
+            }
             // Not a host card — keep scanning, but SAY SO. The parser's refusal is the only signal that the
             // camera is reading something else entirely (see [sawUnrelatedSymbol]).
             sawUnrelatedSymbol = true

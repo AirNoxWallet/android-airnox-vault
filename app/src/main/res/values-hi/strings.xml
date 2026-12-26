@@ -1005,4 +1005,42 @@
     <string name="ble_could_not_send">यह फ़ोन ब्लूटूथ के ज़रिए कंप्यूटर को डेटा नहीं भेज सका। पास लाएँ और फिर से कोशिश करें।</string>
     <string name="ble_link_failed">कंप्यूटर के साथ ब्लूटूथ लिंक विफल होकर टूट गया। कंप्यूटर से फिर से शुरू करें।</string>
     <string name="nfc_service_description">AirNox Vault: NFC के ज़रिए कंप्यूटर लिंक</string>
+
+    <!-- contacts: the address book, a wallet's contacts (other people's addresses), and a contact's page -->
+    <string name="contacts_title">पता पुस्तिका</string>
+    <string name="contacts_wallet">वॉलेट: <xliff:g id="wallet" example="Main">%1$s</xliff:g></string>
+    <string name="contacts_wallet_title">वॉलेट</string>
+    <string name="contacts_add">संपर्क जोड़ें</string>
+    <string name="contacts_scan">कोड स्कैन करें</string>
+    <string name="contacts_empty_title">अभी कोई संपर्क नहीं</string>
+    <string name="contacts_empty_text">पता हाथ से जोड़ें, या स्कैन टैब पर उसका कोड स्कैन करें।</string>
+    <string name="contacts_unreadable">पता पुस्तिका अभी पढ़ी नहीं जा सकती। फ़ोन अनलॉक करें और फिर कोशिश करें।</string>
+    <string name="contacts_retry">फिर कोशिश करें</string>
+    <string name="contacts_reading">पता पुस्तिका पढ़ी जा रही है</string>
+    <string name="contacts_new_title">नया संपर्क</string>
+    <string name="contacts_edit_title">संपर्क बदलें</string>
+    <string name="contacts_field_address">पता</string>
+    <string name="contacts_field_title">नाम</string>
+    <string name="contacts_field_notes">नोट</string>
+    <string name="contacts_color">रंग</string>
+    <string name="contacts_icon">आइकन</string>
+    <string name="contacts_color_item">रंग <xliff:g id="number" example="3">%1$s</xliff:g></string>
+    <string name="contacts_icon_item">आइकन <xliff:g id="number" example="12">%1$s</xliff:g></string>
+    <string name="contacts_wallets">वॉलेट में जोड़ें</string>
+    <string name="contacts_scanned">कोड से पढ़ा गया। सहेजने से पहले चित्र और पते को स्रोत से मिलाएँ।</string>
+    <string name="contacts_save">सहेजें</string>
+    <string name="contacts_delete">हटाएँ</string>
+    <string name="contacts_delete_title"><xliff:g id="contact" example="Alice">%1$s</xliff:g> को हटाएँ?</string>
+    <string name="contacts_delete_body">संपर्क इस फ़ोन पर इस वॉलेट की पता पुस्तिका से हट जाएगा।</string>
+    <string name="contacts_delete_keep">रखें</string>
+    <string name="contacts_family"><xliff:g id="family" example="EVM">%1$s</xliff:g> पता। यह हर <xliff:g id="family" example="EVM">%1$s</xliff:g> नेटवर्क में दिखता है।</string>
+    <string name="contacts_problem_address">यह फ़ोन इस पते को नहीं पहचानता।</string>
+    <string name="contacts_problem_title_empty">संपर्क को कोई नाम दें।</string>
+    <string name="contacts_problem_title_long">नाम बहुत लंबा है।</string>
+    <string name="contacts_problem_notes_long">नोट बहुत लंबे हैं।</string>
+    <string name="contacts_problem_text">नाम या नोट में ऐसे अक्षर हैं जो सहेजे नहीं जा सकते।</string>
+    <string name="contacts_problem_duplicate"><xliff:g id="wallet" example="Main">%1$s</xliff:g> में यह पता पहले से है।</string>
+    <string name="contacts_problem_full"><xliff:g id="wallet" example="Main">%1$s</xliff:g> की पता पुस्तिका भर गई है।</string>
+    <string name="contacts_problem_gone">यह संपर्क अब पता पुस्तिका में नहीं है।</string>
+    <string name="contacts_problem_not_saved">संपर्क सहेजा नहीं गया। फ़ोन अनलॉक करें और फिर कोशिश करें।</string>
 </resources>
